@@ -9,7 +9,7 @@
       try{(function(){var d=document.documentElement;var t=null;try{t=localStorage.getItem('ao-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark'}d.setAttribute('data-theme',t);var l=null;try{l=localStorage.getItem('ao-lang')}catch(e){}if(l!=='fr'&&l!=='en'){var n=(navigator.language||'en').toLowerCase();l=n.indexOf('fr')===0?'fr':'en'}d.setAttribute('lang',l);d.setAttribute('dir','ltr')})()}catch(e){}
     </script>
     <title>Ahmed Ouarrali | Java / Spring Boot Full-Stack Engineer</title>
-    <meta name="description" content="Ahmed Ouarrali, Java / Spring Boot full-stack engineer. Seeking a final-year engineering internship (PFE), February to June 2027. Case studies: OdemLab, ProcureFlow, Smart Campus." />
+    <meta name="description" content="Ahmed Ouarrali - Java / Spring Boot full-stack engineer. PFE internship, Feb-Jun 2027. Case studies: OdemLab, ProcureFlow, Smart Campus." />
     <meta name="robots" content="index, follow" />
     <meta name="date" content="2026-11-22" />
     <meta name="author" content="Ahmed Ouarrali" />
@@ -80,8 +80,13 @@
       #static-portfolio .sf-role{margin:0 0 18px;font-size:1.1rem;color:#5c4421}
       #static-portfolio ul{padding-left:20px}
       #static-portfolio li{margin:0 0 8px}
+      #static-portfolio .sf-avail{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:.85rem;font-weight:600;color:#5c4421}
+      #static-portfolio .sf-dot{width:7px;height:7px;border-radius:50%;background:#3f7a4f;flex:none}
+      #static-portfolio details{margin:6px 0 0}
+      #static-portfolio summary{cursor:pointer;color:#5c4421;font-weight:600}
+      #static-portfolio .sf-more p{margin:8px 0 0}
       #static-portfolio .sf-note{margin-top:28px;font-size:.8rem;color:#5f5a52}
-      @media(prefers-color-scheme:dark){#static-portfolio{background:#161310;color:#f2eae0}#static-portfolio a{color:#f0c778}#static-portfolio h2{border-color:#3b2f23}#static-portfolio .sf-kicker,#static-portfolio .sf-role{color:#d9a441}#static-portfolio .sf-note{color:#a89c8d}}
+      @media(prefers-color-scheme:dark){#static-portfolio{background:#161310;color:#f2eae0}#static-portfolio a{color:#f0c778}#static-portfolio h2{border-color:#3b2f23}#static-portfolio .sf-kicker,#static-portfolio .sf-role,#static-portfolio .sf-avail,#static-portfolio summary{color:#d9a441}#static-portfolio .sf-dot{background:#7fbf8f}#static-portfolio .sf-note{color:#a89c8d}}
     </style>
   </head>
   <body>
@@ -90,20 +95,33 @@
         <p class="sf-kicker">Portfolio · EN / FR</p>
         <h1>Ahmed Ouarrali</h1>
         <p class="sf-role">Java / Spring Boot full-stack engineer</p>
-        <p>Software engineering student at ENSIASD, Ibn Zohr University, Taroudant. Open to a final-year engineering internship (PFE), February to June 2027, in Morocco or Europe, on-site or remote.</p>
+        <p class="sf-avail"><span class="sf-dot" aria-hidden="true"></span>Open to a final-year engineering internship (PFE) · February to June 2027 · Morocco or remote</p>
+        <p>Software engineering student at ENSIASD, Ibn Zohr University, Taroudant. I build and test end-to-end products, from backend contracts to production.</p>
         <p>
           <a href="mailto:ahmedouarrali12@gmail.com">ahmedouarrali12@gmail.com</a> ·
-          <a href="tel:+212645372099">+212 645 372 099</a> ·
           <a href="https://github.com/AhmedOL0">GitHub</a> ·
           <a href="https://www.linkedin.com/in/ahmed-ouarrali">LinkedIn</a>
         </p>
         <p>
-          Full-Stack CV: <a href="/assets/CV_Ahmed_Ouarrali_EN.pdf">EN</a> ·
-          <a href="/assets/CV_Ahmed_Ouarrali_FR.pdf">FR</a>
-          <br>
-          QA CV: <a href="/assets/CV_Ahmed_Ouarrali_QA_EN.pdf">EN</a> ·
-          <a href="/assets/CV_Ahmed_Ouarrali_QA_FR.pdf">FR</a>
+          <strong>Full-Stack CV:</strong> <a href="/assets/CV_Ahmed_Ouarrali_EN.pdf">English (EN)</a> ·
+          <a href="/assets/CV_Ahmed_Ouarrali_FR.pdf">Français (FR)</a>
         </p>
+        <details class="sf-more">
+          <summary>QA CV (on request)</summary>
+          <p><a href="/assets/CV_Ahmed_Ouarrali_QA_EN.pdf">English (EN)</a> · <a href="/assets/CV_Ahmed_Ouarrali_QA_FR.pdf">Français (FR)</a></p>
+        </details>
+        <h2>Experience</h2>
+        <ul>
+          <li><strong>Zorium, Technoparc Agadir</strong> · End-of-year internship (PFA), Full-Stack Developer · Jun-Sep 2026, Agadir. OdemLab platform, team of four: order flow with server-side pricing, state machine and idempotency; storefront and back-office; Flyway migrations.</li>
+          <li><strong>MOUSSA SOFT, Agadir</strong> · Full-Stack Developer Intern · Jul-Sep 2025, remote. MediCare: specialty search, online booking, schedules and patient records across patient, doctor and admin roles.</li>
+          <li><strong>MOUSSA SOFT, Agadir</strong> · End-of-study internship (DUT), Embedded Developer · Mar-Jun 2024, Agadir. Cane counting system with ESP8266, laser sensor, OLED display and a PHP/MySQL Wi-Fi dashboard.</li>
+          <li><strong>Univers Architecture Maroc</strong> · QA Automation Intern · Jun-Aug 2023. Selenium suites replayed on every release.</li>
+        </ul>
+        <h2>Education</h2>
+        <ul>
+          <li><strong>ENSIASD, Ibn Zohr University, Taroudant</strong> · Engineering cycle, Software Engineering · 2024-present.</li>
+          <li><strong>EST Oujda</strong> · DUT, Embedded Computer Engineering · 2022-2024, with honors.</li>
+        </ul>
         <h2>Selected work</h2>
         <ul>
           <li><strong>OdemLab</strong> (Zorium, team of four): skincare commerce platform. Backend business modules and order flow with server-side pricing, state machine and idempotency; web storefront and back-office with OpenAPI-generated frontend types; Flyway migrations and admin notifications.</li>
@@ -115,7 +133,7 @@
           <li><strong>Cane counting system</strong>: ESP8266 and laser sensor counting on a production line, with OLED display and a PHP/MySQL Wi-Fi dashboard.</li>
         </ul>
         <h2>Core stack</h2>
-        <p>Java 21 · Spring Boot · Spring Security · Angular · React · Next.js · TypeScript · PostgreSQL · MongoDB · Redis · Docker · Google Cloud Run · OpenAPI · Playwright</p>
+        <p>Java 21 · Spring Boot · Spring Security · Angular · React · Next.js · TypeScript · PostgreSQL · MongoDB · Redis · Flyway · Docker · Google Cloud Run · GitHub Actions · OpenAPI · JUnit 5 · Testcontainers · Playwright</p>
         <p class="sf-note">This static summary is available without JavaScript. The interactive version adds project filters, screenshot galleries and case-study dialogs.</p>
       </main>
     </div>

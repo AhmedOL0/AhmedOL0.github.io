@@ -12,8 +12,10 @@ test.describe('SEO & Meta', () => {
     const html = await response.text();
     expect(html).toContain('Ahmed Ouarrali');
     expect(html).toContain('OdemLab');
+    expect(html).toContain('Zorium');
     expect(html).toContain('ahmedouarrali12@gmail.com');
     expect(html).toContain('CV_Ahmed_Ouarrali_EN.pdf');
+    expect(html, 'phone stays off the public page').not.toContain('645372099');
   });
 
   test('page has a title', async ({ page }) => {
@@ -26,7 +28,7 @@ test.describe('SEO & Meta', () => {
     const desc = await page.locator('meta[name="description"]').getAttribute('content');
     expect(desc).toBeTruthy();
     expect(desc!.length).toBeGreaterThan(50);
-    expect(desc!.length).toBeLessThanOrEqual(200);
+    expect(desc!.length).toBeLessThanOrEqual(160);
   });
 
   test('canonical URL is set', async ({ page }) => {

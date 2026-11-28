@@ -19,8 +19,8 @@
 - Playwright: 596 tests passed
 - Axe-core: no serious/critical violations in light, dark or the open CV menu
 - Lighthouse clean baseline: 100/100 unthrottled, 89/100 mobile throttled, TBT 0 ms, CLS 0
-- Raw HTML contains name, projects, contact and CV links
-- No-JS rendering verified
+- Raw HTML contains name, Zorium experience, projects, contact and CV links; no phone number
+- No-JS rendering verified at 390 and 1440 px with no horizontal overflow
 - CV endpoints served as PDF
 
 ## Not independently scored

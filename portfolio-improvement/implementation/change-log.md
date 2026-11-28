@@ -41,3 +41,11 @@
 - `llms.txt` rewritten from verified content.
 - `sitemap.xml` date refreshed.
 - OG image regenerated from the updated source HTML.
+
+## Static fallback and contact
+
+- Static fallback now carries availability, experience, education, one primary CV path and the QA CV behind a native `details` disclosure.
+- Fallback core stack includes Flyway, GitHub Actions, JUnit 5 and Testcontainers.
+- Meta description shortened to 136 characters.
+- Phone removed from public HTML, `llms.txt` and `portfolio.json`; email, GitHub and LinkedIn remain.
+- Raw-HTML test asserts the Zorium experience is present and the phone number is absent; SEO test caps the description at 160 characters.
