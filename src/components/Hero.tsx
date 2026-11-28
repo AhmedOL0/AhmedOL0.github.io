@@ -62,7 +62,6 @@ export default function Hero() {
           </dl>
           <div className="hero-contact">
             <a href="mailto:ahmedouarrali12@gmail.com">ahmedouarrali12@gmail.com</a>
-            <a href="tel:+212645372099">+212 645 372 099</a>
             <span className="hero-loc"><span className="direct-loc-dot" aria-hidden="true" />{t.plate.loc}</span>
           </div>
         </div>

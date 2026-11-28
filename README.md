@@ -96,7 +96,7 @@ npx playwright test --workers=4
 <details>
 <summary>Why these choices</summary>
 
-- **Static fallback inside `#root`, not SSR**: GitHub Pages gives static hosting; the fallback serves crawlers and no-JS visitors, while a raw-HTML test prevents regressions. React removes it only when the app mounts.
+- **Static fallback inside `#root`, not SSR**: GitHub Pages gives static hosting; the fallback serves crawlers and no-JS visitors with availability, experience, education, the primary CV path and selected work, while a raw-HTML test prevents regressions. React removes it only when the app mounts.
 - **Case-study dialogs and hashes, not a router**: keeps a single-page bundle and shareable deep links without server rewrites. `#case-*` URLs open the relevant dossier.
 - **One typed copy source**: `src/i18n-data.ts` drives the entire page. The language switch updates copy, `lang` and the document title; a test catches untranslated French.
 - **Custom dossier layer instead of a component library**: fewer runtime dependencies and full control over responsive layout, focus states and the editorial visual language.

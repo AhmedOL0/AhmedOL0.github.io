@@ -52,9 +52,9 @@ export type Dict = {
     send: string; sending: string; success: string; error: string;
     mailto: string;
     respondTime: string; retry: string;
-    direct: string; phone: string; linkedin: string; github: string; loc: string;
+    direct: string; linkedin: string; github: string; loc: string;
     briefRolesLabel: string; briefRoles: string; briefLocationLabel: string; briefLocation: string; briefReplyLabel: string;
-    copy: string; copied: string; copyEmail: string; copyPhone: string;
+    copy: string; copied: string; copyEmail: string;
   };
   footer: { top: string; elsewhere: string; explore: string; built: string; pageTitle: string };
   dock: { home: string; whatIDo: string; work: string; contact: string; lang: string; nav: string; footerNav: string; toggle: string; toggleLight: string; toggleDark: string; resume: string; cvFullStack: string; cvQA: string; linkedin: string; github: string; email: string; backToTop: string };
@@ -251,9 +251,9 @@ const en: Dict = {
     mailto: '\u2713 Your email app is opening with the message ready to send.',
     respondTime: 'Typically respond within 24 hours',
     retry: 'Try again',
-    direct: 'Direct email', loc: 'Morocco', phone: 'Phone', linkedin: 'LinkedIn', github: 'GitHub',
+    direct: 'Direct email', loc: 'Morocco', linkedin: 'LinkedIn', github: 'GitHub',
     briefRolesLabel: 'Roles', briefRoles: 'Backend · Full-stack · QA automation', briefLocationLabel: 'Location', briefLocation: 'Morocco · UTC+1 · remote-friendly', briefReplyLabel: 'Reply',
-    copy: 'Copy', copied: 'Copied', copyEmail: 'Copy email address', copyPhone: 'Copy phone number',
+    copy: 'Copy', copied: 'Copied', copyEmail: 'Copy email address',
   },
   footer: { top: 'Top', elsewhere: 'Elsewhere', explore: 'Explore', built: `\u00a9 ${new Date().getFullYear()} Ahmed Ouarrali \u00b7 React 19 \u00b7 Vite \u00b7 Tailwind CSS \u00b7 596 Playwright checks \u00b7 0 cookies \u00b7 GitHub Pages`, pageTitle: 'Ahmed Ouarrali, Java / Spring Boot Full-Stack Engineer | PFE Internship' },
   dock: { home: 'Home', whatIDo: 'What I Do', work: 'Work', contact: 'Contact', lang: 'Language', nav: 'Quick navigation', footerNav: 'Footer navigation', toggle: 'Toggle light / dark mode', toggleLight: 'Switch to light mode', toggleDark: 'Switch to dark mode', resume: 'Résumé', cvFullStack: 'Full-Stack CV', cvQA: 'QA Automation CV', linkedin: 'LinkedIn', github: 'GitHub', email: 'Email', backToTop: 'Back to top' },
@@ -445,9 +445,9 @@ const fr: Dict = {
     mailto: '\u2713 Votre application e-mail s\u2019ouvre avec le message pr\u00eat \u00e0 envoyer.',
     respondTime: 'Je r\u00e9ponds g\u00e9n\u00e9ralement sous 24 heures',
     retry: 'R\u00e9essayer',
-    direct: 'E-mail direct', loc: 'Maroc', phone: 'T\u00e9l\u00e9phone', linkedin: 'LinkedIn', github: 'GitHub',
+    direct: 'E-mail direct', loc: 'Maroc', linkedin: 'LinkedIn', github: 'GitHub',
     briefRolesLabel: 'R\u00f4les', briefRoles: 'Backend \u00b7 Full-stack \u00b7 QA automatisation', briefLocationLabel: 'Localisation', briefLocation: 'Maroc \u00b7 UTC+1 \u00b7 distantiel', briefReplyLabel: 'R\u00e9ponse',
-    copy: 'Copier', copied: 'Copi\u00e9', copyEmail: 'Copier l\u2019adresse e-mail', copyPhone: 'Copier le num\u00e9ro de t\u00e9l\u00e9phone',
+    copy: 'Copier', copied: 'Copi\u00e9', copyEmail: 'Copier l\u2019adresse e-mail',
   },
   footer: { top: 'Haut', elsewhere: 'Ailleurs', explore: 'Explorer', built: `\u00a9 ${new Date().getFullYear()} Ahmed Ouarrali \u00b7 React 19 \u00b7 Vite \u00b7 Tailwind CSS \u00b7 596 checks Playwright \u00b7 0 cookies \u00b7 GitHub Pages`, pageTitle: 'Ahmed Ouarrali, Ing\u00e9nieur Full-Stack Java / Spring Boot | Stage PFE' },
   dock: { home: 'Accueil', whatIDo: 'Ce que je fais', work: 'Projets', contact: 'Contact', lang: 'Langue', nav: 'Navigation rapide', footerNav: 'Navigation du pied de page', toggle: 'Basculer mode clair / sombre', toggleLight: 'Passer en mode clair', toggleDark: 'Passer en mode sombre', resume: 'CV', cvFullStack: 'CV Full-Stack', cvQA: 'CV QA Automatisation', linkedin: 'LinkedIn', github: 'GitHub', email: 'E-mail', backToTop: 'Retour en haut' },

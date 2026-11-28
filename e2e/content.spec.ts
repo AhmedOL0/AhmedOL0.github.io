@@ -150,7 +150,7 @@ test.describe('Case-study content', () => {
     const strip = page.locator('.hero-contact');
     await expect(strip).toBeVisible();
     await expect(strip.locator('a[href^="mailto:"]')).toContainText('@');
-    await expect(strip.locator('a[href^="tel:"]')).toBeVisible();
+    await expect(strip.locator('a[href^="tel:"]')).toHaveCount(0);
   });
 
   test('direct contact rows offer copy confirmation', async ({ page }) => {
