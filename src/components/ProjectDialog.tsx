@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import ProjectLightbox from './ProjectLightbox';
 import TopLayerCursor from './TopLayerCursor';
+import { useImageStatus } from '../hooks';
 import { useLang, type ProjectGalleryImageT, type ProjectT } from '../i18n-data';
 
 type ProjectDialogProps = {
@@ -15,8 +16,55 @@ type ProjectDialogProps = {
   onClose: () => void;
 };
 
-export default function ProjectDialog({ project, gallery, tags, position, total, onPrev, onNext, onClose }: ProjectDialogProps) {
+function GalleryShot({ shot, onOpen }: { shot: ProjectGalleryImageT; onOpen: () => void }) {
   const { t, lang } = useLang();
+  const image = useImageStatus(shot.src);
+
+  return (
+    <figure className="pd-shot">
+      <button
+        type="button"
+        className="pd-shot-open"
+        onClick={onOpen}
+        aria-label={`${t.work.enlarge}: ${shot.label[lang]}`}
+        aria-busy={image.status === 'loading'}
+      >
+        {image.status === 'loading' && <span className="media-skeleton" aria-hidden="true" />}
+        {image.status === 'error' ? (
+          <span
+            className="media-error media-error--shot"
+            style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
+          >
+            <span className="media-error-label" role="img" aria-label={`${shot.alt[lang]}. ${t.work.imageUnavailable}`}>
+              {t.work.imageUnavailable}
+            </span>
+          </span>
+        ) : (
+          <img
+            src={image.url}
+            width={shot.width}
+            height={shot.height}
+            alt={shot.alt[lang]}
+            loading="lazy"
+            decoding="async"
+            onLoad={image.onLoad}
+            onError={image.onError}
+          />
+        )}
+        <span className="pd-shot-zoom" aria-hidden="true">&#8599;</span>
+      </button>
+      {image.status === 'error' && (
+        <button type="button" className="media-retry media-retry--shot" onClick={image.retry}>
+          {t.work.retryImage}
+        </button>
+      )}
+      <figcaption>{shot.label[lang]}</figcaption>
+    </figure>
+  );
+}
+
+export default function ProjectDialog({ project, gallery, tags, position, total, onPrev, onNext, onClose }: ProjectDialogProps) {
+  const { t } = useLang();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -144,25 +192,7 @@ export default function ProjectDialog({ project, gallery, tags, position, total,
           </div>
           <div className="pd-gallery">
             {gallery.map((shot, shotIndex) => (
-              <figure className="pd-shot" key={shot.src}>
-                <button
-                  type="button"
-                  className="pd-shot-open"
-                  onClick={() => setActiveShotIndex(shotIndex)}
-                  aria-label={`${t.work.enlarge}: ${shot.label[lang]}`}
-                >
-                  <img
-                    src={shot.src}
-                    width={shot.width}
-                    height={shot.height}
-                    alt={shot.alt[lang]}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span className="pd-shot-zoom" aria-hidden="true">&#8599;</span>
-                </button>
-                <figcaption>{shot.label[lang]}</figcaption>
-              </figure>
+              <GalleryShot key={shot.src} shot={shot} onOpen={() => setActiveShotIndex(shotIndex)} />
             ))}
           </div>
 

@@ -49,3 +49,19 @@
 - Meta description shortened to 136 characters.
 - Phone removed from public HTML, `llms.txt` and `portfolio.json`; email, GitHub and LinkedIn remain.
 - Raw-HTML test asserts the Zorium experience is present and the phone number is absent; SEO test caps the description at 160 characters.
+
+## Internal consistency polish
+
+- Branded bilingual 404, light/dark aware, no auto-redirect, 44px links.
+- `llms.txt` adds the four internships, case-study links and site behaviour.
+- `portfolio.json` adds the four internships, absolute case-study URLs and the ProcureFlow release.
+- `sitemap.xml` lastmod refreshed.
+- SEO spec now guards 404, `llms.txt` and `portfolio.json` inside the existing raw-HTML test, so the suite stays at 596 checks.
+
+## Loading and failure states
+
+- Shared `useImageStatus` hook: skeleton while loading, dossier fallback and cache-busted retry on error.
+- Applied to Work carousels, project-dialog galleries and the full-screen lightbox; the hero portrait falls back to an AO monogram.
+- Below-fold lazy sections now reserve space with a four-card skeleton instead of three generic lines.
+- `aria-busy` on image containers, reduced-motion support, 44px retry buttons.
+- Verified with delayed and aborted image/chunk requests at 390 and 1440 px.

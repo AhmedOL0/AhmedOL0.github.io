@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode, type TouchEvent } from 'react';
 import Section from './Section';
 import ProjectDialog from './ProjectDialog';
+import { useImageStatus } from '../hooks';
 import { useLang } from '../i18n-data';
 import { PROJECT_CATS, PROJECT_GALLERIES, PROJECT_TAGS, PROJECT_THUMBS, thumbTitle, type ProjectGalleryImageT } from '../i18n-data';
 
@@ -184,6 +185,7 @@ function Card({ p, th, i, cardId, gallery, onExplore, featured = false }: { p: {
   const { t, lang } = useLang();
   const [tagsExpanded, setTagsExpanded] = useState(false);
   const [shotIndex, setShotIndex] = useState(0);
+  const image = useImageStatus(gallery[shotIndex]?.src ?? '');
   const touchRef = useRef<{ x: number; y: number } | null>(null);
   const changeShot = (delta: number) => {
     if (gallery.length < 2) return;
@@ -216,17 +218,29 @@ function Card({ p, th, i, cardId, gallery, onExplore, featured = false }: { p: {
         {gallery.length > 0 ? (
           <>
             <img className="thumb-bg" src={gallery[shotIndex].src} alt="" aria-hidden="true" loading="lazy" decoding="async" />
-            <div className="thumb-stage">
-              <img
-                key={gallery[shotIndex].src}
-                className="thumb-img"
-                src={gallery[shotIndex].src}
-                width={gallery[shotIndex].width}
-                height={gallery[shotIndex].height}
-                alt={gallery[shotIndex].alt[lang]}
-                loading="lazy"
-                decoding="async"
-              />
+            <div className={`thumb-stage is-${image.status}`} aria-busy={image.status === 'loading'}>
+              {image.status === 'loading' && <span className="media-skeleton" aria-hidden="true" />}
+              {image.status === 'error' ? (
+                <span className="media-error">
+                  <span className="media-error-label" role="img" aria-label={`${gallery[shotIndex].alt[lang]}. ${t.work.imageUnavailable}`}>
+                    {t.work.imageUnavailable}
+                  </span>
+                  <button type="button" className="media-retry" onClick={image.retry}>{t.work.retryImage}</button>
+                </span>
+              ) : (
+                <img
+                  key={image.url}
+                  className="thumb-img"
+                  src={image.url}
+                  width={gallery[shotIndex].width}
+                  height={gallery[shotIndex].height}
+                  alt={gallery[shotIndex].alt[lang]}
+                  loading="lazy"
+                  decoding="async"
+                  onLoad={image.onLoad}
+                  onError={image.onError}
+                />
+              )}
             </div>
             {gallery.length > 1 && (
               <>

@@ -14,6 +14,10 @@
 - Axe-core: no serious/critical violations in light, dark or with the CV menu open.
 - Lighthouse clean baseline: 100/100 unthrottled; 89/100 with mobile throttling (Slow 4G + 4x CPU), TBT 0 ms, CLS 0.
 - Raw HTML check: contains the name, Zorium experience, selected project content, email and CV links; no phone number.
+- Machine-readable check: `llms.txt` and `portfolio.json` contain the four internships and case-study URLs.
+- 404 check: renders at 390 and 1440 px in light and dark, with no horizontal overflow and no auto-redirect.
+- Loading states: delayed chunks show the four-card skeleton at 390 and 1440 px with no overflow.
+- Failure states: aborted images show the fallback and retry in Work, the project dialog and the lightbox; the hero shows the AO monogram; retry reloads the image.
 - No-JS check: the static summary renders availability, experience, education, CV hierarchy and selected work at 390 and 1440 px with no horizontal overflow.
 - JS check: React replaces the fallback and renders a single app heading with no console errors.
 - CV downloads: Full-Stack EN/FR and QA EN/FR return HTTP 200 with `application/pdf`.

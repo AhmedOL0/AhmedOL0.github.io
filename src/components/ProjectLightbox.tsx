@@ -1,6 +1,7 @@
 import { useEffect, useRef, type TouchEvent } from 'react';
 import { createPortal } from 'react-dom';
 import TopLayerCursor from './TopLayerCursor';
+import { useImageStatus } from '../hooks';
 import { useLang, type ProjectGalleryImageT } from '../i18n-data';
 
 type ProjectLightboxProps = {
@@ -14,6 +15,7 @@ type ProjectLightboxProps = {
 
 export default function ProjectLightbox({ shot, position, total, onPrev, onNext, onClose }: ProjectLightboxProps) {
   const { t, lang } = useLang();
+  const image = useImageStatus(shot.src);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const touchRef = useRef<{ x: number; y: number } | null>(null);
@@ -80,8 +82,30 @@ export default function ProjectLightbox({ shot, position, total, onPrev, onNext,
             </button>
           </div>
         </div>
-        <div className="pl-frame" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-          <img src={shot.src} width={shot.width} height={shot.height} alt={shot.alt[lang]} decoding="async" />
+        <div className="pl-frame" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} aria-busy={image.status === 'loading'}>
+          {image.status === 'loading' && <span className="media-skeleton media-skeleton--lightbox" aria-hidden="true" />}
+          {image.status === 'error' ? (
+            <span
+              className="media-error media-error--lightbox"
+              style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
+            >
+              <span className="media-error-label" role="img" aria-label={`${shot.alt[lang]}. ${t.work.imageUnavailable}`}>
+                {t.work.imageUnavailable}
+              </span>
+              <button type="button" className="media-retry" onClick={image.retry}>{t.work.retryImage}</button>
+            </span>
+          ) : (
+            <img
+              key={image.url}
+              src={image.url}
+              width={shot.width}
+              height={shot.height}
+              alt={shot.alt[lang]}
+              decoding="async"
+              onLoad={image.onLoad}
+              onError={image.onError}
+            />
+          )}
         </div>
       </div>
       <TopLayerCursor />
