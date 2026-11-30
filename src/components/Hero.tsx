@@ -7,6 +7,7 @@ export default function Hero() {
   // Photo fade: the frame reserves exact space (no shift); the image dissolves
   // in over a shimmer placeholder once decoded.
   const [photoReady, setPhotoReady] = useState(false);
+  const [photoError, setPhotoError] = useState(false);
   // Values stated by the site owner (see Experience section for roles).
   const stats: [string, string][] = [
     ['07+', t.hero.statsLabels[0]],
@@ -67,11 +68,15 @@ export default function Hero() {
         </div>
         <div className="hero-visual">
           <div className="hero-orbit">
-            <div className={`hero-photo-lg${photoReady ? ' is-ready' : ''}`}>
-              <picture>
-                <source type="image/webp" srcSet="/assets/photo-240.webp 240w, /assets/photo-480.webp 480w" sizes="(max-width: 640px) 40vw, 240px" />
-                <img src="/assets/photo-480.jpg" srcSet="/assets/photo-240.jpg 240w, /assets/photo-480.jpg 480w" sizes="(max-width: 640px) 40vw, 240px" alt="Ahmed Ouarrali" width="240" height="240" loading="eager" fetchPriority="high" decoding="async" onLoad={() => setPhotoReady(true)} onError={() => setPhotoReady(true)} />
-              </picture>
+            <div className={`hero-photo-lg${photoReady ? ' is-ready' : ''}${photoError ? ' has-error' : ''}`}>
+              {photoError ? (
+                <span className="hero-photo-fallback" role="img" aria-label="Ahmed Ouarrali">AO</span>
+              ) : (
+                <picture>
+                  <source type="image/webp" srcSet="/assets/photo-240.webp 240w, /assets/photo-480.webp 480w" sizes="(max-width: 640px) 40vw, 240px" />
+                  <img src="/assets/photo-480.jpg" srcSet="/assets/photo-240.jpg 240w, /assets/photo-480.jpg 480w" sizes="(max-width: 640px) 40vw, 240px" alt="Ahmed Ouarrali" width="240" height="240" loading="eager" fetchPriority="high" decoding="async" onLoad={() => setPhotoReady(true)} onError={() => { setPhotoReady(true); setPhotoError(true); }} />
+                </picture>
+              )}
             </div>
             <span className="orbit-chip chip-a" aria-hidden="true">{t.hero.photoChipA}</span>
             <span className="orbit-chip chip-b" aria-hidden="true">{t.hero.photoChipB}</span>

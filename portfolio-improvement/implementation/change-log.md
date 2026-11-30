@@ -57,3 +57,11 @@
 - `portfolio.json` adds the four internships, absolute case-study URLs and the ProcureFlow release.
 - `sitemap.xml` lastmod refreshed.
 - SEO spec now guards 404, `llms.txt` and `portfolio.json` inside the existing raw-HTML test, so the suite stays at 596 checks.
+
+## Loading and failure states
+
+- Shared `useImageStatus` hook: skeleton while loading, dossier fallback and cache-busted retry on error.
+- Applied to Work carousels, project-dialog galleries and the full-screen lightbox; the hero portrait falls back to an AO monogram.
+- Below-fold lazy sections now reserve space with a four-card skeleton instead of three generic lines.
+- `aria-busy` on image containers, reduced-motion support, 44px retry buttons.
+- Verified with delayed and aborted image/chunk requests at 390 and 1440 px.

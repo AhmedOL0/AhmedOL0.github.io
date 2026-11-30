@@ -116,9 +116,12 @@ const STICKY_SECTIONS = ['what-i-do', 'how-i-work', 'work', 'experience', 'educa
 function BelowFoldFallback() {
   return (
     <div className="below-fold-fallback" aria-hidden="true">
-      <span />
-      <span />
-      <span />
+      <span className="bff-kicker" />
+      <span className="bff-title" />
+      <span className="bff-sub" />
+      <div className="bff-grid">
+        <span /><span /><span /><span />
+      </div>
     </div>
   );
 }

@@ -21,6 +21,7 @@
 - Lighthouse clean baseline: 100/100 unthrottled, 89/100 mobile throttled, TBT 0 ms, CLS 0
 - Raw HTML contains name, Zorium experience, projects, contact and CV links; no phone number
 - No-JS rendering verified at 390 and 1440 px with no horizontal overflow
+- Loading/error states: image skeletons, retry fallbacks, hero monogram and section skeleton verified
 - CV endpoints served as PDF
 
 ## Not independently scored

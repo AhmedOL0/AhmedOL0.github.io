@@ -147,3 +147,29 @@ export function useBackToTop(threshold = 700) {
   }, [threshold]);
   return show;
 }
+
+export type ImageStatus = 'loading' | 'ready' | 'error';
+
+export function useImageStatus(src: string) {
+  const [statuses, setStatuses] = useState<Record<string, ImageStatus>>({});
+  const [attempts, setAttempts] = useState<Record<string, number>>({});
+  const status: ImageStatus = src ? (statuses[src] ?? 'loading') : 'ready';
+  const attempt = attempts[src] ?? 0;
+  const url = attempt > 0 ? `${src}${src.includes('?') ? '&' : '?'}retry=${attempt}` : src;
+  const setStatus = (next: ImageStatus) => {
+    if (!src) return;
+    setStatuses((prev) => ({ ...prev, [src]: next }));
+  };
+
+  return {
+    status,
+    url,
+    onLoad: () => setStatus('ready'),
+    onError: () => setStatus('error'),
+    retry: () => {
+      if (!src) return;
+      setStatuses((prev) => ({ ...prev, [src]: 'loading' }));
+      setAttempts((prev) => ({ ...prev, [src]: (prev[src] ?? 0) + 1 }));
+    },
+  };
+}
