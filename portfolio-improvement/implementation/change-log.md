@@ -49,3 +49,11 @@
 - Meta description shortened to 136 characters.
 - Phone removed from public HTML, `llms.txt` and `portfolio.json`; email, GitHub and LinkedIn remain.
 - Raw-HTML test asserts the Zorium experience is present and the phone number is absent; SEO test caps the description at 160 characters.
+
+## Internal consistency polish
+
+- Branded bilingual 404, light/dark aware, no auto-redirect, 44px links.
+- `llms.txt` adds the four internships, case-study links and site behaviour.
+- `portfolio.json` adds the four internships, absolute case-study URLs and the ProcureFlow release.
+- `sitemap.xml` lastmod refreshed.
+- SEO spec now guards 404, `llms.txt` and `portfolio.json` inside the existing raw-HTML test, so the suite stays at 596 checks.

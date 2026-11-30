@@ -16,6 +16,27 @@ test.describe('SEO & Meta', () => {
     expect(html).toContain('ahmedouarrali12@gmail.com');
     expect(html).toContain('CV_Ahmed_Ouarrali_EN.pdf');
     expect(html, 'phone stays off the public page').not.toContain('645372099');
+
+    const notFound = await request.get('/404.html');
+    expect(notFound.ok()).toBeTruthy();
+    const notFoundHtml = await notFound.text();
+    expect(notFoundHtml).toContain('404');
+    expect(notFoundHtml).toContain('Cette page');
+    expect(notFoundHtml, '404 must not auto-redirect').not.toContain('location.replace');
+
+    const llms = await request.get('/llms.txt');
+    expect(llms.ok()).toBeTruthy();
+    const llmsText = await llms.text();
+    expect(llmsText).toContain('## Experience');
+    expect(llmsText).toContain('Zorium');
+    expect(llmsText).toContain('#case-odemlab');
+
+    const portfolio = await request.get('/portfolio.json');
+    expect(portfolio.ok()).toBeTruthy();
+    const data = await portfolio.json();
+    expect(data.role).toContain('Java');
+    expect(data.experience).toHaveLength(4);
+    expect(data.projects[0].caseStudy).toContain('#case-odemlab');
   });
 
   test('page has a title', async ({ page }) => {

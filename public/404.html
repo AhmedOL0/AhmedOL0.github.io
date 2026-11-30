@@ -2,28 +2,127 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex">
-  <title>404 - Page Not Found</title>
+  <meta name="color-scheme" content="dark light">
+  <title>404 · Ahmed Ouarrali</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #161310; color: #F2EAE0; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
-    .wrap { text-align: center; padding: 2rem; }
-    .code { font-size: 6rem; font-weight: 700; color: #D9A441; line-height: 1; }
-    .msg { font-size: 1.1rem; color: #A89C8D; margin: 1rem 0 2rem; }
-    .link { color: #D9A441; text-decoration: none; border: 1px solid #D9A441; padding: .6rem 1.5rem; border-radius: 4px; font-size: .9rem; transition: background .2s, color .2s; }
-    .link:hover { background: #D9A441; color: #161310; }
+    :root {
+      color-scheme: dark;
+      --bg: #161310;
+      --panel: #1d1915;
+      --ink: #F2EAE0;
+      --muted: #CFC5B8;
+      --faint: #A89C8D;
+      --gold: #D9A441;
+      --line: #3b2f23;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        color-scheme: light;
+        --bg: #F7F4ED;
+        --panel: #FFFDF8;
+        --ink: #191713;
+        --muted: #57534D;
+        --faint: #5F5A52;
+        --gold: #7C5C2E;
+        --line: #DDD8CD;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    main {
+      width: min(680px, 100%);
+      border: 1px solid var(--line);
+      background: var(--panel);
+      padding: clamp(28px, 6vw, 56px);
+    }
+    .kicker {
+      margin: 0 0 18px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: .68rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      line-height: 1.06;
+      letter-spacing: -.02em;
+    }
+    h1 span {
+      display: block;
+      margin-top: .32em;
+      color: var(--muted);
+      font-size: .56em;
+      letter-spacing: -.01em;
+    }
+    p {
+      margin: 0 0 26px;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 1rem;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      text-decoration: none;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: .72rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    a.primary {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    a:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    a:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+    .note {
+      margin: 26px 0 0;
+      color: var(--faint);
+      font-size: .78rem;
+    }
   </style>
-  <script>
-    /* Redirect to root after 3s, or immediately on click */
-    setTimeout(function(){ location.replace('/'); }, 3000);
-  </script>
 </head>
 <body>
-  <div class="wrap">
-    <div class="code">404</div>
-    <p class="msg">This page doesn't exist. Redirecting to portfolio...</p>
-    <a class="link" href="/">Go to portfolio now</a>
-  </div>
+  <main>
+    <p class="kicker">404 · Dossier not found</p>
+    <h1>This page doesn't exist.<span lang="fr">Cette page n'existe pas.</span></h1>
+    <p>The link may be incomplete, or the page moved. <span lang="fr">Le lien est peut-être incomplet, ou la page a été déplacée.</span></p>
+    <div class="links">
+      <a class="primary" href="/">Back to the portfolio · Retour au portfolio</a>
+      <a href="/#work">Selected work · Voir les projets</a>
+    </div>
+    <p class="note">Ahmed Ouarrali · Java 21 / Spring Boot</p>
+  </main>
 </body>
 </html>

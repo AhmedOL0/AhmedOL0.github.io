@@ -1,12 +1,19 @@
 # Ahmed Ouarrali - Portfolio
 
-> Personal portfolio of [Ahmed Ouarrali](https://ahmedol0.github.io/), a Java / Spring Boot full-stack engineer and software engineering student at ENSIASD, Morocco. Seeking a final-year engineering internship (PFE), February-June 2027, in Morocco or Europe. Single-page site in EN/FR.
+> Personal portfolio of [Ahmed Ouarrali](https://ahmedol0.github.io/), a Java / Spring Boot full-stack engineer and software engineering student at ENSIASD, Morocco. Seeking a final-year engineering internship (PFE), February-June 2027, in Morocco or Europe. Single-page site in EN/FR with a crawlable no-JS fallback and shareable case-study hashes.
 
 > Machine-readable summary: [portfolio.json](https://ahmedol0.github.io/portfolio.json) · Sitemap: [sitemap.xml](https://ahmedol0.github.io/sitemap.xml)
 
 ## Pages
 
 - [Home](https://ahmedol0.github.io/): single-page portfolio (EN/FR): hero, capabilities, process, selected work, experience, education, tech stack, about, contact.
+- [OdemLab case study](https://ahmedol0.github.io/#case-odemlab)
+- [ProcureFlow case study](https://ahmedol0.github.io/#case-procureflow)
+- [MediCare case study](https://ahmedol0.github.io/#case-medical)
+- [FitTrack case study](https://ahmedol0.github.io/#case-fittrack)
+- [Smart Campus case study](https://ahmedol0.github.io/#case-smart-campus)
+- [SmartSummarizer case study](https://ahmedol0.github.io/#case-smart-summarizer)
+- [Cane counting case study](https://ahmedol0.github.io/#case-iot)
 - [Full-Stack CV EN (PDF)](https://ahmedol0.github.io/assets/CV_Ahmed_Ouarrali_EN.pdf): full-stack CV in English.
 - [CV Full-Stack FR (PDF)](https://ahmedol0.github.io/assets/CV_Ahmed_Ouarrali_FR.pdf): CV full-stack en français.
 - [QA Automation CV EN (PDF)](https://ahmedol0.github.io/assets/CV_Ahmed_Ouarrali_QA_EN.pdf): QA automation CV in English.
@@ -22,6 +29,13 @@
 - Languages: Arabic (native), French (professional), English (professional).
 - Profiles: [GitHub](https://github.com/AhmedOL0) · [LinkedIn](https://www.linkedin.com/in/ahmed-ouarrali)
 
+## Experience
+
+- **Zorium, Technoparc Agadir** (Jun-Sep 2026, Agadir): Full-Stack Developer intern on OdemLab, team of four. Backend order flow with server-side pricing, state machine and idempotency; web storefront and back-office; Flyway migrations and admin notifications.
+- **MOUSSA SOFT, Agadir** (Jul-Sep 2025, remote): Full-Stack Developer intern. MediCare clinic management with specialty search, online booking, schedules and patient records across patient, doctor and admin roles.
+- **MOUSSA SOFT, Agadir** (Mar-Jun 2024, Agadir): Embedded Developer intern. Cane counting system with ESP8266, laser sensor, OLED display and a PHP/MySQL Wi-Fi dashboard.
+- **Univers Architecture Maroc** (Jun-Aug 2023): QA Automation intern. Selenium suites replayed on every release, with one change point per UI change.
+
 ## Core stack
 
 - Backend: Java 21, Spring Boot, Spring Security, JPA/Hibernate, REST APIs, OpenAPI, Laravel, Flask.
@@ -31,13 +45,19 @@
 
 ## Selected projects
 
-- **OdemLab** (2026, Zorium, team of four): skincare commerce platform with AI diagnosis and a React Native storefront. My work covered backend business modules, the web storefront/back-office and the order flow. Orders use server-side pricing, a state machine and idempotency; frontend types are generated from OpenAPI with CI drift checks; Flyway migrations replay from an empty database with duplicate-version protection, and admin notifications stay in sync across tabs. Private repository.
-- **ProcureFlow** (2026): multi-tenant B2B procurement SaaS with requests, multi-level approvals, budgets, orders, invoices, audit trail and an AI copilot. Spring Boot, Angular, PostgreSQL, MongoDB, Flyway, Playwright, Docker, Groq. [Repository](https://github.com/AhmedOL0/ProcureFlow).
-- **Smart Campus Companion** (2026, team of four): Flutter campus app with QR room sheets, an AR view, timetable, bookings, moderated announcements and incident reports across three roles. Firebase/Firestore, Riverpod, ARCore/ARKit.
-- **FitTrack** (2025): personal fitness web app with programmes, sessions and performance logs, a BMI/daily-energy health profile, an exercise library and an admin area. Java, Spring Boot, Next.js, React, MySQL, Docker.
-- **MediCare** (2025, internship): Laravel clinic management with specialty search, online booking, schedules and patient records across patient, doctor and admin roles.
-- **SmartSummarizer** (2025, team of four): NLP study tool that turns course PDFs into summaries, audio, quizzes and mind maps with CamemBERT and Groq.
-- **Cane counting system** (2024, DUT final project): ESP8266 and laser sensor counting on a production line, with OLED display and a PHP/MySQL Wi-Fi dashboard.
+- **OdemLab** (2026, Zorium, team of four): skincare commerce platform with AI diagnosis and a React Native storefront. My work covered backend business modules, the web storefront/back-office and the order flow. Orders use server-side pricing, a state machine and idempotency; frontend types are generated from OpenAPI with CI drift checks; Flyway migrations replay from an empty database with duplicate-version protection, and admin notifications stay in sync across tabs. Private repository. [Case study](https://ahmedol0.github.io/#case-odemlab)
+- **ProcureFlow** (2026): multi-tenant B2B procurement platform with requests, multi-level approvals, budgets, orders, invoices, audit trail and an AI copilot. Spring Boot, Angular, PostgreSQL, MongoDB, Flyway, Playwright, Docker, Groq. [Case study](https://ahmedol0.github.io/#case-procureflow) · [Repository](https://github.com/AhmedOL0/ProcureFlow)
+- **Smart Campus Companion** (2026, team of four): Flutter campus app with QR room sheets, an AR view, timetable, bookings, moderated announcements and incident reports across three roles. Firebase/Firestore, Riverpod, ARCore/ARKit. [Case study](https://ahmedol0.github.io/#case-smart-campus)
+- **FitTrack** (2025): personal fitness web app with programmes, sessions and performance logs, a BMI/daily-energy health profile, an exercise library and an admin area. Java, Spring Boot, Next.js, React, MySQL, Docker. [Case study](https://ahmedol0.github.io/#case-fittrack)
+- **MediCare** (2025, internship): Laravel clinic management with specialty search, online booking, schedules and patient records across patient, doctor and admin roles. [Case study](https://ahmedol0.github.io/#case-medical)
+- **SmartSummarizer** (2025, team of four): NLP study tool that turns course PDFs into summaries, audio, quizzes and mind maps with CamemBERT and Groq. [Case study](https://ahmedol0.github.io/#case-smart-summarizer)
+- **Cane counting system** (2024, DUT final project): ESP8266 and laser sensor counting on a production line, with OLED display and a PHP/MySQL Wi-Fi dashboard. [Case study](https://ahmedol0.github.io/#case-iot)
+
+## Site behaviour
+
+- The site has a crawlable static summary without JavaScript. It includes availability, experience, education, selected work, CV links and contact channels.
+- Case studies open from hash URLs such as `#case-odemlab` and remain shareable.
+- The site has no cookies and no third-party tracking beyond privacy-friendly GoatCounter analytics.
 
 ## Contact
 
