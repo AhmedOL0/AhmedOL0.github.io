@@ -188,7 +188,7 @@ const en: Dict = {
   },
   behind: {
     kicker: 'Tech stack', title: 'Behind the work.',
-    sub: 'The short list I want to be hired for. The CV has the rest.',
+    sub: 'The short list I want to be hired for. Quality is a layer, not a footnote. The CV has the rest.',
     layerLabel: 'Layer', stackLabel: 'Stack', usedInLabel: 'Used in',
     categories: [
       { name: 'Backend', items: ['Java 21', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'Flyway', 'OpenAPI'], usedIn: [
@@ -197,7 +197,10 @@ const en: Dict = {
       { name: 'Frontend', items: ['Angular', 'React', 'TypeScript'], usedIn: [
         { label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' },
       ] },
-      { name: 'Delivery & quality', items: ['Docker', 'GitHub Actions', 'Playwright'], usedIn: [
+      { name: 'Quality', items: ['Playwright', 'JUnit 5', 'Testcontainers', 'ArchUnit', 'axe-core'], usedIn: [
+        { label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' }, { label: 'Portfolio', href: '#top' },
+      ] },
+      { name: 'Delivery', items: ['Docker', 'GitHub Actions'], usedIn: [
         { label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' }, { label: 'Portfolio', href: '#top' },
       ] },
     ],
@@ -355,7 +358,7 @@ const fr: Dict = {
   },
   behind: {
     kicker: 'Technologies', title: 'Derri\u00e8re les projets.',
-    sub: 'La courte liste que je veux d\u00e9fendre. Le CV a le reste.',
+    sub: 'La courte liste que je veux d\u00e9fendre. La qualit\u00e9 est une couche, pas une note de bas de page. Le CV a le reste.',
     layerLabel: 'Couche', stackLabel: 'Stack', usedInLabel: 'Utilis\u00e9 dans',
     categories: [
       { name: 'Backend', items: ['Java 21', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'Flyway', 'OpenAPI'], usedIn: [
@@ -364,7 +367,10 @@ const fr: Dict = {
       { name: 'Frontend', items: ['Angular', 'React', 'TypeScript'], usedIn: [
         { label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' },
       ] },
-      { name: 'Livraison & qualit\u00e9', items: ['Docker', 'GitHub Actions', 'Playwright'], usedIn: [
+      { name: 'Qualit\u00e9', items: ['Playwright', 'JUnit 5', 'Testcontainers', 'ArchUnit', 'axe-core'], usedIn: [
+        { label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' }, { label: 'Portfolio', href: '#top' },
+      ] },
+      { name: 'Livraison', items: ['Docker', 'GitHub Actions'], usedIn: [
         { label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' }, { label: 'Portfolio', href: '#top' },
       ] },
     ],
