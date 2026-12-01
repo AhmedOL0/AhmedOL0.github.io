@@ -96,6 +96,15 @@
 - Linked from the OdemLab card and dialog, the sitemap, `llms.txt` and `portfolio.json`.
 - The personal "what I'd do differently" is intentionally not written by AI.
 
+## Lot 2: hierarchy, stack and process
+
+- Work now shows three flagship dossiers (OdemLab, ProcureFlow, Smart Campus) and a collapsed "Other projects" list with the other four.
+- Removed the filter row, filter counts and filter CSS; hierarchy replaces the equal-weight grid.
+- Tech stack reduced to three categories and 12 items; the CV keeps the long list.
+- Removed the six-step How I Work section; ProcureFlow's case study now carries three concrete decisions.
+- Renumbered sections 01-07.
+- Bundle: CSS ~80 KB, JS ~282 KB (down from ~86/286).
+
 ## Humanization phase 3: asymmetric Work
 
 - Desktop Work uses a 12-column grid: the lead project spans all columns, the next cards alternate 7/5 spans with small vertical offsets.

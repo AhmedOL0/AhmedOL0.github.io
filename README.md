@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://ahmedol0.github.io">
-    <img src="docs/readme-banner.png" alt="Ahmed Ouarrali, Java / Spring Boot full-stack engineer. Portfolio cover with portrait, availability and QA focus." width="100%">
+    <img src="docs/readme-banner.png" alt="Ahmed Ouarrali, Java / Spring Boot full-stack engineer. Portfolio cover with portrait and availability." width="100%">
   </a>
 </p>
 
@@ -32,7 +32,7 @@ I'm Ahmed, a full-stack engineer focused on Java 21 and Spring Boot. I build and
 
 This repository is the source of my portfolio. It is not just a landing page: it is a set of engineering case studies with the role, architecture, testing evidence and trade-offs behind each project.
 
-> `EN / FR` · `dark / light` · `7 projects` · `4 CVs` · `596 Playwright checks` · `4 browser profiles` · `0 cookies`
+> `EN / FR` · `dark / light` · `3 flagship case studies` · `4 other projects` · `596 Playwright checks` · `4 browser profiles` · `0 cookies`
 
 ## What makes it different
 
@@ -51,7 +51,7 @@ This repository is the source of my portfolio. It is not just a landing page: it
 | **ProcureFlow** | Full-stack: multi-tenant requests, approvals, budgets, tenant isolation and the AI copilot. | Spring Boot, Angular, PostgreSQL/MongoDB, JWT | [Case study](https://ahmedol0.github.io/#case-procureflow) · [Repository](https://github.com/AhmedOL0/ProcureFlow) |
 | **Smart Campus** | Mobile: QR room sheets, AR view, timetable, bookings, announcements and incidents across three roles. Team of four. | Flutter, Firebase/Firestore, ARCore/ARKit | [Case study](https://ahmedol0.github.io/#case-smart-campus) |
 
-All seven projects are on the [live site](https://ahmedol0.github.io/#work).
+Three flagship case studies and four other projects are on the [live site](https://ahmedol0.github.io/#work).
 
 ## Quality gates
 
@@ -100,7 +100,7 @@ npx playwright test --workers=4
 - **Failure states are designed, not default**: image-level skeletons and retry fallbacks, an AO portrait fallback, a four-card section skeleton on slow chunks, and an error boundary with reload and home actions.
 - **Human signals over demo effects**: a personal About written as a path, an editorial colophon, serif metadata and no on-site test-count chorus; the magnetic cursor stays as the one signature interaction.
 - **Subtract before decorating**: no hero counters, no capability metric wall, one primary CV path, and a footer that states what analytics actually does.
-- **Asymmetric Work grid, uniform filters**: the lead project spans the full grid, the next cards alternate 7/5 spans with small offsets, and filtered views fall back to a clean two-column grid so nothing leaves holes.
+- **Asymmetric Work grid, curated hierarchy**: the lead project spans the full grid, the next two alternate 7/5 spans, and the other four projects sit in a compact disclosure. No filters, no equal-weight grid.
 - **Case-study dialogs and hashes, not a router**: keeps a single-page bundle and shareable deep links without server rewrites. `#case-*` URLs open the relevant dossier; OdemLab also has a standalone architecture note at `/work/odemlab/` for cold emails.
 - **One typed copy source**: `src/i18n-data.ts` drives the entire page. The language switch updates copy, `lang` and the document title; a test catches untranslated French.
 - **Custom dossier layer instead of a component library**: fewer runtime dependencies and full control over responsive layout, focus states and the editorial visual language.
@@ -138,9 +138,9 @@ Pushes to `main` run `.github/workflows/deploy.yml`: type-check, lint, build, Ch
 - **Email**: [ahmedouarrali12@gmail.com](mailto:ahmedouarrali12@gmail.com)
 - **LinkedIn**: [ahmed-ouarrali](https://www.linkedin.com/in/ahmed-ouarrali)
 - **GitHub**: [AhmedOL0](https://github.com/AhmedOL0)
-- **CVs**: Full-Stack [EN](https://ahmedol0.github.io/assets/CV_Ahmed_Ouarrali_EN.pdf) / [FR](https://ahmedol0.github.io/assets/CV_Ahmed_Ouarrali_FR.pdf) · QA [EN](https://ahmedol0.github.io/assets/CV_Ahmed_Ouarrali_QA_EN.pdf) / [FR](https://ahmedol0.github.io/assets/CV_Ahmed_Ouarrali_QA_FR.pdf)
+- **CV**: Full-Stack [EN](https://ahmedol0.github.io/assets/CV_Ahmed_Ouarrali_EN.pdf) / [FR](https://ahmedol0.github.io/assets/CV_Ahmed_Ouarrali_FR.pdf). QA-focused CV on request.
 
-I'm looking for a **PFE internship (February-June 2027)** in backend, full-stack or QA automation, in Morocco or Europe, on-site or remote.
+I'm looking for a **PFE internship (February-June 2027)** in backend or full-stack, in Morocco or Europe, on-site or remote. Test automation is part of how I ship, not a separate track.
 
 ---
 

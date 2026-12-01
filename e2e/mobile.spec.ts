@@ -88,7 +88,7 @@ test.describe('Mobile scroll fluidity', () => {
   test('all lazy sections render after scroll (content-visibility safe)', async ({ page }) => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
-    for (const id of ['what-i-do', 'how-i-work', 'work', 'experience', 'education', 'behind', 'about', 'contact']) {
+    for (const id of ['what-i-do', 'work', 'experience', 'education', 'behind', 'about', 'contact']) {
       await page.locator(`#${id}`).scrollIntoViewIfNeeded();
       await expect(page.locator(`#${id}`), `#${id} renders`).toBeVisible();
     }

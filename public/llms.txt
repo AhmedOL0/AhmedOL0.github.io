@@ -6,7 +6,7 @@
 
 ## Pages
 
-- [Home](https://ahmedol0.github.io/): single-page portfolio (EN/FR): hero, capabilities, process, selected work, experience, education, tech stack, about, contact.
+- [Home](https://ahmedol0.github.io/): single-page portfolio (EN/FR): hero, capabilities, selected work, experience, education, tech stack, about, contact.
 - [OdemLab case study](https://ahmedol0.github.io/#case-odemlab)
 - [OdemLab architecture note](https://ahmedol0.github.io/work/odemlab/)
 - [ProcureFlow case study](https://ahmedol0.github.io/#case-procureflow)

@@ -51,15 +51,15 @@ test.describe('Case-study content', () => {
 
   test('project previews are real, lazy-loaded and described', async ({ page }) => {
     const previews = page.locator('#work .thumb--image .thumb-img');
-    await expect(previews).toHaveCount(4);
-    await expect(page.locator('#work .thumb-count')).toHaveCount(4);
+    await expect(previews).toHaveCount(3);
+    await expect(page.locator('#work .thumb-count')).toHaveCount(3);
     const firstCard = page.locator('#work .card').first();
     const next = firstCard.locator('.thumb-nav--next');
     await next.scrollIntoViewIfNeeded();
     await expect(next).toBeVisible();
     await next.evaluate((el) => (el as HTMLElement).click());
     await expect(firstCard.locator('.thumb-count-index')).toHaveText('02 / 06');
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 3; i++) {
       const img = previews.nth(i);
       await expect(img).toHaveAttribute('loading', 'lazy');
       const alt = (await img.getAttribute('alt')) ?? '';
