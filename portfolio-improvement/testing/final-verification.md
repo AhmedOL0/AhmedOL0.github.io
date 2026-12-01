@@ -18,8 +18,9 @@
 - 404 check: renders at 390 and 1440 px in light and dark, with no horizontal overflow and no auto-redirect.
 - Loading states: delayed chunks show the four-card skeleton at 390 and 1440 px with no overflow.
 - Failure states: aborted images show the fallback and retry in Work, the project dialog and the lightbox; the hero shows the AO monogram; retry reloads the image.
-- Cursor check: native pointer on dialog controls; no `has-magnetic-cursor` class or custom cursor layer.
+- Cursor check: magnetic cursor present on fine pointers, native pointer on coarse pointers, dialog cursor stays above the top layer.
 - Humanization check: colophon and serif Work labels render at 390 and 1440 px with no overflow.
+- About check: three dated field notes render in EN and FR at 390 and 1440 px, no overflow, and the old principles list is gone.
 - No-JS check: the static summary renders availability, experience, education, CV hierarchy and selected work at 390 and 1440 px with no horizontal overflow.
 - JS check: React replaces the fallback and renders a single app heading with no console errors.
 - CV downloads: Full-Stack EN/FR and QA EN/FR return HTTP 200 with `application/pdf`.

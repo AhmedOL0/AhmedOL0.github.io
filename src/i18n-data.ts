@@ -45,7 +45,7 @@ export type Dict = {
   exp: { kicker: string; title: string; latest: string; jobs: JobT[] };
   edu: { kicker: string; title: string; sub: string; entries: EduT[] };
   behind: { kicker: string; title: string; sub: string; dailyLabel: string; daily: string; exploredLabel: string; explored: string; layerLabel: string; stackLabel: string; usedInLabel: string; categories: TechCategory[] };
-  aboutMe: { kicker: string; title: string; sub: string; role: string; body: string; currentlyLabel: string; currentlyBuilding: string; currentlyOpen: string; interests: string[]; langsTitle: string; langs: { l: string; lvl: string }[]; principlesTitle: string; principles: string[] };
+  aboutMe: { kicker: string; title: string; sub: string; role: string; body: string; currentlyLabel: string; currentlyBuilding: string; currentlyOpen: string; interests: string[]; langsTitle: string; langs: { l: string; lvl: string }[]; notesTitle: string; notes: { date: string; title: string; body: string }[] };
   contact: {
     kicker: string; title: string; sub: string; subEm: string; subEnd: string;
     name: string; namePh: string; email: string; emailPh: string; msg: string; msgPh: string;
@@ -228,18 +228,30 @@ const en: Dict = {
   },
   aboutMe: {
     kicker: 'About me', title: 'The person behind the code.',
-    sub: 'A bit about how I think and what drives me.',
+    sub: 'A few notes from the work, not a manifesto.',
     role: 'Engineering student \u00b7 Full-stack developer',
-    body: 'I enjoy building things that work end-to-end. Not just the parts that show on screen, but the systems behind them. I\'m driven by the gap between a good idea and a working product, and I like being the person who bridges it. Currently focused on full-stack development and looking for a PFE internship where I can ship production code.',
-    currentlyLabel: 'Currently', currentlyBuilding: 'Building', currentlyOpen: 'Open for a PFE internship · February-June 2027.',
+    body: 'I started with embedded systems: sensors, firmware, a cane-counting device for my DUT thesis. That is where I learned that a product is only as good as the parts you cannot see. I moved to backend for the same reason: orders, permissions, migrations and failure states are where the real decisions live. I still care about the interface, but I want the system behind it to be correct first.',
+    currentlyLabel: 'Currently', currentlyBuilding: 'Currently shipping', currentlyOpen: 'Open for a PFE internship · February-June 2027.',
     interests: ['Open source', 'System design', 'Chess', 'Martial arts'],
     langsTitle: 'Languages',
     langs: [{ l: 'Arabic', lvl: 'native' }, { l: 'French', lvl: 'professional' }, { l: 'English', lvl: 'professional' }],
-    principlesTitle: 'How I think',
-    principles: [
-      'Say what was built and why, never how many.',
-      'A feature is not done until it is verified automatically.',
-      'Paranoia on money and data paths; simplicity everywhere else.',
+    notesTitle: 'Field notes',
+    notes: [
+      {
+        date: '2026-12-01',
+        title: 'Why cross-tenant access returns 404, not 403',
+        body: 'A 403 confirms that the row exists. In a multi-tenant product, that is already a leak. Every query is scoped by tenant, and the negative tests assert that tenant A cannot see tenant B. The response is 404.',
+      },
+      {
+        date: '2026-11-29',
+        title: 'Why the order state machine is explicit',
+        body: 'Orders move through named states. The server owns the totals, and idempotency keys block duplicate submissions. It is more code than a status column, but an invalid transition fails in one place instead of five controllers.',
+      },
+      {
+        date: '2026-11-24',
+        title: 'What I check before calling a project finished',
+        body: 'Tests in CI, a replay from an empty database, a no-JS read of the page, keyboard navigation, axe in light and dark, and a Lighthouse pass. If a claim cannot be verified, it does not go on the page.',
+      },
     ],
   },
   contact: {
@@ -255,7 +267,7 @@ const en: Dict = {
     briefRolesLabel: 'Roles', briefRoles: 'Backend · Full-stack · QA automation', briefLocationLabel: 'Location', briefLocation: 'Morocco · UTC+1 · remote-friendly', briefReplyLabel: 'Reply',
     copy: 'Copy', copied: 'Copied', copyEmail: 'Copy email address',
   },
-  footer: { top: 'Top', elsewhere: 'Elsewhere', explore: 'Explore', built: 'Set in Newsreader, Inter and JetBrains Mono \u00b7 Built in Morocco \u00b7 Last updated December 2026 \u00b7 No cookies, no template', pageTitle: 'Ahmed Ouarrali, Java / Spring Boot Full-Stack Engineer | PFE Internship' },
+  footer: { top: 'Top', elsewhere: 'Elsewhere', explore: 'Explore', built: 'Built in Morocco \u00b7 Last updated December 2026 \u00b7 No cookies, no tracking', pageTitle: 'Ahmed Ouarrali, Java / Spring Boot Full-Stack Engineer | PFE Internship' },
   dock: { home: 'Home', whatIDo: 'What I Do', work: 'Work', contact: 'Contact', lang: 'Language', nav: 'Quick navigation', footerNav: 'Footer navigation', toggle: 'Toggle light / dark mode', toggleLight: 'Switch to light mode', toggleDark: 'Switch to dark mode', resume: 'Résumé', cvFullStack: 'Full-Stack CV', cvQA: 'QA Automation CV', linkedin: 'LinkedIn', github: 'GitHub', email: 'Email', backToTop: 'Back to top' },
   error: {
     label: 'Error', title: 'Something went wrong.',
@@ -422,18 +434,30 @@ const fr: Dict = {
   },
   aboutMe: {
     kicker: 'Profil', title: 'La personne derri\u00e8re le code.',
-    sub: 'Un peu sur ma fa\u00e7on de penser et ce qui me motive.',
+    sub: 'Quelques notes de travail, pas un manifeste.',
     role: '\u00c9l\u00e8ve-ing\u00e9nieur \u00b7 D\u00e9veloppeur full-stack',
-    body: 'J\u2019aime construire des choses qui marchent de bout en bout. Pas seulement les \u00e9l\u00e9ments visibles \u00e0 l\u2019\u00e9cran, mais aussi les syst\u00e8mes derri\u00e8re. Je suis motiv\u00e9 par l\u2019\u00e9cart entre une bonne id\u00e9e et un produit fonctionnel, et j\u2019aime \u00eatre la personne qui le comble. Actuellement concentr\u00e9 sur le d\u00e9veloppement full-stack et \u00e0 la recherche d\u2019un stage PFE o\u00f9 je peux livrer du code en production.',
-    currentlyLabel: 'En ce moment', currentlyBuilding: 'Je construis', currentlyOpen: 'Ouvert \u00e0 un stage PFE \u00b7 f\u00e9vrier-juin 2027.',
+    body: 'J\u2019ai commenc\u00e9 par l\u2019embarqu\u00e9 : capteurs, firmware, un syst\u00e8me de comptage de cannes pour mon projet de DUT. C\u2019est l\u00e0 que j\u2019ai compris qu\u2019un produit vaut ce que valent ses parties invisibles. Je suis pass\u00e9 au backend pour la m\u00eame raison : commandes, permissions, migrations et \u00e9tats d\u2019\u00e9chec sont l\u00e0 o\u00f9 se prennent les vraies d\u00e9cisions. L\u2019interface compte toujours, mais je veux d\u2019abord que le syst\u00e8me derri\u00e8re soit correct.',
+    currentlyLabel: 'En ce moment', currentlyBuilding: 'Je livre', currentlyOpen: 'Ouvert \u00e0 un stage PFE \u00b7 f\u00e9vrier-juin 2027.',
     interests: ['Open source', 'Conception de syst\u00e8mes', '\u00c9checs', 'Arts martiaux'],
     langsTitle: 'Langues',
     langs: [{ l: 'Arabe', lvl: 'maternelle' }, { l: 'Fran\u00e7ais', lvl: 'professionnel' }, { l: 'Anglais', lvl: 'professionnel' }],
-    principlesTitle: 'Ma fa\u00e7on de penser',
-    principles: [
-      'Dire ce qui a \u00e9t\u00e9 construit et pourquoi, jamais combien.',
-      'Une fonctionnalit\u00e9 n\u2019est termin\u00e9e que lorsqu\u2019elle est v\u00e9rifi\u00e9e automatiquement.',
-      'Parano\u00efa sur les chemins d\u2019argent et de donn\u00e9es ; simplicit\u00e9 partout ailleurs.',
+    notesTitle: 'Notes de terrain',
+    notes: [
+      {
+        date: '2026-12-01',
+        title: 'Pourquoi un acc\u00e8s inter-tenant renvoie 404, pas 403',
+        body: 'Un 403 confirme que la ligne existe. Dans un produit multi-tenant, c\u2019est d\u00e9j\u00e0 une fuite. Chaque requ\u00eate est filtr\u00e9e par tenant, et les tests n\u00e9gatifs v\u00e9rifient que le tenant A ne voit jamais le tenant B. La r\u00e9ponse est 404.',
+      },
+      {
+        date: '2026-11-29',
+        title: 'Pourquoi la machine \u00e0 \u00e9tats des commandes est explicite',
+        body: 'Les commandes passent par des \u00e9tats nomm\u00e9s. Le serveur poss\u00e8de les totaux, et les cl\u00e9s d\u2019idempotence bloquent les doublons. C\u2019est plus de code qu\u2019une colonne de statut, mais une transition invalide \u00e9choue \u00e0 un seul endroit au lieu de cinq contr\u00f4leurs.',
+      },
+      {
+        date: '2026-11-24',
+        title: 'Ce que je v\u00e9rifie avant de dire qu\u2019un projet est fini',
+        body: 'Les tests en CI, un rejeu depuis une base vide, une lecture de la page sans JavaScript, la navigation clavier, axe en clair et en sombre, et un passage Lighthouse. Si une affirmation ne peut pas \u00eatre v\u00e9rifi\u00e9e, elle ne va pas sur la page.',
+      },
     ],
   },
   contact: {
@@ -449,7 +473,7 @@ const fr: Dict = {
     briefRolesLabel: 'R\u00f4les', briefRoles: 'Backend \u00b7 Full-stack \u00b7 QA automatisation', briefLocationLabel: 'Localisation', briefLocation: 'Maroc \u00b7 UTC+1 \u00b7 distantiel', briefReplyLabel: 'R\u00e9ponse',
     copy: 'Copier', copied: 'Copi\u00e9', copyEmail: 'Copier l\u2019adresse e-mail',
   },
-  footer: { top: 'Haut', elsewhere: 'Ailleurs', explore: 'Explorer', built: 'Compos\u00e9 en Newsreader, Inter et JetBrains Mono \u00b7 Construit au Maroc \u00b7 Mis \u00e0 jour en d\u00e9cembre 2026 \u00b7 Sans cookies, sans template', pageTitle: 'Ahmed Ouarrali, Ing\u00e9nieur Full-Stack Java / Spring Boot | Stage PFE' },
+  footer: { top: 'Haut', elsewhere: 'Ailleurs', explore: 'Explorer', built: 'Construit au Maroc \u00b7 Mis \u00e0 jour en d\u00e9cembre 2026 \u00b7 Sans cookies, sans tracking', pageTitle: 'Ahmed Ouarrali, Ing\u00e9nieur Full-Stack Java / Spring Boot | Stage PFE' },
   dock: { home: 'Accueil', whatIDo: 'Ce que je fais', work: 'Projets', contact: 'Contact', lang: 'Langue', nav: 'Navigation rapide', footerNav: 'Navigation du pied de page', toggle: 'Basculer mode clair / sombre', toggleLight: 'Passer en mode clair', toggleDark: 'Passer en mode sombre', resume: 'CV', cvFullStack: 'CV Full-Stack', cvQA: 'CV QA Automatisation', linkedin: 'LinkedIn', github: 'GitHub', email: 'E-mail', backToTop: 'Retour en haut' },
   error: {
     label: 'Erreur', title: 'Un probl\u00e8me est survenu.',

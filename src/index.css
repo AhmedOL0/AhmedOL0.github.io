@@ -432,6 +432,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   .edu-row-title h3{font-size:1.25rem}
 }
 
+/* Magnetic cursor: exclusion-blend ring + core dot, fine pointers only */
+.magnetic-ring{position:fixed;top:0;left:0;width:36px;height:36px;border:1.5px solid #fff;border-radius:50%;mix-blend-mode:exclusion;pointer-events:none;z-index:200;opacity:0;transition:opacity .3s,width .25s ease,height .25s ease}
+.magnetic-dot{position:fixed;top:0;left:0;width:6px;height:6px;border-radius:50%;background:#fff;mix-blend-mode:exclusion;pointer-events:none;z-index:200;opacity:0;transition:opacity .3s}
+/* The native cursor is intentionally hidden while the magnetic cursor is active. */
+html.has-magnetic-cursor,html.has-magnetic-cursor a,html.has-magnetic-cursor button,html.has-magnetic-cursor input,html.has-magnetic-cursor textarea,html.has-magnetic-cursor label{cursor:none}
+/* Dialogs live in the top layer, above the page cursor. Each dialog renders its
+   own cursor inside that layer, so keep the native pointer hidden there. */
+html.has-magnetic-cursor.has-project-dialog,
+html.has-magnetic-cursor.has-project-dialog *{cursor:none!important}
+html.has-magnetic-cursor.has-project-dialog .project-dialog::backdrop,
+html.has-magnetic-cursor.has-project-dialog .project-lightbox::backdrop{cursor:none}
+html.has-project-dialog .magnetic-ring,
+html.has-project-dialog .magnetic-dot{opacity:0!important}
+.dialog-cursor-ring{position:fixed;top:0;left:0;width:36px;height:36px;border:1.5px solid #fff;border-radius:50%;mix-blend-mode:exclusion;pointer-events:none;z-index:9999;opacity:0;transition:opacity .3s,width .25s ease,height .25s ease}
+.dialog-cursor-dot{position:fixed;top:0;left:0;width:6px;height:6px;border-radius:50%;background:#fff;mix-blend-mode:exclusion;pointer-events:none;z-index:9999;opacity:0;transition:opacity .3s}
+
 /* Screen reader only */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
@@ -1098,13 +1114,17 @@ main{overflow-x:clip}
 .about-current-text a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
 .about-body{max-width:60ch}
 .about-interests{display:flex;flex-wrap:wrap;gap:8px}
-.about-principles{margin-top:20px}
-.about-principles ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
-.about-principles li{position:relative;margin:0;padding-left:22px;font-size:.88rem;line-height:1.6;color:var(--muted)}
-.about-principles li::before{content:"–";position:absolute;left:0;color:var(--gold)}
+.about-notes{margin-top:24px}
+.about-notes ol{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
+.about-notes li{margin:0;padding-top:14px;border-top:1px solid var(--line-soft)}
+.about-notes li:first-child{padding-top:0;border-top:0}
+.about-note-meta{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.about-note-date{font-family:var(--serif);font-style:italic;font-size:.78rem;color:var(--faint)}
+.about-note-title{margin:0;font-family:var(--serif);font-size:1rem;font-weight:600;line-height:1.35;color:var(--ink)}
+.about-note-body{margin:5px 0 0;font-size:.88rem;line-height:1.65;color:var(--muted);max-width:62ch}
 .interest-chip{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:var(--r);color:var(--gold);border:1px solid var(--line)}
 .about-langs{padding:20px;border-radius:var(--r);background:var(--card);border:1px solid var(--line-soft);border-left:2px solid var(--gold-deep)}
-.about-langs-title{margin:0 0 12px;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);font-family:var(--mono)}
+.about-langs-title{margin:0 0 12px;font-family:var(--serif);font-size:.95rem;font-style:italic;font-weight:500;letter-spacing:0;text-transform:none;color:var(--gold)}
 .langs{display:flex;flex-wrap:wrap;gap:8px}
 .lang-chip{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:var(--r);font-size:.85rem;background:var(--card);color:var(--muted);border:1px solid var(--line-soft)}
 .lang-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0}

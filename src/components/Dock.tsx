@@ -199,14 +199,14 @@ export default function Dock({ active, theme, onToggle }: { active: string; them
       <span className="dock-label" aria-hidden="true">{activeLabel}</span>
       {items.map((it) => (
         <a key={it.id} href={it.href} aria-label={it.label}
-          data-tip={it.label}
+          data-tip={it.label} data-magnetic
           aria-current={isActive(it.id) ? 'page' : undefined}
           className={`dock-item tip${isActive(it.id) ? ' active' : ''}`}>
           {it.icon}
         </a>
       ))}
       <span className="dock-sep" />
-      <button onClick={onToggle} aria-label={toggleLabel} data-tip={toggleLabel} className="tip">
+      <button onClick={onToggle} aria-label={toggleLabel} data-tip={toggleLabel} data-magnetic className="tip">
         <Icon d={theme === 'dark' ? P.sun : P.moon} />
       </button>
       <span className="dock-sep" />
