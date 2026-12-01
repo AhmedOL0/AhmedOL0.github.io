@@ -73,12 +73,11 @@
 - Project kind and role labels moved from mono uppercase to serif italic.
 - No layout change.
 
-## Humanization phase 2: field notes and a personal About
+## Humanization phase 2: a personal About
 
-- Replaced the three parallel principles with three dated field notes: 404 vs 403, explicit order states, and the finish checklist. Each note is one sentence.
+- Removed the principles list and the field-notes experiment.
 - Rewrote About around the embedded-to-backend path, with concrete decisions instead of a generic "I enjoy building" paragraph.
 - "Currently" now says "Currently shipping ProcureFlow".
-- Notes use serif titles and dates; the mono label chorus is reduced again.
 - EN/FR copy verified at 390 and 1440 px.
 
 ## Humanization phase 3: asymmetric Work
