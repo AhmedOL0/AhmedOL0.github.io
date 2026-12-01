@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import ProjectLightbox from './ProjectLightbox';
-import TopLayerCursor from './TopLayerCursor';
 import { useImageStatus } from '../hooks';
 import { useLang, type ProjectGalleryImageT, type ProjectT } from '../i18n-data';
 
@@ -73,18 +72,15 @@ export default function ProjectDialog({ project, gallery, tags, position, total,
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    const root = document.documentElement;
     const returnFocus = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
 
     document.body.style.overflow = 'hidden';
-    root.classList.add('has-project-dialog');
     if (dialog && !dialog.open) dialog.showModal();
     closeRef.current?.focus();
 
     return () => {
       document.body.style.overflow = previousOverflow;
-      root.classList.remove('has-project-dialog');
       returnFocus?.focus();
     };
   }, []);
@@ -208,7 +204,6 @@ export default function ProjectDialog({ project, gallery, tags, position, total,
           </div>
         </div>
       </div>
-      {activeShotIndex === null && <TopLayerCursor />}
       {activeShot && activeShotIndex !== null && (
         <ProjectLightbox
           shot={activeShot}

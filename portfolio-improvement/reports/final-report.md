@@ -22,6 +22,7 @@
 - Raw HTML contains name, Zorium experience, projects, contact and CV links; no phone number
 - No-JS rendering verified at 390 and 1440 px with no horizontal overflow
 - Loading/error states: image skeletons, retry fallbacks, hero monogram and section skeleton verified
+- Humanization phase 1: native cursor, editorial colophon and serif metadata
 - CV endpoints served as PDF
 
 ## Not independently scored

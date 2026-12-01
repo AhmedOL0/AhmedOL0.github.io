@@ -1,7 +1,6 @@
 import { Component, lazy, Suspense, useEffect, type ReactNode } from 'react';
 import Dock, { TopPills } from './components/Dock';
 import Hero from './components/Hero';
-import MagneticCursor from './components/MagneticCursor';
 import { LangProvider } from './i18n';
 import { useLang } from './i18n-data';
 import { useActiveSection, useBackToTop, useProgress, useTheme } from './hooks';
@@ -92,7 +91,7 @@ function Footer() {
         ))}
       </nav>
       <div className="mx-auto max-w-[1120px] mt-10 border-t pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 footer-bottom" style={{ borderColor: 'var(--line-soft)' }}>
-        <p className="text-[.72rem] font-mono-d tracking-[.06em] order-2 sm:order-1 footer-built">
+        <p className="text-[.8rem] order-2 sm:order-1 footer-built">
           {t.footer.built}
         </p>
         <div className="flex flex-wrap items-center gap-3 order-1 sm:order-2">
@@ -186,9 +185,7 @@ export default function App() {
   return (
     <LangProvider>
       <ErrorBoundary>
-        <MagneticCursor>
-          <Site />
-        </MagneticCursor>
+        <Site />
       </ErrorBoundary>
     </LangProvider>
   );
