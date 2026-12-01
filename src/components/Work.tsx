@@ -3,9 +3,10 @@ import Section from './Section';
 import ProjectDialog from './ProjectDialog';
 import { useImageStatus } from '../hooks';
 import { useLang } from '../i18n-data';
-import { PROJECT_CATS, PROJECT_GALLERIES, PROJECT_TAGS, PROJECT_THUMBS, thumbTitle, type ProjectGalleryImageT } from '../i18n-data';
+import { PROJECT_GALLERIES, PROJECT_TAGS, PROJECT_THUMBS, thumbTitle, type ProjectGalleryImageT } from '../i18n-data';
 
-const filterKeys = ['all', 'web', 'mobile', 'backend', 'ai', 'iot'] as const;
+const FLAGSHIP_INDICES = [0, 1, 4];
+const OTHER_INDICES = [2, 3, 5, 6];
 
 const cardIds = ['odemlab', 'procure', 'medical', 'fittrack', 'campus', 'summarizer', 'iot'];
 const caseSlugs = ['odemlab', 'procureflow', 'medical', 'fittrack', 'smart-campus', 'smart-summarizer', 'iot'];
@@ -32,23 +33,8 @@ function ThumbMotif({ id }: { id: string }) {
 
 export default function Work() {
   const { t } = useLang();
-  const [f, setF] = useState<(typeof filterKeys)[number]>('all');
   const [openProject, setOpenProject] = useState<number | null>(null);
   const fromPageRef = useRef(false);
-  const labels: Record<(typeof filterKeys)[number], string> = {
-    all: t.filters.all, web: t.filters.web, mobile: t.filters.mobile,
-    backend: t.filters.backend, ai: t.filters.ai, iot: t.filters.iot,
-  };
-  const counts = filterKeys.reduce<Record<(typeof filterKeys)[number], number>>((acc, key) => {
-    acc[key] = key === 'all'
-      ? t.work.projects.length
-      : t.work.projects.filter((_, i) => PROJECT_CATS[i].includes(key)).length;
-    return acc;
-  }, {} as Record<(typeof filterKeys)[number], number>);
-  const filteredCount = counts[f];
-  const countLabel = (filteredCount === 1 ? t.work.filterCountOne : t.work.filterCount)
-    .replace('{count}', String(filteredCount))
-    .replace('{total}', String(t.work.projects.length));
   const galleryOrder = t.work.projects.map((_, i) => i).filter((i) => PROJECT_GALLERIES[i].length > 0);
   const openPosition = openProject === null ? -1 : galleryOrder.indexOf(openProject);
 
@@ -129,33 +115,17 @@ export default function Work() {
   }, []);
 
   return (
-    <Section id="work" num="03" kicker={t.work.kicker} title={t.work.title} sub={t.work.sub} variant="default">
-      <div className="filter-row mt-5 sm:mt-8 mb-3 sm:mb-[26px]">
-        <div className="filters flex flex-wrap gap-1.5 sm:gap-2.5" role="group" aria-label={t.work.filterGroup}>
-          {filterKeys.map((k) => (
-            <button
-              key={k}
-              className={f === k ? 'active' : ''}
-              aria-pressed={f === k}
-              aria-controls="work-grid"
-              onClick={() => setF(k)}
-            >
-              <span>{labels[k]}</span><span className="filter-count">{counts[k]}</span>
-            </button>
-          ))}
-        </div>
-        <p className="filter-status" role="status" aria-atomic="true">{countLabel}</p>
-      </div>
-      <div id="work-grid" className={`work-grid grid grid-cols-1 gap-4 sm:gap-[22px]${f === 'all' ? ' work-grid--editorial' : ''}`}>
-        {t.work.projects.map((p, i) => {
-          if (f !== 'all' && !PROJECT_CATS[i].includes(f)) return null;
+    <Section id="work" num="02" kicker={t.work.kicker} title={t.work.title} sub={t.work.sub} variant="default">
+      <div id="work-grid" className="work-grid work-grid--editorial grid grid-cols-1 gap-4 sm:gap-[22px]">
+        {FLAGSHIP_INDICES.map((i, renderIndex) => {
+          const p = t.work.projects[i];
           const th = thumbTitle(p);
           return (
             <Card
               key={cardIds[i]}
               p={p}
               th={th}
-              i={i}
+              i={renderIndex}
               cardId={cardIds[i]}
               gallery={PROJECT_GALLERIES[i]}
               onExplore={() => openCaseStudy(i)}
@@ -164,6 +134,34 @@ export default function Work() {
           );
         })}
       </div>
+      <details className="work-other">
+        <summary>
+          <span>{t.work.otherTitle}</span>
+          <span className="work-other-count">{String(OTHER_INDICES.length).padStart(2, '0')}</span>
+        </summary>
+        <div className="work-other-list">
+          {OTHER_INDICES.map((i) => {
+            const p = t.work.projects[i];
+            return (
+              <button
+                key={cardIds[i]}
+                id={`work-${cardIds[i]}`}
+                type="button"
+                className="work-other-row"
+                onClick={() => openCaseStudy(i)}
+                aria-haspopup="dialog"
+              >
+                <span className="work-other-year">{p.year}</span>
+                <span className="work-other-main">
+                  <span className="work-other-title">{p.title}</span>
+                  <span className="work-other-kind">{p.kind}</span>
+                </span>
+                <span className="work-other-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+            );
+          })}
+        </div>
+      </details>
       <p className="note work-footnote">{t.work.walkthroughNote}</p>
       {openProject !== null && (
         <ProjectDialog

@@ -9,7 +9,7 @@ export const LANGS: { code: Lang; label: string; aria: string }[] = [
 export type ProjectT = {
   title: string; year: string; kind: string; heading: string; lead: string;
   description: string; highlight: string; result?: string; linkLabel?: string; linkHref?: string;
-  cardRole?: string; role?: string; architecture?: string; quality?: string;
+  cardRole?: string; role?: string; architecture?: string; quality?: string; decisions?: string[];
 };
 
 export type ProjectGalleryImageT = {
@@ -30,7 +30,6 @@ export type JobT = { when: string; title: string; org: string; where?: string; p
 export type EduT = { years: string; title: string; school: string; desc: string };
 
 export type Capability = { title: string; desc: string; details: string };
-export type ProcessStep = { label: string; desc: string; artifact: string };
 export type TechCategory = { name: string; items: string[]; usedIn: { label: string; href: string }[] };
 
 export type Dict = {
@@ -39,12 +38,10 @@ export type Dict = {
   hero: { badge: string; titleA: string; titleEm: string; titleB: string; lede: string; ledeShort: string; ctaWork: string; ctaContact: string; avail: string; photoChipA: string; photoChipB: string };
   plate: { roleLabel: string; role: string; focusLabel: string; focus: string; locLabel: string; loc: string; statusLabel: string; status: string };
   whatIDo: { kicker: string; title: string; sub: string; showDetails: string; showLess: string; proofCases: string; proofStack: string; capabilities: Capability[] };
-  howIWork: { kicker: string; title: string; sub: string; artifactLabel: string; steps: ProcessStep[] };
-  filters: { all: string; web: string; mobile: string; backend: string; ai: string; iot: string };
-  work: { kicker: string; title: string; sub: string; featured: string; showLess: string; showFewer: string; showMoreTags: string; filterCount: string; filterCountOne: string; filterGroup: string; walkthroughNote: string; notesSummary: string; approachLabel: string; outcomeLabel: string; roleLabel: string; architectureLabel: string; qualityLabel: string; explore: string; close: string; discuss: string; screensLabel: string; previousProject: string; nextProject: string; previousScreen: string; nextScreen: string; enlarge: string; imageUnavailable: string; retryImage: string; projects: ProjectT[] };
+  work: { kicker: string; title: string; sub: string; featured: string; otherTitle: string; showLess: string; showFewer: string; showMoreTags: string; walkthroughNote: string; notesSummary: string; approachLabel: string; outcomeLabel: string; decisionsLabel: string; roleLabel: string; architectureLabel: string; qualityLabel: string; explore: string; close: string; discuss: string; screensLabel: string; previousProject: string; nextProject: string; previousScreen: string; nextScreen: string; enlarge: string; imageUnavailable: string; retryImage: string; projects: ProjectT[] };
   exp: { kicker: string; title: string; latest: string; jobs: JobT[] };
   edu: { kicker: string; title: string; sub: string; entries: EduT[] };
-  behind: { kicker: string; title: string; sub: string; dailyLabel: string; daily: string; exploredLabel: string; explored: string; layerLabel: string; stackLabel: string; usedInLabel: string; categories: TechCategory[] };
+  behind: { kicker: string; title: string; sub: string; layerLabel: string; stackLabel: string; usedInLabel: string; categories: TechCategory[] };
   aboutMe: { kicker: string; title: string; sub: string; role: string; body: string; currentlyLabel: string; currentlyBuilding: string; currentlyOpen: string; interests: string[]; langsTitle: string; langs: { l: string; lvl: string }[] };
   contact: {
     kicker: string; title: string; sub: string; subEm: string; subEnd: string;
@@ -100,27 +97,13 @@ const en: Dict = {
       { title: 'Ship bilingual products', desc: 'I build in French and English, with copy that stays consistent across both interfaces.', details: 'Typed EN/FR copy source, synchronized lang and title, and a test that catches untranslated French.' },
     ],
   },
-  howIWork: {
-    kicker: 'How I work', title: 'From idea to production, step by step.',
-    sub: 'I don\'t just write code. I follow a process that turns ideas into reliable products.',
-    artifactLabel: 'Artifact',
-    steps: [
-      { label: 'Understand', desc: 'I start by understanding the problem, users, and success criteria.', artifact: 'Brief · success criteria' },
-      { label: 'Design', desc: 'I plan the architecture and data flow before writing code.', artifact: 'Architecture · OpenAPI' },
-      { label: 'Build', desc: 'I write clean, tested code in focused iterations.', artifact: 'PR · typed contract' },
-      { label: 'Test', desc: 'Every feature is verified from unit tests to browser flows.', artifact: 'JUnit · Playwright' },
-      { label: 'Deploy', desc: 'I ship to production with zero-downtime and health checks.', artifact: 'Cloud Run revision' },
-      { label: 'Improve', desc: 'I monitor, measure, and iterate based on real usage.', artifact: 'Retro · metrics' },
-    ],
-  },
-  filters: { all: 'All', web: 'Web', mobile: 'Mobile', backend: 'Backend', ai: 'AI', iot: 'IoT' },
   work: {
     kicker: 'Selected work', title: 'Systems that run in production, not demos that run once.',
-    sub: 'Seven builds across web, mobile, backend, AI and IoT. Each one deployed, used, or graded.',
-    featured: 'Featured case study',
-    showLess: 'show less', showFewer: 'Show fewer tags', showMoreTags: 'Show {count} more tags', filterCount: 'Showing {count} of {total} projects', filterCountOne: 'Showing 1 of {total} projects', filterGroup: 'Filter projects by discipline',
+    sub: 'Three flagship dossiers, plus the other projects.',
+    featured: 'Featured case study', otherTitle: 'Other projects',
+    showLess: 'show less', showFewer: 'Show fewer tags', showMoreTags: 'Show {count} more tags',
     walkthroughNote: 'Live demos, private repositories and hardware: code walkthroughs and guided demos available on request.',
-    notesSummary: 'Engineering notes', approachLabel: 'Approach', outcomeLabel: 'Outcome',
+    notesSummary: 'Engineering notes', approachLabel: 'Approach', outcomeLabel: 'Outcome', decisionsLabel: 'Decisions',
     roleLabel: 'My role', architectureLabel: 'Architecture', qualityLabel: 'Quality and tests',
     explore: 'Explore project', close: 'Close', discuss: 'Discuss this project', screensLabel: 'Project screens',
     previousProject: 'Previous project', nextProject: 'Next project', previousScreen: 'Previous screen', nextScreen: 'Next screen', enlarge: 'Enlarge screen', imageUnavailable: 'Preview unavailable', retryImage: 'Retry image',
@@ -142,6 +125,11 @@ const en: Dict = {
         role: 'Full-stack. Multi-tenant procurement workflows, approvals, budgets, data isolation and the AI copilot.',
         architecture: 'Spring Boot modular monolith, Angular SPA, PostgreSQL/MongoDB, Flyway, short-lived JWT with rotation, Docker.',
         quality: 'Tenant isolation, atomic budget reservation on approval, automated module-boundary checks and Playwright coverage.',
+        decisions: [
+          'Tenant isolation first: cross-tenant access returns 404, never 403.',
+          'Budget reservation inside the approval transaction, with a 409 on overspend.',
+          'OpenAPI types generated and checked in CI; drift fails the build.',
+        ],
         linkLabel: 'View the repository', linkHref: 'https://github.com/AhmedOL0/ProcureFlow' },
       { title: 'MediCare: clinic management platform', year: '2025', kind: 'Internship · Full-stack', heading: 'MediCare', lead: 'Care',
         cardRole: 'Booking · schedules · patient records',
@@ -200,28 +188,17 @@ const en: Dict = {
   },
   behind: {
     kicker: 'Tech stack', title: 'Behind the work.',
-    sub: 'The technologies I use, organized by what they do.',
-    dailyLabel: 'Heaviest use', daily: 'Java 21 \u00b7 Spring Boot \u00b7 Angular \u00b7 React \u00b7 Next.js \u00b7 TypeScript \u00b7 PostgreSQL \u00b7 Docker \u00b7 Playwright',
-    exploredLabel: 'Also explored', explored: 'Flutter \u00b7 Laravel \u00b7 Firebase \u00b7 CamemBERT \u00b7 Vitest \u00b7 PyTorch',
+    sub: 'The short list I want to be hired for. The CV has the rest.',
     layerLabel: 'Layer', stackLabel: 'Stack', usedInLabel: 'Used in',
     categories: [
-      { name: 'Frontend', items: ['React', 'Next.js', 'Angular', 'TypeScript', 'Tailwind CSS', 'Flutter'], usedIn: [
-        { label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' }, { label: 'FitTrack', href: '#work-fittrack' }, { label: 'Smart Campus', href: '#work-campus' },
+      { name: 'Backend', items: ['Java 21', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'Flyway', 'OpenAPI'], usedIn: [
+        { label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' },
       ] },
-      { name: 'Backend', items: ['Java', 'Spring Boot', 'Spring Security', 'JPA/Hibernate', 'REST APIs', 'OpenAPI', 'Laravel', 'Flask', 'Python'], usedIn: [
-        { label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' }, { label: 'MediCare', href: '#work-medical' }, { label: 'FitTrack', href: '#work-fittrack' },
+      { name: 'Frontend', items: ['Angular', 'React', 'TypeScript'], usedIn: [
+        { label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' },
       ] },
-      { name: 'Data', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Flyway', 'Firebase Firestore'], usedIn: [
-        { label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' }, { label: 'MediCare', href: '#work-medical' }, { label: 'FitTrack', href: '#work-fittrack' }, { label: 'Smart Campus', href: '#work-campus' },
-      ] },
-      { name: 'Cloud & DevOps', items: ['Docker', 'Git', 'GitHub Actions', 'Google Cloud Run'], usedIn: [
+      { name: 'Delivery & quality', items: ['Docker', 'GitHub Actions', 'Playwright'], usedIn: [
         { label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' }, { label: 'Portfolio', href: '#top' },
-      ] },
-      { name: 'Testing', items: ['Playwright', 'JUnit 5', 'Mockito', 'Testcontainers', 'Vitest', 'ArchUnit', 'axe-core', 'Selenium'], usedIn: [
-        { label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' }, { label: 'Portfolio', href: '#top' },
-      ] },
-      { name: 'AI/ML', items: ['CamemBERT', 'spaCy', 'Groq', 'PyTorch'], usedIn: [
-        { label: 'ProcureFlow', href: '#work-procure' }, { label: 'SmartSummarizer', href: '#work-summarizer' },
       ] },
     ],
   },
@@ -287,27 +264,13 @@ const fr: Dict = {
       { title: 'Livrer des produits bilingues', desc: 'Je construis en fran\u00e7ais et en anglais, avec une copie coh\u00e9rente dans les deux interfaces.', details: 'Source de copie EN/FR typ\u00e9e, synchronisation de lang et du titre, et un test qui d\u00e9tecte le fran\u00e7ais non traduit.' },
     ],
   },
-  howIWork: {
-    kicker: 'Comment je travaille', title: 'De l\u2019id\u00e9e \u00e0 la production, \u00e9tape par \u00e9tape.',
-    sub: 'Je n\u2019\u00e9cris pas juste du code. Je suis un processus qui transforme les id\u00e9es en produits fiables.',
-    artifactLabel: 'Livrable',
-    steps: [
-      { label: 'Comprendre', desc: 'Je commence par comprendre le probl\u00e8me, les utilisateurs et le succ\u00e8s.', artifact: 'Brief \u00b7 crit\u00e8res de succ\u00e8s' },
-      { label: 'Concevoir', desc: 'Je planifie l\u2019architecture et le flux de donn\u00e9es avant de coder.', artifact: 'Architecture \u00b7 OpenAPI' },
-      { label: 'Construire', desc: 'J\u2019\u00e9cris du code propre et test\u00e9 en it\u00e9rations focales.', artifact: 'PR \u00b7 contrat typ\u00e9' },
-      { label: 'Tester', desc: 'Chaque fonctionnalit\u00e9 est v\u00e9rifi\u00e9e, des tests unitaires aux parcours r\u00e9els.', artifact: 'JUnit \u00b7 Playwright' },
-      { label: 'D\u00e9ployer', desc: 'Je livre en production sans interruption et avec contr\u00f4les de sant\u00e9.', artifact: 'R\u00e9vision Cloud Run' },
-      { label: 'Am\u00e9liorer', desc: 'Je mesure, surveille et it\u00e8re selon l\u2019utilisation r\u00e9elle.', artifact: 'R\u00e9tro \u00b7 m\u00e9triques' },
-    ],
-  },
-  filters: { all: 'Tous', web: 'Web', mobile: 'Mobile', backend: 'Backend', ai: 'IA', iot: 'IoT' },
   work: {
     kicker: 'Projets', title: 'Des syst\u00e8mes qui tournent en production, pas des d\u00e9mos qui tournent une fois.',
-    sub: 'Sept r\u00e9alisations web, mobile, backend, IA et IoT. Chacune d\u00e9ploy\u00e9e, utilis\u00e9e ou \u00e9valu\u00e9e.',
-    featured: '\u00c9tude de cas \u00e0 la une',
-    showLess: 'voir moins', showFewer: 'Afficher moins', showMoreTags: 'Afficher {count} autres tags', filterCount: '{count} projets sur {total} affichés', filterCountOne: '1 projet sur {total} affichés', filterGroup: 'Filtrer les projets par discipline',
+    sub: 'Trois dossiers phares, plus les autres projets.',
+    featured: '\u00c9tude de cas \u00e0 la une', otherTitle: 'Autres projets',
+    showLess: 'voir moins', showFewer: 'Afficher moins', showMoreTags: 'Afficher {count} autres tags',
     walkthroughNote: 'D\u00e9mos en direct, d\u00e9p\u00f4ts priv\u00e9s et mat\u00e9riel : revues de code et d\u00e9monstrations guid\u00e9es sur demande.',
-    notesSummary: 'Notes techniques', approachLabel: 'Approche', outcomeLabel: 'R\u00e9sultat',
+    notesSummary: 'Notes techniques', approachLabel: 'Approche', outcomeLabel: 'R\u00e9sultat', decisionsLabel: 'D\u00e9cisions',
     roleLabel: 'Mon r\u00f4le', architectureLabel: 'Architecture', qualityLabel: 'Qualit\u00e9 et tests',
     explore: 'Explorer le projet', close: 'Fermer', discuss: 'Discuter de ce projet', screensLabel: '\u00c9crans du projet',
     previousProject: 'Projet pr\u00e9c\u00e9dent', nextProject: 'Projet suivant', previousScreen: '\u00c9cran pr\u00e9c\u00e9dent', nextScreen: '\u00c9cran suivant', enlarge: 'Agrandir l\u2019\u00e9cran', imageUnavailable: 'Aper\u00e7u indisponible', retryImage: 'R\u00e9essayer l\u2019image',
@@ -329,6 +292,11 @@ const fr: Dict = {
         role: 'Full-stack. Workflows d\u2019approvisionnement multi-tenant, approbations, budgets, isolation des donn\u00e9es et copilote IA.',
         architecture: 'Monolithe modulaire Spring Boot, SPA Angular, PostgreSQL/MongoDB, Flyway, JWT courts avec rotation, Docker.',
         quality: 'Isolation multi-tenant, r\u00e9servation budg\u00e9taire atomique \u00e0 l\u2019approbation, fronti\u00e8res de modules v\u00e9rifi\u00e9es automatiquement et couverture Playwright.',
+        decisions: [
+          'Isolation multi-tenant d\u2019abord : un acc\u00e8s inter-tenant renvoie 404, jamais 403.',
+          'R\u00e9servation budg\u00e9taire dans la transaction d\u2019approbation, avec un 409 en cas de d\u00e9passement.',
+          'Types OpenAPI g\u00e9n\u00e9r\u00e9s et v\u00e9rifi\u00e9s en CI ; une d\u00e9rive casse le build.',
+        ],
         linkLabel: 'Voir le d\u00e9p\u00f4t', linkHref: 'https://github.com/AhmedOL0/ProcureFlow' },
       { title: 'MediCare : plateforme de gestion de cabinet', year: '2025', kind: 'Stage \u00b7 Full-stack', heading: 'MediCare', lead: 'Care',
         cardRole: 'R\u00e9servation \u00b7 plannings \u00b7 dossiers patients',
@@ -387,28 +355,17 @@ const fr: Dict = {
   },
   behind: {
     kicker: 'Technologies', title: 'Derri\u00e8re les projets.',
-    sub: 'Les technologies que j\u2019utilise, organis\u00e9es par fonction.',
-    dailyLabel: 'Usage intensif', daily: 'Java 21 \u00b7 Spring Boot \u00b7 Angular \u00b7 React \u00b7 Next.js \u00b7 TypeScript \u00b7 PostgreSQL \u00b7 Docker \u00b7 Playwright',
-    exploredLabel: 'Aussi explor\u00e9', explored: 'Flutter \u00b7 Laravel \u00b7 Firebase \u00b7 CamemBERT \u00b7 Vitest \u00b7 PyTorch',
+    sub: 'La courte liste que je veux d\u00e9fendre. Le CV a le reste.',
     layerLabel: 'Couche', stackLabel: 'Stack', usedInLabel: 'Utilis\u00e9 dans',
     categories: [
-      { name: 'Frontend', items: ['React', 'Next.js', 'Angular', 'TypeScript', 'Tailwind CSS', 'Flutter'], usedIn: [
-        { label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' }, { label: 'FitTrack', href: '#work-fittrack' }, { label: 'Smart Campus', href: '#work-campus' },
+      { name: 'Backend', items: ['Java 21', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'Flyway', 'OpenAPI'], usedIn: [
+        { label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' },
       ] },
-      { name: 'Backend', items: ['Java', 'Spring Boot', 'Spring Security', 'JPA/Hibernate', 'API REST', 'OpenAPI', 'Laravel', 'Flask', 'Python'], usedIn: [
-        { label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' }, { label: 'MediCare', href: '#work-medical' }, { label: 'FitTrack', href: '#work-fittrack' },
+      { name: 'Frontend', items: ['Angular', 'React', 'TypeScript'], usedIn: [
+        { label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' },
       ] },
-      { name: 'Donn\u00e9es', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Flyway', 'Firebase Firestore'], usedIn: [
-        { label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' }, { label: 'MediCare', href: '#work-medical' }, { label: 'FitTrack', href: '#work-fittrack' }, { label: 'Smart Campus', href: '#work-campus' },
-      ] },
-      { name: 'Cloud & DevOps', items: ['Docker', 'Git', 'GitHub Actions', 'Google Cloud Run'], usedIn: [
+      { name: 'Livraison & qualit\u00e9', items: ['Docker', 'GitHub Actions', 'Playwright'], usedIn: [
         { label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' }, { label: 'Portfolio', href: '#top' },
-      ] },
-      { name: 'Testing', items: ['Playwright', 'JUnit 5', 'Mockito', 'Testcontainers', 'Vitest', 'ArchUnit', 'axe-core', 'Selenium'], usedIn: [
-        { label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' }, { label: 'Portfolio', href: '#top' },
-      ] },
-      { name: 'IA/ML', items: ['CamemBERT', 'spaCy', 'Groq', 'PyTorch'], usedIn: [
-        { label: 'ProcureFlow', href: '#work-procure' }, { label: 'SmartSummarizer', href: '#work-summarizer' },
       ] },
     ],
   },
@@ -449,9 +406,6 @@ export const DICTS: Record<Lang, Dict> = { en, fr };
 
 export const PROJECT_TAGS: string[][] = [
   tags.odemlab, tags.procure, tags.med, tags.fit, tags.campus, tags.sum, tags.iot,
-];
-export const PROJECT_CATS: string[][] = [
-  ['web', 'backend'], ['web', 'backend'], ['web', 'backend'], ['web', 'backend'], ['mobile'], ['ai'], ['iot'],
 ];
 export const PROJECT_THUMBS = ['thumb-odem', 'thumb-procure', 'thumb-med', 'thumb-fit', 'thumb-campus', 'thumb-sum', 'thumb-iot'];
 

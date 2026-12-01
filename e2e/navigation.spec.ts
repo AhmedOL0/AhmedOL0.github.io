@@ -47,30 +47,19 @@ test.describe('Navigation & Interaction', () => {
     expect(frTitle).not.toBe(initialTitle);
   });
 
-  test('work filter buttons toggle project cards', async ({ page }) => {
-    // Render the work section first: it sits inside a content-visibility:auto
-    // block, and WebKit cannot compute click points for skipped subtrees.
+  test('work shows three flagships and a collapsed other-projects list', async ({ page }) => {
     await page.evaluate(() => document.querySelector('#work')?.scrollIntoView());
     await page.waitForTimeout(400);
-
-    const allBtn = page.locator('.filters button', { hasText: /all|tous/i });
-    const webBtn = page.locator('.filters button', { hasText: /web/i });
-
-    const allBadge = Number(await allBtn.locator('.filter-count').innerText());
-    await allBtn.evaluate((el) => (el as HTMLElement).click());
-    await expect.poll(() => page.locator('.card').count()).toBe(allBadge);
-    const allCount = allBadge;
-
-    const webBadge = Number(await webBtn.locator('.filter-count').innerText());
-    await webBtn.evaluate((el) => (el as HTMLElement).click());
-    await expect.poll(() => page.locator('.card').count()).toBe(webBadge);
-    const webCount = await page.locator('.card').count();
-
-    expect(webCount).toBeLessThanOrEqual(allCount);
-    expect(webCount).toBeGreaterThan(0);
-    expect(webCount).toBe(webBadge);
-    await expect(page.locator('.filter-status')).toHaveAttribute('role', 'status');
-    await expect(page.locator('.filter-status')).toContainText(String(webBadge));
+    await expect(page.locator('#work .work-grid > .card')).toHaveCount(3);
+    const other = page.locator('#work details.work-other');
+    await expect(other).not.toHaveAttribute('open', '');
+    await expect(other.locator('summary')).toContainText(/other projects|autres projets/i);
+    await expect(other.locator('.work-other-row')).toHaveCount(4);
+    await other.locator('summary').click();
+    await expect(other).toHaveAttribute('open', '');
+    await expect(other.locator('.work-other-row')).toHaveCount(4);
+    await other.locator('.work-other-row').first().click();
+    await expect(page.getByRole('dialog')).toBeVisible();
   });
 
   test('contact form fields are interactive', async ({ page }) => {

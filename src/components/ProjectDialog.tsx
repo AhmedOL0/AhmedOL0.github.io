@@ -182,6 +182,17 @@ export default function ProjectDialog({ project, gallery, tags, position, total,
             )}
           </div>
 
+          {project.decisions && project.decisions.length > 0 && (
+            <div className="pd-decisions">
+              <p className="pd-label">{t.work.decisionsLabel}</p>
+              <ul>
+                {project.decisions.map((decision) => (
+                  <li key={decision}>{decision}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <div className="pd-tags">
             {tags.map((tag) => <span key={tag}>{tag}</span>)}
           </div>

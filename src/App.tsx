@@ -10,7 +10,6 @@ import { useActiveSection, useBackToTop, useProgress, useTheme } from './hooks';
 // bundle (LCP), everything else loads in parallel chunks. This shortens the
 // critical request chain (techIcons, Contact form, i18n-heavy sections).
 const WhatIDo = lazy(() => import('./components/WhatIDo'));
-const HowIWork = lazy(() => import('./components/HowIWork'));
 const Work = lazy(() => import('./components/Work'));
 const Experience = lazy(() => import('./components/Experience'));
 const Education = lazy(() => import('./components/Experience').then((m) => ({ default: m.Education })));
@@ -106,7 +105,7 @@ function Footer() {
   );
 }
 
-const STICKY_SECTIONS = ['what-i-do', 'how-i-work', 'work', 'experience', 'education', 'behind', 'about', 'contact'];
+const STICKY_SECTIONS = ['what-i-do', 'work', 'experience', 'education', 'behind', 'about', 'contact'];
 
 // Reserve space for below-fold chunks on slow networks: avoids a flash of
 // empty page + layout shift when lazy sections stream in. Pure decoration.
@@ -151,7 +150,6 @@ function Site() {
         <Hero />
         <Suspense fallback={<BelowFoldFallback />}>
           <WhatIDo />
-          <HowIWork />
           <Work />
           <Experience />
           <Education />

@@ -24,6 +24,7 @@
 - Work asymmetry: 12-column grid at 1024 and 1440 px with 7/5 spans, no overflow; filtered views uniform; mobile single column.
 - Lot 1 check: no hero stats, no capability metrics; QA CV nested; footer analytics claim; hero/What I Do copy; no overflow at 390 and 1440 px.
 - Lot 1.5 check: `/work/odemlab/` returns 200, contains scope, order flow, contracts and migrations; the OdemLab card and dialog link to it.
+- Lot 2 check: 3 flagship cards, 4 other-project rows, no `#how-i-work`, 3 stack categories and 12 items, 3 ProcureFlow decisions, sections numbered 01-07, no overflow.
 - No-JS check: the static summary renders availability, experience, education, CV hierarchy and selected work at 390 and 1440 px with no horizontal overflow.
 - JS check: React replaces the fallback and renders a single app heading with no console errors.
 - CV downloads: Full-Stack EN/FR and QA EN/FR return HTTP 200 with `application/pdf`.
