@@ -45,6 +45,8 @@ test.describe('SEO & Meta', () => {
     expect(noteHtml).toContain('Server-side totals');
     expect(noteHtml).toContain('OpenAPI');
     expect(noteHtml).toContain('Flyway');
+    expect(noteHtml).toContain('sandbox');
+    expect(noteHtml).toContain('upgrade-path');
 
     const sitemap = await request.get('/sitemap.xml');
     expect(sitemap.ok()).toBeTruthy();

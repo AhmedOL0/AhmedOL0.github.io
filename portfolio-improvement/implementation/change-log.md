@@ -105,6 +105,13 @@
 - Renumbered sections 01-07.
 - Bundle: CSS ~80 KB, JS ~282 KB (down from ~86/286).
 
+## Lot 3a: OdemLab regret and a Quality layer
+
+- Added "What I'd do differently" to `/work/odemlab/`: mandatory account to order, payments implemented without end-to-end sandbox validation, and no upgrade-path migration test.
+- The stack now has a dedicated Quality layer: Playwright, JUnit 5, Testcontainers, ArchUnit, axe-core.
+- Delivery split into Docker and GitHub Actions; 4 categories, 16 items.
+- The page explicitly says technical proof is not product proof.
+
 ## Humanization phase 3: asymmetric Work
 
 - Desktop Work uses a 12-column grid: the lead project spans all columns, the next cards alternate 7/5 spans with small vertical offsets.

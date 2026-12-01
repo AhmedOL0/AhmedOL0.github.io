@@ -28,6 +28,7 @@
 - Lot 1: removed counters, fixed the analytics claim, demoted QA CV, rewrote hero/What I Do copy
 - Lot 1.5: public OdemLab architecture note at `/work/odemlab/`
 - Lot 2: 3 flagships + other projects, 12-item stack, How I Work folded into ProcureFlow decisions
+- Lot 3a: OdemLab "what I'd do differently" and a dedicated Quality stack layer
 - CV endpoints served as PDF
 
 ## Not independently scored
