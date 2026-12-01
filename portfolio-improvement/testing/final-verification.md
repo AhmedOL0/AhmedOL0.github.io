@@ -26,6 +26,7 @@
 - Lot 1.5 check: `/work/odemlab/` returns 200, contains scope, order flow, contracts and migrations; the OdemLab card and dialog link to it.
 - Lot 2 check: 3 flagship cards, 4 other-project rows, no `#how-i-work`, 3 stack categories and 12 items, 3 ProcureFlow decisions, sections numbered 01-07, no overflow.
 - Lot 3a check: `/work/odemlab/` contains "What I'd do differently", sandbox and upgrade-path; stack has 4 categories, 16 items and a dedicated Quality layer.
+- Lot 3b check: `/work/odemlab/engineering-gaps/` returns 200 and contains generated, ArchUnit, Redis and shared state; the architecture note links to it.
 - No-JS check: the static summary renders availability, experience, education, CV hierarchy and selected work at 390 and 1440 px with no horizontal overflow.
 - JS check: React replaces the fallback and renders a single app heading with no console errors.
 - CV downloads: Full-Stack EN/FR and QA EN/FR return HTTP 200 with `application/pdf`.

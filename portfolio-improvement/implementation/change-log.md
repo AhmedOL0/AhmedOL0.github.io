@@ -112,6 +112,13 @@
 - Delivery split into Docker and GitHub Actions; 4 categories, 16 items.
 - The page explicitly says technical proof is not product proof.
 
+## Lot 3b: the engineering gaps note
+
+- Added `/work/odemlab/engineering-gaps/`: contract generated but not consumed, ArchUnit layers vs modules, Redis as shared state.
+- The architecture note links to it after "What I'd do differently".
+- Added to the sitemap, `llms.txt` and `portfolio.json`.
+- SEO test guards the new page and the link between the two notes.
+
 ## Humanization phase 3: asymmetric Work
 
 - Desktop Work uses a 12-column grid: the lead project spans all columns, the next cards alternate 7/5 spans with small vertical offsets.
