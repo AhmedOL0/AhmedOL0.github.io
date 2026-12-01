@@ -193,6 +193,22 @@ export default function ProjectDialog({ project, gallery, tags, position, total,
             </div>
           )}
 
+          {project.differently && project.differently.length > 0 && (
+            <div className="pd-differently">
+              <p className="pd-label">{t.work.differentlyLabel}</p>
+              <ul>
+                {project.differently.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              {project.differentlyHref && (
+                <a className="pd-differently-link" href={project.differentlyHref} target="_blank" rel="noopener noreferrer">
+                  {t.work.readChecklist}<span aria-hidden="true">&rarr;</span>
+                </a>
+              )}
+            </div>
+          )}
+
           <div className="pd-tags">
             {tags.map((tag) => <span key={tag}>{tag}</span>)}
           </div>

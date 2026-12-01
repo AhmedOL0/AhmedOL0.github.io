@@ -30,6 +30,7 @@
 - Lot 2: 3 flagships + other projects, 12-item stack, How I Work folded into ProcureFlow decisions
 - Lot 3a: OdemLab "what I'd do differently" and a dedicated Quality stack layer
 - Lot 3b: OdemLab engineering gaps note: contract, ArchUnit, Redis
+- Lot 3c: ProcureFlow case study names its release gates and links the checklist
 - CV endpoints served as PDF
 
 ## Not independently scored

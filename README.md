@@ -102,6 +102,7 @@ npx playwright test --workers=4
 - **Subtract before decorating**: no hero counters, no capability metric wall, one primary CV path, and a footer that states what analytics actually does.
 - **Quality is a layer, not a footnote**: the stack has a dedicated Quality row (Playwright, JUnit 5, Testcontainers, ArchUnit, axe-core), and the OdemLab note names what the tests did not cover.
 - **The architecture note has a companion gaps note**: `/work/odemlab/engineering-gaps/` documents the generated-but-unconsumed contract, the ArchUnit layer/module blind spot, and Redis as shared state.
+- **ProcureFlow names its release gates**: the case study says what I would close earlier (login throttling, invite-gated joins, backup/restore) and links the release readiness checklist.
 - **Asymmetric Work grid, curated hierarchy**: the lead project spans the full grid, the next two alternate 7/5 spans, and the other four projects sit in a compact disclosure. No filters, no equal-weight grid.
 - **Case-study dialogs and hashes, not a router**: keeps a single-page bundle and shareable deep links without server rewrites. `#case-*` URLs open the relevant dossier; OdemLab also has a standalone architecture note at `/work/odemlab/` for cold emails.
 - **One typed copy source**: `src/i18n-data.ts` drives the entire page. The language switch updates copy, `lang` and the document title; a test catches untranslated French.
