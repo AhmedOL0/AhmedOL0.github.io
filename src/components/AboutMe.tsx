@@ -31,13 +31,19 @@ export default function AboutMe() {
               <span key={interest} className="interest-chip">{interest}</span>
             ))}
           </div>
-          <div className="about-principles">
-            <h3 className="about-langs-title">{t.aboutMe.principlesTitle}</h3>
-            <ul>
-              {t.aboutMe.principles.map((p) => (
-                <li key={p}>{p}</li>
+          <div className="about-notes">
+            <h3 className="about-langs-title">{t.aboutMe.notesTitle}</h3>
+            <ol>
+              {t.aboutMe.notes.map((note) => (
+                <li key={note.title}>
+                  <div className="about-note-meta">
+                    <time className="about-note-date" dateTime={note.date}>{note.date}</time>
+                    <h4 className="about-note-title">{note.title}</h4>
+                  </div>
+                  <p className="about-note-body">{note.body}</p>
+                </li>
               ))}
-            </ul>
+            </ol>
           </div>
         </div>
         <div className="about-langs">
