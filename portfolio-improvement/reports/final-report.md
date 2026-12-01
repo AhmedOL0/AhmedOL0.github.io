@@ -26,6 +26,7 @@
 - Humanization phase 2: personal About; field-notes experiment removed
 - Humanization phase 3: asymmetric Work grid with uniform filtered views
 - Lot 1: removed counters, fixed the analytics claim, demoted QA CV, rewrote hero/What I Do copy
+- Lot 1.5: public OdemLab architecture note at `/work/odemlab/`
 - CV endpoints served as PDF
 
 ## Not independently scored

@@ -81,6 +81,7 @@ test.describe('Case-study content', () => {
     await expect(dialog.locator('.pd-shot img')).toHaveCount(6);
     await expect(dialog.locator('.pd-shot img').first()).toHaveAttribute('loading', 'lazy');
     await expect(dialog.locator('.pd-case .pd-label')).toHaveCount(3);
+    await expect(dialog.locator('a[href="/work/odemlab/"]')).toHaveCount(1);
     await expect(dialog.locator('.pd-close')).toBeFocused();
     const magnetic = await page.evaluate(() => document.documentElement.classList.contains('has-magnetic-cursor'));
     if (magnetic) {

@@ -64,7 +64,8 @@
       "summary": "Skincare commerce platform (Zorium, team of four); backend and web contributions",
       "stack": ["Java 21", "Spring Boot", "Next.js", "React", "TypeScript", "PostgreSQL", "Redis", "Flyway", "OpenAPI", "Docker", "Google Cloud Run", "GitHub Actions"],
       "anchor": "#work-odemlab",
-      "caseStudy": "https://ahmedol0.github.io/#case-odemlab"
+      "caseStudy": "https://ahmedol0.github.io/#case-odemlab",
+      "architectureNote": "https://ahmedol0.github.io/work/odemlab/"
     },
     {
       "title": "ProcureFlow",
