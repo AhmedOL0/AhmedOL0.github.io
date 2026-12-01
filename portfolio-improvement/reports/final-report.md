@@ -29,6 +29,7 @@
 - Lot 1.5: public OdemLab architecture note at `/work/odemlab/`
 - Lot 2: 3 flagships + other projects, 12-item stack, How I Work folded into ProcureFlow decisions
 - Lot 3a: OdemLab "what I'd do differently" and a dedicated Quality stack layer
+- Lot 3b: OdemLab engineering gaps note: contract, ArchUnit, Redis
 - CV endpoints served as PDF
 
 ## Not independently scored

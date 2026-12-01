@@ -9,6 +9,7 @@
 - [Home](https://ahmedol0.github.io/): single-page portfolio (EN/FR): hero, capabilities, selected work, experience, education, tech stack, about, contact.
 - [OdemLab case study](https://ahmedol0.github.io/#case-odemlab)
 - [OdemLab architecture note](https://ahmedol0.github.io/work/odemlab/)
+- [OdemLab engineering gaps](https://ahmedol0.github.io/work/odemlab/engineering-gaps/)
 - [ProcureFlow case study](https://ahmedol0.github.io/#case-procureflow)
 - [MediCare case study](https://ahmedol0.github.io/#case-medical)
 - [FitTrack case study](https://ahmedol0.github.io/#case-fittrack)

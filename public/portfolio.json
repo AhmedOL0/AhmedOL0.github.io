@@ -65,7 +65,8 @@
       "stack": ["Java 21", "Spring Boot", "Next.js", "React", "TypeScript", "PostgreSQL", "Redis", "Flyway", "OpenAPI", "Docker", "Google Cloud Run", "GitHub Actions"],
       "anchor": "#work-odemlab",
       "caseStudy": "https://ahmedol0.github.io/#case-odemlab",
-      "architectureNote": "https://ahmedol0.github.io/work/odemlab/"
+      "architectureNote": "https://ahmedol0.github.io/work/odemlab/",
+      "engineeringGaps": "https://ahmedol0.github.io/work/odemlab/engineering-gaps/"
     },
     {
       "title": "ProcureFlow",

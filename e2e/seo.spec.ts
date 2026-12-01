@@ -47,10 +47,21 @@ test.describe('SEO & Meta', () => {
     expect(noteHtml).toContain('Flyway');
     expect(noteHtml).toContain('sandbox');
     expect(noteHtml).toContain('upgrade-path');
+    expect(noteHtml).toContain('/work/odemlab/engineering-gaps/');
+
+    const gaps = await request.get('/work/odemlab/engineering-gaps/index.html');
+    expect(gaps.ok()).toBeTruthy();
+    const gapsHtml = await gaps.text();
+    expect(gapsHtml).toContain('generated');
+    expect(gapsHtml).toContain('ArchUnit');
+    expect(gapsHtml).toContain('Redis');
+    expect(gapsHtml).toContain('shared state');
 
     const sitemap = await request.get('/sitemap.xml');
     expect(sitemap.ok()).toBeTruthy();
-    expect(await sitemap.text()).toContain('/work/odemlab/');
+    const sitemapText = await sitemap.text();
+    expect(sitemapText).toContain('/work/odemlab/');
+    expect(sitemapText).toContain('/work/odemlab/engineering-gaps/');
   });
 
   test('page has a title', async ({ page }) => {
