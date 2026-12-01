@@ -267,7 +267,7 @@ const en: Dict = {
     briefRolesLabel: 'Roles', briefRoles: 'Backend · Full-stack · QA automation', briefLocationLabel: 'Location', briefLocation: 'Morocco · UTC+1 · remote-friendly', briefReplyLabel: 'Reply',
     copy: 'Copy', copied: 'Copied', copyEmail: 'Copy email address',
   },
-  footer: { top: 'Top', elsewhere: 'Elsewhere', explore: 'Explore', built: 'Set in Newsreader, Inter and JetBrains Mono \u00b7 Built in Morocco \u00b7 Last updated December 2026 \u00b7 No cookies, no template', pageTitle: 'Ahmed Ouarrali, Java / Spring Boot Full-Stack Engineer | PFE Internship' },
+  footer: { top: 'Top', elsewhere: 'Elsewhere', explore: 'Explore', built: 'Built in Morocco \u00b7 Last updated December 2026 \u00b7 No cookies, no tracking', pageTitle: 'Ahmed Ouarrali, Java / Spring Boot Full-Stack Engineer | PFE Internship' },
   dock: { home: 'Home', whatIDo: 'What I Do', work: 'Work', contact: 'Contact', lang: 'Language', nav: 'Quick navigation', footerNav: 'Footer navigation', toggle: 'Toggle light / dark mode', toggleLight: 'Switch to light mode', toggleDark: 'Switch to dark mode', resume: 'Résumé', cvFullStack: 'Full-Stack CV', cvQA: 'QA Automation CV', linkedin: 'LinkedIn', github: 'GitHub', email: 'Email', backToTop: 'Back to top' },
   error: {
     label: 'Error', title: 'Something went wrong.',
@@ -473,7 +473,7 @@ const fr: Dict = {
     briefRolesLabel: 'R\u00f4les', briefRoles: 'Backend \u00b7 Full-stack \u00b7 QA automatisation', briefLocationLabel: 'Localisation', briefLocation: 'Maroc \u00b7 UTC+1 \u00b7 distantiel', briefReplyLabel: 'R\u00e9ponse',
     copy: 'Copier', copied: 'Copi\u00e9', copyEmail: 'Copier l\u2019adresse e-mail',
   },
-  footer: { top: 'Haut', elsewhere: 'Ailleurs', explore: 'Explorer', built: 'Compos\u00e9 en Newsreader, Inter et JetBrains Mono \u00b7 Construit au Maroc \u00b7 Mis \u00e0 jour en d\u00e9cembre 2026 \u00b7 Sans cookies, sans template', pageTitle: 'Ahmed Ouarrali, Ing\u00e9nieur Full-Stack Java / Spring Boot | Stage PFE' },
+  footer: { top: 'Haut', elsewhere: 'Ailleurs', explore: 'Explorer', built: 'Construit au Maroc \u00b7 Mis \u00e0 jour en d\u00e9cembre 2026 \u00b7 Sans cookies, sans tracking', pageTitle: 'Ahmed Ouarrali, Ing\u00e9nieur Full-Stack Java / Spring Boot | Stage PFE' },
   dock: { home: 'Accueil', whatIDo: 'Ce que je fais', work: 'Projets', contact: 'Contact', lang: 'Langue', nav: 'Navigation rapide', footerNav: 'Navigation du pied de page', toggle: 'Basculer mode clair / sombre', toggleLight: 'Passer en mode clair', toggleDark: 'Passer en mode sombre', resume: 'CV', cvFullStack: 'CV Full-Stack', cvQA: 'CV QA Automatisation', linkedin: 'LinkedIn', github: 'GitHub', email: 'E-mail', backToTop: 'Retour en haut' },
   error: {
     label: 'Erreur', title: 'Un probl\u00e8me est survenu.',
