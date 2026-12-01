@@ -146,7 +146,7 @@ export default function Work() {
         </div>
         <p className="filter-status" role="status" aria-atomic="true">{countLabel}</p>
       </div>
-      <div id="work-grid" className="grid grid-cols-1 gap-4 sm:gap-[22px] lg:grid-cols-2">
+      <div id="work-grid" className={`work-grid grid grid-cols-1 gap-4 sm:gap-[22px]${f === 'all' ? ' work-grid--editorial' : ''}`}>
         {t.work.projects.map((p, i) => {
           if (f !== 'all' && !PROJECT_CATS[i].includes(f)) return null;
           const th = thumbTitle(p);

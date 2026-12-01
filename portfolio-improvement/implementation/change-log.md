@@ -75,8 +75,15 @@
 
 ## Humanization phase 2: field notes and a personal About
 
-- Replaced the three parallel principles with three dated field notes: 404 vs 403, explicit order states, and the finish checklist.
+- Replaced the three parallel principles with three dated field notes: 404 vs 403, explicit order states, and the finish checklist. Each note is one sentence.
 - Rewrote About around the embedded-to-backend path, with concrete decisions instead of a generic "I enjoy building" paragraph.
 - "Currently" now says "Currently shipping ProcureFlow".
 - Notes use serif titles and dates; the mono label chorus is reduced again.
 - EN/FR copy verified at 390 and 1440 px.
+
+## Humanization phase 3: asymmetric Work
+
+- Desktop Work uses a 12-column grid: the lead project spans all columns, the next cards alternate 7/5 spans with small vertical offsets.
+- Filtered views fall back to a uniform two-column grid, so filters never leave holes.
+- Mobile stays single-column.
+- No overflow at 390, 1024 or 1440 px.

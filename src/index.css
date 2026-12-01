@@ -232,7 +232,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .card-featured-label{align-self:flex-start;font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line-soft);border-radius:var(--r);padding:3px 8px;background:var(--bg2);margin-bottom:2px}
 /* Featured case study: the first card becomes an editorial lead on desktop. */
 @media(min-width:1024px){
-  .card--featured{grid-column:1/-1;display:grid;grid-template-columns:1.12fr .88fr}
+  .work-grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .work-grid > .card{grid-column:span 6}
+  .work-grid > .card--featured{grid-column:1/-1;display:grid;grid-template-columns:1.12fr .88fr}
+  .work-grid--editorial > .card:nth-child(2){grid-column:span 7}
+  .work-grid--editorial > .card:nth-child(3){grid-column:span 5;margin-top:clamp(20px,3vw,40px)}
+  .work-grid--editorial > .card:nth-child(4){grid-column:span 5;margin-top:clamp(20px,3vw,40px)}
+  .work-grid--editorial > .card:nth-child(5){grid-column:span 7}
+  .work-grid--editorial > .card:nth-child(6){grid-column:span 7;margin-top:clamp(20px,3vw,40px)}
+  .work-grid--editorial > .card:nth-child(7){grid-column:span 5;margin-top:clamp(20px,3vw,40px)}
   .card--featured .thumb{aspect-ratio:auto;min-height:420px;border-bottom:0;border-right:1px solid var(--line)}
   .card--featured .thumb-stage{inset:24px 58px 50px}
   .card--featured .body{padding:28px 30px 26px;justify-content:center}
