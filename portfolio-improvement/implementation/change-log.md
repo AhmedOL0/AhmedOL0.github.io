@@ -80,6 +80,14 @@
 - "Currently" now says "Currently shipping ProcureFlow".
 - EN/FR copy verified at 390 and 1440 px.
 
+## Lot 1: trust and copy
+
+- Footer says `No cookies · privacy-friendly page analytics` instead of the "no tracking" overclaim.
+- Removed the hero counters and the capability metric wall.
+- Rewrote the hero and What I Do copy and CTAs; replaced the QA chip with `JAVA / SPRING BOOT`.
+- Demoted the QA CV behind a secondary disclosure; removed the footer QA button.
+- Capability proof links now target OdemLab, ProcureFlow, case studies and stack specifically.
+
 ## Humanization phase 3: asymmetric Work
 
 - Desktop Work uses a 12-column grid: the lead project spans all columns, the next cards alternate 7/5 spans with small vertical offsets.

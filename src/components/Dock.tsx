@@ -104,9 +104,11 @@ export function TopPills({ theme, onToggle }: { theme: string; onToggle: () => v
             <p className="cv-menu-label">{t.dock.cvFullStack}</p>
             <a href="assets/CV_Ahmed_Ouarrali_EN.pdf" download onClick={() => { if (cvRef.current) cvRef.current.open = false; }} aria-label={`${t.dock.cvFullStack} English EN`}>English <span>EN</span></a>
             <a href="assets/CV_Ahmed_Ouarrali_FR.pdf" download onClick={() => { if (cvRef.current) cvRef.current.open = false; }} aria-label={`${t.dock.cvFullStack} Français FR`}>Français <span>FR</span></a>
-            <p className="cv-menu-label">{t.dock.cvQA}</p>
-            <a href="assets/CV_Ahmed_Ouarrali_QA_EN.pdf" download onClick={() => { if (cvRef.current) cvRef.current.open = false; }} aria-label={`${t.dock.cvQA} English EN`}>English <span>EN</span></a>
-            <a href="assets/CV_Ahmed_Ouarrali_QA_FR.pdf" download onClick={() => { if (cvRef.current) cvRef.current.open = false; }} aria-label={`${t.dock.cvQA} Français FR`}>Français <span>FR</span></a>
+            <details className="cv-menu-secondary">
+              <summary className="cv-menu-label">{t.dock.cvQA}</summary>
+              <a href="assets/CV_Ahmed_Ouarrali_QA_EN.pdf" download onClick={() => { if (cvRef.current) cvRef.current.open = false; }} aria-label={`${t.dock.cvQA} English EN`}>English <span>EN</span></a>
+              <a href="assets/CV_Ahmed_Ouarrali_QA_FR.pdf" download onClick={() => { if (cvRef.current) cvRef.current.open = false; }} aria-label={`${t.dock.cvQA} Français FR`}>Français <span>FR</span></a>
+            </details>
           </div>
         </details>
       </div>

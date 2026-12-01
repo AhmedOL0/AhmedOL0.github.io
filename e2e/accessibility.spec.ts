@@ -69,7 +69,7 @@ test.describe('Accessibility (WCAG 2.2)', () => {
       expect(serious, `${theme}: ${JSON.stringify(serious, null, 2)}`).toEqual([]);
     }
 
-    await page.locator('.cv-menu summary').click();
+    await page.locator('.cv-menu > summary').click();
     const menuResults = await new AxeBuilder({ page }).withTags(tags).analyze();
     const menuSerious = menuResults.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
     expect(menuSerious, `CV menu: ${JSON.stringify(menuSerious, null, 2)}`).toEqual([]);

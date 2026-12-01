@@ -8,11 +8,6 @@ export default function Hero() {
   // in over a shimmer placeholder once decoded.
   const [photoReady, setPhotoReady] = useState(false);
   const [photoError, setPhotoError] = useState(false);
-  // Values stated by the site owner (see Experience section for roles).
-  const stats: [string, string][] = [
-    ['07+', t.hero.statsLabels[0]],
-    ['04', t.hero.statsLabels[1]],
-  ];
 
   return (
     <section id="top" className="hero-block hero-block--top">
@@ -54,13 +49,6 @@ export default function Hero() {
               {t.hero.ctaContact}
             </a>
           </div>
-          <dl className="hero-stats">
-            {stats.map(([v, l]) => (
-              <div className="hero-stat" key={l}>
-                <dt>{l}</dt><dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
           <div className="hero-contact">
             <a href="mailto:ahmedouarrali12@gmail.com">ahmedouarrali12@gmail.com</a>
             <span className="hero-loc"><span className="direct-loc-dot" aria-hidden="true" />{t.plate.loc}</span>
