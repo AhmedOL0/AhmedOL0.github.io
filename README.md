@@ -101,7 +101,7 @@ npx playwright test --workers=4
 - **Human signals over demo effects**: a personal About written as a path, an editorial colophon, serif metadata and no on-site test-count chorus; the magnetic cursor stays as the one signature interaction.
 - **Subtract before decorating**: no hero counters, no capability metric wall, one primary CV path, and a footer that states what analytics actually does.
 - **Asymmetric Work grid, uniform filters**: the lead project spans the full grid, the next cards alternate 7/5 spans with small offsets, and filtered views fall back to a clean two-column grid so nothing leaves holes.
-- **Case-study dialogs and hashes, not a router**: keeps a single-page bundle and shareable deep links without server rewrites. `#case-*` URLs open the relevant dossier.
+- **Case-study dialogs and hashes, not a router**: keeps a single-page bundle and shareable deep links without server rewrites. `#case-*` URLs open the relevant dossier; OdemLab also has a standalone architecture note at `/work/odemlab/` for cold emails.
 - **One typed copy source**: `src/i18n-data.ts` drives the entire page. The language switch updates copy, `lang` and the document title; a test catches untranslated French.
 - **Custom dossier layer instead of a component library**: fewer runtime dependencies and full control over responsive layout, focus states and the editorial visual language.
 - **Claims audited against the final CVs**: team contributions are labelled; unverified metrics, demos and screenshots stay out.

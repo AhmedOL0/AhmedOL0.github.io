@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="robots" content="index, follow">
+  <title>OdemLab architecture note · Ahmed Ouarrali</title>
+  <meta name="description" content="OdemLab case study: backend order flow, server-side pricing, explicit states, OpenAPI contracts, Flyway migrations and admin notifications.">
+  <meta name="author" content="Ahmed Ouarrali">
+  <link rel="canonical" href="https://ahmedol0.github.io/work/odemlab/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="OdemLab architecture note · Ahmed Ouarrali">
+  <meta property="og:description" content="Backend order flow, server-side pricing, explicit states, OpenAPI contracts, Flyway migrations and admin notifications.">
+  <meta property="og:url" content="https://ahmedol0.github.io/work/odemlab/">
+  <meta property="og:image" content="https://ahmedol0.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ahmed Ouarrali, Full-Stack Software Engineer portfolio preview">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OdemLab architecture note · Ahmed Ouarrali">
+  <meta name="twitter:description" content="Backend order flow, server-side pricing, explicit states, OpenAPI contracts, Flyway migrations and admin notifications.">
+  <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"OdemLab architecture note","description":"Backend order flow, server-side pricing, explicit states, OpenAPI contracts, Flyway migrations and admin notifications.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-01","dateModified":"2026-12-01","mainEntityOfPage":"https://ahmedol0.github.io/work/odemlab/"}
+  </script>
+  <style>
+    @font-face{font-family:'Newsreader';font-style:normal;font-weight:200 800;font-display:swap;src:url('/fonts/newsreader-latin.woff2') format('woff2')}
+    @font-face{font-family:'Inter';font-style:normal;font-weight:200 800;font-display:swap;src:url('/fonts/inter-latin.woff2') format('woff2')}
+    @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:200 800;font-display:swap;src:url('/fonts/mono-latin.woff2') format('woff2')}
+    :root{
+      color-scheme:dark;
+      --bg:#161310;--panel:#1d1915;--ink:#F2EAE0;--muted:#CFC5B8;--faint:#A89C8D;
+      --gold:#D9A441;--gold-hi:#F0DDA8;--line:#3b2f23;--line-soft:#2b231b;--card:#1a1612;
+    }
+    @media(prefers-color-scheme:light){
+      :root{
+        color-scheme:light;
+        --bg:#F7F4ED;--panel:#FFFDF8;--ink:#191713;--muted:#57534D;--faint:#5F5A52;
+        --gold:#7C5C2E;--gold-hi:#5A4020;--line:#DDD8CD;--line-soft:#E8E3D8;--card:#FFFDF8;
+      }
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;background:var(--bg);color:var(--ink);
+      font:16px/1.7 'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+      padding:max(24px,env(safe-area-inset-top)) 20px max(40px,env(safe-area-inset-bottom));
+    }
+    a{color:var(--gold);text-underline-offset:3px}
+    a:hover{color:var(--gold-hi)}
+    a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+    .wrap{width:min(820px,100%);margin:0 auto}
+    .back{display:inline-flex;align-items:center;min-height:44px;font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+    .back:hover{color:var(--gold)}
+    header{padding:28px 0 34px;border-bottom:1px solid var(--line)}
+    .kicker{margin:0 0 14px;font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+    h1{margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.04;letter-spacing:-.02em;max-width:16ch}
+    .lede{margin:18px 0 0;max-width:64ch;color:var(--muted);font-size:1.06rem}
+    .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:28px 0 0;padding:0;border:1px solid var(--line-soft);background:var(--line-soft)}
+    .meta div{background:var(--panel);padding:14px 16px}
+    .meta dt{margin:0 0 3px;font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+    .meta dd{margin:0;font-size:.9rem;color:var(--ink)}
+    main{padding:34px 0 0}
+    section{padding:26px 0;border-bottom:1px solid var(--line-soft)}
+    section:last-of-type{border-bottom:0}
+    h2{margin:0 0 10px;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:clamp(1.45rem,3vw,1.9rem);line-height:1.2}
+    p{margin:0 0 12px;color:var(--muted)}
+    p:last-child{margin-bottom:0}
+    strong{color:var(--ink);font-weight:600}
+    ul{margin:0;padding-left:20px;color:var(--muted)}
+    li{margin:0 0 8px}
+    li:last-child{margin-bottom:0}
+    .stack{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0;padding:0;list-style:none}
+    .stack li{margin:0;padding:4px 9px;border:1px solid var(--line);border-radius:3px;font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.04em;color:var(--muted)}
+    .callout{margin:26px 0 0;padding:18px 20px;border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--card)}
+    .callout h2{font-size:1.2rem}
+    .callout p{font-size:.92rem}
+    .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+    .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:3px;text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+    .links a.primary{border-color:var(--gold);color:var(--gold)}
+    .links a:hover{border-color:var(--gold);color:var(--gold)}
+    footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.06em;color:var(--faint)}
+    footer p{margin:0;color:var(--faint)}
+    @media(max-width:640px){
+      body{padding-left:16px;padding-right:16px}
+      .meta{grid-template-columns:1fr}
+      h1{max-width:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="/">← Back to the portfolio</a>
+
+    <header>
+      <p class="kicker">Case study · OdemLab</p>
+      <h1>Orders, contracts and migrations.</h1>
+      <p class="lede">OdemLab is a skincare commerce platform built at Zorium. This note documents the backend and web work I owned. The mobile app and AI diagnosis were teammates' work.</p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Full-Stack Developer intern · backend and web</dd></div>
+        <div><dt>Team</dt><dd>Four people · Zorium, Agadir</dd></div>
+        <div><dt>When</dt><dd>Jun-Sep 2026</dd></div>
+        <div><dt>Repository</dt><dd>Private · walkthrough on request</dd></div>
+      </dl>
+    </header>
+
+    <main>
+      <section>
+        <h2>Scope</h2>
+        <p>I worked on the backend business modules and the order flow, the web storefront and back-office, the Flyway migrations and the admin notifications.</p>
+        <p><strong>Not my work:</strong> the React Native app and the AI diagnosis. Those were built by teammates.</p>
+      </section>
+
+      <section>
+        <h2>The order flow</h2>
+        <p>Orders are priced on the server. The client cannot change an amount, and the order state is explicit rather than a free-form status string.</p>
+        <ul>
+          <li><strong>Server-side totals:</strong> prices and totals are computed from the server's data, not from the request body.</li>
+          <li><strong>State machine:</strong> invalid transitions fail in one place instead of being re-checked in every controller.</li>
+          <li><strong>Idempotency:</strong> duplicate submissions are blocked, so a retried request does not create a second order.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Contracts</h2>
+        <p>The web app consumes types generated from the backend's OpenAPI contract. CI fails when the generated types drift from the live contract.</p>
+        <p>This is cheaper than discovering a mismatch at runtime, and it makes the frontend/backend boundary explicit.</p>
+      </section>
+
+      <section>
+        <h2>Data and migrations</h2>
+        <p>Flyway migrations replay from an empty database. A duplicate-version test guards against two migrations sharing a version.</p>
+        <p>A migration that only works on an existing database is not a migration. Replaying from empty is the check that catches ordering and baseline mistakes.</p>
+      </section>
+
+      <section>
+        <h2>Admin notifications</h2>
+        <p>Admin notifications use batched delivery and per-recipient read state. The read state stays in sync across browser tabs, so two open tabs do not disagree about what has been read.</p>
+      </section>
+
+      <section>
+        <h2>Architecture</h2>
+        <p>A modular Spring Boot monolith with a Next.js/React web client, PostgreSQL and Redis. The order flow stays in one deployable, with explicit business modules rather than a set of services and distributed transactions.</p>
+        <ul class="stack">
+          <li>Java 21</li><li>Spring Boot</li><li>Next.js</li><li>React</li><li>TypeScript</li>
+          <li>PostgreSQL</li><li>Redis</li><li>OpenAPI</li><li>Flyway</li><li>Docker</li>
+          <li>Google Cloud Run</li><li>GitHub Actions</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Trade-offs</h2>
+        <ul>
+          <li><strong>Server-side totals:</strong> a little more backend work, but the client is never trusted with money.</li>
+          <li><strong>Explicit states:</strong> more code than a status column, but invalid transitions fail in one place.</li>
+          <li><strong>Contract CI:</strong> an extra pipeline check, but drift is caught before it reaches the browser.</li>
+          <li><strong>Migration replay:</strong> slower than testing on a warm database, but it catches the failures that matter.</li>
+        </ul>
+      </section>
+
+      <div class="callout">
+        <h2>What this note does not claim</h2>
+        <p>It does not claim the mobile app or the AI diagnosis. It does not claim production metrics or a public repository. The code is private; a walkthrough is available on request.</p>
+      </div>
+
+      <section>
+        <h2>Links</h2>
+        <div class="links">
+          <a class="primary" href="/">Portfolio</a>
+          <a href="https://github.com/AhmedOL0/ProcureFlow">ProcureFlow</a>
+          <a href="/assets/CV_Ahmed_Ouarrali_EN.pdf">CV · EN</a>
+          <a href="mailto:ahmedouarrali12@gmail.com">Email</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Ahmed Ouarrali · Java 21 / Spring Boot · Morocco · Last updated December 2026</p>
+    </footer>
+  </div>
+</body>
+</html>

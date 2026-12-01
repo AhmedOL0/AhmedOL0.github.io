@@ -88,6 +88,14 @@
 - Demoted the QA CV behind a secondary disclosure; removed the footer QA button.
 - Capability proof links now target OdemLab, ProcureFlow, case studies and stack specifically.
 
+## Lot 1.5: a public OdemLab note
+
+- Added a standalone `/work/odemlab/` page: static HTML, no JS, same dossier language.
+- Covers scope, order flow, contracts, migrations, admin notifications, architecture and trade-offs.
+- Explicitly excludes the mobile app and AI diagnosis, and does not claim a public repository or production metrics.
+- Linked from the OdemLab card and dialog, the sitemap, `llms.txt` and `portfolio.json`.
+- The personal "what I'd do differently" is intentionally not written by AI.
+
 ## Humanization phase 3: asymmetric Work
 
 - Desktop Work uses a 12-column grid: the lead project spans all columns, the next cards alternate 7/5 spans with small vertical offsets.

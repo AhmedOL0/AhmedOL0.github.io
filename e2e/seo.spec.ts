@@ -37,6 +37,18 @@ test.describe('SEO & Meta', () => {
     expect(data.role).toContain('Java');
     expect(data.experience).toHaveLength(4);
     expect(data.projects[0].caseStudy).toContain('#case-odemlab');
+
+    const note = await request.get('/work/odemlab/index.html');
+    expect(note.ok()).toBeTruthy();
+    const noteHtml = await note.text();
+    expect(noteHtml).toContain('OdemLab');
+    expect(noteHtml).toContain('Server-side totals');
+    expect(noteHtml).toContain('OpenAPI');
+    expect(noteHtml).toContain('Flyway');
+
+    const sitemap = await request.get('/sitemap.xml');
+    expect(sitemap.ok()).toBeTruthy();
+    expect(await sitemap.text()).toContain('/work/odemlab/');
   });
 
   test('page has a title', async ({ page }) => {
