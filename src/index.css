@@ -1122,14 +1122,6 @@ main{overflow-x:clip}
 .about-current-text a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
 .about-body{max-width:60ch}
 .about-interests{display:flex;flex-wrap:wrap;gap:8px}
-.about-notes{margin-top:24px}
-.about-notes ol{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
-.about-notes li{margin:0;padding-top:14px;border-top:1px solid var(--line-soft)}
-.about-notes li:first-child{padding-top:0;border-top:0}
-.about-note-meta{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.about-note-date{font-family:var(--serif);font-style:italic;font-size:.78rem;color:var(--faint)}
-.about-note-title{margin:0;font-family:var(--serif);font-size:1rem;font-weight:600;line-height:1.35;color:var(--ink)}
-.about-note-body{margin:5px 0 0;font-size:.88rem;line-height:1.65;color:var(--muted);max-width:62ch}
 .interest-chip{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:var(--r);color:var(--gold);border:1px solid var(--line)}
 .about-langs{padding:20px;border-radius:var(--r);background:var(--card);border:1px solid var(--line-soft);border-left:2px solid var(--gold-deep)}
 .about-langs-title{margin:0 0 12px;font-family:var(--serif);font-size:.95rem;font-style:italic;font-weight:500;letter-spacing:0;text-transform:none;color:var(--gold)}

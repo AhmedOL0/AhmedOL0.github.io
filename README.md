@@ -98,7 +98,7 @@ npx playwright test --workers=4
 
 - **Static fallback inside `#root`, not SSR**: GitHub Pages gives static hosting; the fallback serves crawlers and no-JS visitors with availability, experience, education, the primary CV path and selected work, while a raw-HTML test prevents regressions. React removes it only when the app mounts.
 - **Failure states are designed, not default**: image-level skeletons and retry fallbacks, an AO portrait fallback, a four-card section skeleton on slow chunks, and an error boundary with reload and home actions.
-- **Human signals over demo effects**: field notes with dates and trade-offs, an editorial colophon, serif metadata and no on-site test-count chorus; the magnetic cursor stays as the one signature interaction.
+- **Human signals over demo effects**: a personal About written as a path, an editorial colophon, serif metadata and no on-site test-count chorus; the magnetic cursor stays as the one signature interaction.
 - **Asymmetric Work grid, uniform filters**: the lead project spans the full grid, the next cards alternate 7/5 spans with small offsets, and filtered views fall back to a clean two-column grid so nothing leaves holes.
 - **Case-study dialogs and hashes, not a router**: keeps a single-page bundle and shareable deep links without server rewrites. `#case-*` URLs open the relevant dossier.
 - **One typed copy source**: `src/i18n-data.ts` drives the entire page. The language switch updates copy, `lang` and the document title; a test catches untranslated French.
