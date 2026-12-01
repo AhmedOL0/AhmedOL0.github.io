@@ -1,6 +1,7 @@
 import { Component, lazy, Suspense, useEffect, type ReactNode } from 'react';
 import Dock, { TopPills } from './components/Dock';
 import Hero from './components/Hero';
+import MagneticCursor from './components/MagneticCursor';
 import { LangProvider } from './i18n';
 import { useLang } from './i18n-data';
 import { useActiveSection, useBackToTop, useProgress, useTheme } from './hooks';
@@ -185,7 +186,9 @@ export default function App() {
   return (
     <LangProvider>
       <ErrorBoundary>
-        <Site />
+        <MagneticCursor>
+          <Site />
+        </MagneticCursor>
       </ErrorBoundary>
     </LangProvider>
   );

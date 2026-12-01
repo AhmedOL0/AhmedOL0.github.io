@@ -68,8 +68,7 @@
 
 ## Humanization phase 1: less demo, more provenance
 
-- Footer colophon replaces the React/Vite/Tailwind/test-count line: typefaces, place, update date, no cookies, no template.
-- Removed the magnetic and top-layer cursors; the native pointer is back everywhere, including dialogs.
+- Footer colophon replaces the React/Vite/Tailwind/test-count line: place, update date, no cookies, no tracking.
+- Kept the magnetic cursor and its top-layer dialog cursor as the single signature interaction; no extra motion added.
 - Project kind and role labels moved from mono uppercase to serif italic.
-- Removed dead `data-magnetic` attributes and cursor CSS.
-- No layout change; JS and CSS bundles are smaller.
+- No layout change.
