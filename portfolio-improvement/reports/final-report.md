@@ -25,6 +25,7 @@
 - Humanization phase 1: editorial colophon and serif metadata; magnetic cursor kept as the signature interaction
 - Humanization phase 2: personal About; field-notes experiment removed
 - Humanization phase 3: asymmetric Work grid with uniform filtered views
+- Lot 1: removed counters, fixed the analytics claim, demoted QA CV, rewrote hero/What I Do copy
 - CV endpoints served as PDF
 
 ## Not independently scored

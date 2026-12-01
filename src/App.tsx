@@ -99,9 +99,6 @@ function Footer() {
           <a href={`assets/CV_Ahmed_Ouarrali_${lang === 'fr' ? 'FR' : 'EN'}.pdf`} download className="btn btn-sm btn-ghost">
             {t.dock.cvFullStack} ↓
           </a>
-          <a href={`assets/CV_Ahmed_Ouarrali_QA_${lang === 'fr' ? 'FR' : 'EN'}.pdf`} download className="btn btn-sm btn-ghost">
-            {t.dock.cvQA} ↓
-          </a>
           <a href="#top" className="no-underline text-[.78rem] font-mono-d tracking-[.06em] back-to-top">{t.footer.top} ↑</a>
         </div>
       </div>

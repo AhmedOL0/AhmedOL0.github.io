@@ -36,9 +36,9 @@ export type TechCategory = { name: string; items: string[]; usedIn: { label: str
 export type Dict = {
   dir: 'ltr' | 'rtl';
   nav: { home: string; whatIDo: string; work: string; experience: string; behind: string; contact: string; resume: string; skipToContent: string; langChanged: string };
-  hero: { badge: string; titleA: string; titleEm: string; titleB: string; lede: string; ledeShort: string; ctaWork: string; ctaContact: string; statsLabels: [string, string]; avail: string; photoChipA: string; photoChipB: string };
+  hero: { badge: string; titleA: string; titleEm: string; titleB: string; lede: string; ledeShort: string; ctaWork: string; ctaContact: string; avail: string; photoChipA: string; photoChipB: string };
   plate: { roleLabel: string; role: string; focusLabel: string; focus: string; locLabel: string; loc: string; statusLabel: string; status: string };
-  whatIDo: { kicker: string; title: string; sub: string; showDetails: string; showLess: string; metricLabels: [string, string, string, string]; proofCases: string; proofQA: string; proofStack: string; capabilities: Capability[] };
+  whatIDo: { kicker: string; title: string; sub: string; showDetails: string; showLess: string; proofCases: string; proofStack: string; capabilities: Capability[] };
   howIWork: { kicker: string; title: string; sub: string; artifactLabel: string; steps: ProcessStep[] };
   filters: { all: string; web: string; mobile: string; backend: string; ai: string; iot: string };
   work: { kicker: string; title: string; sub: string; featured: string; showLess: string; showFewer: string; showMoreTags: string; filterCount: string; filterCountOne: string; filterGroup: string; walkthroughNote: string; notesSummary: string; approachLabel: string; outcomeLabel: string; roleLabel: string; architectureLabel: string; qualityLabel: string; explore: string; close: string; discuss: string; screensLabel: string; previousProject: string; nextProject: string; previousScreen: string; nextScreen: string; enlarge: string; imageUnavailable: string; retryImage: string; projects: ProjectT[] };
@@ -75,13 +75,12 @@ const en: Dict = {
   dir: 'ltr',
   nav: { home: 'Home', whatIDo: 'What I Do', work: 'Work', experience: 'Experience', behind: 'Tech Stack', contact: 'Contact', resume: 'Résumé', skipToContent: 'Skip to content', langChanged: 'Language changed to English' },
   hero: {
-    badge: 'Open to a final-year engineering internship (PFE)', titleA: 'Building ', titleEm: 'complete products', titleB: ', not just features.',
-    lede: 'I\'m Ahmed Ouarrali, a full-stack engineer focused on Java 21 and Spring Boot. I build and test end-to-end products, from backend contracts to a running application people use.',
-    ledeShort: 'Java / Spring Boot full-stack engineer. I build and test products from backend contracts to production.',
-    ctaWork: 'View my work', ctaContact: 'Get in touch',
-    statsLabels: ['Projects shipped', 'Internships completed'],
+    badge: 'Open to a final-year engineering internship (PFE)', titleA: 'Java backends, ', titleEm: 'real interfaces', titleB: ', tested delivery.',
+    lede: 'I\'m Ahmed Ouarrali. I build Java 21 / Spring Boot backends and the Angular or React interfaces that use them. I care about contracts, tests and deploys that can be rolled back.',
+    ledeShort: 'Java / Spring Boot backends, Angular or React interfaces, tested delivery.',
+    ctaWork: 'Read the case studies', ctaContact: 'Email me about a PFE',
     avail: 'Final-year engineering internship (PFE) \u00b7 Morocco or remote',
-    photoChipA: 'FULL-STACK ENGINEER', photoChipB: 'QA & TEST AUTOMATION',
+    photoChipA: 'FULL-STACK ENGINEER', photoChipB: 'JAVA / SPRING BOOT',
   },
   plate: {
     roleLabel: 'ROLE', role: 'PFE CANDIDATE',
@@ -90,11 +89,10 @@ const en: Dict = {
     statusLabel: 'STATUS', status: 'OPEN FOR PFE \u00b7 2027',
   },
   whatIDo: {
-    kicker: 'What I do', title: 'I turn complex ideas into simple, working products.',
-    sub: 'From concept to deployment. I handle the full journey so you don\'t have to.',
+    kicker: 'What I do', title: 'Backend-heavy full-stack, from order flow to deploy.',
+    sub: 'I build Spring Boot services and the Angular or React screens that use them. The work is done when the tests, the contract and the deploy agree.',
     showDetails: 'Details', showLess: 'Less',
-    metricLabels: ['projects shipped', 'keyboard · focus · motion', 'Playwright checks', 'typed copy'],
-    proofCases: 'Case studies', proofQA: 'QA CV', proofStack: 'Stack',
+    proofCases: 'Case studies', proofStack: 'Stack',
     capabilities: [
       { title: 'Build complete products', desc: 'I take an idea from concept to a running application. Frontend, backend, database, and deployment. Everything connected, everything working.', details: 'Full-stack development with Java 21, Spring Boot, Next.js and React. REST APIs, contract-generated frontend types, authentication, PostgreSQL and deployment.' },
       { title: 'Design intuitive interfaces', desc: 'I create web and mobile experiences that feel simple, even when the technology behind them is complex.', details: 'Responsive design, accessibility (WCAG 2.2), keyboard and focus states, reduced motion, and progressive disclosure.' },
@@ -249,7 +247,7 @@ const en: Dict = {
     briefRolesLabel: 'Roles', briefRoles: 'Backend · Full-stack · QA automation', briefLocationLabel: 'Location', briefLocation: 'Morocco · UTC+1 · remote-friendly', briefReplyLabel: 'Reply',
     copy: 'Copy', copied: 'Copied', copyEmail: 'Copy email address',
   },
-  footer: { top: 'Top', elsewhere: 'Elsewhere', explore: 'Explore', built: 'Built in Morocco \u00b7 Last updated December 2026 \u00b7 No cookies, no tracking', pageTitle: 'Ahmed Ouarrali, Java / Spring Boot Full-Stack Engineer | PFE Internship' },
+  footer: { top: 'Top', elsewhere: 'Elsewhere', explore: 'Explore', built: 'Built in Morocco \u00b7 Last updated December 2026 \u00b7 No cookies \u00b7 privacy-friendly page analytics', pageTitle: 'Ahmed Ouarrali, Java / Spring Boot Full-Stack Engineer | PFE Internship' },
   dock: { home: 'Home', whatIDo: 'What I Do', work: 'Work', contact: 'Contact', lang: 'Language', nav: 'Quick navigation', footerNav: 'Footer navigation', toggle: 'Toggle light / dark mode', toggleLight: 'Switch to light mode', toggleDark: 'Switch to dark mode', resume: 'Résumé', cvFullStack: 'Full-Stack CV', cvQA: 'QA Automation CV', linkedin: 'LinkedIn', github: 'GitHub', email: 'Email', backToTop: 'Back to top' },
   error: {
     label: 'Error', title: 'Something went wrong.',
@@ -263,13 +261,12 @@ const fr: Dict = {
   dir: 'ltr',
   nav: { home: 'Accueil', whatIDo: 'Ce que je fais', work: 'Projets', experience: 'Parcours', behind: 'Technologies', contact: 'Contact', resume: 'CV', skipToContent: 'Aller au contenu', langChanged: 'Langue changée en français' },
   hero: {
-    badge: 'Recherche stage de fin d\u2019\u00e9tudes (PFE)', titleA: 'Des ', titleEm: 'produits complets', titleB: ', pas juste des fonctionnalit\u00e9s.',
-    lede: 'Je suis Ahmed Ouarrali, ing\u00e9nieur full-stack sp\u00e9cialis\u00e9 Java 21 et Spring Boot. Je construis et teste des produits de bout en bout, du contrat backend \u00e0 l\u2019application en production.',
-    ledeShort: 'Ing\u00e9nieur full-stack Java / Spring Boot. Je construis et teste des produits du backend \u00e0 la production.',
-    ctaWork: 'Voir mes projets', ctaContact: 'Me contacter',
-    statsLabels: ['Projets livr\u00e9s', 'Stages compl\u00e9t\u00e9s'],
+    badge: 'Recherche stage de fin d\u2019\u00e9tudes (PFE)', titleA: 'Des backends Java, ', titleEm: 'des interfaces r\u00e9elles', titleB: ', une livraison test\u00e9e.',
+    lede: 'Je suis Ahmed Ouarrali. Je construis des backends Java 21 / Spring Boot et les interfaces Angular ou React qui les utilisent. Je soigne les contrats, les tests et les d\u00e9ploiements que l\u2019on peut annuler.',
+    ledeShort: 'Backends Java / Spring Boot, interfaces Angular ou React, livraison test\u00e9e.',
+    ctaWork: 'Lire les case studies', ctaContact: 'M\u2019\u00e9crire pour un PFE',
     avail: 'Stage de fin d\u2019\u00e9tudes (PFE) \u00b7 Maroc ou distanciel',
-    photoChipA: 'ING\u00c9NIEUR FULL-STACK', photoChipB: 'QA & AUTOMATISATION DES TESTS',
+    photoChipA: 'ING\u00c9NIEUR FULL-STACK', photoChipB: 'JAVA / SPRING BOOT',
   },
   plate: {
     roleLabel: 'R\u00d4LE', role: 'CANDIDAT PFE',
@@ -278,11 +275,10 @@ const fr: Dict = {
     statusLabel: 'STATUT', status: 'OUVERT PFE \u00b7 2027',
   },
   whatIDo: {
-    kicker: 'Ce que je fais', title: 'Je transforme des id\u00e9es complexes en produits simples et fonctionnels.',
-    sub: 'Du concept au d\u00e9ploiement. Je g\u00e8re tout le parcours.',
+    kicker: 'Ce que je fais', title: 'Du backend Java au full-stack, de la commande au d\u00e9ploiement.',
+    sub: 'Je construis des services Spring Boot et les \u00e9crans Angular ou React qui les utilisent. Le travail est fini quand les tests, le contrat et le d\u00e9ploiement sont d\u2019accord.',
     showDetails: 'D\u00e9tails', showLess: 'Moins',
-    metricLabels: ['projets livr\u00e9s', 'clavier · focus · mouvement', 'checks Playwright', 'copie typ\u00e9e'],
-    proofCases: '\u00c9tudes de cas', proofQA: 'CV QA', proofStack: 'Stack',
+    proofCases: '\u00c9tudes de cas', proofStack: 'Stack',
     capabilities: [
       { title: 'Construire des produits complets', desc: 'Je prends une id\u00e9e et la transforme en application fonctionnelle. Frontend, backend, base de donn\u00e9es et d\u00e9ploiement. Tout connect\u00e9, tout qui marche.', details: 'D\u00e9veloppement full-stack avec Java 21, Spring Boot, Next.js et React. APIs REST, types frontend g\u00e9n\u00e9r\u00e9s depuis le contrat, authentification, PostgreSQL et d\u00e9ploiement.' },
       { title: 'Concevoir des interfaces intuitives', desc: 'Je cr\u00e9e des exp\u00e9riences web et mobile qui semblent simples, m\u00eame quand la technologie derri\u00e8re est complexe.', details: 'Design responsive, accessibilit\u00e9 (WCAG 2.2), clavier et focus, r\u00e9duction des animations et divulgation progressive.' },
@@ -437,7 +433,7 @@ const fr: Dict = {
     briefRolesLabel: 'R\u00f4les', briefRoles: 'Backend \u00b7 Full-stack \u00b7 QA automatisation', briefLocationLabel: 'Localisation', briefLocation: 'Maroc \u00b7 UTC+1 \u00b7 distantiel', briefReplyLabel: 'R\u00e9ponse',
     copy: 'Copier', copied: 'Copi\u00e9', copyEmail: 'Copier l\u2019adresse e-mail',
   },
-  footer: { top: 'Haut', elsewhere: 'Ailleurs', explore: 'Explorer', built: 'Construit au Maroc \u00b7 Mis \u00e0 jour en d\u00e9cembre 2026 \u00b7 Sans cookies, sans tracking', pageTitle: 'Ahmed Ouarrali, Ing\u00e9nieur Full-Stack Java / Spring Boot | Stage PFE' },
+  footer: { top: 'Haut', elsewhere: 'Ailleurs', explore: 'Explorer', built: 'Construit au Maroc \u00b7 Mis \u00e0 jour en d\u00e9cembre 2026 \u00b7 Sans cookies \u00b7 analytics de pages respectueux de la vie priv\u00e9e', pageTitle: 'Ahmed Ouarrali, Ing\u00e9nieur Full-Stack Java / Spring Boot | Stage PFE' },
   dock: { home: 'Accueil', whatIDo: 'Ce que je fais', work: 'Projets', contact: 'Contact', lang: 'Langue', nav: 'Navigation rapide', footerNav: 'Navigation du pied de page', toggle: 'Basculer mode clair / sombre', toggleLight: 'Passer en mode clair', toggleDark: 'Passer en mode sombre', resume: 'CV', cvFullStack: 'CV Full-Stack', cvQA: 'CV QA Automatisation', linkedin: 'LinkedIn', github: 'GitHub', email: 'E-mail', backToTop: 'Retour en haut' },
   error: {
     label: 'Erreur', title: 'Un probl\u00e8me est survenu.',
