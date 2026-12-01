@@ -239,18 +239,18 @@ const en: Dict = {
     notes: [
       {
         date: '2026-12-01',
-        title: 'Why cross-tenant access returns 404, not 403',
-        body: 'A 403 confirms that the row exists. In a multi-tenant product, that is already a leak. Every query is scoped by tenant, and the negative tests assert that tenant A cannot see tenant B. The response is 404.',
+        title: '404, not 403',
+        body: 'A 403 confirms that the row exists. In a multi-tenant product, that is already a leak.',
       },
       {
         date: '2026-11-29',
-        title: 'Why the order state machine is explicit',
-        body: 'Orders move through named states. The server owns the totals, and idempotency keys block duplicate submissions. It is more code than a status column, but an invalid transition fails in one place instead of five controllers.',
+        title: 'Explicit order states',
+        body: 'More code than a status column, but an invalid transition fails in one place.',
       },
       {
         date: '2026-11-24',
-        title: 'What I check before calling a project finished',
-        body: 'Tests in CI, a replay from an empty database, a no-JS read of the page, keyboard navigation, axe in light and dark, and a Lighthouse pass. If a claim cannot be verified, it does not go on the page.',
+        title: 'Done means verified',
+        body: 'CI, an empty-database replay, no-JS, keyboard, axe, Lighthouse. If it cannot be verified, it does not ship.',
       },
     ],
   },
@@ -445,18 +445,18 @@ const fr: Dict = {
     notes: [
       {
         date: '2026-12-01',
-        title: 'Pourquoi un acc\u00e8s inter-tenant renvoie 404, pas 403',
-        body: 'Un 403 confirme que la ligne existe. Dans un produit multi-tenant, c\u2019est d\u00e9j\u00e0 une fuite. Chaque requ\u00eate est filtr\u00e9e par tenant, et les tests n\u00e9gatifs v\u00e9rifient que le tenant A ne voit jamais le tenant B. La r\u00e9ponse est 404.',
+        title: '404, pas 403',
+        body: 'Un 403 confirme que la ligne existe. Dans un produit multi-tenant, c\u2019est d\u00e9j\u00e0 une fuite.',
       },
       {
         date: '2026-11-29',
-        title: 'Pourquoi la machine \u00e0 \u00e9tats des commandes est explicite',
-        body: 'Les commandes passent par des \u00e9tats nomm\u00e9s. Le serveur poss\u00e8de les totaux, et les cl\u00e9s d\u2019idempotence bloquent les doublons. C\u2019est plus de code qu\u2019une colonne de statut, mais une transition invalide \u00e9choue \u00e0 un seul endroit au lieu de cinq contr\u00f4leurs.',
+        title: 'Des \u00e9tats de commande explicites',
+        body: 'Plus de code qu\u2019une colonne de statut, mais une transition invalide \u00e9choue \u00e0 un seul endroit.',
       },
       {
         date: '2026-11-24',
-        title: 'Ce que je v\u00e9rifie avant de dire qu\u2019un projet est fini',
-        body: 'Les tests en CI, un rejeu depuis une base vide, une lecture de la page sans JavaScript, la navigation clavier, axe en clair et en sombre, et un passage Lighthouse. Si une affirmation ne peut pas \u00eatre v\u00e9rifi\u00e9e, elle ne va pas sur la page.',
+        title: 'Fini veut dire v\u00e9rifi\u00e9',
+        body: 'CI, rejeu depuis une base vide, no-JS, clavier, axe, Lighthouse. Si ce n\u2019est pas v\u00e9rifiable, \u00e7a ne sort pas.',
       },
     ],
   },
