@@ -23,7 +23,7 @@
 - No-JS rendering verified at 390 and 1440 px with no horizontal overflow
 - Loading/error states: image skeletons, retry fallbacks, hero monogram and section skeleton verified
 - Humanization phase 1: editorial colophon and serif metadata; magnetic cursor kept as the signature interaction
-- Humanization phase 2: dated field notes and a personal About
+- Humanization phase 2: personal About; field-notes experiment removed
 - Humanization phase 3: asymmetric Work grid with uniform filtered views
 - CV endpoints served as PDF
 

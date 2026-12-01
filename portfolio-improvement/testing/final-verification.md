@@ -20,7 +20,7 @@
 - Failure states: aborted images show the fallback and retry in Work, the project dialog and the lightbox; the hero shows the AO monogram; retry reloads the image.
 - Cursor check: magnetic cursor present on fine pointers, native pointer on coarse pointers, dialog cursor stays above the top layer.
 - Humanization check: colophon and serif Work labels render at 390 and 1440 px with no overflow.
-- About check: three dated field notes render in EN and FR at 390 and 1440 px, no overflow, and the old principles list is gone.
+- About check: no field-notes or principles block; the personal body and currently strip render in EN and FR at 390 and 1440 px with no overflow.
 - Work asymmetry: 12-column grid at 1024 and 1440 px with 7/5 spans, no overflow; filtered views uniform; mobile single column.
 - No-JS check: the static summary renders availability, experience, education, CV hierarchy and selected work at 390 and 1440 px with no horizontal overflow.
 - JS check: React replaces the fallback and renders a single app heading with no console errors.

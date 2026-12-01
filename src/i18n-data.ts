@@ -45,7 +45,7 @@ export type Dict = {
   exp: { kicker: string; title: string; latest: string; jobs: JobT[] };
   edu: { kicker: string; title: string; sub: string; entries: EduT[] };
   behind: { kicker: string; title: string; sub: string; dailyLabel: string; daily: string; exploredLabel: string; explored: string; layerLabel: string; stackLabel: string; usedInLabel: string; categories: TechCategory[] };
-  aboutMe: { kicker: string; title: string; sub: string; role: string; body: string; currentlyLabel: string; currentlyBuilding: string; currentlyOpen: string; interests: string[]; langsTitle: string; langs: { l: string; lvl: string }[]; notesTitle: string; notes: { date: string; title: string; body: string }[] };
+  aboutMe: { kicker: string; title: string; sub: string; role: string; body: string; currentlyLabel: string; currentlyBuilding: string; currentlyOpen: string; interests: string[]; langsTitle: string; langs: { l: string; lvl: string }[] };
   contact: {
     kicker: string; title: string; sub: string; subEm: string; subEnd: string;
     name: string; namePh: string; email: string; emailPh: string; msg: string; msgPh: string;
@@ -235,24 +235,6 @@ const en: Dict = {
     interests: ['Open source', 'System design', 'Chess', 'Martial arts'],
     langsTitle: 'Languages',
     langs: [{ l: 'Arabic', lvl: 'native' }, { l: 'French', lvl: 'professional' }, { l: 'English', lvl: 'professional' }],
-    notesTitle: 'Field notes',
-    notes: [
-      {
-        date: '2026-12-01',
-        title: '404, not 403',
-        body: 'A 403 confirms that the row exists. In a multi-tenant product, that is already a leak.',
-      },
-      {
-        date: '2026-11-29',
-        title: 'Explicit order states',
-        body: 'More code than a status column, but an invalid transition fails in one place.',
-      },
-      {
-        date: '2026-11-24',
-        title: 'Done means verified',
-        body: 'CI, an empty-database replay, no-JS, keyboard, axe, Lighthouse. If it cannot be verified, it does not ship.',
-      },
-    ],
   },
   contact: {
     kicker: 'Contact', title: 'Let\'s build something solid.',
@@ -441,24 +423,6 @@ const fr: Dict = {
     interests: ['Open source', 'Conception de syst\u00e8mes', '\u00c9checs', 'Arts martiaux'],
     langsTitle: 'Langues',
     langs: [{ l: 'Arabe', lvl: 'maternelle' }, { l: 'Fran\u00e7ais', lvl: 'professionnel' }, { l: 'Anglais', lvl: 'professionnel' }],
-    notesTitle: 'Notes de terrain',
-    notes: [
-      {
-        date: '2026-12-01',
-        title: '404, pas 403',
-        body: 'Un 403 confirme que la ligne existe. Dans un produit multi-tenant, c\u2019est d\u00e9j\u00e0 une fuite.',
-      },
-      {
-        date: '2026-11-29',
-        title: 'Des \u00e9tats de commande explicites',
-        body: 'Plus de code qu\u2019une colonne de statut, mais une transition invalide \u00e9choue \u00e0 un seul endroit.',
-      },
-      {
-        date: '2026-11-24',
-        title: 'Fini veut dire v\u00e9rifi\u00e9',
-        body: 'CI, rejeu depuis une base vide, no-JS, clavier, axe, Lighthouse. Si ce n\u2019est pas v\u00e9rifiable, \u00e7a ne sort pas.',
-      },
-    ],
   },
   contact: {
     kicker: 'Contact', title: 'Construisons quelque chose de solide.',
