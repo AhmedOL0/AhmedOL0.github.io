@@ -65,3 +65,11 @@
 - Below-fold lazy sections now reserve space with a four-card skeleton instead of three generic lines.
 - `aria-busy` on image containers, reduced-motion support, 44px retry buttons.
 - Verified with delayed and aborted image/chunk requests at 390 and 1440 px.
+
+## Humanization phase 1: less demo, more provenance
+
+- Footer colophon replaces the React/Vite/Tailwind/test-count line: typefaces, place, update date, no cookies, no template.
+- Removed the magnetic and top-layer cursors; the native pointer is back everywhere, including dialogs.
+- Project kind and role labels moved from mono uppercase to serif italic.
+- Removed dead `data-magnetic` attributes and cursor CSS.
+- No layout change; JS and CSS bundles are smaller.

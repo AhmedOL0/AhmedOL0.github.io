@@ -1,6 +1,5 @@
 import { useEffect, useRef, type TouchEvent } from 'react';
 import { createPortal } from 'react-dom';
-import TopLayerCursor from './TopLayerCursor';
 import { useImageStatus } from '../hooks';
 import { useLang, type ProjectGalleryImageT } from '../i18n-data';
 
@@ -108,7 +107,6 @@ export default function ProjectLightbox({ shot, position, total, onPrev, onNext,
           )}
         </div>
       </div>
-      <TopLayerCursor />
     </dialog>,
     document.body,
   );

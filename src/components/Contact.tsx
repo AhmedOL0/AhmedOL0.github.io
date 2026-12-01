@@ -165,7 +165,6 @@ export default function Contact() {
             <p className="form-hint">{t.contact.respondTime}</p>
             <button
               className="btn btn-gold"
-              data-magnetic
               type="submit"
               disabled={sending}
               style={{ opacity: sending ? 0.7 : 1, transition: 'opacity .2s' }}
