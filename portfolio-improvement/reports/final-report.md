@@ -33,11 +33,12 @@
 - Lot 3c: ProcureFlow case study names its release gates and links the checklist
 - Lot 4: French `/fr/` route, EN/FR dedicated case studies and hreflang
 - Lot 5: ProcureFlow evidence ledger and claim corrections
+- Lot 6: MP4 fallback and 2026-12-02 Lighthouse re-run
 - CV endpoints served as PDF
 
 ## Not independently scored
 
-No external designer or independent reviewer produced a numeric visual score in this pass. The axe-core and Lighthouse results are clean local baselines, not independent third-party audits or real-device measurements. The site should not claim external scores until those measurements exist.
+No external designer or independent reviewer produced a numeric visual score in this pass. The axe-core and Lighthouse results are clean local baselines, not independent third-party audits or real-device measurements. The 2026-12-02 Lighthouse runs are recorded in `portfolio-improvement/testing/lighthouse/`; the site should not claim external scores until those measurements exist.
 
 ## Remaining
 

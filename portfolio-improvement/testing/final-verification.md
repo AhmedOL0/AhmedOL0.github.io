@@ -33,10 +33,11 @@
 - No-JS check: the static summary renders availability, experience, education, CV hierarchy and selected work at 390 and 1440 px with no horizontal overflow.
 - JS check: React replaces the fallback and renders a single app heading with no console errors.
 - CV downloads: Full-Stack EN/FR and QA EN/FR return HTTP 200 with `application/pdf`.
+- Lot 6 check: MP4 is the first video source and plays in Chromium, Firefox and WebKit; Lighthouse 2026-12-02 desktop 100/100/100/100, mobile EN/FR 94/100/100/100; FR manifest console errors are clear after the absolute favicon/manifest links.
 
 ## Not measured
 
-- Independent Lighthouse scores.
+- Independent (third-party) Lighthouse scores; the local 2026-12-02 runs are in `portfolio-improvement/testing/lighthouse/`.
 - Independent axe score.
 - Real-device visual scoring.
 - Live demo availability.
