@@ -69,12 +69,12 @@
 
       <section>
         <h2>Demo</h2>
-        <p>There is no public instance. The demo runs locally with synthetic seeded data. AI is disabled by default, email is log-only, and the Playwright suite uses deterministic API doubles. The screenshots are being refreshed from the v0.1.0 UI.</p>
+        <p>There is no public instance. The demo runs locally with synthetic seed data. AI is disabled by default, email is log-only, and the Playwright suite uses deterministic API doubles. Most screenshots predate the final UI; the two French captures come from the deterministic API doubles.</p>
       </section>
 
       <section>
         <h2>What I'd do differently</h2>
-        <p>I built the functional surface before closing the abuse cases and the operational proof. The audit found no login throttling, an open slug join, unpaginated lists, no backup/restore and no account suspension. I fixed them, but the order was wrong: the invariants should have come before the feature surface.</p>
+        <p>I built the functional surface before closing the abuse cases and the operational proof. The audit found no login throttling, an open workspace join by slug, unpaginated lists, no backup/restore and no account suspension. I fixed them, but the order was wrong: the invariants should have come before the feature surface.</p>
         <p>The release semantics did not follow the code. The tag says release candidate, the README said released, the checklist is still a template, the changelog is missing, and most screenshots predate the final UI. A tag is not a release; a release is a signed trail of evidence.</p>
         <p><a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md">Case-study facts and evidence →</a></p>
       </section>

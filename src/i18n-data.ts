@@ -131,7 +131,7 @@ const en: Dict = {
           'OpenAPI types generated and checked in CI; drift fails the build.',
         ],
         differently: [
-          'I built the functional surface before closing the abuse cases and the operational proof. The audit found no login throttling, an open slug join, unpaginated lists, no backup/restore and no account suspension. I fixed them, but the order was wrong.',
+          'I built the functional surface before closing the abuse cases and the operational proof. The audit found no login throttling, an open workspace join by slug, unpaginated lists, no backup/restore and no account suspension. I fixed them, but the order was wrong.',
           'The release semantics did not follow the code: the tag says release candidate, the README said released, the checklist is still a template, the changelog is missing and most screenshots predate the final UI. A tag is not a release; a release is a signed trail of evidence.',
         ],
         differentlyHref: 'https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md',
@@ -306,8 +306,8 @@ const fr: Dict = {
           'Types OpenAPI g\u00e9n\u00e9r\u00e9s et v\u00e9rifi\u00e9s en CI ; une d\u00e9rive casse le build.',
         ],
         differently: [
-          'J\u2019ai construit la surface fonctionnelle avant de fermer les cas d\u2019abus et les preuves d\u2019exploitation. L\u2019audit a trouv\u00e9 : pas de throttling login, un join ouvert sur un slug connu, des listes non pagin\u00e9es, pas de backup/restore et pas de suspension de compte. Je les ai corrig\u00e9s, mais l\u2019ordre \u00e9tait faux.',
-          'La s\u00e9mantique de release n\u2019a pas suivi le code : le tag dit release candidate, le README disait released, la checklist reste un template, le CHANGELOG manque et la plupart des screenshots pr\u00e9c\u00e8dent l\u2019UI finale. Un tag n\u2019est pas une release ; une release est une trail de preuves sign\u00e9es.',
+          'J\u2019ai construit la surface fonctionnelle avant de fermer les cas d\u2019abus et les preuves d\u2019exploitation. L\u2019audit a trouv\u00e9 : pas de limitation des tentatives de connexion, la possibilit\u00e9 de rejoindre un workspace avec un slug connu, des listes non pagin\u00e9es, pas de sauvegarde/restauration et pas de suspension de compte. Je les ai corrig\u00e9s, mais l\u2019ordre \u00e9tait faux.',
+          'La s\u00e9mantique de release n\u2019a pas suivi le code : le tag dit release candidate, le README annon\u00e7ait une version publi\u00e9e, la checklist reste un mod\u00e8le, le CHANGELOG manque et la plupart des captures d\u2019\u00e9cran pr\u00e9c\u00e8dent l\u2019UI finale. Un tag n\u2019est pas une release ; une release est une cha\u00eene de preuves sign\u00e9es.',
         ],
         differentlyHref: 'https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md',
         linkLabel: 'Lire l\u2019\u00e9tude de cas', linkHref: '/work/procureflow/' },
