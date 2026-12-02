@@ -38,7 +38,7 @@ export type Dict = {
   hero: { badge: string; titleA: string; titleEm: string; titleB: string; lede: string; ledeShort: string; ctaWork: string; ctaContact: string; avail: string; photoChipA: string; photoChipB: string };
   plate: { roleLabel: string; role: string; focusLabel: string; focus: string; locLabel: string; loc: string; statusLabel: string; status: string };
   whatIDo: { kicker: string; title: string; sub: string; showDetails: string; showLess: string; proofCases: string; proofStack: string; capabilities: Capability[] };
-  work: { kicker: string; title: string; sub: string; featured: string; otherTitle: string; showLess: string; showFewer: string; showMoreTags: string; walkthroughNote: string; notesSummary: string; approachLabel: string; outcomeLabel: string; decisionsLabel: string; differentlyLabel: string; readChecklist: string; roleLabel: string; architectureLabel: string; qualityLabel: string; explore: string; close: string; discuss: string; screensLabel: string; previousProject: string; nextProject: string; previousScreen: string; nextScreen: string; enlarge: string; imageUnavailable: string; retryImage: string; projects: ProjectT[] };
+  work: { kicker: string; title: string; sub: string; featured: string; otherTitle: string; showLess: string; showFewer: string; showMoreTags: string; walkthroughNote: string; notesSummary: string; approachLabel: string; outcomeLabel: string; decisionsLabel: string; differentlyLabel: string; caseStudyFacts: string; roleLabel: string; architectureLabel: string; qualityLabel: string; explore: string; close: string; discuss: string; screensLabel: string; previousProject: string; nextProject: string; previousScreen: string; nextScreen: string; enlarge: string; imageUnavailable: string; retryImage: string; projects: ProjectT[] };
   exp: { kicker: string; title: string; latest: string; jobs: JobT[] };
   edu: { kicker: string; title: string; sub: string; entries: EduT[] };
   behind: { kicker: string; title: string; sub: string; layerLabel: string; stackLabel: string; usedInLabel: string; categories: TechCategory[] };
@@ -103,7 +103,7 @@ const en: Dict = {
     featured: 'Featured case study', otherTitle: 'Other projects',
     showLess: 'show less', showFewer: 'Show fewer tags', showMoreTags: 'Show {count} more tags',
     walkthroughNote: 'Live demos, private repositories and hardware: code walkthroughs and guided demos available on request.',
-    notesSummary: 'Engineering notes', approachLabel: 'Approach', outcomeLabel: 'Outcome', decisionsLabel: 'Decisions', differentlyLabel: 'What I\'d do differently', readChecklist: 'Release readiness checklist',
+    notesSummary: 'Engineering notes', approachLabel: 'Approach', outcomeLabel: 'Outcome', decisionsLabel: 'Decisions', differentlyLabel: 'What I\'d do differently', caseStudyFacts: 'Case-study facts',
     roleLabel: 'My role', architectureLabel: 'Architecture', qualityLabel: 'Quality and tests',
     explore: 'Explore project', close: 'Close', discuss: 'Discuss this project', screensLabel: 'Project screens',
     previousProject: 'Previous project', nextProject: 'Next project', previousScreen: 'Previous screen', nextScreen: 'Next screen', enlarge: 'Enlarge screen', imageUnavailable: 'Preview unavailable', retryImage: 'Retry image',
@@ -131,10 +131,10 @@ const en: Dict = {
           'OpenAPI types generated and checked in CI; drift fails the build.',
         ],
         differently: [
-          'I would close login throttling and invite-gated workspace joins before the first shared demo, not after it.',
-          'I would rehearse a backup and restore before the first shared demo, not after the first tenant.',
+          'I built the functional surface before closing the abuse cases and the operational proof. The audit found no login throttling, an open workspace join by slug, unpaginated lists, no backup/restore and no account suspension. I fixed them, but the order was wrong.',
+          'The release semantics did not follow the code: the tag says release candidate, the README said released, the checklist is still a template, the changelog is missing and most screenshots predate the final UI. A tag is not a release; a release is a signed trail of evidence.',
         ],
-        differentlyHref: 'https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/enterprise-readiness/08-release-readiness-checklist.md',
+        differentlyHref: 'https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md',
         linkLabel: 'Read the case study', linkHref: '/work/procureflow/' },
       { title: 'MediCare: clinic management platform', year: '2025', kind: 'Internship · Full-stack', heading: 'MediCare', lead: 'Care',
         cardRole: 'Booking · schedules · patient records',
@@ -278,7 +278,7 @@ const fr: Dict = {
     featured: '\u00c9tude de cas \u00e0 la une', otherTitle: 'Autres projets',
     showLess: 'voir moins', showFewer: 'Afficher moins', showMoreTags: 'Afficher {count} autres tags',
     walkthroughNote: 'D\u00e9mos en direct, d\u00e9p\u00f4ts priv\u00e9s et mat\u00e9riel : revues de code et d\u00e9monstrations guid\u00e9es sur demande.',
-    notesSummary: 'Notes techniques', approachLabel: 'Approche', outcomeLabel: 'R\u00e9sultat', decisionsLabel: 'D\u00e9cisions', differentlyLabel: 'Ce que je ferais autrement', readChecklist: 'Checklist de release',
+    notesSummary: 'Notes techniques', approachLabel: 'Approche', outcomeLabel: 'R\u00e9sultat', decisionsLabel: 'D\u00e9cisions', differentlyLabel: 'Ce que je ferais autrement', caseStudyFacts: 'Faits du case study',
     roleLabel: 'Mon r\u00f4le', architectureLabel: 'Architecture', qualityLabel: 'Qualit\u00e9 et tests',
     explore: 'Explorer le projet', close: 'Fermer', discuss: 'Discuter de ce projet', screensLabel: '\u00c9crans du projet',
     previousProject: 'Projet pr\u00e9c\u00e9dent', nextProject: 'Projet suivant', previousScreen: '\u00c9cran pr\u00e9c\u00e9dent', nextScreen: '\u00c9cran suivant', enlarge: 'Agrandir l\u2019\u00e9cran', imageUnavailable: 'Aper\u00e7u indisponible', retryImage: 'R\u00e9essayer l\u2019image',
@@ -306,10 +306,10 @@ const fr: Dict = {
           'Types OpenAPI g\u00e9n\u00e9r\u00e9s et v\u00e9rifi\u00e9s en CI ; une d\u00e9rive casse le build.',
         ],
         differently: [
-          'Je fermerais le throttling de login et les joins par invitation avant la premi\u00e8re d\u00e9mo partag\u00e9e, pas apr\u00e8s.',
-          'Je ferais une r\u00e9p\u00e9tition de backup et restore avant la premi\u00e8re d\u00e9mo partag\u00e9e, pas apr\u00e8s le premier tenant.',
+          'J\u2019ai construit la surface fonctionnelle avant de fermer les cas d\u2019abus et les preuves d\u2019exploitation. L\u2019audit a trouv\u00e9 : pas de limitation des tentatives de connexion, la possibilit\u00e9 de rejoindre un workspace avec un slug connu, des listes non pagin\u00e9es, pas de sauvegarde/restauration et pas de suspension de compte. Je les ai corrig\u00e9s, mais l\u2019ordre \u00e9tait faux.',
+          'La s\u00e9mantique de release n\u2019a pas suivi le code : le tag dit release candidate, le README annon\u00e7ait une version publi\u00e9e, la checklist reste un mod\u00e8le, le CHANGELOG manque et la plupart des captures d\u2019\u00e9cran pr\u00e9c\u00e8dent l\u2019UI finale. Un tag n\u2019est pas une release ; une release est une cha\u00eene de preuves sign\u00e9es.',
         ],
-        differentlyHref: 'https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/enterprise-readiness/08-release-readiness-checklist.md',
+        differentlyHref: 'https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md',
         linkLabel: 'Lire l\u2019\u00e9tude de cas', linkHref: '/work/procureflow/' },
       { title: 'MediCare : plateforme de gestion de cabinet', year: '2025', kind: 'Stage \u00b7 Full-stack', heading: 'MediCare', lead: 'Care',
         cardRole: 'R\u00e9servation \u00b7 plannings \u00b7 dossiers patients',

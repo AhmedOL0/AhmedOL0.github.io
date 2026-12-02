@@ -15,7 +15,7 @@
 - [Gaps d’ingénierie OdemLab (FR)](https://ahmedol0.github.io/fr/work/odemlab/engineering-gaps/)
 - [ProcureFlow case study](https://ahmedol0.github.io/work/procureflow/)
 - [Étude de cas ProcureFlow (FR)](https://ahmedol0.github.io/fr/work/procureflow/)
-- [ProcureFlow case study](https://ahmedol0.github.io/#case-procureflow)
+- [ProcureFlow case study dialog](https://ahmedol0.github.io/#case-procureflow)
 - [MediCare case study](https://ahmedol0.github.io/#case-medical)
 - [FitTrack case study](https://ahmedol0.github.io/#case-fittrack)
 - [Smart Campus case study](https://ahmedol0.github.io/#case-smart-campus)
@@ -63,8 +63,8 @@
 ## Site behaviour
 
 - The site has a crawlable static summary without JavaScript. It includes availability, experience, education, selected work, CV links and contact channels.
-- Case studies open from hash URLs such as `#case-odemlab` and remain shareable.
-- The site has no cookies and no third-party tracking beyond privacy-friendly GoatCounter analytics.
+- Case studies open from hash URLs such as `#case-odemlab` and remain shareable. OdemLab and ProcureFlow also have standalone EN/FR pages, and the language toggle changes the URL (`/` or `/fr/`).
+- The site uses privacy-friendly GoatCounter analytics; no cookies and no advertising trackers.
 
 ## Contact
 

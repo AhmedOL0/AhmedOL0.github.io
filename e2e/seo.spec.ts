@@ -87,7 +87,8 @@ test.describe('SEO & Meta', () => {
     const pfHtml = await pf.text();
     expect(pfHtml).toContain('release gates');
     expect(pfHtml).toContain('236 integration tests');
-    expect(pfHtml).toContain('Release readiness checklist');
+    expect(pfHtml).toContain('Case-study facts');
+    expect(pfHtml).toContain('release candidate');
     expect(pfHtml).toContain('hreflang="fr"');
 
     const pfFr = await request.get('/fr/work/procureflow/index.html');
@@ -95,7 +96,8 @@ test.describe('SEO & Meta', () => {
     const pfFrHtml = await pfFr.text();
     expect(pfFrHtml).toContain('gates de release');
     expect(pfFrHtml).toContain('236 tests');
-    expect(pfFrHtml).toContain('Checklist de release');
+    expect(pfFrHtml).toContain('Faits du case study');
+    expect(pfFrHtml).toContain('release candidate');
     expect(pfFrHtml).toContain('hreflang="en"');
 
     const sitemap = await request.get('/sitemap.xml');
