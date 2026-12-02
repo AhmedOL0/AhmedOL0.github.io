@@ -109,6 +109,8 @@ test.describe('Case-study content', () => {
     await page.keyboard.press('ArrowRight');
     await expect(dialog.locator('.pd-count')).toHaveText('02 / 04');
     await expect(dialog.locator('.pd-title')).toContainText('ProcureFlow');
+    await expect(dialog.locator('.pd-differently li')).toHaveCount(2);
+    await expect(dialog.locator('.pd-differently-link')).toHaveAttribute('href', /08-release-readiness-checklist/);
 
     await dialog.locator('.pd-shot-open').first().click();
     const lightbox = page.locator('dialog.project-lightbox');

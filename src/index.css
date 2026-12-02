@@ -288,6 +288,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .pd-decisions ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
 .pd-decisions li{position:relative;padding-left:16px;font-size:.9rem;line-height:1.6;color:var(--muted)}
 .pd-decisions li::before{content:"-";position:absolute;left:0;color:var(--gold)}
+.pd-differently{margin:0 0 24px;padding:16px 18px;border:1px solid var(--line-soft);border-left:2px solid var(--gold);background:var(--card)}
+.pd-differently ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.pd-differently li{position:relative;padding-left:16px;font-size:.9rem;line-height:1.6;color:var(--muted)}
+.pd-differently li::before{content:"-";position:absolute;left:0;color:var(--gold)}
+.pd-differently-link{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);text-decoration:none}
+.pd-differently-link:hover{color:var(--gold-hi)}
+.pd-differently-link span{font-family:var(--sans);font-size:1rem}
 .pd-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
 .pd-tags span{font-family:var(--mono);font-size:.66rem;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:var(--r);padding:3px 9px}
 .pd-gallery-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}

@@ -119,6 +119,13 @@
 - Added to the sitemap, `llms.txt` and `portfolio.json`.
 - SEO test guards the new page and the link between the two notes.
 
+## Lot 3c: ProcureFlow release gates
+
+- ProcureFlow's case study now has a "What I'd do differently" block: login throttling, invite-gated joins, backup/restore.
+- It links the release readiness checklist in the repository.
+- The block sits after the decisions and before the tags.
+- Content test asserts two items and the checklist link.
+
 ## Humanization phase 3: asymmetric Work
 
 - Desktop Work uses a 12-column grid: the lead project spans all columns, the next cards alternate 7/5 spans with small vertical offsets.

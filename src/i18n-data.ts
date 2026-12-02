@@ -9,7 +9,7 @@ export const LANGS: { code: Lang; label: string; aria: string }[] = [
 export type ProjectT = {
   title: string; year: string; kind: string; heading: string; lead: string;
   description: string; highlight: string; result?: string; linkLabel?: string; linkHref?: string;
-  cardRole?: string; role?: string; architecture?: string; quality?: string; decisions?: string[];
+  cardRole?: string; role?: string; architecture?: string; quality?: string; decisions?: string[]; differently?: string[]; differentlyHref?: string;
 };
 
 export type ProjectGalleryImageT = {
@@ -38,7 +38,7 @@ export type Dict = {
   hero: { badge: string; titleA: string; titleEm: string; titleB: string; lede: string; ledeShort: string; ctaWork: string; ctaContact: string; avail: string; photoChipA: string; photoChipB: string };
   plate: { roleLabel: string; role: string; focusLabel: string; focus: string; locLabel: string; loc: string; statusLabel: string; status: string };
   whatIDo: { kicker: string; title: string; sub: string; showDetails: string; showLess: string; proofCases: string; proofStack: string; capabilities: Capability[] };
-  work: { kicker: string; title: string; sub: string; featured: string; otherTitle: string; showLess: string; showFewer: string; showMoreTags: string; walkthroughNote: string; notesSummary: string; approachLabel: string; outcomeLabel: string; decisionsLabel: string; roleLabel: string; architectureLabel: string; qualityLabel: string; explore: string; close: string; discuss: string; screensLabel: string; previousProject: string; nextProject: string; previousScreen: string; nextScreen: string; enlarge: string; imageUnavailable: string; retryImage: string; projects: ProjectT[] };
+  work: { kicker: string; title: string; sub: string; featured: string; otherTitle: string; showLess: string; showFewer: string; showMoreTags: string; walkthroughNote: string; notesSummary: string; approachLabel: string; outcomeLabel: string; decisionsLabel: string; differentlyLabel: string; readChecklist: string; roleLabel: string; architectureLabel: string; qualityLabel: string; explore: string; close: string; discuss: string; screensLabel: string; previousProject: string; nextProject: string; previousScreen: string; nextScreen: string; enlarge: string; imageUnavailable: string; retryImage: string; projects: ProjectT[] };
   exp: { kicker: string; title: string; latest: string; jobs: JobT[] };
   edu: { kicker: string; title: string; sub: string; entries: EduT[] };
   behind: { kicker: string; title: string; sub: string; layerLabel: string; stackLabel: string; usedInLabel: string; categories: TechCategory[] };
@@ -103,7 +103,7 @@ const en: Dict = {
     featured: 'Featured case study', otherTitle: 'Other projects',
     showLess: 'show less', showFewer: 'Show fewer tags', showMoreTags: 'Show {count} more tags',
     walkthroughNote: 'Live demos, private repositories and hardware: code walkthroughs and guided demos available on request.',
-    notesSummary: 'Engineering notes', approachLabel: 'Approach', outcomeLabel: 'Outcome', decisionsLabel: 'Decisions',
+    notesSummary: 'Engineering notes', approachLabel: 'Approach', outcomeLabel: 'Outcome', decisionsLabel: 'Decisions', differentlyLabel: 'What I\'d do differently', readChecklist: 'Release readiness checklist',
     roleLabel: 'My role', architectureLabel: 'Architecture', qualityLabel: 'Quality and tests',
     explore: 'Explore project', close: 'Close', discuss: 'Discuss this project', screensLabel: 'Project screens',
     previousProject: 'Previous project', nextProject: 'Next project', previousScreen: 'Previous screen', nextScreen: 'Next screen', enlarge: 'Enlarge screen', imageUnavailable: 'Preview unavailable', retryImage: 'Retry image',
@@ -130,6 +130,11 @@ const en: Dict = {
           'Budget reservation inside the approval transaction, with a 409 on overspend.',
           'OpenAPI types generated and checked in CI; drift fails the build.',
         ],
+        differently: [
+          'I would close login throttling and invite-gated workspace joins before the first shared demo, not after it.',
+          'I would rehearse a backup and restore before the first shared demo, not after the first tenant.',
+        ],
+        differentlyHref: 'https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/enterprise-readiness/08-release-readiness-checklist.md',
         linkLabel: 'View the repository', linkHref: 'https://github.com/AhmedOL0/ProcureFlow' },
       { title: 'MediCare: clinic management platform', year: '2025', kind: 'Internship · Full-stack', heading: 'MediCare', lead: 'Care',
         cardRole: 'Booking · schedules · patient records',
@@ -273,7 +278,7 @@ const fr: Dict = {
     featured: '\u00c9tude de cas \u00e0 la une', otherTitle: 'Autres projets',
     showLess: 'voir moins', showFewer: 'Afficher moins', showMoreTags: 'Afficher {count} autres tags',
     walkthroughNote: 'D\u00e9mos en direct, d\u00e9p\u00f4ts priv\u00e9s et mat\u00e9riel : revues de code et d\u00e9monstrations guid\u00e9es sur demande.',
-    notesSummary: 'Notes techniques', approachLabel: 'Approche', outcomeLabel: 'R\u00e9sultat', decisionsLabel: 'D\u00e9cisions',
+    notesSummary: 'Notes techniques', approachLabel: 'Approche', outcomeLabel: 'R\u00e9sultat', decisionsLabel: 'D\u00e9cisions', differentlyLabel: 'Ce que je ferais autrement', readChecklist: 'Checklist de release',
     roleLabel: 'Mon r\u00f4le', architectureLabel: 'Architecture', qualityLabel: 'Qualit\u00e9 et tests',
     explore: 'Explorer le projet', close: 'Fermer', discuss: 'Discuter de ce projet', screensLabel: '\u00c9crans du projet',
     previousProject: 'Projet pr\u00e9c\u00e9dent', nextProject: 'Projet suivant', previousScreen: '\u00c9cran pr\u00e9c\u00e9dent', nextScreen: '\u00c9cran suivant', enlarge: 'Agrandir l\u2019\u00e9cran', imageUnavailable: 'Aper\u00e7u indisponible', retryImage: 'R\u00e9essayer l\u2019image',
@@ -300,6 +305,11 @@ const fr: Dict = {
           'R\u00e9servation budg\u00e9taire dans la transaction d\u2019approbation, avec un 409 en cas de d\u00e9passement.',
           'Types OpenAPI g\u00e9n\u00e9r\u00e9s et v\u00e9rifi\u00e9s en CI ; une d\u00e9rive casse le build.',
         ],
+        differently: [
+          'Je fermerais le throttling de login et les joins par invitation avant la premi\u00e8re d\u00e9mo partag\u00e9e, pas apr\u00e8s.',
+          'Je ferais une r\u00e9p\u00e9tition de backup et restore avant la premi\u00e8re d\u00e9mo partag\u00e9e, pas apr\u00e8s le premier tenant.',
+        ],
+        differentlyHref: 'https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/enterprise-readiness/08-release-readiness-checklist.md',
         linkLabel: 'Voir le d\u00e9p\u00f4t', linkHref: 'https://github.com/AhmedOL0/ProcureFlow' },
       { title: 'MediCare : plateforme de gestion de cabinet', year: '2025', kind: 'Stage \u00b7 Full-stack', heading: 'MediCare', lead: 'Care',
         cardRole: 'R\u00e9servation \u00b7 plannings \u00b7 dossiers patients',
