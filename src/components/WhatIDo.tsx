@@ -7,7 +7,7 @@ const CARDS = [
     /* stacked layers: "full-stack", every layer of the product */
     icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>,
     accent: 'amber',
-    proof: 'odemlab' as const,
+    proof: 'procure' as const,
   },
   {
     /* app window: "interfaces people use" */
@@ -46,10 +46,8 @@ function CapabilityCard({ cap, card, num }: { cap: { title: string; desc: string
   const { t } = useLang();
   const [open, setOpen] = useState(false);
   const detailsId = useId();
-  const proofHref = card.proof === 'odemlab' ? '#work-odemlab' : card.proof === 'procure' ? '#work-procure' : '#behind';
-  const proofLabel = card.proof === 'odemlab'
-    ? 'OdemLab'
-    : card.proof === 'procure' ? 'ProcureFlow' : t.whatIDo.proofStack;
+  const proofHref = card.proof === 'procure' ? '#work-procure' : '#behind';
+  const proofLabel = card.proof === 'procure' ? 'ProcureFlow' : t.whatIDo.proofStack;
   return (
     <div className={`cap-card cap-card--${card.accent}`}>
       <div className="cap-card-head">
