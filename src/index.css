@@ -297,6 +297,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .pd-differently-link span{font-family:var(--sans);font-size:1rem}
 .pd-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
 .pd-tags span{font-family:var(--mono);font-size:.66rem;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:var(--r);padding:3px 9px}
+.pd-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pd-links a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:var(--r);font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.pd-links a:hover{border-color:var(--gold);color:var(--gold)}
+.pd-links a span{font-family:var(--sans);font-size:1rem;line-height:1}
 .pd-gallery-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
 .pd-gallery-head .pd-label{margin:0}
 .pd-gallery-head>span{font-family:var(--mono);font-size:.62rem;color:var(--faint)}
@@ -449,7 +453,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .magnetic-ring{position:fixed;top:0;left:0;width:36px;height:36px;border:1.5px solid #fff;border-radius:50%;mix-blend-mode:exclusion;pointer-events:none;z-index:200;opacity:0;transition:opacity .3s,width .25s ease,height .25s ease}
 .magnetic-dot{position:fixed;top:0;left:0;width:6px;height:6px;border-radius:50%;background:#fff;mix-blend-mode:exclusion;pointer-events:none;z-index:200;opacity:0;transition:opacity .3s}
 /* The native cursor is intentionally hidden while the magnetic cursor is active. */
-html.has-magnetic-cursor,html.has-magnetic-cursor a,html.has-magnetic-cursor button,html.has-magnetic-cursor input,html.has-magnetic-cursor textarea,html.has-magnetic-cursor label{cursor:none}
+html.has-magnetic-cursor,html.has-magnetic-cursor a,html.has-magnetic-cursor button,html.has-magnetic-cursor summary,html.has-magnetic-cursor [role="button"]{cursor:none}
 /* Dialogs live in the top layer, above the page cursor. Each dialog renders its
    own cursor inside that layer, so keep the native pointer hidden there. */
 html.has-magnetic-cursor.has-project-dialog,

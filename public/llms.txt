@@ -64,7 +64,7 @@
 
 - The site has a crawlable static summary without JavaScript. It includes availability, experience, education, selected work, CV links and contact channels.
 - Case studies open from hash URLs such as `#case-odemlab` and remain shareable. OdemLab and ProcureFlow also have standalone EN/FR pages, and the language toggle changes the URL (`/` or `/fr/`).
-- The site uses privacy-friendly GoatCounter analytics; no cookies and no advertising trackers.
+- The site uses cookie-less GoatCounter analytics; the contact form posts to Web3Forms; no advertising trackers.
 
 ## Contact
 

@@ -32,11 +32,11 @@ I'm Ahmed, a full-stack engineer focused on Java 21 and Spring Boot. I build and
 
 This repository is the source of my portfolio. It is not just a landing page: it is a set of engineering case studies with the role, architecture, testing evidence and trade-offs behind each project.
 
-> `EN / FR` · `dark / light` · `3 flagship case studies` · `4 other projects` · `596 Playwright checks` · `4 browser profiles` · `0 cookies`
+> `EN / FR` · `dark / light` · `3 flagship case studies` · `4 other projects` · `596 Playwright checks` · `4 browser profiles` · `cookie-less analytics`
 
 ## What makes it different
 
-- **Case studies with evidence**: each project opens a dossier with my role, architecture, approach, outcome, quality/testing details and screenshots. Case-study links are shareable through hashes.
+- **Case studies with evidence**: each project opens a dossier with my role, architecture, approach, outcome, quality/testing details and screenshots. Case studies are shareable through hashes and through standalone EN/FR pages.
 - **Claims trace to the final CVs**: no invented metrics or demos. OdemLab's mobile app and AI diagnosis are explicitly labelled as teammates' work; my contribution was backend and web.
 - **Crawlable without JavaScript**: a semantic static summary lives in `#root` with the name, projects, contact and CV links. A raw-HTML test protects it; React then replaces it with the interactive app.
 - **Bilingual and accessible by construction**: one typed EN/FR copy source, synchronized `lang` and title, a French copy-leak test, skip link, focus states, reduced motion, 44px touch targets and layouts from 320px to desktop.
@@ -61,11 +61,11 @@ Three flagship case studies and four other projects are on the [live site](https
 | Lint | oxlint | Clean |
 | E2E | Playwright across 4 browser profiles | 596 checks |
 | Axe | Serious/critical WCAG violations, light + dark + CV menu | 0 |
-| Lighthouse | Clean run, unthrottled | 100/100 |
-| Lighthouse | Clean run, mobile throttled (Slow 4G + 4x CPU) | 89/100 · TBT 0 ms · CLS 0 |
+| Lighthouse | Last local run before the FR route (2026-11-22), unthrottled | 100/100 |
+| Lighthouse | Last local run before the FR route (2026-11-22), mobile simulated | 89/100 · TBT 0 ms · CLS 0 |
 | SEO | hreflang en/fr/x-default, canonical per route, sitemap | Verified |
 
-**About Lighthouse and axe:** a normal Chrome profile includes extensions such as Bubble, ad blockers and GitHub utilities. They can add seconds of third-party JavaScript and make the audit look much worse than the site. Measure in Incognito with extensions disabled, or use a clean CLI profile. Lighthouse scores also depend on the throttle profile: this project reaches 100/100 unthrottled and 89/100 under Lighthouse's simulated mobile conditions. The live score can vary further with GitHub Pages TTFB. The axe scan runs in the Playwright accessibility spec against light, dark and the open CV menu.
+**About Lighthouse and axe:** a normal Chrome profile includes extensions such as Bubble, ad blockers and GitHub utilities. They can add seconds of third-party JavaScript and make the audit look much worse than the site. Measure in Incognito with extensions disabled, or use a clean CLI profile. The two Lighthouse rows above are the last local run before the French route; re-run them before quoting, because the `/fr/` and case-study pages changed the build. The live score can vary further with GitHub Pages TTFB. The axe scan runs in the Playwright accessibility spec against light, dark and the open CV menu.
 
 ## Run locally
 
@@ -99,7 +99,7 @@ npx playwright test --workers=4
 
 - **Static fallback inside `#root`, not SSR**: GitHub Pages gives static hosting; the fallback serves crawlers and no-JS visitors with availability, experience, education, the primary CV path and selected work, while a raw-HTML test prevents regressions. React removes it only when the app mounts.
 - **Failure states are designed, not default**: image-level skeletons and retry fallbacks, an AO portrait fallback, a four-card section skeleton on slow chunks, and an error boundary with reload and home actions.
-- **Human signals over demo effects**: a personal About written as a path, an editorial colophon, serif metadata and no on-site test-count chorus; the magnetic cursor stays as the one signature interaction.
+- **Human signals over demo effects**: a personal About written as a path, an editorial colophon, serif metadata and no on-site test-count chorus; the magnetic cursor stays as the one signature interaction, desktop-only, reduced-motion aware and disabled over text fields.
 - **Subtract before decorating**: no hero counters, no capability metric wall, one primary CV path, and a footer that states what analytics actually does.
 - **Quality is a layer, not a footnote**: the stack has a dedicated Quality row (Playwright, JUnit 5, Testcontainers, ArchUnit, axe-core), and the OdemLab note names what the tests did not cover.
 - **The architecture note has a companion gaps note**: `/work/odemlab/engineering-gaps/` documents the generated-but-unconsumed contract, the ArchUnit layer/module blind spot, and Redis as shared state.

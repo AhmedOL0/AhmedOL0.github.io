@@ -48,6 +48,7 @@ test.describe('SEO & Meta', () => {
     expect(noteHtml).toContain('sandbox');
     expect(noteHtml).toContain('upgrade-path');
     expect(noteHtml).toContain('/work/odemlab/engineering-gaps/');
+    expect(noteHtml).toContain('/assets/work/gallery/odemlab-site.webp');
     expect(noteHtml).toContain('hreflang="fr"');
 
     const gaps = await request.get('/work/odemlab/engineering-gaps/index.html');
@@ -73,6 +74,7 @@ test.describe('SEO & Meta', () => {
     const noteFrHtml = await noteFr.text();
     expect(noteFrHtml).toContain('Commandes, contrats et migrations');
     expect(noteFrHtml).toContain('Ce que je ferais autrement');
+    expect(noteFrHtml).toContain('/assets/work/gallery/odemlab-site.webp');
     expect(noteFrHtml).toContain('hreflang="en"');
 
     const gapsFr = await request.get('/fr/work/odemlab/engineering-gaps/index.html');
@@ -89,6 +91,7 @@ test.describe('SEO & Meta', () => {
     expect(pfHtml).toContain('236 integration tests');
     expect(pfHtml).toContain('Case-study facts');
     expect(pfHtml).toContain('release candidate');
+    expect(pfHtml).toContain('/assets/work/gallery/procureflow-dashboard.webp');
     expect(pfHtml).toContain('hreflang="fr"');
 
     const pfFr = await request.get('/fr/work/procureflow/index.html');
@@ -98,6 +101,7 @@ test.describe('SEO & Meta', () => {
     expect(pfFrHtml).toContain('236 tests');
     expect(pfFrHtml).toContain('Faits du case study');
     expect(pfFrHtml).toContain('release candidate');
+    expect(pfFrHtml).toContain('/assets/work/gallery/procureflow-dashboard.webp');
     expect(pfFrHtml).toContain('hreflang="en"');
 
     const sitemap = await request.get('/sitemap.xml');

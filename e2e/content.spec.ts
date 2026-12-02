@@ -111,6 +111,13 @@ test.describe('Case-study content', () => {
     await expect(dialog.locator('.pd-title')).toContainText('ProcureFlow');
     await expect(dialog.locator('.pd-differently li')).toHaveCount(2);
     await expect(dialog.locator('.pd-differently-link')).toHaveAttribute('href', /case-study-facts\.md/);
+    await expect(dialog.locator('.pd-links a')).toHaveCount(4);
+    await expect(dialog.locator('.pd-links a[href="https://github.com/AhmedOL0/ProcureFlow"]')).toHaveCount(1);
+    await expect(dialog.locator('.pd-links a[href*="actions/runs/"]')).toHaveCount(1);
+    await expect(dialog.locator('.pd-links a[href*="releases/tag/v0.1.0"]')).toHaveCount(1);
+    await expect(dialog.locator('.pd-case')).toContainText('Solo full-stack');
+    await expect(dialog.locator('.pd-case')).toContainText('236 integration tests');
+    await expect(dialog.locator('.pd-case')).toContainText('86.3% line');
 
     await dialog.locator('.pd-shot-open').first().click();
     const lightbox = page.locator('dialog.project-lightbox');
