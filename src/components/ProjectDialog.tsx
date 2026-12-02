@@ -213,6 +213,16 @@ export default function ProjectDialog({ project, gallery, tags, position, total,
             {tags.map((tag) => <span key={tag}>{tag}</span>)}
           </div>
 
+          {project.links && project.links.length > 0 && (
+            <div className="pd-links">
+              {project.links.map((link) => (
+                <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
+                  {link.label}<span aria-hidden="true">&rarr;</span>
+                </a>
+              ))}
+            </div>
+          )}
+
           <div className="pd-gallery-head">
             <p className="pd-label">{t.work.screensLabel}</p>
             <span aria-hidden="true">{gallery.length}</span>

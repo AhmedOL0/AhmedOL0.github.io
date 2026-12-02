@@ -9,7 +9,7 @@ export const LANGS: { code: Lang; label: string; aria: string }[] = [
 export type ProjectT = {
   title: string; year: string; kind: string; heading: string; lead: string;
   description: string; highlight: string; result?: string; linkLabel?: string; linkHref?: string;
-  cardRole?: string; role?: string; architecture?: string; quality?: string; decisions?: string[]; differently?: string[]; differentlyHref?: string;
+  cardRole?: string; role?: string; architecture?: string; quality?: string; decisions?: string[]; differently?: string[]; differentlyHref?: string; links?: { label: string; href: string }[];
 };
 
 export type ProjectGalleryImageT = {
@@ -37,7 +37,7 @@ export type Dict = {
   nav: { home: string; whatIDo: string; work: string; experience: string; behind: string; contact: string; resume: string; skipToContent: string; langChanged: string };
   hero: { badge: string; titleA: string; titleEm: string; titleB: string; lede: string; ledeShort: string; ctaWork: string; ctaContact: string; avail: string; photoChipA: string; photoChipB: string };
   plate: { roleLabel: string; role: string; focusLabel: string; focus: string; locLabel: string; loc: string; statusLabel: string; status: string };
-  whatIDo: { kicker: string; title: string; sub: string; showDetails: string; showLess: string; proofCases: string; proofStack: string; capabilities: Capability[] };
+  whatIDo: { kicker: string; title: string; sub: string; showDetails: string; showLess: string; proofStack: string; capabilities: Capability[] };
   work: { kicker: string; title: string; sub: string; featured: string; otherTitle: string; showLess: string; showFewer: string; showMoreTags: string; walkthroughNote: string; notesSummary: string; approachLabel: string; outcomeLabel: string; decisionsLabel: string; differentlyLabel: string; caseStudyFacts: string; roleLabel: string; architectureLabel: string; qualityLabel: string; explore: string; close: string; discuss: string; screensLabel: string; previousProject: string; nextProject: string; previousScreen: string; nextScreen: string; enlarge: string; imageUnavailable: string; retryImage: string; projects: ProjectT[] };
   exp: { kicker: string; title: string; latest: string; jobs: JobT[] };
   edu: { kicker: string; title: string; sub: string; entries: EduT[] };
@@ -76,7 +76,7 @@ const en: Dict = {
     lede: 'I\'m Ahmed Ouarrali. I build Java 21 / Spring Boot backends and the Angular or React interfaces that use them. I care about contracts, tests and deploys that can be rolled back.',
     ledeShort: 'Java / Spring Boot backends, Angular or React interfaces, tested delivery.',
     ctaWork: 'Read the case studies', ctaContact: 'Email me about a PFE',
-    avail: 'Final-year engineering internship (PFE) \u00b7 Morocco or remote',
+    avail: 'PFE 2027 \u00b7 Morocco or Europe \u00b7 on-site or remote',
     photoChipA: 'FULL-STACK ENGINEER', photoChipB: 'JAVA / SPRING BOOT',
   },
   plate: {
@@ -89,26 +89,26 @@ const en: Dict = {
     kicker: 'What I do', title: 'Backend-heavy full-stack, from order flow to deploy.',
     sub: 'I build Spring Boot services and the Angular or React screens that use them. The work is done when the tests, the contract and the deploy agree.',
     showDetails: 'Details', showLess: 'Less',
-    proofCases: 'Case studies', proofStack: 'Stack',
+    proofStack: 'Stack',
     capabilities: [
-      { title: 'Build complete products', desc: 'I take an idea from concept to a running application. Frontend, backend, database, and deployment. Everything connected, everything working.', details: 'Full-stack development with Java 21, Spring Boot, Next.js and React. REST APIs, contract-generated frontend types, authentication, PostgreSQL and deployment.' },
-      { title: 'Design intuitive interfaces', desc: 'I create web and mobile experiences that feel simple, even when the technology behind them is complex.', details: 'Responsive design, accessibility (WCAG 2.2), keyboard and focus states, reduced motion, and progressive disclosure.' },
-      { title: 'Build reliable systems', desc: 'I design the invisible parts. Data integrity, security, performance, and things that don\'t break when users depend on them.', details: 'Transactional integrity, tenant isolation, idempotency, automated testing (unit → integration → E2E), and CI gates that block regressions.' },
-      { title: 'Ship bilingual products', desc: 'I build in French and English, with copy that stays consistent across both interfaces.', details: 'Typed EN/FR copy source, synchronized lang and title, and a test that catches untranslated French.' },
+      { title: 'Ship the whole path', desc: 'I build the backend, the database and the interface that uses it. ProcureFlow: 12 modules, 118 HTTP endpoints, 53 entities, 22 migrations.', details: 'Java 21, Spring Boot, Angular/React, PostgreSQL, Flyway, OpenAPI-generated types, Docker.' },
+      { title: 'Make the money path legible', desc: 'Approvals, budgets and permissions are product surfaces, not admin screens. I design the states and the copy so a user can see what is blocked and why.', details: 'Stepped approvals, budget reservation, 404 tenant isolation, keyboard and focus states, WCAG 2.2, reduced motion.' },
+      { title: 'Treat correctness as a feature', desc: 'Money, permissions and retries are invariants. I test the races, not only the happy path.', details: 'Pessimistic locks, idempotency keys, 409 on overspend, 236 integration tests, ArchUnit, Playwright.' },
+      { title: 'Ship EN/FR without drift', desc: 'One typed copy source, two URLs, one test that catches untranslated French. The language toggle changes the URL, not just the state.', details: 'Typed EN/FR dictionary, `/` and `/fr/`, hreflang and canonical URLs, French copy-leak test.' },
     ],
   },
   work: {
-    kicker: 'Selected work', title: 'Systems that run in production, not demos that run once.',
+    kicker: 'Selected work', title: 'Systems built to hold up, not demos that run once.',
     sub: 'Three flagship dossiers, plus the other projects.',
     featured: 'Featured case study', otherTitle: 'Other projects',
     showLess: 'show less', showFewer: 'Show fewer tags', showMoreTags: 'Show {count} more tags',
-    walkthroughNote: 'Live demos, private repositories and hardware: code walkthroughs and guided demos available on request.',
+    walkthroughNote: 'Guided demos, private repositories and hardware: code walkthroughs and screen-share demos available on request.',
     notesSummary: 'Engineering notes', approachLabel: 'Approach', outcomeLabel: 'Outcome', decisionsLabel: 'Decisions', differentlyLabel: 'What I\'d do differently', caseStudyFacts: 'Case-study facts',
     roleLabel: 'My role', architectureLabel: 'Architecture', qualityLabel: 'Quality and tests',
     explore: 'Explore project', close: 'Close', discuss: 'Discuss this project', screensLabel: 'Project screens',
     previousProject: 'Previous project', nextProject: 'Next project', previousScreen: 'Previous screen', nextScreen: 'Next screen', enlarge: 'Enlarge screen', imageUnavailable: 'Preview unavailable', retryImage: 'Retry image',
     projects: [
-      { title: 'OdemLab: skincare commerce platform', year: 'Flagship', kind: 'Team of 4 · Private repo', heading: 'OdemLab', lead: 'd',
+      { title: 'OdemLab: skincare commerce platform', year: '2026', kind: 'Team of 4 · Private repo', heading: 'OdemLab', lead: 'd',
         cardRole: 'Backend modules · web · order flow',
         description: 'Team-of-four skincare commerce platform with AI diagnosis and a React Native storefront. I built the backend business modules, web storefront/back-office and order flow.',
         highlight: 'Orders are priced server-side, guarded by a state machine and idempotency: clients cannot change an amount and duplicate orders are blocked. Frontend types are generated from OpenAPI, and CI fails on contract drift.',
@@ -121,10 +121,10 @@ const en: Dict = {
         cardRole: 'Requests · approvals · budgets · AI copilot',
         description: 'A multi-tenant B2B procurement platform: requests, approvals, suppliers, orders, invoices and budgets. Requests move through a stepped approval workflow with bounded delegation, and budget is reserved atomically on approval.',
         highlight: 'Multi-tenant isolation: cross-tenant access answers 404, never 403. Amounts are recomputed server-side with idempotency keys, and frontend types are generated from the API contract.',
-        result: 'JWT refresh-token rotation, bilingual FR/EN interface, and an AI copilot that cites workspace data and drafts requests from natural-language descriptions.',
-        role: 'Full-stack. Multi-tenant procurement workflows, approvals, budgets, data isolation and the AI copilot.',
+        result: 'JWT refresh-token rotation, a bilingual FR/EN interface, and an AI copilot behind a provider port. The copilot is disabled by default; there is no live provider proof yet.',
+        role: 'Solo full-stack \u00b7 52 days \u00b7 306 commits. Multi-tenant procurement workflows, approvals, budgets, data isolation and the AI copilot.',
         architecture: 'Spring Boot modular monolith, Angular SPA, PostgreSQL/MongoDB, Flyway, short-lived JWT with rotation, Docker.',
-        quality: 'Tenant isolation, atomic budget reservation on approval, automated module-boundary checks and Playwright coverage.',
+        quality: '236 integration tests + 87 unit/ArchUnit; 86.3% line / 69.2% branch; 80 Vitest; 116 Playwright. Tenant isolation, atomic budget reservation, automated module-boundary checks.',
         decisions: [
           'Tenant isolation first: cross-tenant access returns 404, never 403.',
           'Budget reservation inside the approval transaction, with a 409 on overspend.',
@@ -135,6 +135,12 @@ const en: Dict = {
           'The release semantics did not follow the code: the tag says release candidate, the README said released, the checklist is still a template, the changelog is missing and most screenshots predate the final UI. A tag is not a release; a release is a signed trail of evidence.',
         ],
         differentlyHref: 'https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md',
+        links: [
+          { label: 'Repository', href: 'https://github.com/AhmedOL0/ProcureFlow' },
+          { label: 'Case-study facts', href: 'https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md' },
+          { label: 'Backend CI', href: 'https://github.com/AhmedOL0/ProcureFlow/actions/runs/46279954635' },
+          { label: 'Release v0.1.0', href: 'https://github.com/AhmedOL0/ProcureFlow/releases/tag/v0.1.0' },
+        ],
         linkLabel: 'Read the case study', linkHref: '/work/procureflow/' },
       { title: 'MediCare: clinic management platform', year: '2025', kind: 'Internship · Full-stack', heading: 'MediCare', lead: 'Care',
         cardRole: 'Booking · schedules · patient records',
@@ -185,7 +191,7 @@ const en: Dict = {
     ],
   },
   edu: {
-    kicker: 'Education', title: 'Schools, not jobs.', sub: 'The two programs behind the work above.',
+    kicker: 'Education', title: 'The two programs behind the work.', sub: 'What I studied, and what it changed.',
     entries: [
       { years: '2024 – Present', title: 'Engineering Cycle, Software Engineering', school: 'ENSIASD · Ibn Zohr University, Taroudant', desc: 'Artificial intelligence, data science, software architecture.' },
       { years: '2022 – 2024 · With honors', title: 'DUT, Embedded Computer Engineering', school: 'EST Oujda, École Supérieure de Technologie', desc: 'Embedded systems, IoT, firmware: ESP32/ESP8266, Arduino, Raspberry Pi. Thesis: laser-based cane counting system.' },
@@ -211,18 +217,18 @@ const en: Dict = {
     ],
   },
   aboutMe: {
-    kicker: 'About me', title: 'The person behind the code.',
+    kicker: 'About me', title: 'From sensors to transactions.',
     sub: 'A few notes from the work, not a manifesto.',
     role: 'Engineering student \u00b7 Full-stack developer',
     body: 'I started with embedded systems: sensors, firmware, a cane-counting device for my DUT thesis. That is where I learned that a product is only as good as the parts you cannot see. I moved to backend for the same reason: orders, permissions, migrations and failure states are where the real decisions live. I still care about the interface, but I want the system behind it to be correct first.',
-    currentlyLabel: 'Currently', currentlyBuilding: 'Currently shipping', currentlyOpen: 'Open for a PFE internship · February-June 2027.',
+    currentlyLabel: 'Currently', currentlyBuilding: 'Currently preparing the release candidate for', currentlyOpen: 'Open for a PFE internship · February-June 2027.',
     interests: ['Open source', 'System design', 'Chess', 'Martial arts'],
     langsTitle: 'Languages',
     langs: [{ l: 'Arabic', lvl: 'native' }, { l: 'French', lvl: 'professional' }, { l: 'English', lvl: 'professional' }],
   },
   contact: {
-    kicker: 'Contact', title: 'Let\'s build something solid.',
-    sub: 'Looking for a ', subEm: 'PFE internship', subEnd: ', backend or full-stack, Morocco or remote. I answer fast.',
+    kicker: 'Contact', title: 'Let\'s talk about your PFE.',
+    sub: 'Looking for a ', subEm: 'PFE internship', subEnd: ', backend or full-stack, Morocco or Europe, on-site or remote. I answer fast.',
     name: 'Your name', namePh: 'Your full name', email: 'Email address', emailPh: 'you@company.com',
     msg: 'Project details', msgPh: 'What are you building, and when?', send: 'Send message', sending: 'Sending…',
     success: '\u2713 Message sent. I\'ll get back to you soon.', error: '\u2717 Something went wrong. Try emailing me directly.',
@@ -230,10 +236,10 @@ const en: Dict = {
     respondTime: 'Typically respond within 24 hours',
     retry: 'Try again',
     direct: 'Direct email', loc: 'Morocco', linkedin: 'LinkedIn', github: 'GitHub',
-    briefRolesLabel: 'Roles', briefRoles: 'Backend · Full-stack · QA automation', briefLocationLabel: 'Location', briefLocation: 'Morocco · UTC+1 · remote-friendly', briefReplyLabel: 'Reply',
+    briefRolesLabel: 'Roles', briefRoles: 'Backend · Full-stack', briefLocationLabel: 'Location', briefLocation: 'Morocco · UTC+1 · open to Europe · on-site or remote', briefReplyLabel: 'Reply',
     copy: 'Copy', copied: 'Copied', copyEmail: 'Copy email address',
   },
-  footer: { top: 'Top', elsewhere: 'Elsewhere', explore: 'Explore', built: 'Built in Morocco \u00b7 Last updated December 2026 \u00b7 No cookies \u00b7 privacy-friendly page analytics', pageTitle: 'Ahmed Ouarrali, Java / Spring Boot Full-Stack Engineer | PFE Internship' },
+  footer: { top: 'Top', elsewhere: 'Elsewhere', explore: 'Explore', built: 'Built in Morocco \u00b7 Last updated December 2026 \u00b7 Cookie-less analytics \u00b7 no advertising trackers', pageTitle: 'Ahmed Ouarrali, Java / Spring Boot Full-Stack Engineer | PFE Internship' },
   dock: { home: 'Home', whatIDo: 'What I Do', work: 'Work', contact: 'Contact', lang: 'Language', nav: 'Quick navigation', footerNav: 'Footer navigation', toggle: 'Toggle light / dark mode', toggleLight: 'Switch to light mode', toggleDark: 'Switch to dark mode', resume: 'Résumé', cvFullStack: 'Full-Stack CV', cvQA: 'QA Automation CV', linkedin: 'LinkedIn', github: 'GitHub', email: 'Email', backToTop: 'Back to top' },
   error: {
     label: 'Error', title: 'Something went wrong.',
@@ -248,10 +254,10 @@ const fr: Dict = {
   nav: { home: 'Accueil', whatIDo: 'Ce que je fais', work: 'Projets', experience: 'Parcours', behind: 'Technologies', contact: 'Contact', resume: 'CV', skipToContent: 'Aller au contenu', langChanged: 'Langue changée en français' },
   hero: {
     badge: 'Recherche stage de fin d\u2019\u00e9tudes (PFE)', titleA: 'Des backends Java, ', titleEm: 'des interfaces r\u00e9elles', titleB: ', une livraison test\u00e9e.',
-    lede: 'Je suis Ahmed Ouarrali. Je construis des backends Java 21 / Spring Boot et les interfaces Angular ou React qui les utilisent. Je soigne les contrats, les tests et les d\u00e9ploiements que l\u2019on peut annuler.',
+    lede: 'Je suis Ahmed Ouarrali. Je construis des backends Java 21 / Spring Boot et les interfaces Angular ou React qui les utilisent. Je soigne les contrats, les tests et les d\u00e9ploiements que l\u2019on peut annuler proprement.',
     ledeShort: 'Backends Java / Spring Boot, interfaces Angular ou React, livraison test\u00e9e.',
     ctaWork: 'Lire les case studies', ctaContact: 'M\u2019\u00e9crire pour un PFE',
-    avail: 'Stage de fin d\u2019\u00e9tudes (PFE) \u00b7 Maroc ou distanciel',
+    avail: 'PFE 2027 \u00b7 Maroc ou Europe \u00b7 sur site ou \u00e0 distance',
     photoChipA: 'ING\u00c9NIEUR FULL-STACK', photoChipB: 'JAVA / SPRING BOOT',
   },
   plate: {
@@ -264,26 +270,26 @@ const fr: Dict = {
     kicker: 'Ce que je fais', title: 'Du backend Java au full-stack, de la commande au d\u00e9ploiement.',
     sub: 'Je construis des services Spring Boot et les \u00e9crans Angular ou React qui les utilisent. Le travail est fini quand les tests, le contrat et le d\u00e9ploiement sont d\u2019accord.',
     showDetails: 'D\u00e9tails', showLess: 'Moins',
-    proofCases: '\u00c9tudes de cas', proofStack: 'Stack',
+    proofStack: 'Stack',
     capabilities: [
-      { title: 'Construire des produits complets', desc: 'Je prends une id\u00e9e et la transforme en application fonctionnelle. Frontend, backend, base de donn\u00e9es et d\u00e9ploiement. Tout connect\u00e9, tout qui marche.', details: 'D\u00e9veloppement full-stack avec Java 21, Spring Boot, Next.js et React. APIs REST, types frontend g\u00e9n\u00e9r\u00e9s depuis le contrat, authentification, PostgreSQL et d\u00e9ploiement.' },
-      { title: 'Concevoir des interfaces intuitives', desc: 'Je cr\u00e9e des exp\u00e9riences web et mobile qui semblent simples, m\u00eame quand la technologie derri\u00e8re est complexe.', details: 'Design responsive, accessibilit\u00e9 (WCAG 2.2), clavier et focus, r\u00e9duction des animations et divulgation progressive.' },
-      { title: 'Construire des syst\u00e8mes fiables', desc: 'Je con\u00e7ois les parties invisibles. Int\u00e9grit\u00e9 des donn\u00e9es, s\u00e9curit\u00e9, performance et tout ce qui ne casse pas quand les utilisateurs en d\u00e9pendent.', details: 'Int\u00e9grit\u00e9 transactionnelle, isolation multi-tenant, idempotence, tests automatis\u00e9s (unit\u00e9 \u2192 int\u00e9gration \u2192 E2E) et gates CI qui bloquent les r\u00e9gressions.' },
-      { title: 'Livrer des produits bilingues', desc: 'Je construis en fran\u00e7ais et en anglais, avec une copie coh\u00e9rente dans les deux interfaces.', details: 'Source de copie EN/FR typ\u00e9e, synchronisation de lang et du titre, et un test qui d\u00e9tecte le fran\u00e7ais non traduit.' },
+      { title: 'Livrer tout le chemin', desc: 'Je construis le backend, la base et l\u2019interface qui les utilise. ProcureFlow : 12 modules, 118 endpoints HTTP, 53 entit\u00e9s, 22 migrations.', details: 'Java 21, Spring Boot, Angular/React, PostgreSQL, Flyway, types g\u00e9n\u00e9r\u00e9s depuis OpenAPI, Docker.' },
+      { title: 'Rendre le chemin de l\u2019argent lisible', desc: 'Approbations, budgets et permissions sont des surfaces produit, pas des \u00e9crans admin. Je con\u00e7ois les \u00e9tats et les textes pour qu\u2019un utilisateur voie ce qui bloque et pourquoi.', details: 'Approbations \u00e0 paliers, r\u00e9servation budg\u00e9taire, isolation des tenants en 404, clavier et focus, WCAG 2.2, r\u00e9duction des animations.' },
+      { title: 'Traiter la justesse comme une fonctionnalit\u00e9', desc: 'L\u2019argent, les permissions et les nouvelles tentatives sont des invariants. Je teste les courses, pas seulement le chemin nominal.', details: 'Verrous pessimistes, cl\u00e9s d\u2019idempotence, 409 en cas de d\u00e9passement, 236 tests d\u2019int\u00e9gration, ArchUnit, Playwright.' },
+      { title: 'Livrer EN/FR sans d\u00e9rive', desc: 'Une source de textes typ\u00e9e, deux URLs, un test qui d\u00e9tecte le fran\u00e7ais non traduit. Le s\u00e9lecteur de langue change l\u2019URL, pas seulement l\u2019\u00e9tat.', details: 'Dictionnaire EN/FR typ\u00e9, `/` et `/fr/`, hreflang et canonical, test de fuite de fran\u00e7ais.' },
     ],
   },
   work: {
-    kicker: 'Projets', title: 'Des syst\u00e8mes qui tournent en production, pas des d\u00e9mos qui tournent une fois.',
+    kicker: 'Projets', title: 'Des syst\u00e8mes con\u00e7us pour tenir, pas des d\u00e9mos qui tournent une fois.',
     sub: 'Trois dossiers phares, plus les autres projets.',
     featured: '\u00c9tude de cas \u00e0 la une', otherTitle: 'Autres projets',
     showLess: 'voir moins', showFewer: 'Afficher moins', showMoreTags: 'Afficher {count} autres tags',
-    walkthroughNote: 'D\u00e9mos en direct, d\u00e9p\u00f4ts priv\u00e9s et mat\u00e9riel : revues de code et d\u00e9monstrations guid\u00e9es sur demande.',
+    walkthroughNote: 'D\u00e9mos guid\u00e9es, d\u00e9p\u00f4ts priv\u00e9s et mat\u00e9riel : revues de code et d\u00e9monstrations en partage d\u2019\u00e9cran sur demande.',
     notesSummary: 'Notes techniques', approachLabel: 'Approche', outcomeLabel: 'R\u00e9sultat', decisionsLabel: 'D\u00e9cisions', differentlyLabel: 'Ce que je ferais autrement', caseStudyFacts: 'Faits du case study',
     roleLabel: 'Mon r\u00f4le', architectureLabel: 'Architecture', qualityLabel: 'Qualit\u00e9 et tests',
     explore: 'Explorer le projet', close: 'Fermer', discuss: 'Discuter de ce projet', screensLabel: '\u00c9crans du projet',
     previousProject: 'Projet pr\u00e9c\u00e9dent', nextProject: 'Projet suivant', previousScreen: '\u00c9cran pr\u00e9c\u00e9dent', nextScreen: '\u00c9cran suivant', enlarge: 'Agrandir l\u2019\u00e9cran', imageUnavailable: 'Aper\u00e7u indisponible', retryImage: 'R\u00e9essayer l\u2019image',
     projects: [
-      { title: 'OdemLab : plateforme e-commerce soins', year: 'Vitrine', kind: '\u00c9quipe de 4 \u00b7 D\u00e9p\u00f4t priv\u00e9', heading: 'OdemLab', lead: 'd',
+      { title: 'OdemLab : plateforme e-commerce soins', year: '2026', kind: '\u00c9quipe de 4 \u00b7 D\u00e9p\u00f4t priv\u00e9', heading: 'OdemLab', lead: 'd',
         cardRole: 'Modules m\u00e9tier \u00b7 web \u00b7 commandes',
         description: 'Plateforme de soins de la peau d\u00e9velopp\u00e9e en \u00e9quipe de quatre, avec diagnostic IA et boutique React Native. J\u2019ai construit les modules m\u00e9tier backend, la vitrine web/back-office et le tunnel de commande.',
         highlight: 'Les commandes sont tarif\u00e9es c\u00f4t\u00e9 serveur, prot\u00e9g\u00e9es par une machine \u00e0 \u00e9tats et l\u2019idempotence : un client ne peut pas modifier un montant et une commande ne peut pas \u00eatre cr\u00e9\u00e9e deux fois. Les types frontend sont g\u00e9n\u00e9r\u00e9s depuis l\u2019OpenAPI, et la CI \u00e9choue en cas de d\u00e9rive.',
@@ -292,14 +298,14 @@ const fr: Dict = {
         architecture: 'Monolithe modulaire Spring Boot, web Next.js/React, PostgreSQL/Redis, types frontend g\u00e9n\u00e9r\u00e9s depuis OpenAPI, Flyway, Google Cloud Run.',
         quality: 'Tarification serveur, machine \u00e0 \u00e9tats et idempotence des commandes ; CI en \u00e9chec sur d\u00e9rive OpenAPI ; migrations Flyway rejouables avec protection anti-version dupliqu\u00e9e.',
         linkHref: '/work/odemlab/', linkLabel: 'Note d\u2019architecture' },
-      { title: 'ProcureFlow: approvisionnement B2B', year: '2026', kind: 'Full-stack \u00b7 Spring Boot & Angular', heading: 'ProcureFlow', lead: 'F',
+      { title: 'ProcureFlow : approvisionnement B2B', year: '2026', kind: 'Full-stack \u00b7 Spring Boot & Angular', heading: 'ProcureFlow', lead: 'F',
         cardRole: 'Demandes \u00b7 approbations \u00b7 budgets \u00b7 copilote IA',
-        description: 'Plateforme d\u2019achats B2B multitenant : demandes, approbations, fournisseurs, commandes, factures et budgets. Les demandes suivent un circuit d\u2019approbation \u00e0 paliers avec d\u00e9l\u00e9gation born\u00e9e, et le budget est r\u00e9serv\u00e9 atomiquement \u00e0 l\u2019approbation.',
+        description: 'Plateforme d\u2019achats B2B multi-tenant : demandes, approbations, fournisseurs, commandes, factures et budgets. Les demandes suivent un circuit d\u2019approbation \u00e0 paliers avec d\u00e9l\u00e9gation born\u00e9e, et le budget est r\u00e9serv\u00e9 atomiquement \u00e0 l\u2019approbation.',
         highlight: 'Isolement multi-tenant : les acc\u00e8s inter-tenant r\u00e9pondent 404, jamais 403. Les montants sont recalcul\u00e9s c\u00f4t\u00e9 serveur avec des cl\u00e9s d\u2019idempotence, et les types du frontend sont g\u00e9n\u00e9r\u00e9s depuis le contrat d\u2019API.',
-        result: 'Rotation des jetons JWT, interface bilingue FR/EN et copilote IA qui cite les donn\u00e9es de l\u2019espace de travail et r\u00e9dige des brouillons de demandes depuis une description en langage naturel.',
-        role: 'Full-stack. Workflows d\u2019approvisionnement multi-tenant, approbations, budgets, isolation des donn\u00e9es et copilote IA.',
+        result: 'Rotation des jetons JWT, interface bilingue FR/EN et copilote IA derri\u00e8re un port provider. Le copilote est d\u00e9sactiv\u00e9 par d\u00e9faut ; il n\u2019y a pas encore de preuve live du provider.',
+        role: 'Solo full-stack \u00b7 52 jours \u00b7 306 commits. Workflows d\u2019approvisionnement multi-tenant, approbations, budgets, isolation des donn\u00e9es et copilote IA.',
         architecture: 'Monolithe modulaire Spring Boot, SPA Angular, PostgreSQL/MongoDB, Flyway, JWT courts avec rotation, Docker.',
-        quality: 'Isolation multi-tenant, r\u00e9servation budg\u00e9taire atomique \u00e0 l\u2019approbation, fronti\u00e8res de modules v\u00e9rifi\u00e9es automatiquement et couverture Playwright.',
+        quality: '236 tests d\u2019int\u00e9gration + 87 tests unitaires/ArchUnit ; 86,3 % de lignes / 69,2 % de branches ; 80 Vitest ; 116 Playwright. Isolation des tenants, r\u00e9servation budg\u00e9taire atomique, fronti\u00e8res de modules v\u00e9rifi\u00e9es automatiquement.',
         decisions: [
           'Isolation multi-tenant d\u2019abord : un acc\u00e8s inter-tenant renvoie 404, jamais 403.',
           'R\u00e9servation budg\u00e9taire dans la transaction d\u2019approbation, avec un 409 en cas de d\u00e9passement.',
@@ -310,13 +316,19 @@ const fr: Dict = {
           'La s\u00e9mantique de release n\u2019a pas suivi le code : le tag dit release candidate, le README annon\u00e7ait une version publi\u00e9e, la checklist reste un mod\u00e8le, le CHANGELOG manque et la plupart des captures d\u2019\u00e9cran pr\u00e9c\u00e8dent l\u2019UI finale. Un tag n\u2019est pas une release ; une release est une cha\u00eene de preuves sign\u00e9es.',
         ],
         differentlyHref: 'https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md',
+        links: [
+          { label: 'D\u00e9p\u00f4t', href: 'https://github.com/AhmedOL0/ProcureFlow' },
+          { label: 'Faits du case study', href: 'https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md' },
+          { label: 'CI backend', href: 'https://github.com/AhmedOL0/ProcureFlow/actions/runs/46279954635' },
+          { label: 'Release v0.1.0', href: 'https://github.com/AhmedOL0/ProcureFlow/releases/tag/v0.1.0' },
+        ],
         linkLabel: 'Lire l\u2019\u00e9tude de cas', linkHref: '/work/procureflow/' },
       { title: 'MediCare : plateforme de gestion de cabinet', year: '2025', kind: 'Stage \u00b7 Full-stack', heading: 'MediCare', lead: 'Care',
         cardRole: 'R\u00e9servation \u00b7 plannings \u00b7 dossiers patients',
         description: 'Plateforme de gestion de cabinet m\u00e9dical avec recherche par sp\u00e9cialit\u00e9, r\u00e9servation en ligne, plannings et dossiers patients. Trois espaces : patient, m\u00e9decin et administrateur.',
         highlight: 'Espaces s\u00e9par\u00e9s pour patients, m\u00e9decins et administrateurs, avec contr\u00f4le des cr\u00e9neaux qui emp\u00eache les doubles r\u00e9servations \u00e0 l\u2019\u00e9criture.',
         result: 'Recherche par sp\u00e9cialit\u00e9, r\u00e9servation en ligne et dossiers patients dans un seul parcours.'},
-      { title: 'FitTrack: suivi sportif', year: '2025', kind: '\u00c9quipe de 2 \u00b7 Full-stack', heading: 'FitTrack', lead: 'i',
+      { title: 'FitTrack : suivi sportif', year: '2025', kind: '\u00c9quipe de 2 \u00b7 Full-stack', heading: 'FitTrack', lead: 'i',
         cardRole: 'Programmes \u00b7 profil sant\u00e9 \u00b7 admin',
         description: 'Application web de fitness personnel pour les programmes, s\u00e9ances et performances, avec profil sant\u00e9 (IMC, d\u00e9pense \u00e9nerg\u00e9tique), biblioth\u00e8que d\u2019exercices et espace admin.',
         highlight: 'Parcours programmes/s\u00e9ances, indicateurs sant\u00e9 et espace admin pour la biblioth\u00e8que d\u2019exercices.',
@@ -345,13 +357,13 @@ const fr: Dict = {
   exp: {
     kicker: 'Parcours', title: 'Les postes que j\u2019ai occup\u00e9s.', latest: 'Poste le plus r\u00e9cent',
     jobs: [
-      { when: 'JUIN 2026 \u2013 SEPT. 2026 \u00b7 AGADIR, SUR SITE', title: 'Stage de fin d\u2019ann\u00e9e (PFA): D\u00e9veloppeur Full-Stack', org: 'Zorium, Technoparc Agadir', where: 'Plateforme OdemLab \u00b7 \u00e9quipe de quatre',
+      { when: 'JUIN 2026 \u2013 SEPT. 2026 \u00b7 AGADIR, SUR SITE', title: 'Stage de fin d\u2019ann\u00e9e (PFA) : D\u00e9veloppeur Full-Stack', org: 'Zorium, Technoparc Agadir', where: 'Plateforme OdemLab \u00b7 \u00e9quipe de quatre',
         tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Redis', 'Next.js', 'React', 'TypeScript', 'Docker', 'Google Cloud Run', 'GitHub Actions'],
         points: ['Modules m\u00e9tier backend, en particulier les commandes : tarification serveur, machine \u00e0 \u00e9tats et idempotence.', 'Vitrine et back-office : catalogue, fiche produit et \u00e9crans admin ; types frontend g\u00e9n\u00e9r\u00e9s depuis l\u2019OpenAPI, avec \u00e9chec CI en cas de d\u00e9rive.', 'Notifications group\u00e9es avec \u00e9tat de lecture par destinataire ; migrations Flyway rejouables depuis une base vide avec protection contre les versions dupliqu\u00e9es.'] },
       { when: 'JUIL. 2025 \u2013 SEPT. 2025 \u00b7 DISTANCIEL', title: 'Stagiaire D\u00e9veloppeur Full-Stack', org: 'MOUSSA SOFT \u00b7 Agadir',
         tags: ['PHP', 'Laravel', 'MySQL', 'JavaScript', 'Bootstrap'],
         points: ['MediCare : recherche par sp\u00e9cialit\u00e9, r\u00e9servation en ligne, plannings et dossiers patients ; trois r\u00f4les avec contr\u00f4le des cr\u00e9neaux.'] },
-      { when: 'MARS 2024 \u2013 JUIN 2024 \u00b7 AGADIR, SUR SITE', title: 'Stage de fin d\u2019\u00e9tudes (DUT): D\u00e9veloppeur Embarqu\u00e9', org: 'MOUSSA SOFT \u00b7 Agadir',
+      { when: 'MARS 2024 \u2013 JUIN 2024 \u00b7 AGADIR, SUR SITE', title: 'Stage de fin d\u2019\u00e9tudes (DUT) : D\u00e9veloppeur Embarqu\u00e9', org: 'MOUSSA SOFT \u00b7 Agadir',
         tags: ['ESP8266', 'VL53L0X', 'PHP', 'MySQL'],
         points: ['Syst\u00e8me de comptage de cannes avec ESP8266 + capteur laser, \u00e9cran OLED et tableau de bord PHP/MySQL en Wi-Fi.'] },
       { when: 'JUIN 2023 \u2013 AO\u00fbT 2023', title: 'Stagiaire QA Automatisation', org: 'Univers Architecture Maroc',
@@ -360,15 +372,15 @@ const fr: Dict = {
     ],
   },
   edu: {
-    kicker: 'Formation', title: 'Des \u00e9coles, pas des postes.', sub: 'Les deux formations derri\u00e8re ce travail.',
+    kicker: 'Formation', title: 'Les deux programmes derri\u00e8re ce travail.', sub: 'Ce que j\u2019ai \u00e9tudi\u00e9, et ce que \u00e7a a chang\u00e9.',
     entries: [
       { years: '2024 \u2013 Pr\u00e9sent', title: 'Cycle ing\u00e9nieur, G\u00e9nie logiciel', school: 'ENSIASD \u00b7 Universit\u00e9 Ibn Zohr, Taroudant', desc: 'Intelligence artificielle, science des donn\u00e9es, architecture logicielle.' },
-      { years: '2022 \u2013 2024 \u00b7 Mention bien', title: 'DUT, G\u00e9nie informatique embarqu\u00e9', school: 'EST Oujda, \u00c9cole Sup\u00e9rieure de Technologie', desc: 'Syst\u00e8mes embarqu\u00e9s, IoT, firmware: ESP32/ESP8266, Arduino, Raspberry Pi. Projet de fin d\u2019\u00e9tudes : syst\u00e8me de comptage de cannes par laser.' },
+      { years: '2022 \u2013 2024 \u00b7 Mention bien', title: 'DUT, G\u00e9nie informatique embarqu\u00e9', school: 'EST Oujda, \u00c9cole Sup\u00e9rieure de Technologie', desc: 'Syst\u00e8mes embarqu\u00e9s, IoT, firmware : ESP32/ESP8266, Arduino, Raspberry Pi. Projet de fin d\u2019\u00e9tudes : syst\u00e8me de comptage de cannes par laser.' },
     ],
   },
   behind: {
     kicker: 'Technologies', title: 'Derri\u00e8re les projets.',
-    sub: 'La courte liste que je veux d\u00e9fendre. La qualit\u00e9 est une couche, pas une note de bas de page. Le CV a le reste.',
+    sub: 'La courte liste sur laquelle je veux \u00eatre recrut\u00e9. La qualit\u00e9 est une couche, pas une note de bas de page. Le CV a le reste.',
     layerLabel: 'Couche', stackLabel: 'Stack', usedInLabel: 'Utilis\u00e9 dans',
     categories: [
       { name: 'Backend', items: ['Java 21', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'Flyway', 'OpenAPI'], usedIn: [
@@ -386,18 +398,18 @@ const fr: Dict = {
     ],
   },
   aboutMe: {
-    kicker: 'Profil', title: 'La personne derri\u00e8re le code.',
+    kicker: 'Profil', title: 'De l\u2019embarqu\u00e9 aux transactions.',
     sub: 'Quelques notes de travail, pas un manifeste.',
     role: '\u00c9l\u00e8ve-ing\u00e9nieur \u00b7 D\u00e9veloppeur full-stack',
     body: 'J\u2019ai commenc\u00e9 par l\u2019embarqu\u00e9 : capteurs, firmware, un syst\u00e8me de comptage de cannes pour mon projet de DUT. C\u2019est l\u00e0 que j\u2019ai compris qu\u2019un produit vaut ce que valent ses parties invisibles. Je suis pass\u00e9 au backend pour la m\u00eame raison : commandes, permissions, migrations et \u00e9tats d\u2019\u00e9chec sont l\u00e0 o\u00f9 se prennent les vraies d\u00e9cisions. L\u2019interface compte toujours, mais je veux d\u2019abord que le syst\u00e8me derri\u00e8re soit correct.',
-    currentlyLabel: 'En ce moment', currentlyBuilding: 'Je livre', currentlyOpen: 'Ouvert \u00e0 un stage PFE \u00b7 f\u00e9vrier-juin 2027.',
+    currentlyLabel: 'En ce moment', currentlyBuilding: 'Je pr\u00e9pare la release candidate de', currentlyOpen: 'Ouvert \u00e0 un stage PFE \u00b7 f\u00e9vrier-juin 2027.',
     interests: ['Open source', 'Conception de syst\u00e8mes', '\u00c9checs', 'Arts martiaux'],
     langsTitle: 'Langues',
     langs: [{ l: 'Arabe', lvl: 'maternelle' }, { l: 'Fran\u00e7ais', lvl: 'professionnel' }, { l: 'Anglais', lvl: 'professionnel' }],
   },
   contact: {
-    kicker: 'Contact', title: 'Construisons quelque chose de solide.',
-    sub: 'Je cherche un ', subEm: 'stage PFE', subEnd: ', backend ou full-stack, Maroc ou distanciel. Je r\u00e9ponds vite.',
+    kicker: 'Contact', title: 'Parlons de votre PFE.',
+    sub: 'Je cherche un ', subEm: 'stage PFE', subEnd: ', backend ou full-stack, Maroc ou Europe, sur site ou \u00e0 distance. Je r\u00e9ponds vite.',
     name: 'Votre nom', namePh: 'Votre nom complet', email: 'Adresse e-mail', emailPh: 'vous@entreprise.com',
     msg: 'D\u00e9tails du projet', msgPh: 'Que construisez-vous, et pour quand ?', send: 'Envoyer', sending: 'Envoi…',
     success: '\u2713 Message envoy\u00e9. Je vous r\u00e9ponds vite.', error: '\u2717 Une erreur s\u2019est produite. \u00c9crivez-moi directement.',
@@ -405,10 +417,10 @@ const fr: Dict = {
     respondTime: 'Je r\u00e9ponds g\u00e9n\u00e9ralement sous 24 heures',
     retry: 'R\u00e9essayer',
     direct: 'E-mail direct', loc: 'Maroc', linkedin: 'LinkedIn', github: 'GitHub',
-    briefRolesLabel: 'R\u00f4les', briefRoles: 'Backend \u00b7 Full-stack \u00b7 QA automatisation', briefLocationLabel: 'Localisation', briefLocation: 'Maroc \u00b7 UTC+1 \u00b7 distantiel', briefReplyLabel: 'R\u00e9ponse',
+    briefRolesLabel: 'R\u00f4les', briefRoles: 'Backend \u00b7 Full-stack', briefLocationLabel: 'Localisation', briefLocation: 'Maroc \u00b7 UTC+1 \u00b7 ouvert \u00e0 l\u2019Europe \u00b7 sur site ou \u00e0 distance', briefReplyLabel: 'R\u00e9ponse',
     copy: 'Copier', copied: 'Copi\u00e9', copyEmail: 'Copier l\u2019adresse e-mail',
   },
-  footer: { top: 'Haut', elsewhere: 'Ailleurs', explore: 'Explorer', built: 'Construit au Maroc \u00b7 Mis \u00e0 jour en d\u00e9cembre 2026 \u00b7 Sans cookies \u00b7 analytics de pages respectueux de la vie priv\u00e9e', pageTitle: 'Ahmed Ouarrali, Ing\u00e9nieur Full-Stack Java / Spring Boot | Stage PFE' },
+  footer: { top: 'Haut', elsewhere: 'Ailleurs', explore: 'Explorer', built: 'Construit au Maroc \u00b7 Mis \u00e0 jour en d\u00e9cembre 2026 \u00b7 Mesure d\u2019audience sans cookies \u00b7 pas de traceurs publicitaires', pageTitle: 'Ahmed Ouarrali, Ing\u00e9nieur Full-Stack Java / Spring Boot | Stage PFE' },
   dock: { home: 'Accueil', whatIDo: 'Ce que je fais', work: 'Projets', contact: 'Contact', lang: 'Langue', nav: 'Navigation rapide', footerNav: 'Navigation du pied de page', toggle: 'Basculer mode clair / sombre', toggleLight: 'Passer en mode clair', toggleDark: 'Passer en mode sombre', resume: 'CV', cvFullStack: 'CV Full-Stack', cvQA: 'CV QA Automatisation', linkedin: 'LinkedIn', github: 'GitHub', email: 'E-mail', backToTop: 'Retour en haut' },
   error: {
     label: 'Erreur', title: 'Un probl\u00e8me est survenu.',

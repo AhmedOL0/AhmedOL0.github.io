@@ -4,6 +4,18 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, type Plugin } from 'vite'
 
+// The dev server needs a localhost WebSocket for HMR. Production does not, so
+// strip it from the CSP at build time instead of weakening the live header.
+function productionCsp(): Plugin {
+  return {
+    name: 'production-csp',
+    apply: 'build',
+    transformIndexHtml(html) {
+      return html.replace(' ws://localhost:* wss://localhost:*', '')
+    },
+  }
+}
+
 // The site is a single-page app. `/` is the English entry point and `/fr/` is
 // the French one. The plugin serves `/fr/` in dev and emits a French copy of
 // the built index with French meta, a French no-JS fallback and hreflang.
@@ -73,7 +85,7 @@ function frenchRoute(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   base: '/',
-  plugins: [react(), tailwindcss(), frenchRoute()],
+  plugins: [react(), tailwindcss(), productionCsp(), frenchRoute()],
   build: {
     sourcemap: false,
     cssMinify: true,
