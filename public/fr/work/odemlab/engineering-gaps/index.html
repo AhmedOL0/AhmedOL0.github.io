@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="robots" content="index, follow">
+  <title>Gaps d’ingénierie OdemLab · Ahmed Ouarrali</title>
+  <meta name="description" content="Trois gaps OdemLab : le contrat OpenAPI généré mais pas consommé, ArchUnit qui verrouille les couches et pas les modules, Redis comme état partagé plutôt qu’un cache.">
+  <meta name="author" content="Ahmed Ouarrali">
+  <link rel="canonical" href="https://ahmedol0.github.io/fr/work/odemlab/engineering-gaps/">
+  <link rel="alternate" hreflang="en" href="https://ahmedol0.github.io/work/odemlab/engineering-gaps/">
+  <link rel="alternate" hreflang="fr" href="https://ahmedol0.github.io/fr/work/odemlab/engineering-gaps/">
+  <link rel="alternate" hreflang="x-default" href="https://ahmedol0.github.io/work/odemlab/engineering-gaps/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Gaps d’ingénierie OdemLab · Ahmed Ouarrali">
+  <meta property="og:description" content="Contrat généré mais pas consommé, ArchUnit qui verrouille les couches et pas les modules, Redis comme état partagé.">
+  <meta property="og:url" content="https://ahmedol0.github.io/fr/work/odemlab/engineering-gaps/">
+  <meta property="og:image" content="https://ahmedol0.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ahmed Ouarrali, ingénieur full-stack, aperçu du portfolio">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gaps d’ingénierie OdemLab · Ahmed Ouarrali">
+  <meta name="twitter:description" content="Contrat généré mais pas consommé, ArchUnit qui verrouille les couches et pas les modules, Redis comme état partagé.">
+  <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"Gaps d’ingénierie OdemLab","description":"Contrat généré mais pas consommé, ArchUnit qui verrouille les couches et pas les modules, Redis comme état partagé.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"fr","mainEntityOfPage":"https://ahmedol0.github.io/fr/work/odemlab/engineering-gaps/"}
+  </script>
+  <link rel="stylesheet" href="/work/note.css">
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="/fr/work/odemlab/">← Retour à la note d’architecture</a>
+
+    <header>
+      <p class="kicker">Étude de cas · OdemLab · Gaps d’ingénierie</p>
+      <h1>Trois gaps que je fermerais.</h1>
+      <p class="lede">La note d’architecture décrit ce qui a marché. Cette note compagnon décrit trois endroits où l’implémentation était moins complète que l’architecture ne le suggérait : le contrat, les frontières de modules et Redis.</p>
+      <dl class="meta">
+        <div><dt>Rôle</dt><dd>Stagiaire développeur full-stack · backend et web</dd></div>
+        <div><dt>Équipe</dt><dd>Quatre personnes · Zorium, Agadir</dd></div>
+        <div><dt>Période</dt><dd>Juin-sept. 2026</dd></div>
+        <div><dt>Dépôt</dt><dd>Privé · démonstration sur demande</dd></div>
+      </dl>
+      <p class="lang-switch"><a href="/work/odemlab/engineering-gaps/" hreflang="en" lang="en">Read in English</a></p>
+    </header>
+
+    <main>
+      <section>
+        <h2>1. Le contrat était généré, pas consommé.</h2>
+        <p>Le backend exposait <code>/v3/api-docs</code>, et le frontend générait des types avec <code>openapi-typescript</code>. Mais le fichier généré n’était pas le contrat runtime : les types réellement importés par l’application étaient écrits à la main. La CI pouvait attraper une dérive dans l’artefact généré ; elle ne pouvait pas attraper une dérive dans les types utilisés par l’app.</p>
+        <p><strong>Ce que je ferais autrement :</strong> écrire le contrat avec le consommateur frontend d’abord, puis utiliser les types générés au runtime. Si un artefact généré n’est pas importé, le check est du théâtre.</p>
+      </section>
+
+      <section>
+        <h2>2. ArchUnit verrouillait les couches, pas les modules.</h2>
+        <p>ArchUnit tournait en CI, mais il appliquait des règles de couches, pas une isolation verticale des modules. Huit contrôleurs historiques étaient exemptés. Le résultat était un garde-fou utile avec un angle mort : les frontières de modules restaient en partie une convention de revue.</p>
+        <p><strong>Ce que je ferais autrement :</strong> traiter la liste d’exemptions comme de la dette avec un owner et une date, ajouter des règles de frontières verticales pour les modules qui comptent, et réduire la liste à chaque sprint. Un build ArchUnit vert n’est pas la preuve d’un monolithe modulaire.</p>
+      </section>
+
+      <section>
+        <h2>3. Redis était de l’état partagé, pas un cache.</h2>
+        <p>Redis portait la denylist JWT, les rate limits et le panier invité, avec un fallback Caffeine/mémoire. C’est de l’état partagé, pas un cache. Le fallback gardait l’app en vie, mais il est par instance, donc deux instances peuvent diverger pendant une panne Redis.</p>
+        <p><strong>Ce que je ferais autrement :</strong> documenter ce qui est authoritative, définir le mode de dégradation par usage, et tester le chemin Redis-down avant le premier déploiement en production. Appeler ça un cache cache la vraie dépendance.</p>
+      </section>
+
+      <div class="callout">
+        <h2>Ce que cette note n’est pas</h2>
+        <p>Ce n’est pas un postmortem, et elle ne revendique pas de métriques de production. C’est une liste de gaps issue de l’implémentation, écrite après coup.</p>
+      </div>
+
+      <section>
+        <h2>Liens</h2>
+        <div class="links">
+          <a class="primary" href="/fr/work/odemlab/">Note d’architecture</a>
+          <a href="/fr/">Portfolio</a>
+          <a href="https://github.com/AhmedOL0/ProcureFlow">ProcureFlow</a>
+          <a href="/assets/CV_Ahmed_Ouarrali_FR.pdf">CV · FR</a>
+          <a href="mailto:ahmedouarrali12@gmail.com">Email</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Ahmed Ouarrali · Java 21 / Spring Boot · Maroc · Mis à jour en décembre 2026</p>
+    </footer>
+  </div>
+</body>
+</html>

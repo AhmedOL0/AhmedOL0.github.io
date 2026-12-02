@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="robots" content="index, follow">
+  <title>Note d’architecture OdemLab · Ahmed Ouarrali</title>
+  <meta name="description" content="Étude de cas OdemLab : flux de commande backend, tarification serveur, états explicites, contrats OpenAPI, migrations Flyway et notifications admin.">
+  <meta name="author" content="Ahmed Ouarrali">
+  <link rel="canonical" href="https://ahmedol0.github.io/fr/work/odemlab/">
+  <link rel="alternate" hreflang="en" href="https://ahmedol0.github.io/work/odemlab/">
+  <link rel="alternate" hreflang="fr" href="https://ahmedol0.github.io/fr/work/odemlab/">
+  <link rel="alternate" hreflang="x-default" href="https://ahmedol0.github.io/work/odemlab/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Note d’architecture OdemLab · Ahmed Ouarrali">
+  <meta property="og:description" content="Flux de commande backend, tarification serveur, états explicites, contrats OpenAPI, migrations Flyway et notifications admin.">
+  <meta property="og:url" content="https://ahmedol0.github.io/fr/work/odemlab/">
+  <meta property="og:image" content="https://ahmedol0.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ahmed Ouarrali, ingénieur full-stack, aperçu du portfolio">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Note d’architecture OdemLab · Ahmed Ouarrali">
+  <meta name="twitter:description" content="Flux de commande backend, tarification serveur, états explicites, contrats OpenAPI, migrations Flyway et notifications admin.">
+  <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"Note d’architecture OdemLab","description":"Flux de commande backend, tarification serveur, états explicites, contrats OpenAPI, migrations Flyway et notifications admin.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-01","dateModified":"2026-12-02","inLanguage":"fr","mainEntityOfPage":"https://ahmedol0.github.io/fr/work/odemlab/"}
+  </script>
+  <link rel="stylesheet" href="/work/note.css">
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="/fr/">← Retour au portfolio</a>
+
+    <header>
+      <p class="kicker">Étude de cas · OdemLab</p>
+      <h1>Commandes, contrats et migrations.</h1>
+      <p class="lede">OdemLab est une plateforme e-commerce de soins de la peau construite chez Zorium. Cette note documente le travail backend et web que j’ai porté. L’application mobile et le diagnostic IA sont le travail de mes coéquipiers.</p>
+      <dl class="meta">
+        <div><dt>Rôle</dt><dd>Stagiaire développeur full-stack · backend et web</dd></div>
+        <div><dt>Équipe</dt><dd>Quatre personnes · Zorium, Agadir</dd></div>
+        <div><dt>Période</dt><dd>Juin-sept. 2026</dd></div>
+        <div><dt>Dépôt</dt><dd>Privé · démonstration sur demande</dd></div>
+      </dl>
+      <p class="lang-switch"><a href="/work/odemlab/" hreflang="en" lang="en">Read in English</a></p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Périmètre</h2>
+        <p>J’ai travaillé sur les modules métier backend et le flux de commande, la vitrine web et le back-office, les migrations Flyway et les notifications admin.</p>
+        <p><strong>Pas mon travail :</strong> l’application React Native et le diagnostic IA. Ils ont été construits par des coéquipiers.</p>
+      </section>
+
+      <section>
+        <h2>Le flux de commande</h2>
+        <p>Les commandes sont tarifées côté serveur. Le client ne peut pas modifier un montant, et l’état de la commande est explicite plutôt qu’une chaîne de statut libre.</p>
+        <ul>
+          <li><strong>Totaux serveur :</strong> les prix et totaux sont calculés depuis les données du serveur, pas depuis le corps de la requête.</li>
+          <li><strong>Machine à états :</strong> les transitions invalides échouent à un seul endroit au lieu d’être revérifiées dans chaque contrôleur.</li>
+          <li><strong>Idempotence :</strong> les soumissions dupliquées sont bloquées, donc une requête rejouée ne crée pas une deuxième commande.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Contrats</h2>
+        <p>L’application web consomme des types générés depuis le contrat OpenAPI du backend. La CI échoue quand les types générés dérivent du contrat live.</p>
+        <p>C’est moins cher que découvrir un décalage au runtime, et ça rend la frontière frontend/backend explicite.</p>
+      </section>
+
+      <section>
+        <h2>Données et migrations</h2>
+        <p>Les migrations Flyway se rejouent depuis une base vide. Un test de version dupliquée protège contre deux migrations qui partagent une version.</p>
+        <p>Une migration qui ne marche que sur une base existante n’est pas une migration. Le replay depuis une base vide est le check qui attrape les erreurs d’ordre et de baseline.</p>
+      </section>
+
+      <section>
+        <h2>Notifications admin</h2>
+        <p>Les notifications admin utilisent une livraison groupée et un état de lecture par destinataire. L’état de lecture reste synchronisé entre les onglets, donc deux onglets ouverts ne se contredisent pas sur ce qui a été lu.</p>
+      </section>
+
+      <section>
+        <h2>Architecture</h2>
+        <p>Un monolithe modulaire Spring Boot avec un client web Next.js/React, PostgreSQL et Redis. Le flux de commande reste dans un seul déployable, avec des modules métier explicites plutôt qu’un ensemble de services et de transactions distribuées.</p>
+        <ul class="stack">
+          <li>Java 21</li><li>Spring Boot</li><li>Next.js</li><li>React</li><li>TypeScript</li>
+          <li>PostgreSQL</li><li>Redis</li><li>OpenAPI</li><li>Flyway</li><li>Docker</li>
+          <li>Google Cloud Run</li><li>GitHub Actions</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Compromis</h2>
+        <ul>
+          <li><strong>Totaux serveur :</strong> un peu plus de travail backend, mais le client n’est jamais responsable de l’argent.</li>
+          <li><strong>États explicites :</strong> plus de code qu’une colonne de statut, mais les transitions invalides échouent à un seul endroit.</li>
+          <li><strong>Contrat en CI :</strong> un check de pipeline en plus, mais la dérive est attrapée avant le navigateur.</li>
+          <li><strong>Replay des migrations :</strong> plus lent que tester sur une base chaude, mais ça attrape les erreurs qui comptent.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Ce que je ferais autrement</h2>
+        <p>J’ai passé du temps à rendre le flux de commande prouvable avant d’avoir prouvé qu’il correspondait à la façon dont l’équipe vendait. Le flux était correct, mais il imposait un compte pour commander, et les paiements ont été implémentés sans validation de bout en bout en sandbox.</p>
+        <p>Aujourd’hui, je passerais une journée avec les personnes qui utilisent le back-office avant de figer les états, et je ne considérerais pas un paiement terminé tant qu’il n’a pas été testé de bout en bout en sandbox. La preuve technique n’est pas la preuve produit.</p>
+        <p>Un regret plus petit : le replay Flyway partait toujours d’une base vide. Il prouvait l’ordre des migrations, pas qu’une base existante pouvait monter de version. J’ajouterais un test d’upgrade depuis la release précédente.</p>
+        <p><a href="/fr/work/odemlab/engineering-gaps/">Lire les gaps d’ingénierie : contrat, ArchUnit, Redis →</a></p>
+      </section>
+
+      <div class="callout">
+        <h2>Ce que cette note ne prétend pas</h2>
+        <p>Elle ne revendique pas l’application mobile ni le diagnostic IA. Elle ne revendique pas de métriques de production ni de dépôt public. Le code est privé ; une démonstration est disponible sur demande.</p>
+      </div>
+
+      <section>
+        <h2>Liens</h2>
+        <div class="links">
+          <a class="primary" href="/fr/">Portfolio</a>
+          <a href="https://github.com/AhmedOL0/ProcureFlow">ProcureFlow</a>
+          <a href="/assets/CV_Ahmed_Ouarrali_FR.pdf">CV · FR</a>
+          <a href="mailto:ahmedouarrali12@gmail.com">Email</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Ahmed Ouarrali · Java 21 / Spring Boot · Maroc · Mis à jour en décembre 2026</p>
+    </footer>
+  </div>
+</body>
+</html>

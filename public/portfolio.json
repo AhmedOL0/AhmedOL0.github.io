@@ -66,7 +66,9 @@
       "anchor": "#work-odemlab",
       "caseStudy": "https://ahmedol0.github.io/#case-odemlab",
       "architectureNote": "https://ahmedol0.github.io/work/odemlab/",
-      "engineeringGaps": "https://ahmedol0.github.io/work/odemlab/engineering-gaps/"
+      "architectureNoteFr": "https://ahmedol0.github.io/fr/work/odemlab/",
+      "engineeringGaps": "https://ahmedol0.github.io/work/odemlab/engineering-gaps/",
+      "engineeringGapsFr": "https://ahmedol0.github.io/fr/work/odemlab/engineering-gaps/"
     },
     {
       "title": "ProcureFlow",
@@ -75,6 +77,8 @@
       "stack": ["Spring Boot", "Angular", "TypeScript", "PostgreSQL", "MongoDB", "Flyway", "Playwright", "Docker"],
       "anchor": "#work-procure",
       "caseStudy": "https://ahmedol0.github.io/#case-procureflow",
+      "caseStudyPage": "https://ahmedol0.github.io/work/procureflow/",
+      "caseStudyPageFr": "https://ahmedol0.github.io/fr/work/procureflow/",
       "repo": "https://github.com/AhmedOL0/ProcureFlow",
       "release": "https://github.com/AhmedOL0/ProcureFlow/releases/tag/v0.1.0"
     },
@@ -121,6 +125,8 @@
   ],
   "site": {
     "languages": ["en", "fr"],
+    "home": "https://ahmedol0.github.io/",
+    "home_fr": "https://ahmedol0.github.io/fr/",
     "sitemap": "https://ahmedol0.github.io/sitemap.xml",
     "llms": "https://ahmedol0.github.io/llms.txt",
     "resume": "https://ahmedol0.github.io/assets/CV_Ahmed_Ouarrali_EN.pdf",

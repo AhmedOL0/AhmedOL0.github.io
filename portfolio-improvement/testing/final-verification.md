@@ -28,6 +28,7 @@
 - Lot 3a check: `/work/odemlab/` contains "What I'd do differently", sandbox and upgrade-path; stack has 4 categories, 16 items and a dedicated Quality layer.
 - Lot 3b check: `/work/odemlab/engineering-gaps/` returns 200 and contains generated, ArchUnit, Redis and shared state; the architecture note links to it.
 - Lot 3c check: ProcureFlow dialog has 2 "what I'd do differently" items and a release checklist link; no overflow at 390 and 1440 px.
+- Lot 4 check: `/fr/` returns 200 with French title/fallback and hreflang; language toggle goes `/` → `/fr/` → `/`; EN/FR note pages return 200 with hreflang; sitemap lists all routes.
 - No-JS check: the static summary renders availability, experience, education, CV hierarchy and selected work at 390 and 1440 px with no horizontal overflow.
 - JS check: React replaces the fallback and renders a single app heading with no console errors.
 - CV downloads: Full-Stack EN/FR and QA EN/FR return HTTP 200 with `application/pdf`.

@@ -2,8 +2,14 @@ import { useEffect, useState, type ReactNode } from 'react';
 
 import { DICTS, LangCtxObject, type Lang } from './i18n-data';
 
+function isFrenchPath() {
+  if (typeof window === 'undefined') return false;
+  return window.location.pathname === '/fr' || window.location.pathname.startsWith('/fr/');
+}
+
 export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(() => {
+    if (isFrenchPath()) return 'fr';
     try {
       const s = localStorage.getItem('ao-lang');
       if (s === 'fr' || s === 'en') return s;
@@ -12,6 +18,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
     } catch { /* ignore */ }
     return 'en';
   });
+
   useEffect(() => {
     document.documentElement.setAttribute('lang', lang);
     document.documentElement.setAttribute('dir', DICTS[lang].dir);
@@ -19,5 +26,19 @@ export function LangProvider({ children }: { children: ReactNode }) {
       localStorage.setItem('ao-lang', lang);
     } catch { /* ignore */ }
   }, [lang]);
-  return <LangCtxObject.Provider value={{ lang, setLang: setLangState, t: DICTS[lang] }}>{children}</LangCtxObject.Provider>;
+
+  const setLang = (next: Lang) => {
+    setLangState(next);
+    if (typeof window === 'undefined') return;
+    const path = window.location.pathname;
+    const onFrenchPath = path === '/fr' || path.startsWith('/fr/');
+    let nextPath = path;
+    if (next === 'fr' && !onFrenchPath) nextPath = path === '/' ? '/fr/' : `/fr${path}`;
+    else if (next === 'en' && onFrenchPath) nextPath = path.replace(/^\/fr/, '') || '/';
+    if (nextPath !== path) {
+      window.history.replaceState(null, '', `${nextPath}${window.location.search}${window.location.hash}`);
+    }
+  };
+
+  return <LangCtxObject.Provider value={{ lang, setLang, t: DICTS[lang] }}>{children}</LangCtxObject.Provider>;
 }
