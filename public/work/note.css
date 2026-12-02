@@ -60,6 +60,7 @@ footer p{margin:0;color:var(--faint)}
 .screens figure{margin:0;border:1px solid var(--line-soft);background:var(--card)}
 .screens img{display:block;width:100%;height:auto}
 .screens figcaption{padding:8px 10px;border-top:1px solid var(--line-soft);font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.demo-video{display:block;width:100%;height:auto;margin:16px 0 0;border:1px solid var(--line);background:#000}
 .note{font-size:.82rem;color:var(--faint)}
 @media(max-width:640px){
   body{padding-left:16px;padding-right:16px}
@@ -86,5 +87,6 @@ footer p{margin:0;color:var(--faint)}
   .screens{grid-template-columns:1fr 1fr;gap:8px}
   .screens figure{break-inside:avoid;border-color:#ccc}
   .screens figcaption{color:#555}
+  .demo-video{display:none}
   img{max-width:100%;height:auto}
 }
