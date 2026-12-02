@@ -31,6 +31,7 @@
 - Lot 3a: OdemLab "what I'd do differently" and a dedicated Quality stack layer
 - Lot 3b: OdemLab engineering gaps note: contract, ArchUnit, Redis
 - Lot 3c: ProcureFlow case study names its release gates and links the checklist
+- Lot 4: French `/fr/` route, EN/FR dedicated case studies and hreflang
 - CV endpoints served as PDF
 
 ## Not independently scored

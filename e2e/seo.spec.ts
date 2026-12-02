@@ -48,6 +48,7 @@ test.describe('SEO & Meta', () => {
     expect(noteHtml).toContain('sandbox');
     expect(noteHtml).toContain('upgrade-path');
     expect(noteHtml).toContain('/work/odemlab/engineering-gaps/');
+    expect(noteHtml).toContain('hreflang="fr"');
 
     const gaps = await request.get('/work/odemlab/engineering-gaps/index.html');
     expect(gaps.ok()).toBeTruthy();
@@ -56,12 +57,54 @@ test.describe('SEO & Meta', () => {
     expect(gapsHtml).toContain('ArchUnit');
     expect(gapsHtml).toContain('Redis');
     expect(gapsHtml).toContain('shared state');
+    expect(gapsHtml).toContain('hreflang="fr"');
+
+    const fr = await request.get('/fr/');
+    expect(fr.ok()).toBeTruthy();
+    const frHtml = await fr.text();
+    expect(frHtml).toContain('<html lang="fr"');
+    expect(frHtml).toContain('Ingénieur Full-Stack');
+    expect(frHtml).toContain('hreflang="fr"');
+    expect(frHtml).toContain('https://ahmedol0.github.io/fr/');
+    expect(frHtml).toContain('Stage de fin');
+
+    const noteFr = await request.get('/fr/work/odemlab/index.html');
+    expect(noteFr.ok()).toBeTruthy();
+    const noteFrHtml = await noteFr.text();
+    expect(noteFrHtml).toContain('Commandes, contrats et migrations');
+    expect(noteFrHtml).toContain('Ce que je ferais autrement');
+    expect(noteFrHtml).toContain('hreflang="en"');
+
+    const gapsFr = await request.get('/fr/work/odemlab/engineering-gaps/index.html');
+    expect(gapsFr.ok()).toBeTruthy();
+    const gapsFrHtml = await gapsFr.text();
+    expect(gapsFrHtml).toContain('Trois gaps');
+    expect(gapsFrHtml).toContain('ArchUnit');
+    expect(gapsFrHtml).toContain('hreflang="en"');
+
+    const pf = await request.get('/work/procureflow/index.html');
+    expect(pf.ok()).toBeTruthy();
+    const pfHtml = await pf.text();
+    expect(pfHtml).toContain('release gates');
+    expect(pfHtml).toContain('236 integration tests');
+    expect(pfHtml).toContain('Release readiness checklist');
+    expect(pfHtml).toContain('hreflang="fr"');
+
+    const pfFr = await request.get('/fr/work/procureflow/index.html');
+    expect(pfFr.ok()).toBeTruthy();
+    const pfFrHtml = await pfFr.text();
+    expect(pfFrHtml).toContain('gates de release');
+    expect(pfFrHtml).toContain('236 tests');
+    expect(pfFrHtml).toContain('Checklist de release');
+    expect(pfFrHtml).toContain('hreflang="en"');
 
     const sitemap = await request.get('/sitemap.xml');
     expect(sitemap.ok()).toBeTruthy();
     const sitemapText = await sitemap.text();
     expect(sitemapText).toContain('/work/odemlab/');
     expect(sitemapText).toContain('/work/odemlab/engineering-gaps/');
+    expect(sitemapText).toContain('/work/procureflow/');
+    expect(sitemapText).toContain('/fr/');
   });
 
   test('page has a title', async ({ page }) => {
