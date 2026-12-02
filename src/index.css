@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source not "../public";
+@source not "../portfolio-improvement";
 
 /* Self-hosted variable fonts (latin only): same-origin, no render-blocking
    stylesheet, no preconnect. `optional` matches the old Google `display=optional`

@@ -151,3 +151,11 @@
 - Filtered views fall back to a uniform two-column grid, so filters never leave holes.
 - Mobile stays single-column.
 - No overflow at 390, 1024 or 1440 px.
+
+## Lot 6: MP4 fallback and Lighthouse re-run
+
+- Added `procureflow-demo.mp4` (H.264, 1.98 MB) as the first source; the WebM remains the fallback.
+- Verified the MP4 is selected and plays in Chromium, Firefox and WebKit; duration 58.8 s, 1280x720.
+- Replaced the old pre-FR Lighthouse rows with 2026-12-02 local runs: desktop 100/100/100/100; mobile EN and FR 94/100/100/100.
+- Added the JSON reports and the exact command in `portfolio-improvement/testing/lighthouse/`.
+- Fixed the FR manifest console error: favicon, apple-touch-icon and manifest links are now absolute, so `/fr/` no longer requests `/fr/site.webmanifest`.
