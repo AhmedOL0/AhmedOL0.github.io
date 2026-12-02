@@ -45,6 +45,15 @@ test.describe('Navigation & Interaction', () => {
 
     const frTitle = await page.locator('h1').innerText();
     expect(frTitle).not.toBe(initialTitle);
+    await expect(page).toHaveURL(/\/fr\/$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+
+    const enBtn = page.locator('.langsw button', { hasText: 'EN' });
+    await enBtn.click();
+    await page.waitForTimeout(300);
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    expect(await page.locator('h1').innerText()).toBe(initialTitle);
   });
 
   test('work shows three flagships and a collapsed other-projects list', async ({ page }) => {

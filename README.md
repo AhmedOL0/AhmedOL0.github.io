@@ -63,6 +63,7 @@ Three flagship case studies and four other projects are on the [live site](https
 | Axe | Serious/critical WCAG violations, light + dark + CV menu | 0 |
 | Lighthouse | Clean run, unthrottled | 100/100 |
 | Lighthouse | Clean run, mobile throttled (Slow 4G + 4x CPU) | 89/100 · TBT 0 ms · CLS 0 |
+| SEO | hreflang en/fr/x-default, canonical per route, sitemap | Verified |
 
 **About Lighthouse and axe:** a normal Chrome profile includes extensions such as Bubble, ad blockers and GitHub utilities. They can add seconds of third-party JavaScript and make the audit look much worse than the site. Measure in Incognito with extensions disabled, or use a clean CLI profile. Lighthouse scores also depend on the throttle profile: this project reaches 100/100 unthrottled and 89/100 under Lighthouse's simulated mobile conditions. The live score can vary further with GitHub Pages TTFB. The axe scan runs in the Playwright accessibility spec against light, dark and the open CV menu.
 
@@ -104,7 +105,7 @@ npx playwright test --workers=4
 - **The architecture note has a companion gaps note**: `/work/odemlab/engineering-gaps/` documents the generated-but-unconsumed contract, the ArchUnit layer/module blind spot, and Redis as shared state.
 - **ProcureFlow names its release gates**: the case study says what I would close earlier (login throttling, invite-gated joins, backup/restore) and links the release readiness checklist.
 - **Asymmetric Work grid, curated hierarchy**: the lead project spans the full grid, the next two alternate 7/5 spans, and the other four projects sit in a compact disclosure. No filters, no equal-weight grid.
-- **Case-study dialogs and hashes, not a router**: keeps a single-page bundle and shareable deep links without server rewrites. `#case-*` URLs open the relevant dossier; OdemLab also has a standalone architecture note at `/work/odemlab/` for cold emails.
+- **Static French route and dedicated notes, no client router**: `/fr/` is a build-time French entry with French meta and a French no-JS fallback; the language toggle updates the URL. OdemLab and ProcureFlow have standalone case-study notes with hreflang. The SPA stays a single bundle.
 - **One typed copy source**: `src/i18n-data.ts` drives the entire page. The language switch updates copy, `lang` and the document title; a test catches untranslated French.
 - **Custom dossier layer instead of a component library**: fewer runtime dependencies and full control over responsive layout, focus states and the editorial visual language.
 - **Claims audited against the final CVs**: team contributions are labelled; unverified metrics, demos and screenshots stay out.

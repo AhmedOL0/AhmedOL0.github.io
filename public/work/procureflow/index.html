@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="robots" content="index, follow">
+  <title>ProcureFlow case study · Ahmed Ouarrali</title>
+  <meta name="description" content="ProcureFlow case study: multi-tenant B2B procurement, tenant isolation, approvals, budgets, 236 integration tests and the release gates that remain.">
+  <meta name="author" content="Ahmed Ouarrali">
+  <link rel="canonical" href="https://ahmedol0.github.io/work/procureflow/">
+  <link rel="alternate" hreflang="en" href="https://ahmedol0.github.io/work/procureflow/">
+  <link rel="alternate" hreflang="fr" href="https://ahmedol0.github.io/fr/work/procureflow/">
+  <link rel="alternate" hreflang="x-default" href="https://ahmedol0.github.io/work/procureflow/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ProcureFlow case study · Ahmed Ouarrali">
+  <meta property="og:description" content="Multi-tenant B2B procurement, tenant isolation, approvals, budgets, 236 integration tests and the release gates that remain.">
+  <meta property="og:url" content="https://ahmedol0.github.io/work/procureflow/">
+  <meta property="og:image" content="https://ahmedol0.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ahmed Ouarrali, Full-Stack Software Engineer portfolio preview">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ProcureFlow case study · Ahmed Ouarrali">
+  <meta name="twitter:description" content="Multi-tenant B2B procurement, tenant isolation, approvals, budgets, 236 integration tests and the release gates that remain.">
+  <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"ProcureFlow case study","description":"Multi-tenant B2B procurement, tenant isolation, approvals, budgets, 236 integration tests and the release gates that remain.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"en","mainEntityOfPage":"https://ahmedol0.github.io/work/procureflow/"}
+  </script>
+  <link rel="stylesheet" href="/work/note.css">
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="/">← Back to the portfolio</a>
+
+    <header>
+      <p class="kicker">Case study · ProcureFlow</p>
+      <h1>A procurement platform with release gates.</h1>
+      <p class="lede">ProcureFlow is a multi-tenant B2B procurement platform: suppliers, requests, approvals, budgets, orders, invoices and an AI copilot. v0.1.0 is a portfolio and demo release, not a production SaaS launch.</p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Full-stack · personal project</dd></div>
+        <div><dt>Stack</dt><dd>Spring Boot · Angular · PostgreSQL/MongoDB</dd></div>
+        <div><dt>When</dt><dd>2026</dd></div>
+        <div><dt>Repository</dt><dd>Public · GitHub</dd></div>
+      </dl>
+      <p class="lang-switch"><a href="/fr/work/procureflow/" hreflang="fr" lang="fr">Lire en français</a></p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Scope</h2>
+        <p>I built the full-stack platform: tenant isolation, stepped approvals with bounded delegation, budgets, orders, invoices, audit trail and the AI copilot. Twelve business modules in a modular Spring Boot monolith, with an Angular SPA.</p>
+      </section>
+
+      <section>
+        <h2>Decisions</h2>
+        <ul>
+          <li><strong>Tenant isolation:</strong> cross-tenant access returns 404, never 403. A 403 confirms the row exists.</li>
+          <li><strong>Budget reservation:</strong> the budget is reserved inside the approval transaction, with a 409 on overspend.</li>
+          <li><strong>Contract CI:</strong> OpenAPI types are generated and checked in CI; drift fails the build.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Quality</h2>
+        <p>236 integration tests plus 87 unit and ArchUnit tests. JaCoCo line and branch floors are enforced in CI. Backend, frontend, contract, infrastructure and security workflows run in GitHub Actions.</p>
+      </section>
+
+      <section>
+        <h2>What I'd do differently</h2>
+        <p>The release readiness checklist names the gates that are still open. I would move them earlier:</p>
+        <ul>
+          <li>Close login throttling and invite-gated workspace joins before the first shared demo, not after it.</li>
+          <li>Rehearse a backup and restore before the first shared demo, not after the first tenant.</li>
+        </ul>
+        <p><a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/enterprise-readiness/08-release-readiness-checklist.md">Release readiness checklist →</a></p>
+      </section>
+
+      <div class="callout">
+        <h2>What this page does not claim</h2>
+        <p>It does not claim a production SaaS launch, a paying tenant or independent security certification. The repository and the release checklist are public; the demo is a portfolio artifact.</p>
+      </div>
+
+      <section>
+        <h2>Links</h2>
+        <div class="links">
+          <a class="primary" href="https://github.com/AhmedOL0/ProcureFlow">Repository</a>
+          <a href="https://github.com/AhmedOL0/ProcureFlow/releases/tag/v0.1.0">Release v0.1.0</a>
+          <a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/architecture/overview.md">Architecture</a>
+          <a href="/">Portfolio</a>
+          <a href="/assets/CV_Ahmed_Ouarrali_EN.pdf">CV · EN</a>
+          <a href="mailto:ahmedouarrali12@gmail.com">Email</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Ahmed Ouarrali · Java 21 / Spring Boot · Morocco · Last updated December 2026</p>
+    </footer>
+  </div>
+</body>
+</html>

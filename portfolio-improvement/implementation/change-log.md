@@ -126,6 +126,15 @@
 - The block sits after the decisions and before the tags.
 - Content test asserts two items and the checklist link.
 
+## Lot 4: French route and dedicated case studies
+
+- `/fr/` is generated at build time with French title, description, Open Graph, canonical and a French no-JS fallback.
+- The language toggle now updates the URL: `/` for English, `/fr/` for French.
+- Added EN/FR ProcureFlow case-study pages and FR versions of the OdemLab architecture and engineering-gaps notes.
+- hreflang en/fr/x-default on every route; canonical per route; sitemap and `llms.txt` updated.
+- Shared `work/note.css` for the static notes; no duplicated CSS.
+- Tests cover `/fr/`, the URL toggle, the EN/FR notes and the sitemap.
+
 ## Humanization phase 3: asymmetric Work
 
 - Desktop Work uses a 12-column grid: the lead project spans all columns, the next cards alternate 7/5 spans with small vertical offsets.

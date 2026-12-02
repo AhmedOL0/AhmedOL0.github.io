@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="robots" content="index, follow">
+  <title>Étude de cas ProcureFlow · Ahmed Ouarrali</title>
+  <meta name="description" content="Étude de cas ProcureFlow : achats B2B multitenant, isolation tenant, approbations, budgets, 236 tests d’intégration et les gates de release restants.">
+  <meta name="author" content="Ahmed Ouarrali">
+  <link rel="canonical" href="https://ahmedol0.github.io/fr/work/procureflow/">
+  <link rel="alternate" hreflang="en" href="https://ahmedol0.github.io/work/procureflow/">
+  <link rel="alternate" hreflang="fr" href="https://ahmedol0.github.io/fr/work/procureflow/">
+  <link rel="alternate" hreflang="x-default" href="https://ahmedol0.github.io/work/procureflow/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Étude de cas ProcureFlow · Ahmed Ouarrali">
+  <meta property="og:description" content="Achats B2B multitenant, isolation tenant, approbations, budgets, 236 tests d’intégration et les gates de release restants.">
+  <meta property="og:url" content="https://ahmedol0.github.io/fr/work/procureflow/">
+  <meta property="og:image" content="https://ahmedol0.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ahmed Ouarrali, ingénieur full-stack, aperçu du portfolio">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Étude de cas ProcureFlow · Ahmed Ouarrali">
+  <meta name="twitter:description" content="Achats B2B multitenant, isolation tenant, approbations, budgets, 236 tests d’intégration et les gates de release restants.">
+  <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"Étude de cas ProcureFlow","description":"Achats B2B multitenant, isolation tenant, approbations, budgets, 236 tests d’intégration et les gates de release restants.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"fr","mainEntityOfPage":"https://ahmedol0.github.io/fr/work/procureflow/"}
+  </script>
+  <link rel="stylesheet" href="/work/note.css">
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="/fr/">← Retour au portfolio</a>
+
+    <header>
+      <p class="kicker">Étude de cas · ProcureFlow</p>
+      <h1>Une plateforme d’achats avec des gates de release.</h1>
+      <p class="lede">ProcureFlow est une plateforme d’achats B2B multitenant : fournisseurs, demandes, approbations, budgets, commandes, factures et copilote IA. v0.1.0 est une release portfolio et démo, pas un lancement SaaS en production.</p>
+      <dl class="meta">
+        <div><dt>Rôle</dt><dd>Full-stack · projet personnel</dd></div>
+        <div><dt>Stack</dt><dd>Spring Boot · Angular · PostgreSQL/MongoDB</dd></div>
+        <div><dt>Période</dt><dd>2026</dd></div>
+        <div><dt>Dépôt</dt><dd>Public · GitHub</dd></div>
+      </dl>
+      <p class="lang-switch"><a href="/work/procureflow/" hreflang="en" lang="en">Read in English</a></p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Périmètre</h2>
+        <p>J’ai construit la plateforme full-stack : isolation tenant, approbations à paliers avec délégation bornée, budgets, commandes, factures, piste d’audit et copilote IA. Douze modules métier dans un monolithe modulaire Spring Boot, avec une SPA Angular.</p>
+      </section>
+
+      <section>
+        <h2>Décisions</h2>
+        <ul>
+          <li><strong>Isolation tenant :</strong> un accès inter-tenant renvoie 404, jamais 403. Un 403 confirme que la ligne existe.</li>
+          <li><strong>Réservation budgétaire :</strong> le budget est réservé dans la transaction d’approbation, avec un 409 en cas de dépassement.</li>
+          <li><strong>Contrat en CI :</strong> les types OpenAPI sont générés et vérifiés en CI ; une dérive casse le build.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Qualité</h2>
+        <p>236 tests d’intégration plus 87 tests unitaires et ArchUnit. Les seuils JaCoCo de lignes et de branches sont appliqués en CI. Les workflows backend, frontend, contrat, infrastructure et sécurité tournent dans GitHub Actions.</p>
+      </section>
+
+      <section>
+        <h2>Ce que je ferais autrement</h2>
+        <p>La checklist de release nomme les gates encore ouverts. Je les avancerais :</p>
+        <ul>
+          <li>Fermer le throttling de login et les joins par invitation avant la première démo partagée, pas après.</li>
+          <li>Répéter un backup et un restore avant la première démo partagée, pas après le premier tenant.</li>
+        </ul>
+        <p><a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/enterprise-readiness/08-release-readiness-checklist.md">Checklist de release →</a></p>
+      </section>
+
+      <div class="callout">
+        <h2>Ce que cette page ne prétend pas</h2>
+        <p>Elle ne prétend pas à un lancement SaaS en production, à un tenant payant ni à une certification de sécurité indépendante. Le dépôt et la checklist sont publics ; la démo est un artefact de portfolio.</p>
+      </div>
+
+      <section>
+        <h2>Liens</h2>
+        <div class="links">
+          <a class="primary" href="https://github.com/AhmedOL0/ProcureFlow">Dépôt</a>
+          <a href="https://github.com/AhmedOL0/ProcureFlow/releases/tag/v0.1.0">Release v0.1.0</a>
+          <a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/architecture/overview.md">Architecture</a>
+          <a href="/fr/">Portfolio</a>
+          <a href="/assets/CV_Ahmed_Ouarrali_FR.pdf">CV · FR</a>
+          <a href="mailto:ahmedouarrali12@gmail.com">Email</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Ahmed Ouarrali · Java 21 / Spring Boot · Maroc · Mis à jour en décembre 2026</p>
+    </footer>
+  </div>
+</body>
+</html>

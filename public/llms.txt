@@ -1,15 +1,20 @@
 # Ahmed Ouarrali - Portfolio
 
-> Personal portfolio of [Ahmed Ouarrali](https://ahmedol0.github.io/), a Java / Spring Boot full-stack engineer and software engineering student at ENSIASD, Morocco. Seeking a final-year engineering internship (PFE), February-June 2027, in Morocco or Europe. Single-page site in EN/FR with a crawlable no-JS fallback and shareable case-study hashes.
+> Personal portfolio of [Ahmed Ouarrali](https://ahmedol0.github.io/), a Java / Spring Boot full-stack engineer and software engineering student at ENSIASD, Morocco. Seeking a final-year engineering internship (PFE), February-June 2027, in Morocco or Europe. Portfolio in EN/FR with dedicated case-study notes and a crawlable no-JS fallback.
 
 > Machine-readable summary: [portfolio.json](https://ahmedol0.github.io/portfolio.json) · Sitemap: [sitemap.xml](https://ahmedol0.github.io/sitemap.xml)
 
 ## Pages
 
 - [Home](https://ahmedol0.github.io/): single-page portfolio (EN/FR): hero, capabilities, selected work, experience, education, tech stack, about, contact.
+- [Accueil (FR)](https://ahmedol0.github.io/fr/): version française de la page principale.
 - [OdemLab case study](https://ahmedol0.github.io/#case-odemlab)
 - [OdemLab architecture note](https://ahmedol0.github.io/work/odemlab/)
+- [Note d’architecture OdemLab (FR)](https://ahmedol0.github.io/fr/work/odemlab/)
 - [OdemLab engineering gaps](https://ahmedol0.github.io/work/odemlab/engineering-gaps/)
+- [Gaps d’ingénierie OdemLab (FR)](https://ahmedol0.github.io/fr/work/odemlab/engineering-gaps/)
+- [ProcureFlow case study](https://ahmedol0.github.io/work/procureflow/)
+- [Étude de cas ProcureFlow (FR)](https://ahmedol0.github.io/fr/work/procureflow/)
 - [ProcureFlow case study](https://ahmedol0.github.io/#case-procureflow)
 - [MediCare case study](https://ahmedol0.github.io/#case-medical)
 - [FitTrack case study](https://ahmedol0.github.io/#case-fittrack)
@@ -48,7 +53,7 @@
 ## Selected projects
 
 - **OdemLab** (2026, Zorium, team of four): skincare commerce platform with AI diagnosis and a React Native storefront. My work covered backend business modules, the web storefront/back-office and the order flow. Orders use server-side pricing, a state machine and idempotency; frontend types are generated from OpenAPI with CI drift checks; Flyway migrations replay from an empty database with duplicate-version protection, and admin notifications stay in sync across tabs. Private repository. [Case study](https://ahmedol0.github.io/#case-odemlab)
-- **ProcureFlow** (2026): multi-tenant B2B procurement platform with requests, multi-level approvals, budgets, orders, invoices, audit trail and an AI copilot. Spring Boot, Angular, PostgreSQL, MongoDB, Flyway, Playwright, Docker, Groq. [Case study](https://ahmedol0.github.io/#case-procureflow) · [Repository](https://github.com/AhmedOL0/ProcureFlow)
+- **ProcureFlow** (2026): multi-tenant B2B procurement platform with requests, multi-level approvals, budgets, orders, invoices, audit trail and an AI copilot. Spring Boot, Angular, PostgreSQL, MongoDB, Flyway, Playwright, Docker, Groq. [Case study](https://ahmedol0.github.io/#case-procureflow) · [Case study page](https://ahmedol0.github.io/work/procureflow/) · [Repository](https://github.com/AhmedOL0/ProcureFlow)
 - **Smart Campus Companion** (2026, team of four): Flutter campus app with QR room sheets, an AR view, timetable, bookings, moderated announcements and incident reports across three roles. Firebase/Firestore, Riverpod, ARCore/ARKit. [Case study](https://ahmedol0.github.io/#case-smart-campus)
 - **FitTrack** (2025): personal fitness web app with programmes, sessions and performance logs, a BMI/daily-energy health profile, an exercise library and an admin area. Java, Spring Boot, Next.js, React, MySQL, Docker. [Case study](https://ahmedol0.github.io/#case-fittrack)
 - **MediCare** (2025, internship): Laravel clinic management with specialty search, online booking, schedules and patient records across patient, doctor and admin roles. [Case study](https://ahmedol0.github.io/#case-medical)
