@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark light">
   <meta name="robots" content="index, follow">
   <title>ProcureFlow case study · Ahmed Ouarrali</title>
-  <meta name="description" content="ProcureFlow case study: multi-tenant B2B procurement, tenant isolation, approvals, budgets, 236 integration tests and the release gates that remain.">
+  <meta name="description" content="ProcureFlow case study: solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 236 integration tests and a release candidate.">
   <meta name="author" content="Ahmed Ouarrali">
   <link rel="canonical" href="https://ahmedol0.github.io/work/procureflow/">
   <link rel="alternate" hreflang="en" href="https://ahmedol0.github.io/work/procureflow/">
@@ -14,7 +14,7 @@
   <link rel="alternate" hreflang="x-default" href="https://ahmedol0.github.io/work/procureflow/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="ProcureFlow case study · Ahmed Ouarrali">
-  <meta property="og:description" content="Multi-tenant B2B procurement, tenant isolation, approvals, budgets, 236 integration tests and the release gates that remain.">
+  <meta property="og:description" content="Solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 236 integration tests and a release candidate.">
   <meta property="og:url" content="https://ahmedol0.github.io/work/procureflow/">
   <meta property="og:image" content="https://ahmedol0.github.io/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -22,10 +22,10 @@
   <meta property="og:image:alt" content="Ahmed Ouarrali, Full-Stack Software Engineer portfolio preview">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ProcureFlow case study · Ahmed Ouarrali">
-  <meta name="twitter:description" content="Multi-tenant B2B procurement, tenant isolation, approvals, budgets, 236 integration tests and the release gates that remain.">
+  <meta name="twitter:description" content="Solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 236 integration tests and a release candidate.">
   <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"TechArticle","headline":"ProcureFlow case study","description":"Multi-tenant B2B procurement, tenant isolation, approvals, budgets, 236 integration tests and the release gates that remain.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"en","mainEntityOfPage":"https://ahmedol0.github.io/work/procureflow/"}
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"ProcureFlow case study","description":"Solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 236 integration tests and a release candidate.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"en","mainEntityOfPage":"https://ahmedol0.github.io/work/procureflow/"}
   </script>
   <link rel="stylesheet" href="/work/note.css">
 </head>
@@ -36,11 +36,11 @@
     <header>
       <p class="kicker">Case study · ProcureFlow</p>
       <h1>A procurement platform with release gates.</h1>
-      <p class="lede">ProcureFlow is a multi-tenant B2B procurement platform: suppliers, requests, approvals, budgets, orders, invoices and an AI copilot. v0.1.0 is a portfolio and demo release, not a production SaaS launch.</p>
+      <p class="lede">ProcureFlow is a multi-tenant B2B procurement platform built solo in 52 days. v0.1.0 is a release candidate and a portfolio/demo build, not a production SaaS launch.</p>
       <dl class="meta">
-        <div><dt>Role</dt><dd>Full-stack · personal project</dd></div>
+        <div><dt>Role</dt><dd>Solo full-stack · personal project</dd></div>
         <div><dt>Stack</dt><dd>Spring Boot · Angular · PostgreSQL/MongoDB</dd></div>
-        <div><dt>When</dt><dd>2026</dd></div>
+        <div><dt>When</dt><dd>Oct-Nov 2026 · 52 days</dd></div>
         <div><dt>Repository</dt><dd>Public · GitHub</dd></div>
       </dl>
       <p class="lang-switch"><a href="/fr/work/procureflow/" hreflang="fr" lang="fr">Lire en français</a></p>
@@ -49,7 +49,7 @@
     <main>
       <section>
         <h2>Scope</h2>
-        <p>I built the full-stack platform: tenant isolation, stepped approvals with bounded delegation, budgets, orders, invoices, audit trail and the AI copilot. Twelve business modules in a modular Spring Boot monolith, with an Angular SPA.</p>
+        <p>I built the full-stack platform: tenant isolation, stepped approvals with bounded delegation, budgets, orders, invoices, audit trail and the AI copilot. 12 backend modules, 118 HTTP mappings, 53 entities and 22 Flyway migrations, with an Angular SPA.</p>
       </section>
 
       <section>
@@ -63,28 +63,34 @@
 
       <section>
         <h2>Quality</h2>
-        <p>236 integration tests plus 87 unit and ArchUnit tests. JaCoCo line and branch floors are enforced in CI. Backend, frontend, contract, infrastructure and security workflows run in GitHub Actions.</p>
+        <p>236 integration tests plus 87 unit and ArchUnit tests. The last JaCoCo run reports 86.3% line and 69.2% branch coverage; the floors are 0.70 line and 0.40 branch. 80 Vitest and 116 Playwright tests cover the frontend. Backend, frontend, contract, infrastructure and security workflows run in GitHub Actions.</p>
+        <p>Security: Trivy reports 0 high/critical vulnerabilities, and <code>npm audit --omit=dev</code> reports 0 production vulnerabilities. One local k6 run (5 VUs, 2 min) measured p95 20.5 ms with 0/2322 failures; it is a floor ruler, not a scale claim.</p>
+      </section>
+
+      <section>
+        <h2>Demo</h2>
+        <p>There is no public instance. The demo runs locally with synthetic seeded data. AI is disabled by default, email is log-only, and the Playwright suite uses deterministic API doubles. The screenshots are being refreshed from the v0.1.0 UI.</p>
       </section>
 
       <section>
         <h2>What I'd do differently</h2>
-        <p>The release readiness checklist names the gates that are still open. I would move them earlier:</p>
-        <ul>
-          <li>Close login throttling and invite-gated workspace joins before the first shared demo, not after it.</li>
-          <li>Rehearse a backup and restore before the first shared demo, not after the first tenant.</li>
-        </ul>
-        <p><a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/enterprise-readiness/08-release-readiness-checklist.md">Release readiness checklist →</a></p>
+        <p>I built the functional surface before closing the abuse cases and the operational proof. The audit found no login throttling, an open slug join, unpaginated lists, no backup/restore and no account suspension. I fixed them, but the order was wrong: the invariants should have come before the feature surface.</p>
+        <p>The release semantics did not follow the code. The tag says release candidate, the README said released, the checklist is still a template, the changelog is missing, and most screenshots predate the final UI. A tag is not a release; a release is a signed trail of evidence.</p>
+        <p><a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md">Case-study facts and evidence →</a></p>
       </section>
 
       <div class="callout">
         <h2>What this page does not claim</h2>
-        <p>It does not claim a production SaaS launch, a paying tenant or independent security certification. The repository and the release checklist are public; the demo is a portfolio artifact.</p>
+        <p>It does not claim a production SaaS launch, a paying tenant, real users, live AI or live email delivery, an external pentest/DAST, HA or 99.9% uptime, throughput, or a signed release checklist. The repository and the checklist are public; the checklist is a template, not a release record.</p>
       </div>
 
       <section>
         <h2>Links</h2>
         <div class="links">
           <a class="primary" href="https://github.com/AhmedOL0/ProcureFlow">Repository</a>
+          <a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md">Case-study facts</a>
+          <a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/enterprise-readiness/08-release-readiness-checklist.md">Release checklist</a>
+          <a href="https://github.com/AhmedOL0/ProcureFlow/actions/runs/46279954635">Backend CI</a>
           <a href="https://github.com/AhmedOL0/ProcureFlow/releases/tag/v0.1.0">Release v0.1.0</a>
           <a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/architecture/overview.md">Architecture</a>
           <a href="/">Portfolio</a>

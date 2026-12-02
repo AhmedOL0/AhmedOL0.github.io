@@ -203,7 +203,7 @@ export default function ProjectDialog({ project, gallery, tags, position, total,
               </ul>
               {project.differentlyHref && (
                 <a className="pd-differently-link" href={project.differentlyHref} target="_blank" rel="noopener noreferrer">
-                  {t.work.readChecklist}<span aria-hidden="true">&rarr;</span>
+                  {t.work.caseStudyFacts}<span aria-hidden="true">&rarr;</span>
                 </a>
               )}
             </div>
