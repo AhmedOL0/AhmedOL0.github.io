@@ -135,6 +135,16 @@
 - Shared `work/note.css` for the static notes; no duplicated CSS.
 - Tests cover `/fr/`, the URL toggle, the EN/FR notes and the sitemap.
 
+## Lot 5: ProcureFlow evidence correction
+
+- Added `docs/audit/case-study-facts.md` in the ProcureFlow repo: claim/evidence ledger, caveats and a do-not-claim list.
+- Corrected the ProcureFlow page and dialog to **release candidate**, **solo, 52 days, 306 human commits**.
+- Added the verified scope: 12 modules, 118 endpoints, 53 entities, 22 migrations.
+- Added the verified quality: 236 IT + 87 unit/ArchUnit, 86.3% line / 69.2% branch, 80 Vitest, 116 Playwright.
+- Replaced the stale “gates still open” regret with the real one: functional surface before abuse cases/operational proof, then release semantics behind the code.
+- Added the no-public-demo, local-seeded, API-doubles, no-live-AI/email and no-external-pentest caveats.
+- Linked the facts ledger from the dialog and the page.
+
 ## Humanization phase 3: asymmetric Work
 
 - Desktop Work uses a 12-column grid: the lead project spans all columns, the next cards alternate 7/5 spans with small vertical offsets.
