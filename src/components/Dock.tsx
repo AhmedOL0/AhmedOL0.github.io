@@ -5,7 +5,7 @@ import { LANGS, useLang } from '../i18n-data';
 function Icon({ d, filled }: { d: string; filled?: boolean }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill={filled ? 'currentColor' : 'none'} stroke="currentColor"
-      strokeWidth={filled ? 0 : 1.8} strokeLinecap="round" strokeLinejoin="round"
+      strokeWidth={filled ? 0 : 1.5} strokeLinecap="square" strokeLinejoin="miter"
       style={{ width: 19, height: 19 }}>
       <path d={d} />
     </svg>

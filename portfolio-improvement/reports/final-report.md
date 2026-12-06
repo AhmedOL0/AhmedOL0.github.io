@@ -36,6 +36,7 @@
 - Lot 6: MP4 fallback and 2026-12-02 Lighthouse re-run
 - Lot 7: custom ProcureFlow video frame with progressive play overlay
 - Lot 8: default-UI sweep: custom player controls, technical What I Do spec tags, themed 404, static-page meta and scrollbars
+- Lot 9: removed decorative stack-category icons and sharpened the functional dock/top-pill icons
 - CV endpoints served as PDF
 
 ## Not independently scored

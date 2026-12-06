@@ -36,6 +36,7 @@
 - Lot 6 check: MP4 is the first video source and plays in Chromium, Firefox and WebKit; Lighthouse 2026-12-02 desktop 100/100/100/100, mobile EN/FR 94/100/100/100; FR manifest console errors are clear after the absolute favicon/manifest links.
 - Lot 7 check: the ProcureFlow video frame renders at 390 and 1440 px with no overflow; the custom overlay starts the MP4; without JS the native controls and hidden overlay remain; the 184 targeted tests pass.
 - Lot 8 check: custom play/pause, seek and fullscreen controls work; toggle/seek labels and time update; 44 px targets at 390 px; no-JS keeps native controls; the 404 uses Newsreader/Inter; the static fallback and note pages use the theme fonts, favicon and theme-color; the What I Do spec tags fit at 390 and 1440 px with no overflow; 184 targeted tests pass.
+- Lot 9 check: the stack headers no longer render decorative category icons; the dock/top-pill/theme icons use 1.5 px square caps; social and brand icons stay standard; 596 tests pass.
 
 ## Not measured
 
