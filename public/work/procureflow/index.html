@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#161310" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F7F4ED" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="robots" content="index, follow">
   <title>ProcureFlow case study · Ahmed Ouarrali</title>
   <meta name="description" content="ProcureFlow case study: solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 236 integration tests and a release candidate.">
@@ -104,6 +108,17 @@
             <button class="demo-play" type="button" hidden data-replay="Replay the ProcureFlow demo" aria-label="Play the 59-second ProcureFlow demo">
               <span class="demo-play-icon" aria-hidden="true">&#9654;</span>
               <span class="demo-play-label">Watch the 59-second demo</span>
+            </button>
+          </div>
+          <div class="demo-controls" hidden>
+            <button class="demo-ctrl demo-toggle" type="button" aria-label="Play" data-play-label="Play" data-pause-label="Pause">
+              <span class="demo-icon demo-icon-play" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg></span>
+              <span class="demo-icon demo-icon-pause" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg></span>
+            </button>
+            <input class="demo-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek">
+            <span class="demo-time">0:00 / 0:59</span>
+            <button class="demo-ctrl demo-fullscreen" type="button" aria-label="Fullscreen" data-enter="Fullscreen" data-exit="Exit fullscreen">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg>
             </button>
           </div>
           <div class="demo-foot">

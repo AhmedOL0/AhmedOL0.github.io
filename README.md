@@ -36,7 +36,7 @@ This repository is the source of my portfolio. It is not just a landing page: it
 
 ## What makes it different
 
-- **Case studies with evidence**: each project opens a dossier with my role, architecture, approach, outcome, quality/testing details and screenshots. Case studies are shareable through hashes and through standalone EN/FR pages.
+- **Case studies with evidence**: each project opens a dossier with my role, architecture, approach, outcome, quality/testing details and screenshots. ProcureFlow also has a custom-framed 59-second local demo. Case studies are shareable through hashes and through standalone EN/FR pages.
 - **Claims trace to the final CVs**: no invented metrics or demos. OdemLab's mobile app and AI diagnosis are explicitly labelled as teammates' work; my contribution was backend and web.
 - **Crawlable without JavaScript**: a semantic static summary lives in `#root` with the name, projects, contact and CV links. A raw-HTML test protects it; React then replaces it with the interactive app.
 - **Bilingual and accessible by construction**: one typed EN/FR copy source, synchronized `lang` and title, a French copy-leak test, skip link, focus states, reduced motion, 44px touch targets and layouts from 320px to desktop.
@@ -100,7 +100,7 @@ npx playwright test --workers=4
 
 - **Static fallback inside `#root`, not SSR**: GitHub Pages gives static hosting; the fallback serves crawlers and no-JS visitors with availability, experience, education, the primary CV path and selected work, while a raw-HTML test prevents regressions. React removes it only when the app mounts.
 - **Failure states are designed, not default**: image-level skeletons and retry fallbacks, an AO portrait fallback, a four-card section skeleton on slow chunks, and an error boundary with reload and home actions.
-- **Human signals over demo effects**: a personal About written as a path, an editorial colophon, serif metadata and no on-site test-count chorus; the magnetic cursor stays as the one signature interaction, desktop-only, reduced-motion aware and disabled over text fields.
+- **Human signals over demo effects**: a personal About written as a path, an editorial colophon, serif metadata and no on-site test-count chorus; the magnetic cursor stays as the desktop signature interaction, and the ProcureFlow demo uses a custom frame and controls with a native no-JS fallback.
 - **Subtract before decorating**: no hero counters, no capability metric wall, one primary CV path, and a footer that states what analytics actually does.
 - **Quality is a layer, not a footnote**: the stack has a dedicated Quality row (Playwright, JUnit 5, Testcontainers, ArchUnit, axe-core), and the OdemLab note names what the tests did not cover.
 - **The architecture note has a companion gaps note**: `/work/odemlab/engineering-gaps/` documents the generated-but-unconsumed contract, the ArchUnit layer/module blind spot, and Redis as shared state.
