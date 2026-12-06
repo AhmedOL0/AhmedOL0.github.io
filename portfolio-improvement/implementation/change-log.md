@@ -183,3 +183,10 @@
 - Sharpened the dock, top-pill and theme icons to 1.5 px square caps so the functional chrome matches the technical tags.
 - Kept the standard social, contact and brand icons: recognition beats novelty for those.
 - Full 596-test suite passes after the change.
+
+## Lot 10: Education level tags
+
+- Replaced the Education landmark/microchip line icons with `BAC+5` and `BAC+2` level badges in the same 36 px dossier box.
+- The first pass used the row accent; the sage `BAC+2` failed WCAG contrast at 7.7 px (3.96:1). The badge text is now gold, which passes, while the row keeps its amber/sage border.
+- The tags fit at 390 and 1440 px; the `Experience` chunk dropped from 3.5 kB to 2.85 kB.
+- Full 596-test suite passes (one WebKit dock-indicator retry; isolated rerun passes).
