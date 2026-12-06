@@ -92,6 +92,11 @@ test.describe('SEO & Meta', () => {
     expect(pfHtml).toContain('Case-study facts');
     expect(pfHtml).toContain('release candidate');
     expect(pfHtml).toContain('/assets/work/gallery/procureflow-dashboard.webp');
+    expect(pfHtml).toContain('demo-shell');
+    expect(pfHtml).toContain('demo-play');
+    expect(pfHtml).toContain('/work/demo.js');
+    expect(pfHtml).toContain('procureflow-demo.mp4');
+    expect(pfHtml).toContain('procureflow-demo.webm');
     expect(pfHtml).toContain('hreflang="fr"');
 
     const pfFr = await request.get('/fr/work/procureflow/index.html');
@@ -102,6 +107,11 @@ test.describe('SEO & Meta', () => {
     expect(pfFrHtml).toContain('Faits du case study');
     expect(pfFrHtml).toContain('release candidate');
     expect(pfFrHtml).toContain('/assets/work/gallery/procureflow-dashboard.webp');
+    expect(pfFrHtml).toContain('demo-shell');
+    expect(pfFrHtml).toContain('demo-play');
+    expect(pfFrHtml).toContain('/work/demo.js');
+    expect(pfFrHtml).toContain('procureflow-demo.mp4');
+    expect(pfFrHtml).toContain('procureflow-demo.webm');
     expect(pfFrHtml).toContain('hreflang="en"');
 
     const sitemap = await request.get('/sitemap.xml');

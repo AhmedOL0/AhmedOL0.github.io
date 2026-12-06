@@ -91,12 +91,28 @@
       <section>
         <h2>Démo</h2>
         <p>Il n’y a pas d’instance publique. La démo tourne en local avec des données synthétiques de démonstration. L’IA est désactivée par défaut, les emails sont seulement journalisés, et la suite Playwright utilise des doubles API déterministes. La plupart des captures d’écran précèdent l’UI finale ; les deux captures françaises viennent des doubles API déterministes.</p>
-        <video class="demo-video" controls preload="metadata" width="1280" height="720" poster="/assets/work/gallery/procureflow-dashboard.webp" aria-label="Démo locale ProcureFlow : connexion, tableau de bord, fournisseurs, demandes, approbations, commandes, budgets et analytique">
-          <source src="/assets/work/procureflow-demo.mp4" type="video/mp4">
-          <source src="/assets/work/procureflow-demo.webm" type="video/webm">
-          Votre navigateur ne supporte pas la vidéo. <a href="/assets/work/procureflow-demo.mp4">Télécharger la démo</a>.
-        </video>
-        <p class="note">Démo locale, données synthétiques, enregistrée en décembre 2026. IA désactivée ; emails seulement journalisés.</p>
+        <div class="demo-shell">
+          <div class="demo-chrome" aria-hidden="true">
+            <span class="demo-dots"><i></i><i></i><i></i></span>
+            <span class="demo-url">app.procureflow.local / dashboard</span>
+            <span class="demo-badge">DÉMO LOCALE</span>
+          </div>
+          <div class="demo-screen">
+            <video class="demo-video" controls playsinline preload="metadata" width="1280" height="720" poster="/assets/work/gallery/procureflow-dashboard.webp" aria-label="Démo locale ProcureFlow : connexion, tableau de bord, fournisseurs, demandes, approbations, commandes, budgets et analytique">
+              <source src="/assets/work/procureflow-demo.mp4" type="video/mp4">
+              <source src="/assets/work/procureflow-demo.webm" type="video/webm">
+              Votre navigateur ne supporte pas la vidéo. <a href="/assets/work/procureflow-demo.mp4">Télécharger la démo</a>.
+            </video>
+            <button class="demo-play" type="button" hidden data-replay="Revoir la démo ProcureFlow" aria-label="Lire la démo ProcureFlow de 59 secondes">
+              <span class="demo-play-icon" aria-hidden="true">&#9654;</span>
+              <span class="demo-play-label">Voir la démo (59 s)</span>
+            </button>
+          </div>
+          <div class="demo-foot">
+            <span>Démo locale · données synthétiques · décembre 2026</span>
+            <a href="/assets/work/procureflow-demo.mp4" download>MP4 · 2,0 Mo</a>
+          </div>
+        </div>
       </section>
 
       <section>
@@ -131,5 +147,6 @@
       <p>Ahmed Ouarrali · Java 21 / Spring Boot · Maroc · Mis à jour en décembre 2026</p>
     </footer>
   </div>
+  <script src="/work/demo.js" defer></script>
 </body>
 </html>

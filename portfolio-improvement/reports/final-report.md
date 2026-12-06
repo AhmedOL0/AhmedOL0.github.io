@@ -34,6 +34,7 @@
 - Lot 4: French `/fr/` route, EN/FR dedicated case studies and hreflang
 - Lot 5: ProcureFlow evidence ledger and claim corrections
 - Lot 6: MP4 fallback and 2026-12-02 Lighthouse re-run
+- Lot 7: custom ProcureFlow video frame with progressive play overlay
 - CV endpoints served as PDF
 
 ## Not independently scored
