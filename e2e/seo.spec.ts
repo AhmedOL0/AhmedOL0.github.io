@@ -94,6 +94,9 @@ test.describe('SEO & Meta', () => {
     expect(pfHtml).toContain('/assets/work/gallery/procureflow-dashboard.webp');
     expect(pfHtml).toContain('demo-shell');
     expect(pfHtml).toContain('demo-play');
+    expect(pfHtml).toContain('demo-controls');
+    expect(pfHtml).toContain('demo-seek');
+    expect(pfHtml).toContain('demo-toggle');
     expect(pfHtml).toContain('/work/demo.js');
     expect(pfHtml).toContain('procureflow-demo.mp4');
     expect(pfHtml).toContain('procureflow-demo.webm');
@@ -109,6 +112,9 @@ test.describe('SEO & Meta', () => {
     expect(pfFrHtml).toContain('/assets/work/gallery/procureflow-dashboard.webp');
     expect(pfFrHtml).toContain('demo-shell');
     expect(pfFrHtml).toContain('demo-play');
+    expect(pfFrHtml).toContain('demo-controls');
+    expect(pfFrHtml).toContain('demo-seek');
+    expect(pfFrHtml).toContain('demo-toggle');
     expect(pfFrHtml).toContain('/work/demo.js');
     expect(pfFrHtml).toContain('procureflow-demo.mp4');
     expect(pfFrHtml).toContain('procureflow-demo.webm');

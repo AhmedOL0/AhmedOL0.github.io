@@ -166,3 +166,12 @@
 - The overlay is progressive enhancement: without JavaScript the native controls remain; with JavaScript they appear only after the first play.
 - The frame uses the shared `work/demo.js`, absolute MP4/WebM sources and the site's dossier colours.
 - Verified at 390 and 1440 px: no overflow, MP4 selected, overlay plays, no-JS controls remain.
+
+## Lot 8: default-UI sweep
+
+- Replaced the native video controls with a themed bar: play/pause, seek, time and fullscreen; the native controls remain only as the no-JS fallback.
+- Added the same frame to both language pages; the seek range has custom track/thumb styling and the buttons are 44 px.
+- The 404 page now uses the self-hosted Newsreader/Inter/JetBrains Mono, a gold top edge, a shadow, favicon and theme-color.
+- The static note pages now carry favicon and theme-color; the no-JS fallback uses the theme fonts and custom list/disclosure markers.
+- Added Firefox scrollbar colours, themed selection and Chrome autofill overrides to the SPA and static pages.
+- Extended the SEO test for the custom controls; 184 targeted tests pass.
