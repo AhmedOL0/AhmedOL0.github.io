@@ -190,3 +190,13 @@
 - The first pass used the row accent; the sage `BAC+2` failed WCAG contrast at 7.7 px (3.96:1). The badge text is now gold, which passes, while the row keeps its amber/sage border.
 - The tags fit at 390 and 1440 px; the `Experience` chunk dropped from 3.5 kB to 2.85 kB.
 - Full 596-test suite passes (one WebKit dock-indicator retry; isolated rerun passes).
+
+## Lot 11: final sharpening phases
+
+- Hero: removed the two portrait chips, cut the plate to role + focus, kept one availability signal and only the email in the contact strip.
+- Contact: added the Web3Forms privacy line; the page now says what the form provider is, not only what the analytics does.
+- Demo: added a three-item text summary under the ProcureFlow video, so the silent recording is still readable without playing it.
+- Galleries: added “Screens captured October 2026” to the project dialog; the dedicated pages already had the date.
+- Data: moved meta/JSON-LD, `portfolio.json`, sitemap and note `dateModified` to 2026-12-06; exposed `demoVideo`/`demoPoster` in `portfolio.json` and the 59-second demo in `llms.txt`.
+- Cursor: paused both rAF loops after 800 ms idle, removed the module-level TopLayerCursor listener, and skipped the page cursor while a dialog is open.
+- Lighthouse 2026-12-06: desktop 100/100/100/100; mobile EN 93/100/100/100; mobile FR 94/100/100/100. Reports refreshed.

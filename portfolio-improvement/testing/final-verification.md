@@ -38,6 +38,7 @@
 - Lot 8 check: custom play/pause, seek and fullscreen controls work; toggle/seek labels and time update; 44 px targets at 390 px; no-JS keeps native controls; the 404 uses Newsreader/Inter; the static fallback and note pages use the theme fonts, favicon and theme-color; the What I Do spec tags fit at 390 and 1440 px with no overflow; 184 targeted tests pass.
 - Lot 9 check: the stack headers no longer render decorative category icons; the dock/top-pill/theme icons use 1.5 px square caps; social and brand icons stay standard; 596 tests pass.
 - Lot 10 check: Education uses `BAC+5`/`BAC+2` badges instead of line icons; both fit at 390/1440 px; the gold badge text passes WCAG contrast; 596 tests pass (one WebKit retry, isolated pass).
+- Lot 11 check: hero has no portrait chips and a two-row plate; contact privacy line is visible; project dialog carries the October 2026 capture note; the ProcureFlow page has a three-item video summary; dates are 2026-12-06; the cursor loops idle-pause; Lighthouse 2026-12-06 is desktop 100/100/100/100, mobile EN 93/100/100/100 and mobile FR 94/100/100/100; 596 tests pass.
 
 ## Not measured
 

@@ -61,12 +61,12 @@ Three flagship case studies and four other projects are on the [live site](https
 | Lint | oxlint | Clean |
 | E2E | Playwright across 4 browser profiles | 596 checks |
 | Axe | Serious/critical WCAG violations, light + dark + CV menu | 0 |
-| Lighthouse | Local run, desktop preset (2026-12-02) | 100/100/100/100 |
-| Lighthouse | Local run, mobile simulated, EN (2026-12-02) | 94/100/100/100 |
-| Lighthouse | Local run, mobile simulated, FR (2026-12-02) | 94/100/100/100 |
+| Lighthouse | Local run, desktop preset (2026-12-06) | 100/100/100/100 |
+| Lighthouse | Local run, mobile simulated, EN (2026-12-06) | 93/100/100/100 |
+| Lighthouse | Local run, mobile simulated, FR (2026-12-06) | 94/100/100/100 |
 | SEO | hreflang en/fr/x-default, canonical per route, sitemap | Verified |
 
-**About Lighthouse and axe:** a normal Chrome profile includes extensions such as Bubble, ad blockers and GitHub utilities. They can add seconds of third-party JavaScript and make the audit look much worse than the site. Measure in Incognito with extensions disabled, or use a clean CLI profile. The Lighthouse rows are the 2026-12-02 local runs after the French route, against `vite preview` with Playwright Chromium; scores are performance / accessibility / best practices / SEO. The JSON reports and the exact command are in [`portfolio-improvement/testing/lighthouse/`](portfolio-improvement/testing/lighthouse/). The live score can vary with GitHub Pages TTFB. The axe scan runs in the Playwright accessibility spec against light, dark and the open CV menu.
+**About Lighthouse and axe:** a normal Chrome profile includes extensions such as Bubble, ad blockers and GitHub utilities. They can add seconds of third-party JavaScript and make the audit look much worse than the site. Measure in Incognito with extensions disabled, or use a clean CLI profile. The Lighthouse rows are the 2026-12-06 local runs after the final sharpening pass, against `vite preview` with Playwright Chromium; scores are performance / accessibility / best practices / SEO. The JSON reports and the exact command are in [`portfolio-improvement/testing/lighthouse/`](portfolio-improvement/testing/lighthouse/). The live score can vary with GitHub Pages TTFB. The axe scan runs in the Playwright accessibility spec against light, dark and the open CV menu.
 
 ## Run locally
 

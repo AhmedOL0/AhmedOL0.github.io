@@ -38,6 +38,7 @@
 - Lot 8: default-UI sweep: custom player controls, technical What I Do spec tags, themed 404, static-page meta and scrollbars
 - Lot 9: removed decorative stack-category icons and sharpened the functional dock/top-pill icons
 - Lot 10: Education level badges (`BAC+5`/`BAC+2`) replace the landmark/microchip icons
+- Lot 11: final sharpening: reduced hero, contact privacy, dated galleries, video summary, machine data and idle-paused cursor
 - CV endpoints served as PDF
 
 ## Not independently scored
