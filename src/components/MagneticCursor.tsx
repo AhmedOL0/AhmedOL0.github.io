@@ -5,6 +5,7 @@ const FOLLOW = 0.32;
 const PULL = 0.55;
 const EL_PULL = 0.22;
 const GROW = 2.1;
+const IDLE_MS = 800;
 
 export default function MagneticCursor({ children }: { children: ReactNode }) {
   const ringRef = useRef<HTMLDivElement>(null);
@@ -20,6 +21,7 @@ export default function MagneticCursor({ children }: { children: ReactNode }) {
 
     let mx = -100, my = -100, rx = -100, ry = -100, dx = -100, dy = -100;
     let raf = 0;
+    let lastMove = 0;
     let lastCache = 0;
     let size = RING;
     let grown = false;
@@ -28,8 +30,11 @@ export default function MagneticCursor({ children }: { children: ReactNode }) {
     // Refreshed on scroll/resize + every 1200ms, which is plenty for a cursor effect.
     let rects = new Map<HTMLElement, { cx: number; cy: number; radius: number }>();
     const moved = new Map<HTMLElement, number>();
-    let idle = true;
-    let idleTimer = 0;
+
+    const releaseMoved = () => {
+      for (const el of moved.keys()) el.style.transform = '';
+      moved.clear();
+    };
 
     const cache = () => {
       targets = Array.from(document.querySelectorAll<HTMLElement>('[data-magnetic]'));
@@ -48,8 +53,6 @@ export default function MagneticCursor({ children }: { children: ReactNode }) {
     cache();
 
     const onMove = (e: MouseEvent) => {
-      // The dialog renders its own top-layer cursor; don't drive the page one.
-      if (document.documentElement.classList.contains('has-project-dialog')) return;
       wake();
       mx = e.clientX;
       my = e.clientY;
@@ -57,14 +60,11 @@ export default function MagneticCursor({ children }: { children: ReactNode }) {
     };
     const onLeave = () => {
       mx = -100; my = -100;
-      idle = true;
-      if (idleTimer) { window.clearTimeout(idleTimer); idleTimer = 0; }
       cancelAnimationFrame(raf);
       raf = 0;
       ring.style.opacity = '0';
       dot.style.opacity = '0';
-      for (const el of moved.keys()) el.style.transform = '';
-      moved.clear();
+      releaseMoved();
     };
     const onEnter = () => {
       wake();
@@ -123,20 +123,15 @@ export default function MagneticCursor({ children }: { children: ReactNode }) {
       const off = size / 2;
       ring.style.transform = `translate(${(rx - off).toFixed(1)}px,${(ry - off).toFixed(1)}px)`;
       dot.style.transform = `translate(${(dx - 3).toFixed(1)}px,${(dy - 3).toFixed(1)}px)`;
-      if (!idle) raf = requestAnimationFrame(frame);
+      // Stop scheduling once the pointer has been still for IDLE_MS. The last
+      // frame is left in place (no snap-back on buttons the pointer still hovers).
+      if (performance.now() - lastMove < IDLE_MS) raf = requestAnimationFrame(frame);
       else raf = 0;
     };
 
     function wake() {
-      if (idleTimer) window.clearTimeout(idleTimer);
-      idle = false;
+      lastMove = performance.now();
       if (!raf) raf = requestAnimationFrame(frame);
-      idleTimer = window.setTimeout(() => {
-        idle = true;
-        if (raf) { cancelAnimationFrame(raf); raf = 0; }
-        for (const el of moved.keys()) el.style.transform = '';
-        moved.clear();
-      }, 800);
     }
     wake();
 
@@ -147,8 +142,6 @@ export default function MagneticCursor({ children }: { children: ReactNode }) {
     // Pause the rAF loop in background tabs (battery + CPU on laptops).
     const onVis = () => {
       if (document.hidden) {
-        idle = true;
-        if (idleTimer) { window.clearTimeout(idleTimer); idleTimer = 0; }
         cancelAnimationFrame(raf);
         raf = 0;
       } else {
@@ -157,16 +150,20 @@ export default function MagneticCursor({ children }: { children: ReactNode }) {
       }
     };
     document.addEventListener('visibilitychange', onVis);
-    // Viewport-relative rects go stale on scroll: refresh at most once per frame.
+    // Viewport-relative rects go stale on scroll: refresh at most once per frame
+    // and wake the loop so a magnetic button that scrolled away is released.
     let scrollRaf = 0;
     const onScroll = () => {
       if (scrollRaf) return;
-      scrollRaf = requestAnimationFrame(() => { scrollRaf = 0; cache(); });
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = 0;
+        cache();
+        wake();
+      });
     };
     document.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
-      if (idleTimer) window.clearTimeout(idleTimer);
       cancelAnimationFrame(scrollRaf);
       document.removeEventListener('mousemove', onMove);
       document.removeEventListener('scroll', onScroll);
@@ -175,7 +172,7 @@ export default function MagneticCursor({ children }: { children: ReactNode }) {
       document.documentElement.removeEventListener('mouseenter', onEnter);
       window.removeEventListener('resize', cache);
       document.documentElement.classList.remove('has-magnetic-cursor');
-      for (const el of moved.keys()) el.style.transform = '';
+      releaseMoved();
     };
   }, []);
 

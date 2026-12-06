@@ -25,6 +25,24 @@ export function LangProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem('ao-lang', lang);
     } catch { /* ignore */ }
+
+    // A client-side switch uses replaceState, so keep the canonical and social
+    // URLs aligned with the address bar. The static /fr/ document already has
+    // the right tags on a direct load.
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) {
+      const url = new URL(window.location.pathname, canonical.href || window.location.origin).href;
+      canonical.href = url;
+      document.querySelectorAll<HTMLMetaElement>('meta[property="og:url"]').forEach((meta) => {
+        meta.content = url;
+      });
+    }
+    document.querySelectorAll<HTMLMetaElement>('meta[property="og:locale"]').forEach((meta) => {
+      meta.content = lang === 'fr' ? 'fr_FR' : 'en_US';
+    });
+    document.querySelectorAll<HTMLMetaElement>('meta[property="og:locale:alternate"]').forEach((meta) => {
+      meta.content = lang === 'fr' ? 'en_US' : 'fr_FR';
+    });
   }, [lang]);
 
   const setLang = (next: Lang) => {

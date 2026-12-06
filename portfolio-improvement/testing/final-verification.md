@@ -10,9 +10,9 @@
 
 - Lint: clean.
 - Production build: passes.
-- Playwright: 596 tests across chromium, firefox, webkit and mobile-chrome.
+- Playwright: 608 tests across chromium, firefox, webkit and mobile-chrome.
 - Axe-core: no serious/critical violations in light, dark or with the CV menu open.
-- Lighthouse clean baseline: 100/100 unthrottled; 89/100 with mobile throttling (Slow 4G + 4x CPU), TBT 0 ms, CLS 0.
+- Lighthouse 2026-12-06: desktop 100/100/100/100; mobile EN 94/100/100/100 (median of 91/94/94); mobile FR 94/100/100/100. TBT 10 ms mobile, CLS 0.
 - Raw HTML check: contains the name, Zorium experience, selected project content, email and CV links; no phone number.
 - Machine-readable check: `llms.txt` and `portfolio.json` contain the four internships and case-study URLs.
 - 404 check: renders at 390 and 1440 px in light and dark, with no horizontal overflow and no auto-redirect.
@@ -39,6 +39,7 @@
 - Lot 9 check: the stack headers no longer render decorative category icons; the dock/top-pill/theme icons use 1.5 px square caps; social and brand icons stay standard; 596 tests pass.
 - Lot 10 check: Education uses `BAC+5`/`BAC+2` badges instead of line icons; both fit at 390/1440 px; the gold badge text passes WCAG contrast; 596 tests pass (one WebKit retry, isolated pass).
 - Lot 11 check: hero has no portrait chips and a two-row plate; contact privacy line is visible; project dialog carries the October 2026 capture note; the ProcureFlow page has a three-item video summary; dates are 2026-12-06; the cursor loops idle-pause; Lighthouse 2026-12-06 is desktop 100/100/100/100, mobile EN 93/100/100/100 and mobile FR 94/100/100/100; 596 tests pass.
+- Lot 12 check (post-review): FR CV links resolve on `/fr/`; language toggles update canonical/og URLs; lazy/deep anchors land after the chunk mounts; screenshot-free dialogs hide the empty count/nav/gallery; Discuss closes deterministically and lands on contact; cursor idle keeps the magnetic offset instead of snapping; the contact reset timer cannot clear a new send; fullscreen rejections are handled; dead CSS removed; 608 tests pass; Lighthouse 2026-12-06 desktop 100/100/100/100, mobile EN 94/100/100/100 (median 91/94/94), mobile FR 94/100/100/100.
 
 ## Not measured
 

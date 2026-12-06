@@ -40,7 +40,7 @@ export default function ProjectLightbox({ shot, position, total, onPrev, onNext,
     const returnFocus = document.activeElement as HTMLElement | null;
     if (dialog && !dialog.open) dialog.showModal();
     closeRef.current?.focus();
-    return () => returnFocus?.focus();
+    return () => returnFocus?.focus({ preventScroll: true });
   }, []);
 
   const close = () => dialogRef.current?.close();

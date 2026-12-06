@@ -47,12 +47,14 @@ test.describe('Navigation & Interaction', () => {
     expect(frTitle).not.toBe(initialTitle);
     await expect(page).toHaveURL(/\/fr\/$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/fr\/$/);
 
     const enBtn = page.locator('.langsw button', { hasText: 'EN' });
     await enBtn.click();
     await page.waitForTimeout(300);
     await expect(page).toHaveURL(/\/$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/$/);
     expect(await page.locator('h1').innerText()).toBe(initialTitle);
   });
 
@@ -68,7 +70,12 @@ test.describe('Navigation & Interaction', () => {
     await expect(other).toHaveAttribute('open', '');
     await expect(other.locator('.work-other-row')).toHaveCount(4);
     await other.locator('.work-other-row').first().click();
-    await expect(page.getByRole('dialog')).toBeVisible();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    // The first other project has no screenshots: no empty gallery chrome.
+    await expect(dialog.locator('.pd-gallery-note')).toHaveCount(0);
+    await expect(dialog.locator('.pd-count')).toHaveCount(0);
+    await expect(dialog.locator('.pd-nav')).toHaveCount(0);
   });
 
   test('contact form fields are interactive', async ({ page }) => {
@@ -111,17 +118,25 @@ test.describe('Navigation & Interaction', () => {
     expect(await toTopBtn.getAttribute('class'), 'show class after scrolling up').toContain('show');
   });
 
-  test('full-stack and QA CV downloads are both available', async ({ page }) => {
-    const cvLinks = page.locator('a[href*="CV_Ahmed_Ouarrali"][download]');
-    await expect(cvLinks.first()).toBeAttached();
-    const hrefs = await cvLinks.evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''));
-    for (const file of [
-      'CV_Ahmed_Ouarrali_EN.pdf',
-      'CV_Ahmed_Ouarrali_FR.pdf',
-      'CV_Ahmed_Ouarrali_QA_EN.pdf',
-      'CV_Ahmed_Ouarrali_QA_FR.pdf',
-    ]) {
-      expect(hrefs.some((href) => href.includes(file)), `${file} link present`).toBe(true);
+  test('full-stack and QA CV downloads resolve on both language routes', async ({ page }) => {
+    for (const path of ['/', '/fr/']) {
+      await page.goto(path);
+      const cvLinks = page.locator('a[href*="CV_Ahmed_Ouarrali"][download]');
+      await expect(cvLinks.first()).toBeAttached();
+      const hrefs = await cvLinks.evaluateAll((links) =>
+        links.map((link) => (link as HTMLAnchorElement).href));
+      for (const file of [
+        'CV_Ahmed_Ouarrali_EN.pdf',
+        'CV_Ahmed_Ouarrali_FR.pdf',
+        'CV_Ahmed_Ouarrali_QA_EN.pdf',
+        'CV_Ahmed_Ouarrali_QA_FR.pdf',
+      ]) {
+        expect(hrefs.some((href) => href.includes(file)), `${file} link present on ${path}`).toBe(true);
+      }
+      for (const href of [...new Set(hrefs)]) {
+        const response = await page.request.get(href);
+        expect(response.ok(), `${href} resolves`).toBe(true);
+      }
     }
   });
 
@@ -138,4 +153,18 @@ test.describe('Navigation & Interaction', () => {
     // React agrees with the pre-paint values: no theme/language snap.
     await expect(page.locator('.langsw button.active')).toHaveText('FR');
   });
+});
+
+test('anchor links reach a section that mounts after the click', async ({ page }) => {
+  // Simulate a slow lazy chunk: the hero CTA is usable before #work exists.
+  await page.route('**/assets/Work-*.js', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await route.continue();
+  });
+  await page.goto('/');
+  await page.locator('.hero-actions .btn').first().click();
+  await expect(page.locator('#work')).toBeAttached();
+  await expect
+    .poll(async () => page.evaluate(() => Math.round(document.getElementById('work')?.getBoundingClientRect().top ?? 9999)))
+    .toBeLessThan(200);
 });

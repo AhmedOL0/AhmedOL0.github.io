@@ -144,6 +144,31 @@ test.describe('Case-study content', () => {
     await expect(page).not.toHaveURL(/#case-/);
   });
 
+  test('a case study without screens opens without gallery chrome', async ({ page }) => {
+    await page.goto('/#case-medical');
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('.pd-title')).toContainText('MediCare');
+    await expect(dialog.locator('.pd-gallery-note')).toHaveCount(0);
+    await expect(dialog.locator('.pd-count')).toHaveCount(0);
+    await expect(dialog.locator('.pd-nav')).toHaveCount(0);
+  });
+
+  test('Discuss this project closes the dialog and lands on the contact section', async ({ page }) => {
+    await page.locator('#work .card .explore-project').first().click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await dialog.locator('.pd-actions .btn-gold').click();
+    await expect(dialog).toBeHidden();
+    await expect(page).toHaveURL(/#contact$/);
+    await expect
+      .poll(async () => page.evaluate(() => {
+        const el = document.getElementById('contact');
+        return el ? Math.round(el.getBoundingClientRect().top) : 9999;
+      }), { timeout: 5000 })
+      .toBeLessThan(200);
+  });
+
   test('print media reveals lazy sections and closed notes', async ({ page }) => {
     await page.emulateMedia({ media: 'print' });
     await expect

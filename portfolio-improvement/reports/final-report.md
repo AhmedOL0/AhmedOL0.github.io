@@ -16,9 +16,9 @@
 
 - `npm run lint`: clean
 - `npm run build`: passes
-- Playwright: 596 tests passed
+- Playwright: 608 tests passed
 - Axe-core: no serious/critical violations in light, dark or the open CV menu
-- Lighthouse clean baseline: 100/100 unthrottled, 89/100 mobile throttled, TBT 0 ms, CLS 0
+- Lighthouse 2026-12-06: desktop 100/100/100/100, mobile EN 94/100/100/100 (median of 91/94/94), mobile FR 94/100/100/100; TBT 10 ms mobile, CLS 0
 - Raw HTML contains name, Zorium experience, projects, contact and CV links; no phone number
 - No-JS rendering verified at 390 and 1440 px with no horizontal overflow
 - Loading/error states: image skeletons, retry fallbacks, hero monogram and section skeleton verified
@@ -39,11 +39,12 @@
 - Lot 9: removed decorative stack-category icons and sharpened the functional dock/top-pill icons
 - Lot 10: Education level badges (`BAC+5`/`BAC+2`) replace the landmark/microchip icons
 - Lot 11: final sharpening: reduced hero, contact privacy, dated galleries, video summary, machine data and idle-paused cursor
+- Lot 12: post-review fixes: FR CV links, language canonical sync, lazy anchors, screenshot-free dialogs, Discuss landing, cursor idle offsets, contact timer and fullscreen rejection
 - CV endpoints served as PDF
 
 ## Not independently scored
 
-No external designer or independent reviewer produced a numeric visual score in this pass. The axe-core and Lighthouse results are clean local baselines, not independent third-party audits or real-device measurements. The 2026-12-02 Lighthouse runs are recorded in `portfolio-improvement/testing/lighthouse/`; the site should not claim external scores until those measurements exist.
+No external designer or independent reviewer produced a numeric visual score in this pass. The axe-core and Lighthouse results are clean local baselines, not independent third-party audits or real-device measurements. The 2026-12-06 Lighthouse runs are recorded in `portfolio-improvement/testing/lighthouse/`; the site should not claim external scores until those measurements exist.
 
 ## Remaining
 

@@ -200,3 +200,15 @@
 - Data: moved meta/JSON-LD, `portfolio.json`, sitemap and note `dateModified` to 2026-12-06; exposed `demoVideo`/`demoPoster` in `portfolio.json` and the 59-second demo in `llms.txt`.
 - Cursor: paused both rAF loops after 800 ms idle, removed the module-level TopLayerCursor listener, and skipped the page cursor while a dialog is open.
 - Lighthouse 2026-12-06: desktop 100/100/100/100; mobile EN 93/100/100/100; mobile FR 94/100/100/100. Reports refreshed.
+
+## Lot 12: post-review fixes
+
+- CV: the footer and CV menu used paths relative to the document, so `/fr/` requested `/fr/assets/...` and returned 404. All CV links are now root-absolute, and a test resolves every link on both routes.
+- Language: a client-side toggle now keeps canonical, `og:url` and `og:locale` aligned with the address bar; direct `/fr/` loads were already correct.
+- Anchors: a target that mounts after the click now scrolls when it appears. Far targets render the `content-visibility` estimates for one scroll so the landing is accurate, with one settle correction. Tests cover a delayed Work chunk, a screenshot-free deep link and the Discuss action.
+- Dialogs: projects without screenshots hide the empty count, gallery heading/note and the inert prev/next controls. Discuss closes deterministically and lands on `#contact` without racing `history.back()`. Focus restoration no longer scrolls the page.
+- Cursor: idle stops scheduling without resetting the magnetic transforms (no snap-back on a hovered button); a timestamp replaces the per-move timeout; scroll wakes the cached geometry. The page cursor keeps tracking behind an open dialog again, so it reappears at the pointer on close instead of at the old card position.
+- Contact: clear a pending 5 s notice reset when a new send starts, so a stale timer cannot flip the form back to idle mid-request. Demo fullscreen rejections are caught.
+- CSS/assets: removed the duplicate `.hero-title` and the dead `.h-display`, `.grad-text` and `.tip-bottom` rules; the portrait now requests the 480 px file for the 300 px desktop slot.
+- Tests: 608 pass across the four profiles. Mobile `fonts.ready` before the 412 px tap probe removes the one-off offscreen flake.
+- Lighthouse 2026-12-06: desktop 100/100/100/100; mobile EN 94/100/100/100 (median of 91/94/94); mobile FR 94/100/100/100. Reports refreshed.

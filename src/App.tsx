@@ -4,7 +4,7 @@ import Hero from './components/Hero';
 import MagneticCursor from './components/MagneticCursor';
 import { LangProvider } from './i18n';
 import { useLang } from './i18n-data';
-import { useActiveSection, useBackToTop, useProgress, useTheme } from './hooks';
+import { useActiveSection, useBackToTop, useHashScroll, useProgress, useTheme } from './hooks';
 
 // Below-the-fold sections are code-split: Hero + nav stay in the initial
 // bundle (LCP), everything else loads in parallel chunks. This shortens the
@@ -27,7 +27,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { hasError: boole
 }
 
 function ErrorFallback() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   return (
     <div className="error-block" role="alert">
       <p className="error-eyebrow">{t.error.label}</p>
@@ -37,7 +37,7 @@ function ErrorFallback() {
         <button className="btn btn-gold" onClick={() => window.location.reload()}>
           {t.error.refresh}
         </button>
-        <a className="btn btn-ghost" href="/">
+        <a className="btn btn-ghost" href={lang === 'fr' ? '/fr/' : '/'}>
           {t.error.home}
         </a>
       </div>
@@ -95,7 +95,7 @@ function Footer() {
           {t.footer.built}
         </p>
         <div className="flex flex-wrap items-center gap-3 order-1 sm:order-2">
-          <a href={`assets/CV_Ahmed_Ouarrali_${lang === 'fr' ? 'FR' : 'EN'}.pdf`} download className="btn btn-sm btn-ghost">
+          <a href={`/assets/CV_Ahmed_Ouarrali_${lang === 'fr' ? 'FR' : 'EN'}.pdf`} download className="btn btn-sm btn-ghost">
             {t.dock.cvFullStack} ↓
           </a>
           <a href="#top" className="no-underline text-[.78rem] font-mono-d tracking-[.06em] back-to-top">{t.footer.top} ↑</a>
@@ -135,6 +135,7 @@ function Site() {
   const { theme, toggle } = useTheme();
   const showTop = useBackToTop();
   const active = useActiveSection(STICKY_SECTIONS);
+  useHashScroll();
   useEffect(() => { document.title = t.footer.pageTitle; }, [t.footer.pageTitle]);
 
   return (

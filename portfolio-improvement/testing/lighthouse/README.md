@@ -15,7 +15,7 @@ npx lighthouse http://localhost:4175/ \
 
 | Page | Form factor | Performance | Accessibility | Best practices | SEO |
 | --- | --- | ---: | ---: | ---: | ---: |
-| `/` | mobile simulated | 93 | 100 | 100 | 100 |
+| `/` | mobile simulated | 94 | 100 | 100 | 100 |
 | `/fr/` | mobile simulated | 94 | 100 | 100 | 100 |
 | `/` | desktop preset | 100 | 100 | 100 | 100 |
 
@@ -24,6 +24,7 @@ Reports: `home-mobile.json`, `fr-mobile.json`, `home-desktop.json`.
 Notes:
 
 - Mobile uses Lighthouse's simulated Slow 4G + 4x CPU profile. Desktop uses `--preset=desktop`.
+- Home mobile was run three times on the final build (91, 94, 94); the committed `home-mobile.json` is the 94 median. Host load moves the mobile score by a few points.
 - This is a local `vite preview` run, not GitHub Pages. TTFB and CDN behaviour differ in production.
 - The first FR mobile run scored 96 best practices because `/fr/` requested a relative `site.webmanifest` and received the 404 HTML page. The favicon, apple-touch-icon and manifest links in `index.html` are now absolute (`/favicon-32.png`, `/apple-touch-icon.png`, `/site.webmanifest`), and the FR run was repeated at 100.
 - The reports are generated artifacts; re-run them after any change to the shell, fonts, analytics or hero.

@@ -79,6 +79,12 @@ export default function Contact() {
       return;
     }
     setErrors({ name: '', email: '', message: '' });
+    // A success/error notice may still have its 5 s reset pending; don't let it
+    // flip the form back to idle while this new request is in flight.
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
     setStatus('sending');
     const formData = new FormData(form);
     const accessKey = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;

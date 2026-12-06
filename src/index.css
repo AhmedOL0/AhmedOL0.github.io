@@ -196,8 +196,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .job:hover .job-card{border-color:var(--gold-deep)}
 
 /* Hero pieces: dossier cover page */
-.h-display{font-family:var(--serif);font-weight:500;line-height:1.06;letter-spacing:-.015em}
-.grad-text{font-style:italic;color:var(--gold)}
 .lede{color:var(--muted)}
 
 /* Section headers (dossier): mono index + hairline, serif-italic label, Newsreader title */
@@ -484,9 +482,6 @@ html.has-project-dialog .magnetic-dot{opacity:0!important}
   box-shadow:0 4px 16px rgba(0,0,0,.2)}
 .tip:hover::after{opacity:1;transform:translateX(-50%) translateY(0)}
 .tip:focus-visible::after{opacity:1;transform:translateX(-50%) translateY(0)}
-.tip-bottom::after{bottom:auto;top:calc(100% + 8px);transform:translateX(-50%) translateY(-4px)}
-.tip-bottom:hover::after{transform:translateX(-50%) translateY(0)}
-.tip-bottom:focus-visible::after{transform:translateX(-50%) translateY(0)}
 /* Touch screens: hover tooltips stick on tap - disable them, tap targets navigate directly */
 @media(pointer:coarse){.tip::after{display:none !important}}
 
@@ -686,7 +681,6 @@ input:-webkit-autofill,textarea:-webkit-autofill{-webkit-text-fill-color:var(--i
 /* Hero inner layout */
 .hero-inner{display:grid;grid-template-columns:1fr;gap:40px;align-items:center;position:relative;z-index:1;max-width:1120px;margin-left:auto;margin-right:auto}
 .hero-content{position:relative;z-index:2;min-width:0}
-.hero-title{font-family:var(--serif);font-weight:500;line-height:1.06;letter-spacing:-.015em;margin:0;font-size:clamp(2.4rem,5.5vw,3.8rem);color:var(--ink)}
 
 /* Hero on desktop: full-bleed two-column */
 @media(min-width:960px){
@@ -795,6 +789,8 @@ section{scroll-margin-top:84px;padding-top:104px;padding-bottom:104px}
   /* Skip rendering off-screen sections until scrolled toward (huge win on
      low-end mobile). Anchor jumps + IntersectionObserver still work. */
   content-visibility:auto;contain-intrinsic-size:auto 1000px}
+/* Anchor jumps: render the estimated sections so the target measures correctly. */
+html.hash-scroll .section-block{content-visibility:visible}
 /* Contain the pre-reveal horizontal offsets (reveal-left/right) so they never
    widen the page scrollWidth on viewports where the section starts off-screen */
 main{overflow-x:clip}
