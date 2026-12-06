@@ -1,6 +1,6 @@
 {
   "name": "Ahmed Ouarrali",
-  "updated": "2026-12-02",
+  "updated": "2026-12-06",
   "role": "Java / Spring Boot full-stack engineer",
   "seeking": "Final-year engineering internship (PFE), February-June 2027, backend or full-stack (Java / Spring Boot)",
   "location": "Morocco (UTC+1), open to Morocco and Europe, on-site or remote",
@@ -79,6 +79,8 @@
       "caseStudy": "https://ahmedol0.github.io/#case-procureflow",
       "caseStudyPage": "https://ahmedol0.github.io/work/procureflow/",
       "caseStudyPageFr": "https://ahmedol0.github.io/fr/work/procureflow/",
+      "demoVideo": "https://ahmedol0.github.io/assets/work/procureflow-demo.mp4",
+      "demoPoster": "https://ahmedol0.github.io/assets/work/gallery/procureflow-dashboard.webp",
       "repo": "https://github.com/AhmedOL0/ProcureFlow",
       "release": "https://github.com/AhmedOL0/ProcureFlow/releases/tag/v0.1.0",
       "releaseStage": "release candidate"

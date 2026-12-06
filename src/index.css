@@ -306,6 +306,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .pd-gallery-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
 .pd-gallery-head .pd-label{margin:0}
 .pd-gallery-head>span{font-family:var(--mono);font-size:.62rem;color:var(--faint)}
+.pd-gallery-note{margin:0 0 10px;font-family:var(--mono);font-size:.56rem;letter-spacing:.04em;line-height:1.6;color:var(--faint)}
 .pd-gallery{columns:3;column-gap:14px}
 .pd-shot{break-inside:avoid;margin:0 0 14px;border:1px solid var(--line-soft);border-radius:var(--r);overflow:hidden;background:var(--card)}
 .pd-shot-open{display:block;width:100%;padding:0;border:0;background:var(--bg2);cursor:zoom-in;position:relative;overflow:hidden}
@@ -502,6 +503,7 @@ html.has-project-dialog .magnetic-dot{opacity:0!important}
 .contact-brief-rows dd{margin:3px 0 0;font-size:.82rem;line-height:1.45;color:var(--muted)}
 @media(max-width:640px){.contact-brief{padding:12px 14px}.contact-brief-rows{grid-template-columns:1fr;gap:8px}}
 .contact-box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);position:relative;display:grid;grid-template-columns:1fr;gap:24px;padding:12px}
+.contact-privacy{margin:14px 0 0;font-family:var(--mono);font-size:.58rem;letter-spacing:.04em;line-height:1.6;color:var(--faint)}
 .contact-box label{display:block;font-size:.78rem;color:var(--muted);margin:15px 0 6px;letter-spacing:.06em;text-transform:uppercase;font-family:var(--mono)}
 .contact-box input,.contact-box textarea{width:100%;background:var(--inputbg);border:1px solid var(--line);border-radius:var(--r);color:var(--ink);padding:13px 16px;font-family:var(--sans);font-size:.92rem;resize:vertical;transition:border-color .2s}
 .contact-box input:focus,.contact-box textarea:focus{outline:none;border-color:var(--gold-deep)}
@@ -632,10 +634,9 @@ input:-webkit-autofill,textarea:-webkit-autofill{-webkit-text-fill-color:var(--i
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 /* Hero contact strip: direct reachability right under the CTAs */
 .hero-contact{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:20px;font-family:var(--mono);font-size:.74rem;letter-spacing:.03em;color:var(--muted)}
-.hero-contact a,.hero-contact .hero-loc{display:inline-flex;align-items:center;min-height:44px}
+.hero-contact a{display:inline-flex;align-items:center;min-height:44px}
 .hero-contact a{color:var(--gold);text-decoration:none}
 .hero-contact a:hover{text-decoration:underline;text-underline-offset:3px}
-.hero-loc{display:inline-flex;align-items:center;gap:8px}
 /* Hero proof strip: values computed from shipped content (see Hero.tsx) */
 /* Dossier cover: hero clears the floating dock at rest */
 .hero-block--top{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
@@ -664,7 +665,6 @@ input:-webkit-autofill,textarea:-webkit-autofill{-webkit-text-fill-color:var(--i
 .plate-row{display:flex;gap:12px;align-items:baseline;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;margin:0}
 .plate-row dt{color:var(--faint);min-width:52px;text-transform:uppercase}
 .plate-row dd{margin:0;color:var(--ink);font-weight:500}
-.plate-row .plate-ok{color:var(--gold)}
 @media(max-width:520px){
   .plate{grid-template-columns:1fr;gap:12px}
   .plate-mark{width:48px;height:48px}
@@ -683,13 +683,6 @@ input:-webkit-autofill,textarea:-webkit-autofill{-webkit-text-fill-color:var(--i
 @keyframes photo-shimmer{to{transform:translateX(100%)}}
 /* Viewfinder corner ticks removed: the double frame articulates the corners
    on its own: at this scale ticks read as noise, not craft. */
-/* Role chips straddling the photo edge: `translate` centers them while the
-   `transform` float animation runs independently (separate properties compose) */
-.orbit-chip{position:absolute;z-index:3;font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r);padding:8px 16px;white-space:nowrap;max-width:calc(100vw - 64px);animation:floaty 5.5s ease-in-out infinite alternate}
-.chip-a{top:0;left:50%;translate:-50% -50%}
-.chip-b{bottom:0;left:50%;translate:-50% 50%;animation-delay:-2.75s}
-@keyframes floaty{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
-
 /* Hero inner layout */
 .hero-inner{display:grid;grid-template-columns:1fr;gap:40px;align-items:center;position:relative;z-index:1;max-width:1120px;margin-left:auto;margin-right:auto}
 .hero-content{position:relative;z-index:2;min-width:0}
@@ -819,7 +812,6 @@ main{overflow-x:clip}
   .thumb-nav,.thumb-dot>span{transition:none}
   .pd-panel{animation:none}
   .pd-shot-open:hover img{transform:none}
-  .orbit-chip{animation:none}
   .hero-photo-lg::after{animation:none}
   .hero-photo-lg img{transition:none}
   .form-success-box,.form-error-box{animation:none}
@@ -849,18 +841,11 @@ main{overflow-x:clip}
   .section-block h2{font-size:clamp(1.6rem,6vw,2.2rem);max-width:100%}
   .hero-title{font-size:clamp(1.8rem,8vw,2.4rem)}
   .hero-block{padding-top:24px;padding-bottom:60px;padding-left:16px;padding-right:16px}
-  .orbit-chip{font-size:.6rem;letter-spacing:.08em;padding:6px 12px}
   .plate{padding:14px;gap:10px}
   .plate-rows{gap:4px}
   .direct-item{flex-wrap:wrap;row-gap:10px}
   .direct-item .copy-btn{margin-left:0}
   .direct-link{overflow-wrap:anywhere}
-}
-/* Very narrow screens: let long labels wrap inside the chip instead of
-   bleeding past its border (only needed where the chip approaches the
-   viewport edges: wider screens always fit on one line) */
-@media(max-width:335px){
-  .orbit-chip{white-space:normal;text-align:center;line-height:1.5}
 }
 /* Very small phones (iPhone SE 1st gen, Galaxy Fold): shrink dock so all icons fit */
 @media(max-width:360px){
@@ -925,7 +910,6 @@ main{overflow-x:clip}
 /* Short wide viewports: the full 420px portrait column would drop into the dock band */
 @media(max-height:560px){
   .hero-visual{max-width:170px;margin-top:8px;--portrait:140px}
-  .orbit-chip{display:none}
 }
 /* Very short windows (<=430px): the copy itself must shrink to keep the CTAs above
    the dock - compact type and buttons, tighter top offset. */

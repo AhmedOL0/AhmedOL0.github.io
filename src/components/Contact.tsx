@@ -135,7 +135,7 @@ export default function Contact() {
       <div className="contact-brief">
         <div className="contact-brief-head">
           <span className="contact-brief-dot" aria-hidden="true" />
-          <span>{t.plate.status}</span>
+          <span>{t.contact.briefStatus}</span>
         </div>
         <dl className="contact-brief-rows">
           <div><dt>{t.contact.briefRolesLabel}</dt><dd>{t.contact.briefRoles}</dd></div>
@@ -237,6 +237,7 @@ export default function Contact() {
           </div>
         </div>
       </div>
+      <p className="contact-privacy">{t.contact.privacy}</p>
     </Section>
   );
 }

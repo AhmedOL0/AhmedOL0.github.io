@@ -33,12 +33,6 @@ export default function Hero() {
               <div className="plate-row">
                 <dt>{t.plate.focusLabel}</dt><dd>{t.plate.focus}</dd>
               </div>
-              <div className="plate-row">
-                <dt>{t.plate.locLabel}</dt><dd>{t.plate.loc}</dd>
-              </div>
-              <div className="plate-row">
-                <dt>{t.plate.statusLabel}</dt><dd className="plate-ok">{t.plate.status}</dd>
-              </div>
             </dl>
           </div>
           <div className="hero-actions">
@@ -51,7 +45,6 @@ export default function Hero() {
           </div>
           <div className="hero-contact">
             <a href="mailto:ahmedouarrali12@gmail.com">ahmedouarrali12@gmail.com</a>
-            <span className="hero-loc"><span className="direct-loc-dot" aria-hidden="true" />{t.plate.loc}</span>
           </div>
         </div>
         <div className="hero-visual">
@@ -66,8 +59,6 @@ export default function Hero() {
                 </picture>
               )}
             </div>
-            <span className="orbit-chip chip-a" aria-hidden="true">{t.hero.photoChipA}</span>
-            <span className="orbit-chip chip-b" aria-hidden="true">{t.hero.photoChipB}</span>
           </div>
         </div>
       </div>

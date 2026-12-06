@@ -35,10 +35,10 @@ export type TechCategory = { name: string; items: string[]; usedIn: { label: str
 export type Dict = {
   dir: 'ltr' | 'rtl';
   nav: { home: string; whatIDo: string; work: string; experience: string; behind: string; contact: string; resume: string; skipToContent: string; langChanged: string };
-  hero: { badge: string; titleA: string; titleEm: string; titleB: string; lede: string; ledeShort: string; ctaWork: string; ctaContact: string; avail: string; photoChipA: string; photoChipB: string };
-  plate: { roleLabel: string; role: string; focusLabel: string; focus: string; locLabel: string; loc: string; statusLabel: string; status: string };
+  hero: { badge: string; titleA: string; titleEm: string; titleB: string; lede: string; ledeShort: string; ctaWork: string; ctaContact: string; avail: string };
+  plate: { roleLabel: string; role: string; focusLabel: string; focus: string };
   whatIDo: { kicker: string; title: string; sub: string; showDetails: string; showLess: string; proofStack: string; capabilities: Capability[] };
-  work: { kicker: string; title: string; sub: string; featured: string; otherTitle: string; showLess: string; showFewer: string; showMoreTags: string; walkthroughNote: string; notesSummary: string; approachLabel: string; outcomeLabel: string; decisionsLabel: string; differentlyLabel: string; caseStudyFacts: string; roleLabel: string; architectureLabel: string; qualityLabel: string; explore: string; close: string; discuss: string; screensLabel: string; previousProject: string; nextProject: string; previousScreen: string; nextScreen: string; enlarge: string; imageUnavailable: string; retryImage: string; projects: ProjectT[] };
+  work: { kicker: string; title: string; sub: string; featured: string; otherTitle: string; showLess: string; showFewer: string; showMoreTags: string; walkthroughNote: string; notesSummary: string; approachLabel: string; outcomeLabel: string; decisionsLabel: string; differentlyLabel: string; caseStudyFacts: string; roleLabel: string; architectureLabel: string; qualityLabel: string; explore: string; close: string; discuss: string; screensLabel: string; galleryNote: string; previousProject: string; nextProject: string; previousScreen: string; nextScreen: string; enlarge: string; imageUnavailable: string; retryImage: string; projects: ProjectT[] };
   exp: { kicker: string; title: string; latest: string; jobs: JobT[] };
   edu: { kicker: string; title: string; sub: string; entries: EduT[] };
   behind: { kicker: string; title: string; sub: string; layerLabel: string; stackLabel: string; usedInLabel: string; categories: TechCategory[] };
@@ -50,8 +50,8 @@ export type Dict = {
     mailto: string;
     respondTime: string; retry: string;
     direct: string; linkedin: string; github: string; loc: string;
-    briefRolesLabel: string; briefRoles: string; briefLocationLabel: string; briefLocation: string; briefReplyLabel: string;
-    copy: string; copied: string; copyEmail: string;
+    briefStatus: string; briefRolesLabel: string; briefRoles: string; briefLocationLabel: string; briefLocation: string; briefReplyLabel: string;
+    copy: string; copied: string; copyEmail: string; privacy: string;
   };
   footer: { top: string; elsewhere: string; explore: string; built: string; pageTitle: string };
   dock: { home: string; whatIDo: string; work: string; contact: string; lang: string; nav: string; footerNav: string; toggle: string; toggleLight: string; toggleDark: string; resume: string; cvFullStack: string; cvQA: string; linkedin: string; github: string; email: string; backToTop: string };
@@ -77,13 +77,10 @@ const en: Dict = {
     ledeShort: 'Java / Spring Boot backends, Angular or React interfaces, tested delivery.',
     ctaWork: 'Read the case studies', ctaContact: 'Email me about a PFE',
     avail: 'PFE 2027 \u00b7 Morocco or Europe \u00b7 on-site or remote',
-    photoChipA: 'FULL-STACK ENGINEER', photoChipB: 'JAVA / SPRING BOOT',
   },
   plate: {
     roleLabel: 'ROLE', role: 'PFE CANDIDATE',
     focusLabel: 'FOCUS', focus: 'BACKEND SYSTEMS & FULL-STACK',
-    locLabel: 'LOCATION', loc: 'MOROCCO \u00b7 UTC+1',
-    statusLabel: 'STATUS', status: 'OPEN FOR PFE \u00b7 2027',
   },
   whatIDo: {
     kicker: 'What I do', title: 'Backend-heavy full-stack, from order flow to deploy.',
@@ -105,7 +102,7 @@ const en: Dict = {
     walkthroughNote: 'Guided demos, private repositories and hardware: code walkthroughs and screen-share demos available on request.',
     notesSummary: 'Engineering notes', approachLabel: 'Approach', outcomeLabel: 'Outcome', decisionsLabel: 'Decisions', differentlyLabel: 'What I\'d do differently', caseStudyFacts: 'Case-study facts',
     roleLabel: 'My role', architectureLabel: 'Architecture', qualityLabel: 'Quality and tests',
-    explore: 'Explore project', close: 'Close', discuss: 'Discuss this project', screensLabel: 'Project screens',
+    explore: 'Explore project', close: 'Close', discuss: 'Discuss this project', screensLabel: 'Project screens', galleryNote: 'Screens captured October 2026; some UI details have changed.',
     previousProject: 'Previous project', nextProject: 'Next project', previousScreen: 'Previous screen', nextScreen: 'Next screen', enlarge: 'Enlarge screen', imageUnavailable: 'Preview unavailable', retryImage: 'Retry image',
     projects: [
       { title: 'OdemLab: skincare commerce platform', year: '2026', kind: 'Team of 4 · Private repo', heading: 'OdemLab', lead: 'd',
@@ -236,8 +233,9 @@ const en: Dict = {
     respondTime: 'Typically respond within 24 hours',
     retry: 'Try again',
     direct: 'Direct email', loc: 'Morocco', linkedin: 'LinkedIn', github: 'GitHub',
-    briefRolesLabel: 'Roles', briefRoles: 'Backend · Full-stack', briefLocationLabel: 'Location', briefLocation: 'Morocco · UTC+1 · open to Europe · on-site or remote', briefReplyLabel: 'Reply',
+    briefStatus: 'OPEN FOR PFE · 2027', briefRolesLabel: 'Roles', briefRoles: 'Backend · Full-stack', briefLocationLabel: 'Location', briefLocation: 'Morocco · UTC+1 · open to Europe · on-site or remote', briefReplyLabel: 'Reply',
     copy: 'Copy', copied: 'Copied', copyEmail: 'Copy email address',
+    privacy: 'Contact form via Web3Forms · no advertising trackers.',
   },
   footer: { top: 'Top', elsewhere: 'Elsewhere', explore: 'Explore', built: 'Built in Morocco \u00b7 Last updated December 2026 \u00b7 Cookie-less analytics \u00b7 no advertising trackers', pageTitle: 'Ahmed Ouarrali, Java / Spring Boot Full-Stack Engineer | PFE Internship' },
   dock: { home: 'Home', whatIDo: 'What I Do', work: 'Work', contact: 'Contact', lang: 'Language', nav: 'Quick navigation', footerNav: 'Footer navigation', toggle: 'Toggle light / dark mode', toggleLight: 'Switch to light mode', toggleDark: 'Switch to dark mode', resume: 'Résumé', cvFullStack: 'Full-Stack CV', cvQA: 'QA Automation CV', linkedin: 'LinkedIn', github: 'GitHub', email: 'Email', backToTop: 'Back to top' },
@@ -258,13 +256,10 @@ const fr: Dict = {
     ledeShort: 'Backends Java / Spring Boot, interfaces Angular ou React, livraison test\u00e9e.',
     ctaWork: 'Lire les case studies', ctaContact: 'M\u2019\u00e9crire pour un PFE',
     avail: 'PFE 2027 \u00b7 Maroc ou Europe \u00b7 sur site ou \u00e0 distance',
-    photoChipA: 'ING\u00c9NIEUR FULL-STACK', photoChipB: 'JAVA / SPRING BOOT',
   },
   plate: {
     roleLabel: 'R\u00d4LE', role: 'CANDIDAT PFE',
     focusLabel: 'FOCUS', focus: 'SYST\u00c8MES BACKEND & FULL-STACK',
-    locLabel: 'BASE', loc: 'MAROC \u00b7 UTC+1',
-    statusLabel: 'STATUT', status: 'OUVERT PFE \u00b7 2027',
   },
   whatIDo: {
     kicker: 'Ce que je fais', title: 'Du backend Java au full-stack, de la commande au d\u00e9ploiement.',
@@ -286,7 +281,7 @@ const fr: Dict = {
     walkthroughNote: 'D\u00e9mos guid\u00e9es, d\u00e9p\u00f4ts priv\u00e9s et mat\u00e9riel : revues de code et d\u00e9monstrations en partage d\u2019\u00e9cran sur demande.',
     notesSummary: 'Notes techniques', approachLabel: 'Approche', outcomeLabel: 'R\u00e9sultat', decisionsLabel: 'D\u00e9cisions', differentlyLabel: 'Ce que je ferais autrement', caseStudyFacts: 'Faits du case study',
     roleLabel: 'Mon r\u00f4le', architectureLabel: 'Architecture', qualityLabel: 'Qualit\u00e9 et tests',
-    explore: 'Explorer le projet', close: 'Fermer', discuss: 'Discuter de ce projet', screensLabel: '\u00c9crans du projet',
+    explore: 'Explorer le projet', close: 'Fermer', discuss: 'Discuter de ce projet', screensLabel: '\u00c9crans du projet', galleryNote: 'Captures d\u2019\u00e9cran d\u2019octobre 2026 ; certains d\u00e9tails de l\u2019UI ont chang\u00e9.',
     previousProject: 'Projet pr\u00e9c\u00e9dent', nextProject: 'Projet suivant', previousScreen: '\u00c9cran pr\u00e9c\u00e9dent', nextScreen: '\u00c9cran suivant', enlarge: 'Agrandir l\u2019\u00e9cran', imageUnavailable: 'Aper\u00e7u indisponible', retryImage: 'R\u00e9essayer l\u2019image',
     projects: [
       { title: 'OdemLab : plateforme e-commerce soins', year: '2026', kind: '\u00c9quipe de 4 \u00b7 D\u00e9p\u00f4t priv\u00e9', heading: 'OdemLab', lead: 'd',
@@ -417,8 +412,9 @@ const fr: Dict = {
     respondTime: 'Je r\u00e9ponds g\u00e9n\u00e9ralement sous 24 heures',
     retry: 'R\u00e9essayer',
     direct: 'E-mail direct', loc: 'Maroc', linkedin: 'LinkedIn', github: 'GitHub',
-    briefRolesLabel: 'R\u00f4les', briefRoles: 'Backend \u00b7 Full-stack', briefLocationLabel: 'Localisation', briefLocation: 'Maroc \u00b7 UTC+1 \u00b7 ouvert \u00e0 l\u2019Europe \u00b7 sur site ou \u00e0 distance', briefReplyLabel: 'R\u00e9ponse',
+    briefStatus: 'OUVERT PFE \u00b7 2027', briefRolesLabel: 'R\u00f4les', briefRoles: 'Backend \u00b7 Full-stack', briefLocationLabel: 'Localisation', briefLocation: 'Maroc \u00b7 UTC+1 \u00b7 ouvert \u00e0 l\u2019Europe \u00b7 sur site ou \u00e0 distance', briefReplyLabel: 'R\u00e9ponse',
     copy: 'Copier', copied: 'Copi\u00e9', copyEmail: 'Copier l\u2019adresse e-mail',
+    privacy: 'Formulaire via Web3Forms \u00b7 pas de traceurs publicitaires.',
   },
   footer: { top: 'Haut', elsewhere: 'Ailleurs', explore: 'Explorer', built: 'Construit au Maroc \u00b7 Mis \u00e0 jour en d\u00e9cembre 2026 \u00b7 Mesure d\u2019audience sans cookies \u00b7 pas de traceurs publicitaires', pageTitle: 'Ahmed Ouarrali, Ing\u00e9nieur Full-Stack Java / Spring Boot | Stage PFE' },
   dock: { home: 'Accueil', whatIDo: 'Ce que je fais', work: 'Projets', contact: 'Contact', lang: 'Langue', nav: 'Navigation rapide', footerNav: 'Navigation du pied de page', toggle: 'Basculer mode clair / sombre', toggleLight: 'Passer en mode clair', toggleDark: 'Passer en mode sombre', resume: 'CV', cvFullStack: 'CV Full-Stack', cvQA: 'CV QA Automatisation', linkedin: 'LinkedIn', github: 'GitHub', email: 'E-mail', backToTop: 'Retour en haut' },

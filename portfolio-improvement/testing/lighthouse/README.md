@@ -1,6 +1,6 @@
 # Lighthouse local runs
 
-Date: **2026-12-02**  
+Date: **2026-12-06**  
 Build: `npm run build`  
 Server: `npx vite preview --port 4175 --strictPort`  
 Chrome: Playwright Chromium 1248, headless  
@@ -15,7 +15,7 @@ npx lighthouse http://localhost:4175/ \
 
 | Page | Form factor | Performance | Accessibility | Best practices | SEO |
 | --- | --- | ---: | ---: | ---: | ---: |
-| `/` | mobile simulated | 94 | 100 | 100 | 100 |
+| `/` | mobile simulated | 93 | 100 | 100 | 100 |
 | `/fr/` | mobile simulated | 94 | 100 | 100 | 100 |
 | `/` | desktop preset | 100 | 100 | 100 | 100 |
 
