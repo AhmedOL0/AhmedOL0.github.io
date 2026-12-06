@@ -28,6 +28,8 @@ export default function MagneticCursor({ children }: { children: ReactNode }) {
     // Refreshed on scroll/resize + every 1200ms, which is plenty for a cursor effect.
     let rects = new Map<HTMLElement, { cx: number; cy: number; radius: number }>();
     const moved = new Map<HTMLElement, number>();
+    let idle = true;
+    let idleTimer = 0;
 
     const cache = () => {
       targets = Array.from(document.querySelectorAll<HTMLElement>('[data-magnetic]'));
@@ -46,16 +48,26 @@ export default function MagneticCursor({ children }: { children: ReactNode }) {
     cache();
 
     const onMove = (e: MouseEvent) => {
+      // The dialog renders its own top-layer cursor; don't drive the page one.
+      if (document.documentElement.classList.contains('has-project-dialog')) return;
+      wake();
       mx = e.clientX;
       my = e.clientY;
       if (performance.now() - lastCache > 1200) cache();
     };
     const onLeave = () => {
       mx = -100; my = -100;
+      idle = true;
+      if (idleTimer) { window.clearTimeout(idleTimer); idleTimer = 0; }
+      cancelAnimationFrame(raf);
+      raf = 0;
       ring.style.opacity = '0';
       dot.style.opacity = '0';
+      for (const el of moved.keys()) el.style.transform = '';
+      moved.clear();
     };
     const onEnter = () => {
+      wake();
       ring.style.opacity = '1';
       dot.style.opacity = '1';
     };
@@ -111,9 +123,22 @@ export default function MagneticCursor({ children }: { children: ReactNode }) {
       const off = size / 2;
       ring.style.transform = `translate(${(rx - off).toFixed(1)}px,${(ry - off).toFixed(1)}px)`;
       dot.style.transform = `translate(${(dx - 3).toFixed(1)}px,${(dy - 3).toFixed(1)}px)`;
-      raf = requestAnimationFrame(frame);
+      if (!idle) raf = requestAnimationFrame(frame);
+      else raf = 0;
     };
-    raf = requestAnimationFrame(frame);
+
+    function wake() {
+      if (idleTimer) window.clearTimeout(idleTimer);
+      idle = false;
+      if (!raf) raf = requestAnimationFrame(frame);
+      idleTimer = window.setTimeout(() => {
+        idle = true;
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        for (const el of moved.keys()) el.style.transform = '';
+        moved.clear();
+      }, 800);
+    }
+    wake();
 
     document.addEventListener('mousemove', onMove, { passive: true });
     document.documentElement.addEventListener('mouseleave', onLeave);
@@ -122,11 +147,13 @@ export default function MagneticCursor({ children }: { children: ReactNode }) {
     // Pause the rAF loop in background tabs (battery + CPU on laptops).
     const onVis = () => {
       if (document.hidden) {
+        idle = true;
+        if (idleTimer) { window.clearTimeout(idleTimer); idleTimer = 0; }
         cancelAnimationFrame(raf);
         raf = 0;
-      } else if (!raf) {
+      } else {
         cache();
-        raf = requestAnimationFrame(frame);
+        wake();
       }
     };
     document.addEventListener('visibilitychange', onVis);
@@ -139,6 +166,7 @@ export default function MagneticCursor({ children }: { children: ReactNode }) {
     document.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
+      if (idleTimer) window.clearTimeout(idleTimer);
       cancelAnimationFrame(scrollRaf);
       document.removeEventListener('mousemove', onMove);
       document.removeEventListener('scroll', onScroll);
