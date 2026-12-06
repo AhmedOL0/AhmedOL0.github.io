@@ -983,7 +983,10 @@ main{overflow-x:clip}
 .cap-card:hover::before{opacity:1}
 .cap-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .cap-num{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;color:var(--faint)}
-.cap-icon{width:40px;height:40px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;border:1px solid var(--line);color:var(--cap-accent);flex-shrink:0;transition:transform .25s var(--ease-snap),border-color .25s}
+.cap-icon{width:56px;height:56px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;border:1px solid var(--line);color:var(--cap-accent);flex-shrink:0;transition:transform .25s var(--ease-snap),border-color .25s}
+.cap-spec{display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--mono);font-size:.52rem;font-weight:500;line-height:1.1;letter-spacing:.05em;text-transform:uppercase;color:currentColor;white-space:nowrap}
+.cap-spec span{display:block}
+.cap-spec span:nth-child(2){opacity:.7}
 .cap-card:hover .cap-icon{transform:translateY(-2px);border-color:var(--cap-accent)}
 .cap-title{margin:0 0 8px;font-size:1.12rem;color:var(--ink);font-weight:600}
 .cap-desc{margin:0;color:var(--muted);font-size:.85rem;line-height:1.6}
