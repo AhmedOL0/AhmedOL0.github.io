@@ -176,3 +176,10 @@
 - Added Firefox scrollbar colours, themed selection and Chrome autofill overrides to the SPA and static pages.
 - Extended the SEO test for the custom controls; 184 targeted tests pass.
 - Replaced the generic What I Do line icons with 56 px technical spec tags: `DB/API/UI`, `REQ/APR/BUD`, `LOCK/409/TEST` and `EN/FR/HREFLANG`; the `WhatIDo` chunk dropped from 4.3 kB to 2.2 kB.
+
+## Lot 9: icon language sweep
+
+- Removed the decorative stack-category icons (server, monitor, cloud, document, neural); the layer index, name and count now carry the header, and the real brand logos are the only icons left in the stack.
+- Sharpened the dock, top-pill and theme icons to 1.5 px square caps so the functional chrome matches the technical tags.
+- Kept the standard social, contact and brand icons: recognition beats novelty for those.
+- Full 596-test suite passes after the change.

@@ -1027,8 +1027,6 @@ main{overflow-x:clip}
 .stack-layer--rust{--stack-accent:var(--rust)}
 .stack-layer-id{display:flex;align-items:flex-start;gap:9px;min-width:0}
 .stack-index{font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;color:var(--faint);padding-top:3px}
-.stack-icon{width:20px;height:20px;color:var(--stack-accent);flex:none;padding-top:1px}
-.stack-icon svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.5}
 .stack-name{margin:0;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);line-height:1.4}
 .stack-count{margin-left:auto;font-family:var(--mono);font-size:.55rem;letter-spacing:.08em;color:var(--faint);border:1px solid var(--line-soft);border-radius:var(--r);padding:2px 6px;flex:none}
 .stack-items{gap:6px;align-content:flex-start}
