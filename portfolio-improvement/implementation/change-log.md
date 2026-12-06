@@ -159,3 +159,10 @@
 - Replaced the old pre-FR Lighthouse rows with 2026-12-02 local runs: desktop 100/100/100/100; mobile EN and FR 94/100/100/100.
 - Added the JSON reports and the exact command in `portfolio-improvement/testing/lighthouse/`.
 - Fixed the FR manifest console error: favicon, apple-touch-icon and manifest links are now absolute, so `/fr/` no longer requests `/fr/site.webmanifest`.
+
+## Lot 7: ProcureFlow video frame
+
+- Replaced the default `<video>` with a browser-style frame: chrome bar, URL label, local-demo badge, custom play overlay and a footer with the MP4 download.
+- The overlay is progressive enhancement: without JavaScript the native controls remain; with JavaScript they appear only after the first play.
+- The frame uses the shared `work/demo.js`, absolute MP4/WebM sources and the site's dossier colours.
+- Verified at 390 and 1440 px: no overflow, MP4 selected, overlay plays, no-JS controls remain.
