@@ -35,7 +35,7 @@
 - Lot 5: ProcureFlow evidence ledger and claim corrections
 - Lot 6: MP4 fallback and 2026-12-02 Lighthouse re-run
 - Lot 7: custom ProcureFlow video frame with progressive play overlay
-- Lot 8: default-UI sweep: custom player controls, themed 404, static-page meta and scrollbars
+- Lot 8: default-UI sweep: custom player controls, technical What I Do spec tags, themed 404, static-page meta and scrollbars
 - CV endpoints served as PDF
 
 ## Not independently scored

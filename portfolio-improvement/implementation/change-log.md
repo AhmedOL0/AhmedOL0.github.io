@@ -175,3 +175,4 @@
 - The static note pages now carry favicon and theme-color; the no-JS fallback uses the theme fonts and custom list/disclosure markers.
 - Added Firefox scrollbar colours, themed selection and Chrome autofill overrides to the SPA and static pages.
 - Extended the SEO test for the custom controls; 184 targeted tests pass.
+- Replaced the generic What I Do line icons with 56 px technical spec tags: `DB/API/UI`, `REQ/APR/BUD`, `LOCK/409/TEST` and `EN/FR/HREFLANG`; the `WhatIDo` chunk dropped from 4.3 kB to 2.2 kB.

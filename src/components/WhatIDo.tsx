@@ -4,26 +4,26 @@ import { useLang } from '../i18n-data';
 
 const CARDS = [
   {
-    /* stacked layers: "full-stack", every layer of the product */
-    icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>,
+    /* schema to screen, on one rail */
+    spec: ['DB', 'API', 'UI'],
     accent: 'amber',
     proof: 'procure' as const,
   },
   {
-    /* app window: "interfaces people use" */
-    icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6" cy="6.5" r=".9" fill="currentColor" stroke="none"/><path d="M7 13h4"/><path d="M7 16.5h7"/></svg>,
+    /* the procurement money path */
+    spec: ['REQ', 'APR', 'BUD'],
     accent: 'gold',
     proof: 'procure' as const,
   },
   {
-    /* shield check: "systems that hold up" */
-    icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2 4.5 5v6c0 5 3.2 8.7 7.5 11 4.3-2.3 7.5-6 7.5-11V5L12 2z"/><path d="m9 12 2 2 4-4"/></svg>,
+    /* the invariants the tests protect */
+    spec: ['LOCK', '409', 'TEST'],
     accent: 'sage',
     proof: 'procure' as const,
   },
   {
-    /* chat bubble with typing dots: "conversation across languages" */
-    icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-5 4V6z"/><circle cx="9" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="12.5" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>,
+    /* one source, two locales */
+    spec: ['EN', 'FR', 'HREFLANG'],
     accent: 'rust',
     proof: 'stack' as const,
   },
@@ -51,7 +51,11 @@ function CapabilityCard({ cap, card, num }: { cap: { title: string; desc: string
   return (
     <div className={`cap-card cap-card--${card.accent}`}>
       <div className="cap-card-head">
-        <div className="cap-icon">{card.icon}</div>
+        <div className="cap-icon" aria-hidden="true">
+          <span className="cap-spec">
+            {card.spec.map((line) => <span key={line}>{line}</span>)}
+          </span>
+        </div>
         <span className="cap-num" aria-hidden="true">{String(num).padStart(2, '0')}</span>
       </div>
       <h3 className="cap-title">{cap.title}</h3>
