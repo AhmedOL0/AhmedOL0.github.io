@@ -227,6 +227,7 @@ export default function ProjectDialog({ project, gallery, tags, position, total,
             <p className="pd-label">{t.work.screensLabel}</p>
             <span aria-hidden="true">{gallery.length}</span>
           </div>
+          <p className="pd-gallery-note">{t.work.galleryNote}</p>
           <div className="pd-gallery">
             {gallery.map((shot, shotIndex) => (
               <GalleryShot key={shot.src} shot={shot} onOpen={() => setActiveShotIndex(shotIndex)} />
