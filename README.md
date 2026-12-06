@@ -16,7 +16,7 @@
   <a href="https://github.com/AhmedOL0/AhmedOL0.github.io/actions/workflows/deploy.yml"><img src="https://github.com/AhmedOL0/AhmedOL0.github.io/actions/workflows/deploy.yml/badge.svg" alt="Deploy status"></a>
   <img src="https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white" alt="React 19">
   <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript strict">
-  <img src="https://img.shields.io/badge/Playwright-596_checks-2EAD33?style=flat-square&logo=playwright&logoColor=white" alt="596 Playwright checks">
+  <img src="https://img.shields.io/badge/Playwright-608_checks-2EAD33?style=flat-square&logo=playwright&logoColor=white" alt="608 Playwright checks">
 </p>
 
 <p align="center">
@@ -32,7 +32,7 @@ I'm Ahmed, a full-stack engineer focused on Java 21 and Spring Boot. I build and
 
 This repository is the source of my portfolio. It is not just a landing page: it is a set of engineering case studies with the role, architecture, testing evidence and trade-offs behind each project.
 
-> `EN / FR` · `dark / light` · `3 flagship case studies` · `4 other projects` · `596 Playwright checks` · `4 browser profiles` · `cookie-less analytics`
+> `EN / FR` · `dark / light` · `3 flagship case studies` · `4 other projects` · `608 Playwright checks` · `4 browser profiles` · `cookie-less analytics`
 
 ## What makes it different
 
@@ -40,7 +40,7 @@ This repository is the source of my portfolio. It is not just a landing page: it
 - **Claims trace to the final CVs**: no invented metrics or demos. OdemLab's mobile app and AI diagnosis are explicitly labelled as teammates' work; my contribution was backend and web.
 - **Crawlable without JavaScript**: a semantic static summary lives in `#root` with the name, projects, contact and CV links. A raw-HTML test protects it; React then replaces it with the interactive app.
 - **Bilingual and accessible by construction**: one typed EN/FR copy source, synchronized `lang` and title, a French copy-leak test, skip link, focus states, reduced motion, 44px touch targets and layouts from 320px to desktop.
-- **The test suite is part of the product**: 596 checks across Chromium, Firefox, WebKit and mobile Chrome cover content, accessibility (including axe-core serious/critical scans in light and dark), keyboard navigation, responsive layout, SEO, security headers, print and mobile journeys.
+- **The test suite is part of the product**: 608 checks across Chromium, Firefox, WebKit and mobile Chrome cover content, accessibility (including axe-core serious/critical scans in light and dark), keyboard navigation, responsive layout, SEO, security headers, print and mobile journeys.
 - **No UI component library**: only React, React DOM and web-vitals at runtime. Tailwind CSS v4 compiles the utilities; the dossier layer is hand-written in `src/index.css`.
 
 ## Featured case studies
@@ -59,14 +59,14 @@ Three flagship case studies and four other projects are on the [live site](https
 | --- | --- | --- |
 | Build | `tsc -b` and Vite production build | Pass |
 | Lint | oxlint | Clean |
-| E2E | Playwright across 4 browser profiles | 596 checks |
+| E2E | Playwright across 4 browser profiles | 608 checks |
 | Axe | Serious/critical WCAG violations, light + dark + CV menu | 0 |
 | Lighthouse | Local run, desktop preset (2026-12-06) | 100/100/100/100 |
-| Lighthouse | Local run, mobile simulated, EN (2026-12-06) | 93/100/100/100 |
+| Lighthouse | Local run, mobile simulated, EN (2026-12-06) | 94/100/100/100 |
 | Lighthouse | Local run, mobile simulated, FR (2026-12-06) | 94/100/100/100 |
 | SEO | hreflang en/fr/x-default, canonical per route, sitemap | Verified |
 
-**About Lighthouse and axe:** a normal Chrome profile includes extensions such as Bubble, ad blockers and GitHub utilities. They can add seconds of third-party JavaScript and make the audit look much worse than the site. Measure in Incognito with extensions disabled, or use a clean CLI profile. The Lighthouse rows are the 2026-12-06 local runs after the final sharpening pass, against `vite preview` with Playwright Chromium; scores are performance / accessibility / best practices / SEO. The JSON reports and the exact command are in [`portfolio-improvement/testing/lighthouse/`](portfolio-improvement/testing/lighthouse/). The live score can vary with GitHub Pages TTFB. The axe scan runs in the Playwright accessibility spec against light, dark and the open CV menu.
+**About Lighthouse and axe:** a normal Chrome profile includes extensions such as Bubble, ad blockers and GitHub utilities. They can add seconds of third-party JavaScript and make the audit look much worse than the site. Measure in Incognito with extensions disabled, or use a clean CLI profile. The Lighthouse rows are the 2026-12-06 local runs after the final sharpening and review passes, against `vite preview` with Playwright Chromium; scores are performance / accessibility / best practices / SEO. Home mobile was run three times (91, 94, 94); the committed report is the 94 median. Mobile performance varies with the host load. The JSON reports and the exact command are in [`portfolio-improvement/testing/lighthouse/`](portfolio-improvement/testing/lighthouse/). The live score can vary with GitHub Pages TTFB. The axe scan runs in the Playwright accessibility spec against light, dark and the open CV menu.
 
 ## Run locally
 
