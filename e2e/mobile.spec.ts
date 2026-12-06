@@ -12,6 +12,7 @@ for (const width of WIDTHS) {
     test.beforeEach(async ({ page }) => {
       await page.goto('/');
       await page.waitForLoadState('domcontentloaded');
+      await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(1200); // dock entrance + lazy chunks + webfonts
     });
 

@@ -54,8 +54,8 @@ export default function Hero() {
                 <span className="hero-photo-fallback" role="img" aria-label="Ahmed Ouarrali">AO</span>
               ) : (
                 <picture>
-                  <source type="image/webp" srcSet="/assets/photo-240.webp 240w, /assets/photo-480.webp 480w" sizes="(max-width: 640px) 40vw, 240px" />
-                  <img src="/assets/photo-480.jpg" srcSet="/assets/photo-240.jpg 240w, /assets/photo-480.jpg 480w" sizes="(max-width: 640px) 40vw, 240px" alt="Ahmed Ouarrali" width="240" height="240" loading="eager" fetchPriority="high" decoding="async" onLoad={() => setPhotoReady(true)} onError={() => { setPhotoReady(true); setPhotoError(true); }} />
+                  <source type="image/webp" srcSet="/assets/photo-240.webp 240w, /assets/photo-480.webp 480w" sizes="(max-width: 959px) 40vw, 300px" />
+                  <img src="/assets/photo-480.jpg" srcSet="/assets/photo-240.jpg 240w, /assets/photo-480.jpg 480w" sizes="(max-width: 959px) 40vw, 300px" alt="Ahmed Ouarrali" width="240" height="240" loading="eager" fetchPriority="high" decoding="async" onLoad={() => setPhotoReady(true)} onError={() => { setPhotoReady(true); setPhotoError(true); }} />
                 </picture>
               )}
             </div>

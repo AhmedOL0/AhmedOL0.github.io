@@ -122,6 +122,120 @@ export function useActiveSection(ids: readonly string[]) {
   return active;
 }
 
+// The below-fold sections are React.lazy. A footer/dock link or a deep link can
+// arrive before the target chunk has mounted; the browser only attempts the
+// anchor scroll once, so retry as soon as the element appears.
+export function useHashScroll() {
+  useEffect(() => {
+    let observer: MutationObserver | null = null;
+    let targetId = '';
+    let correctionTimer = 0;
+    let renderTimer = 0;
+    let deadline = 0;
+
+    const stop = () => {
+      observer?.disconnect();
+      observer = null;
+    };
+
+    const clearCorrection = () => {
+      if (correctionTimer) {
+        clearTimeout(correctionTimer);
+        correctionTimer = 0;
+      }
+    };
+
+    // content-visibility:auto sections above the target are measured with an
+    // estimated height until the smooth scroll passes over them. Correct the
+    // landing once the scroll settles, otherwise a deep link can overshoot.
+    const correct = () => {
+      correctionTimer = 0;
+      if (!targetId || performance.now() > deadline) {
+        targetId = '';
+        return;
+      }
+      const target = document.getElementById(targetId);
+      if (!target) return;
+      const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      if (Math.abs(target.getBoundingClientRect().top - margin) <= 8) {
+        targetId = '';
+        return;
+      }
+      target.scrollIntoView();
+      // One correction is enough; don't fight a visitor who scrolls afterwards.
+      targetId = '';
+    };
+
+    const scheduleCorrection = () => {
+      if (!targetId) return;
+      clearCorrection();
+      correctionTimer = window.setTimeout(correct, 220);
+    };
+
+    const onScroll = () => {
+      if (!targetId) return;
+      scheduleCorrection();
+    };
+
+    const scrollIfReady = () => {
+      if (!targetId) return true;
+      const target = document.getElementById(targetId);
+      if (!target) return false;
+      // A far target is measured while the sections above it still use their
+      // content-visibility estimate. Render them for one scroll so the first
+      // smooth scroll lands accurately, not at the estimated bottom.
+      const top = target.getBoundingClientRect().top;
+      if (top > window.innerHeight * 1.5 || top < -window.innerHeight * 1.5) {
+        document.documentElement.classList.add('hash-scroll');
+        void document.body.offsetHeight;
+        if (renderTimer) clearTimeout(renderTimer);
+        renderTimer = window.setTimeout(() => {
+          document.documentElement.classList.remove('hash-scroll');
+          renderTimer = 0;
+        }, 150);
+      }
+      target.scrollIntoView();
+      deadline = performance.now() + 1500;
+      scheduleCorrection();
+      return true;
+    };
+
+    const sync = () => {
+      clearCorrection();
+      const hash = window.location.hash;
+      if (!hash || hash.startsWith('#case-')) {
+        targetId = '';
+        stop();
+        return;
+      }
+      try {
+        targetId = decodeURIComponent(hash.slice(1));
+      } catch {
+        targetId = hash.slice(1);
+      }
+      if (scrollIfReady()) return;
+      if (!observer) {
+        observer = new MutationObserver(() => {
+          if (scrollIfReady()) stop();
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+      }
+    };
+
+    sync();
+    window.addEventListener('hashchange', sync);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('hashchange', sync);
+      window.removeEventListener('scroll', onScroll);
+      clearCorrection();
+      if (renderTimer) clearTimeout(renderTimer);
+      document.documentElement.classList.remove('hash-scroll');
+      stop();
+    };
+  }, []);
+}
+
 export function useBackToTop(threshold = 700) {
   const [show, setShow] = useState(false);
   useEffect(() => {

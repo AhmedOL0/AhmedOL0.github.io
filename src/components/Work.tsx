@@ -65,11 +65,25 @@ export default function Work() {
     setOpenProject(null);
   };
 
+  const discussProject = () => {
+    // Closing through history.back() would race the anchor navigation, so
+    // replace the case entry in place, then move to the contact section once
+    // the dialog (and its scroll lock/focus return) has unmounted.
+    fromPageRef.current = false;
+    setOpenProject(null);
+    if (window.location.hash.startsWith('#case-')) {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+    }
+    window.requestAnimationFrame(() => {
+      window.location.hash = 'contact';
+    });
+  };
+
   useEffect(() => {
     const syncFromHash = () => {
       const match = window.location.hash.match(/^#case-([a-z0-9-]+)$/i);
       const index = match ? caseSlugs.indexOf(match[1]) : -1;
-      if (index >= 0 && PROJECT_GALLERIES[index].length > 0) {
+      if (index >= 0) {
         setOpenProject(index);
       } else {
         setOpenProject(null);
@@ -173,6 +187,7 @@ export default function Work() {
           onPrev={() => moveProject(-1)}
           onNext={() => moveProject(1)}
           onClose={closeProject}
+          onDiscuss={discussProject}
         />
       )}
     </Section>

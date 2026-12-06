@@ -90,9 +90,13 @@
 
     fullscreen.addEventListener('click', function () {
       if (document.fullscreenElement) {
-        if (document.exitFullscreen) document.exitFullscreen();
+        if (document.exitFullscreen) {
+          var exit = document.exitFullscreen();
+          if (exit && exit.catch) exit.catch(function () {});
+        }
       } else if (shell.requestFullscreen) {
-        shell.requestFullscreen();
+        var enter = shell.requestFullscreen();
+        if (enter && enter.catch) enter.catch(function () {});
       } else if (video.webkitEnterFullscreen) {
         video.webkitEnterFullscreen();
       }

@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 const RING = 36;
 const FOLLOW = 0.32;
 const GROW = 2.1;
+const IDLE_MS = 800;
 
 export default function TopLayerCursor() {
   const ringRef = useRef<HTMLDivElement>(null);
@@ -19,8 +20,7 @@ export default function TopLayerCursor() {
     let size = RING;
     let grown = false;
     let raf = 0;
-    let idle = true;
-    let idleTimer = 0;
+    let lastMove = 0;
 
     const frame = () => {
       rx += (mx - rx) * FOLLOW;
@@ -30,18 +30,13 @@ export default function TopLayerCursor() {
       const off = size / 2;
       ring.style.transform = `translate(${(rx - off).toFixed(1)}px,${(ry - off).toFixed(1)}px)`;
       dot.style.transform = `translate(${(dx - 3).toFixed(1)}px,${(dy - 3).toFixed(1)}px)`;
-      if (!idle) raf = requestAnimationFrame(frame);
+      if (performance.now() - lastMove < IDLE_MS) raf = requestAnimationFrame(frame);
       else raf = 0;
     };
 
     function wake() {
-      if (idleTimer) window.clearTimeout(idleTimer);
-      idle = false;
+      lastMove = performance.now();
       if (!raf) raf = requestAnimationFrame(frame);
-      idleTimer = window.setTimeout(() => {
-        idle = true;
-        if (raf) { cancelAnimationFrame(raf); raf = 0; }
-      }, 800);
     }
 
     const onMove = (event: MouseEvent) => {
@@ -61,8 +56,6 @@ export default function TopLayerCursor() {
     };
 
     const onLeave = () => {
-      idle = true;
-      if (idleTimer) { window.clearTimeout(idleTimer); idleTimer = 0; }
       cancelAnimationFrame(raf);
       raf = 0;
       ring.style.opacity = '0';
@@ -75,7 +68,6 @@ export default function TopLayerCursor() {
 
     return () => {
       cancelAnimationFrame(raf);
-      if (idleTimer) window.clearTimeout(idleTimer);
       document.removeEventListener('mousemove', onMove);
       document.documentElement.removeEventListener('mouseleave', onLeave);
     };

@@ -14,6 +14,7 @@ type ProjectDialogProps = {
   onPrev: () => void;
   onNext: () => void;
   onClose: () => void;
+  onDiscuss: () => void;
 };
 
 function GalleryShot({ shot, onOpen }: { shot: ProjectGalleryImageT; onOpen: () => void }) {
@@ -63,7 +64,7 @@ function GalleryShot({ shot, onOpen }: { shot: ProjectGalleryImageT; onOpen: () 
   );
 }
 
-export default function ProjectDialog({ project, gallery, tags, position, total, onPrev, onNext, onClose }: ProjectDialogProps) {
+export default function ProjectDialog({ project, gallery, tags, position, total, onPrev, onNext, onClose, onDiscuss }: ProjectDialogProps) {
   const { t } = useLang();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -85,7 +86,8 @@ export default function ProjectDialog({ project, gallery, tags, position, total,
     return () => {
       document.body.style.overflow = previousOverflow;
       root.classList.remove('has-project-dialog');
-      returnFocus?.focus();
+      // Do not let focus restoration undo an anchor scroll (e.g. Discuss).
+      returnFocus?.focus({ preventScroll: true });
     };
   }, []);
 
@@ -111,7 +113,7 @@ export default function ProjectDialog({ project, gallery, tags, position, total,
         }
       }}
       onKeyDown={(event) => {
-        if (activeShotIndex !== null) return;
+        if (activeShotIndex !== null || position < 0) return;
         if (event.key === 'ArrowLeft') {
           event.preventDefault();
           onPrev();
@@ -128,15 +130,19 @@ export default function ProjectDialog({ project, gallery, tags, position, total,
             <h2 id="project-dialog-title" className="pd-title font-serif-d">{project.title}</h2>
           </div>
           <div className="pd-head-actions">
-            <span className="pd-count" aria-hidden="true">
-              {String(position + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-            </span>
-            <button type="button" className="pd-nav" onClick={onPrev} aria-label={t.work.previousProject}>
-              <span aria-hidden="true">&larr;</span>
-            </button>
-            <button type="button" className="pd-nav" onClick={onNext} aria-label={t.work.nextProject}>
-              <span aria-hidden="true">&rarr;</span>
-            </button>
+            {position >= 0 && (
+              <>
+                <span className="pd-count" aria-hidden="true">
+                  {String(position + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+                </span>
+                <button type="button" className="pd-nav" onClick={onPrev} aria-label={t.work.previousProject}>
+                  <span aria-hidden="true">&larr;</span>
+                </button>
+                <button type="button" className="pd-nav" onClick={onNext} aria-label={t.work.nextProject}>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </>
+            )}
             <button ref={closeRef} type="button" className="pd-close" onClick={close} aria-label={t.work.close}>
               <span aria-hidden="true">&times;</span>
             </button>
@@ -223,16 +229,20 @@ export default function ProjectDialog({ project, gallery, tags, position, total,
             </div>
           )}
 
-          <div className="pd-gallery-head">
-            <p className="pd-label">{t.work.screensLabel}</p>
-            <span aria-hidden="true">{gallery.length}</span>
-          </div>
-          <p className="pd-gallery-note">{t.work.galleryNote}</p>
-          <div className="pd-gallery">
-            {gallery.map((shot, shotIndex) => (
-              <GalleryShot key={shot.src} shot={shot} onOpen={() => setActiveShotIndex(shotIndex)} />
-            ))}
-          </div>
+          {gallery.length > 0 && (
+            <>
+              <div className="pd-gallery-head">
+                <p className="pd-label">{t.work.screensLabel}</p>
+                <span aria-hidden="true">{gallery.length}</span>
+              </div>
+              <p className="pd-gallery-note">{t.work.galleryNote}</p>
+              <div className="pd-gallery">
+                {gallery.map((shot, shotIndex) => (
+                  <GalleryShot key={shot.src} shot={shot} onOpen={() => setActiveShotIndex(shotIndex)} />
+                ))}
+              </div>
+            </>
+          )}
 
           <div className="pd-actions">
             {project.linkHref && (
@@ -240,9 +250,9 @@ export default function ProjectDialog({ project, gallery, tags, position, total,
                 {project.linkLabel}<span className="arr">&rarr;</span>
               </a>
             )}
-            <a className="btn btn-gold btn-sm" href="#contact" onClick={close}>
+            <button type="button" className="btn btn-gold btn-sm" onClick={onDiscuss}>
               {t.work.discuss}<span className="arr">&rarr;</span>
-            </a>
+            </button>
           </div>
         </div>
       </div>
