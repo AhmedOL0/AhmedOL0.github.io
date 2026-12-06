@@ -440,6 +440,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .edu-row-year{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .edu-row-index{font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;color:var(--faint)}
 .edu-icon{width:36px;height:36px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;color:var(--gold);border:1px solid var(--line);flex-shrink:0}
+.edu-level{font-family:var(--mono);font-size:.48rem;font-weight:600;letter-spacing:.04em;white-space:nowrap}
 .edu-years{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);padding:4px 10px;border-radius:var(--r);display:inline-block}
 .edu-row-main{min-width:0}
 .edu-row-title{display:flex;align-items:flex-start;gap:12px}

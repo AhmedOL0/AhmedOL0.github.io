@@ -37,6 +37,7 @@
 - Lot 7 check: the ProcureFlow video frame renders at 390 and 1440 px with no overflow; the custom overlay starts the MP4; without JS the native controls and hidden overlay remain; the 184 targeted tests pass.
 - Lot 8 check: custom play/pause, seek and fullscreen controls work; toggle/seek labels and time update; 44 px targets at 390 px; no-JS keeps native controls; the 404 uses Newsreader/Inter; the static fallback and note pages use the theme fonts, favicon and theme-color; the What I Do spec tags fit at 390 and 1440 px with no overflow; 184 targeted tests pass.
 - Lot 9 check: the stack headers no longer render decorative category icons; the dock/top-pill/theme icons use 1.5 px square caps; social and brand icons stay standard; 596 tests pass.
+- Lot 10 check: Education uses `BAC+5`/`BAC+2` badges instead of line icons; both fit at 390/1440 px; the gold badge text passes WCAG contrast; 596 tests pass (one WebKit retry, isolated pass).
 
 ## Not measured
 
