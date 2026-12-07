@@ -81,7 +81,7 @@ test.describe('Case-study content', () => {
     await expect(dialog.locator('.pd-shot img')).toHaveCount(6);
     await expect(dialog.locator('.pd-shot img').first()).toHaveAttribute('loading', 'lazy');
     await expect(dialog.locator('.pd-case .pd-label')).toHaveCount(3);
-    await expect(dialog.locator('.pd-gallery-note')).toContainText('October 2026');
+    await expect(dialog.locator('.pd-gallery-note')).toContainText('December 2026');
     await expect(dialog.locator('a[href="/work/odemlab/"]')).toHaveCount(1);
     await expect(dialog.locator('.pd-close')).toBeFocused();
     const magnetic = await page.evaluate(() => document.documentElement.classList.contains('has-magnetic-cursor'));
@@ -117,8 +117,8 @@ test.describe('Case-study content', () => {
     await expect(dialog.locator('.pd-links a[href*="actions/runs/"]')).toHaveCount(1);
     await expect(dialog.locator('.pd-links a[href*="releases/tag/v0.1.0"]')).toHaveCount(1);
     await expect(dialog.locator('.pd-case')).toContainText('Solo full-stack');
-    await expect(dialog.locator('.pd-case')).toContainText('236 integration tests');
-    await expect(dialog.locator('.pd-case')).toContainText('86.3% line');
+    await expect(dialog.locator('.pd-case')).toContainText('245 integration tests');
+    await expect(dialog.locator('.pd-case')).toContainText('86.5% line');
 
     await dialog.locator('.pd-shot-open').first().click();
     const lightbox = page.locator('dialog.project-lightbox');

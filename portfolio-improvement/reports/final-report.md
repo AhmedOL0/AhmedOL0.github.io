@@ -40,6 +40,7 @@
 - Lot 10: Education level badges (`BAC+5`/`BAC+2`) replace the landmark/microchip icons
 - Lot 11: final sharpening: reduced hero, contact privacy, dated galleries, video summary, machine data and idle-paused cursor
 - Lot 12: post-review fixes: FR CV links, language canonical sync, lazy anchors, screenshot-free dialogs, Discuss landing, cursor idle offsets, contact timer and fullscreen rejection
+- Lot 13: ProcureFlow December demo and screenshots, 245/90/85 test facts, current entity/migration counts and the dev-seed audit fix
 - CV endpoints served as PDF
 
 ## Not independently scored
