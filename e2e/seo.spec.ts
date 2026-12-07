@@ -88,7 +88,7 @@ test.describe('SEO & Meta', () => {
     expect(pf.ok()).toBeTruthy();
     const pfHtml = await pf.text();
     expect(pfHtml).toContain('release gates');
-    expect(pfHtml).toContain('236 integration tests');
+    expect(pfHtml).toContain('245 integration tests');
     expect(pfHtml).toContain('Case-study facts');
     expect(pfHtml).toContain('release candidate');
     expect(pfHtml).toContain('/assets/work/gallery/procureflow-dashboard.webp');
@@ -106,7 +106,7 @@ test.describe('SEO & Meta', () => {
     expect(pfFr.ok()).toBeTruthy();
     const pfFrHtml = await pfFr.text();
     expect(pfFrHtml).toContain('gates de release');
-    expect(pfFrHtml).toContain('236 tests');
+    expect(pfFrHtml).toContain('245 tests');
     expect(pfFrHtml).toContain('Faits du case study');
     expect(pfFrHtml).toContain('release candidate');
     expect(pfFrHtml).toContain('/assets/work/gallery/procureflow-dashboard.webp');

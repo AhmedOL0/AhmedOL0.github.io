@@ -212,3 +212,12 @@
 - CSS/assets: removed the duplicate `.hero-title` and the dead `.h-display`, `.grad-text` and `.tip-bottom` rules; the portrait now requests the 480 px file for the 300 px desktop slot.
 - Tests: 608 pass across the four profiles. Mobile `fonts.ready` before the 412 px tap probe removes the one-off offscreen flake.
 - Lighthouse 2026-12-06: desktop 100/100/100/100; mobile EN 94/100/100/100 (median of 91/94/94); mobile FR 94/100/100/100. Reports refreshed.
+
+## Lot 13: ProcureFlow December media and facts refresh
+
+- Re-recorded the silent 59-second demo against the December 2026 seeded stack: dashboard, suppliers, orders and receipt, budgets, analytics, audit trail, the approver decision, and the copilot landing. MP4 1.92 MB / WebM 1.54 MB, 1280×720, no audio.
+- Replaced the six ProcureFlow gallery images with December captures at 800×450: dashboard, suppliers, approvals, budgets, analytics, copilot. The poster is the new dashboard.
+- Synced the facts to the current build: 245 integration + 90 unit/ArchUnit tests, 86.5% line / 69.2% branch, 85 Vitest, 116 Playwright, 54 entities and 23 migrations. Updated What I Do, the project dossier, both static case studies and the tests.
+- Kept the release caveat: the tag is annotated as a release candidate, the README says released, the checklist is unsigned and the changelog is missing. Screenshots no longer predate the UI.
+- Fixed the ProcureFlow dev seed in the sibling repo: null-actor supplier updates no longer write an audit outbox row (PR #101), so a fresh demo volume seeds end to end.
+- Dates moved to 2026-12-07 on the home metadata, `portfolio.json`, sitemap and the ProcureFlow notes. No Lighthouse re-run: this lot changes static media/copy, not the measured home shell; the 2026-12-06 reports remain current. Full 608-test suite passes.

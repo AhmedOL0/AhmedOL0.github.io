@@ -40,10 +40,11 @@
 - Lot 10 check: Education uses `BAC+5`/`BAC+2` badges instead of line icons; both fit at 390/1440 px; the gold badge text passes WCAG contrast; 596 tests pass (one WebKit retry, isolated pass).
 - Lot 11 check: hero has no portrait chips and a two-row plate; contact privacy line is visible; project dialog carries the October 2026 capture note; the ProcureFlow page has a three-item video summary; dates are 2026-12-06; the cursor loops idle-pause; Lighthouse 2026-12-06 is desktop 100/100/100/100, mobile EN 93/100/100/100 and mobile FR 94/100/100/100; 596 tests pass.
 - Lot 12 check (post-review): FR CV links resolve on `/fr/`; language toggles update canonical/og URLs; lazy/deep anchors land after the chunk mounts; screenshot-free dialogs hide the empty count/nav/gallery; Discuss closes deterministically and lands on contact; cursor idle keeps the magnetic offset instead of snapping; the contact reset timer cannot clear a new send; fullscreen rejections are handled; dead CSS removed; 608 tests pass; Lighthouse 2026-12-06 desktop 100/100/100/100, mobile EN 94/100/100/100 (median 91/94/94), mobile FR 94/100/100/100.
+- Lot 13 check: the December ProcureFlow demo is 59.0 s (MP4 1.92 MB / WebM 1.54 MB, 1280×720, no audio) and covers the dashboard, suppliers, orders/receipt, budgets, analytics, audit, approver decision and copilot landing; the six gallery images are December captures; the case-study facts are 245 IT + 90 unit/ArchUnit, 86.5/69.2, 85 Vitest, 116 Playwright, 54 entities and 23 migrations; the release caveat is retained; dates are 2026-12-07; 608 tests pass.
 
 ## Not measured
 
-- Independent (third-party) Lighthouse scores; the local 2026-12-02 runs are in `portfolio-improvement/testing/lighthouse/`.
+- Independent (third-party) Lighthouse scores; the local 2026-12-06 runs are in `portfolio-improvement/testing/lighthouse/`.
 - Independent axe score.
 - Real-device visual scoring.
 - Live demo availability.

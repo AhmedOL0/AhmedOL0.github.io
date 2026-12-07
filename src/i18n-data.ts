@@ -88,9 +88,9 @@ const en: Dict = {
     showDetails: 'Details', showLess: 'Less',
     proofStack: 'Stack',
     capabilities: [
-      { title: 'Ship the whole path', desc: 'I build the backend, the database and the interface that uses it. ProcureFlow: 12 modules, 118 HTTP endpoints, 53 entities, 22 migrations.', details: 'Java 21, Spring Boot, Angular/React, PostgreSQL, Flyway, OpenAPI-generated types, Docker.' },
+      { title: 'Ship the whole path', desc: 'I build the backend, the database and the interface that uses it. ProcureFlow: 12 modules, 118 HTTP endpoints, 54 entities, 23 migrations.', details: 'Java 21, Spring Boot, Angular/React, PostgreSQL, Flyway, OpenAPI-generated types, Docker.' },
       { title: 'Make the money path legible', desc: 'Approvals, budgets and permissions are product surfaces, not admin screens. I design the states and the copy so a user can see what is blocked and why.', details: 'Stepped approvals, budget reservation, 404 tenant isolation, keyboard and focus states, WCAG 2.2, reduced motion.' },
-      { title: 'Treat correctness as a feature', desc: 'Money, permissions and retries are invariants. I test the races, not only the happy path.', details: 'Pessimistic locks, idempotency keys, 409 on overspend, 236 integration tests, ArchUnit, Playwright.' },
+      { title: 'Treat correctness as a feature', desc: 'Money, permissions and retries are invariants. I test the races, not only the happy path.', details: 'Pessimistic locks, idempotency keys, 409 on overspend, 245 integration tests, ArchUnit, Playwright.' },
       { title: 'Ship EN/FR without drift', desc: 'One typed copy source, two URLs, one test that catches untranslated French. The language toggle changes the URL, not just the state.', details: 'Typed EN/FR dictionary, `/` and `/fr/`, hreflang and canonical URLs, French copy-leak test.' },
     ],
   },
@@ -102,7 +102,7 @@ const en: Dict = {
     walkthroughNote: 'Guided demos, private repositories and hardware: code walkthroughs and screen-share demos available on request.',
     notesSummary: 'Engineering notes', approachLabel: 'Approach', outcomeLabel: 'Outcome', decisionsLabel: 'Decisions', differentlyLabel: 'What I\'d do differently', caseStudyFacts: 'Case-study facts',
     roleLabel: 'My role', architectureLabel: 'Architecture', qualityLabel: 'Quality and tests',
-    explore: 'Explore project', close: 'Close', discuss: 'Discuss this project', screensLabel: 'Project screens', galleryNote: 'Screens captured October 2026; some UI details have changed.',
+    explore: 'Explore project', close: 'Close', discuss: 'Discuss this project', screensLabel: 'Project screens', galleryNote: 'Screens captured October–December 2026; some UI details may have changed.',
     previousProject: 'Previous project', nextProject: 'Next project', previousScreen: 'Previous screen', nextScreen: 'Next screen', enlarge: 'Enlarge screen', imageUnavailable: 'Preview unavailable', retryImage: 'Retry image',
     projects: [
       { title: 'OdemLab: skincare commerce platform', year: '2026', kind: 'Team of 4 · Private repo', heading: 'OdemLab', lead: 'd',
@@ -121,7 +121,7 @@ const en: Dict = {
         result: 'JWT refresh-token rotation, a bilingual FR/EN interface, and an AI copilot behind a provider port. The copilot is disabled by default; there is no live provider proof yet.',
         role: 'Solo full-stack \u00b7 52 days \u00b7 306 commits. Multi-tenant procurement workflows, approvals, budgets, data isolation and the AI copilot.',
         architecture: 'Spring Boot modular monolith, Angular SPA, PostgreSQL/MongoDB, Flyway, short-lived JWT with rotation, Docker.',
-        quality: '236 integration tests + 87 unit/ArchUnit; 86.3% line / 69.2% branch; 80 Vitest; 116 Playwright. Tenant isolation, atomic budget reservation, automated module-boundary checks.',
+        quality: '245 integration tests + 90 unit/ArchUnit; 86.5% line / 69.2% branch; 85 Vitest; 116 Playwright. Tenant isolation, atomic budget reservation, automated module-boundary checks.',
         decisions: [
           'Tenant isolation first: cross-tenant access returns 404, never 403.',
           'Budget reservation inside the approval transaction, with a 409 on overspend.',
@@ -129,13 +129,13 @@ const en: Dict = {
         ],
         differently: [
           'I built the functional surface before closing the abuse cases and the operational proof. The audit found no login throttling, an open workspace join by slug, unpaginated lists, no backup/restore and no account suspension. I fixed them, but the order was wrong.',
-          'The release semantics did not follow the code: the tag says release candidate, the README said released, the checklist is still a template, the changelog is missing and most screenshots predate the final UI. A tag is not a release; a release is a signed trail of evidence.',
+          'The release semantics did not follow the code: the tag is annotated as a release candidate, the README calls it released, the checklist is still a template, and the changelog is missing. The screenshots now capture the December 2026 UI. A tag is not a release; a release is a signed trail of evidence.',
         ],
         differentlyHref: 'https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md',
         links: [
           { label: 'Repository', href: 'https://github.com/AhmedOL0/ProcureFlow' },
           { label: 'Case-study facts', href: 'https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md' },
-          { label: 'Backend CI', href: 'https://github.com/AhmedOL0/ProcureFlow/actions/runs/46279954635' },
+          { label: 'Backend CI', href: 'https://github.com/AhmedOL0/ProcureFlow/actions/runs/47892709984' },
           { label: 'Release v0.1.0', href: 'https://github.com/AhmedOL0/ProcureFlow/releases/tag/v0.1.0' },
         ],
         linkLabel: 'Read the case study', linkHref: '/work/procureflow/' },
@@ -267,9 +267,9 @@ const fr: Dict = {
     showDetails: 'D\u00e9tails', showLess: 'Moins',
     proofStack: 'Stack',
     capabilities: [
-      { title: 'Livrer tout le chemin', desc: 'Je construis le backend, la base et l\u2019interface qui les utilise. ProcureFlow : 12 modules, 118 endpoints HTTP, 53 entit\u00e9s, 22 migrations.', details: 'Java 21, Spring Boot, Angular/React, PostgreSQL, Flyway, types g\u00e9n\u00e9r\u00e9s depuis OpenAPI, Docker.' },
+      { title: 'Livrer tout le chemin', desc: 'Je construis le backend, la base et l\u2019interface qui les utilise. ProcureFlow : 12 modules, 118 endpoints HTTP, 54 entit\u00e9s, 23 migrations.', details: 'Java 21, Spring Boot, Angular/React, PostgreSQL, Flyway, types g\u00e9n\u00e9r\u00e9s depuis OpenAPI, Docker.' },
       { title: 'Rendre le chemin de l\u2019argent lisible', desc: 'Approbations, budgets et permissions sont des surfaces produit, pas des \u00e9crans admin. Je con\u00e7ois les \u00e9tats et les textes pour qu\u2019un utilisateur voie ce qui bloque et pourquoi.', details: 'Approbations \u00e0 paliers, r\u00e9servation budg\u00e9taire, isolation des tenants en 404, clavier et focus, WCAG 2.2, r\u00e9duction des animations.' },
-      { title: 'Traiter la justesse comme une fonctionnalit\u00e9', desc: 'L\u2019argent, les permissions et les nouvelles tentatives sont des invariants. Je teste les courses, pas seulement le chemin nominal.', details: 'Verrous pessimistes, cl\u00e9s d\u2019idempotence, 409 en cas de d\u00e9passement, 236 tests d\u2019int\u00e9gration, ArchUnit, Playwright.' },
+      { title: 'Traiter la justesse comme une fonctionnalit\u00e9', desc: 'L\u2019argent, les permissions et les nouvelles tentatives sont des invariants. Je teste les courses, pas seulement le chemin nominal.', details: 'Verrous pessimistes, cl\u00e9s d\u2019idempotence, 409 en cas de d\u00e9passement, 245 tests d\u2019int\u00e9gration, ArchUnit, Playwright.' },
       { title: 'Livrer EN/FR sans d\u00e9rive', desc: 'Une source de textes typ\u00e9e, deux URLs, un test qui d\u00e9tecte le fran\u00e7ais non traduit. Le s\u00e9lecteur de langue change l\u2019URL, pas seulement l\u2019\u00e9tat.', details: 'Dictionnaire EN/FR typ\u00e9, `/` et `/fr/`, hreflang et canonical, test de fuite de fran\u00e7ais.' },
     ],
   },
@@ -281,7 +281,7 @@ const fr: Dict = {
     walkthroughNote: 'D\u00e9mos guid\u00e9es, d\u00e9p\u00f4ts priv\u00e9s et mat\u00e9riel : revues de code et d\u00e9monstrations en partage d\u2019\u00e9cran sur demande.',
     notesSummary: 'Notes techniques', approachLabel: 'Approche', outcomeLabel: 'R\u00e9sultat', decisionsLabel: 'D\u00e9cisions', differentlyLabel: 'Ce que je ferais autrement', caseStudyFacts: 'Faits du case study',
     roleLabel: 'Mon r\u00f4le', architectureLabel: 'Architecture', qualityLabel: 'Qualit\u00e9 et tests',
-    explore: 'Explorer le projet', close: 'Fermer', discuss: 'Discuter de ce projet', screensLabel: '\u00c9crans du projet', galleryNote: 'Captures d\u2019\u00e9cran d\u2019octobre 2026 ; certains d\u00e9tails de l\u2019UI ont chang\u00e9.',
+    explore: 'Explorer le projet', close: 'Fermer', discuss: 'Discuter de ce projet', screensLabel: '\u00c9crans du projet', galleryNote: 'Captures d\u2019\u00e9cran d\u2019octobre \u00e0 d\u00e9cembre 2026 ; certains d\u00e9tails de l\u2019UI peuvent avoir chang\u00e9.',
     previousProject: 'Projet pr\u00e9c\u00e9dent', nextProject: 'Projet suivant', previousScreen: '\u00c9cran pr\u00e9c\u00e9dent', nextScreen: '\u00c9cran suivant', enlarge: 'Agrandir l\u2019\u00e9cran', imageUnavailable: 'Aper\u00e7u indisponible', retryImage: 'R\u00e9essayer l\u2019image',
     projects: [
       { title: 'OdemLab : plateforme e-commerce soins', year: '2026', kind: '\u00c9quipe de 4 \u00b7 D\u00e9p\u00f4t priv\u00e9', heading: 'OdemLab', lead: 'd',
@@ -300,7 +300,7 @@ const fr: Dict = {
         result: 'Rotation des jetons JWT, interface bilingue FR/EN et copilote IA derri\u00e8re un port provider. Le copilote est d\u00e9sactiv\u00e9 par d\u00e9faut ; il n\u2019y a pas encore de preuve live du provider.',
         role: 'Solo full-stack \u00b7 52 jours \u00b7 306 commits. Workflows d\u2019approvisionnement multi-tenant, approbations, budgets, isolation des donn\u00e9es et copilote IA.',
         architecture: 'Monolithe modulaire Spring Boot, SPA Angular, PostgreSQL/MongoDB, Flyway, JWT courts avec rotation, Docker.',
-        quality: '236 tests d\u2019int\u00e9gration + 87 tests unitaires/ArchUnit ; 86,3 % de lignes / 69,2 % de branches ; 80 Vitest ; 116 Playwright. Isolation des tenants, r\u00e9servation budg\u00e9taire atomique, fronti\u00e8res de modules v\u00e9rifi\u00e9es automatiquement.',
+        quality: '245 tests d\u2019int\u00e9gration + 90 tests unitaires/ArchUnit ; 86,5 % de lignes / 69,2 % de branches ; 85 Vitest ; 116 Playwright. Isolation des tenants, r\u00e9servation budg\u00e9taire atomique, fronti\u00e8res de modules v\u00e9rifi\u00e9es automatiquement.',
         decisions: [
           'Isolation multi-tenant d\u2019abord : un acc\u00e8s inter-tenant renvoie 404, jamais 403.',
           'R\u00e9servation budg\u00e9taire dans la transaction d\u2019approbation, avec un 409 en cas de d\u00e9passement.',
@@ -308,13 +308,13 @@ const fr: Dict = {
         ],
         differently: [
           'J\u2019ai construit la surface fonctionnelle avant de fermer les cas d\u2019abus et les preuves d\u2019exploitation. L\u2019audit a trouv\u00e9 : pas de limitation des tentatives de connexion, la possibilit\u00e9 de rejoindre un workspace avec un slug connu, des listes non pagin\u00e9es, pas de sauvegarde/restauration et pas de suspension de compte. Je les ai corrig\u00e9s, mais l\u2019ordre \u00e9tait faux.',
-          'La s\u00e9mantique de release n\u2019a pas suivi le code : le tag dit release candidate, le README annon\u00e7ait une version publi\u00e9e, la checklist reste un mod\u00e8le, le CHANGELOG manque et la plupart des captures d\u2019\u00e9cran pr\u00e9c\u00e8dent l\u2019UI finale. Un tag n\u2019est pas une release ; une release est une cha\u00eene de preuves sign\u00e9es.',
+          'La s\u00e9mantique de release n\u2019a pas suivi le code : le tag est annot\u00e9 comme release candidate, le README annonce une version publi\u00e9e, la checklist reste un mod\u00e8le et le CHANGELOG manque. Les captures datent maintenant de d\u00e9cembre 2026. Un tag n\u2019est pas une release ; une release est une cha\u00eene de preuves sign\u00e9es.',
         ],
         differentlyHref: 'https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md',
         links: [
           { label: 'D\u00e9p\u00f4t', href: 'https://github.com/AhmedOL0/ProcureFlow' },
           { label: 'Faits du case study', href: 'https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md' },
-          { label: 'CI backend', href: 'https://github.com/AhmedOL0/ProcureFlow/actions/runs/46279954635' },
+          { label: 'CI backend', href: 'https://github.com/AhmedOL0/ProcureFlow/actions/runs/47892709984' },
           { label: 'Release v0.1.0', href: 'https://github.com/AhmedOL0/ProcureFlow/releases/tag/v0.1.0' },
         ],
         linkLabel: 'Lire l\u2019\u00e9tude de cas', linkHref: '/work/procureflow/' },
