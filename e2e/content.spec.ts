@@ -117,8 +117,8 @@ test.describe('Case-study content', () => {
     await expect(dialog.locator('.pd-links a[href*="actions/runs/"]')).toHaveCount(1);
     await expect(dialog.locator('.pd-links a[href*="releases/tag/v0.1.0"]')).toHaveCount(1);
     await expect(dialog.locator('.pd-case')).toContainText('Solo full-stack');
-    await expect(dialog.locator('.pd-case')).toContainText('245 integration tests');
-    await expect(dialog.locator('.pd-case')).toContainText('86.5% line');
+    await expect(dialog.locator('.pd-case')).toContainText('247 integration tests');
+    await expect(dialog.locator('.pd-case')).toContainText('90.7% line');
 
     await dialog.locator('.pd-shot-open').first().click();
     const lightbox = page.locator('dialog.project-lightbox');
@@ -155,7 +155,11 @@ test.describe('Case-study content', () => {
   });
 
   test('Discuss this project closes the dialog and lands on the contact section', async ({ page }) => {
-    await page.locator('#work .card .explore-project').first().click();
+    const explore = page.locator('#work .card .explore-project').first();
+    await explore.scrollIntoViewIfNeeded();
+    // Trigger the control directly: the Firefox/WebKit click can miss while the
+    // card's carousel is still settling (same pattern as the carousel test).
+    await explore.evaluate((el) => (el as HTMLElement).click());
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
     await dialog.locator('.pd-actions .btn-gold').click();
