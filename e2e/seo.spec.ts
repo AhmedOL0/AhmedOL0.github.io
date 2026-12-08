@@ -107,7 +107,7 @@ test.describe('SEO & Meta', () => {
     const pfFrHtml = await pfFr.text();
     expect(pfFrHtml).toContain('gates de release');
     expect(pfFrHtml).toContain('247 tests');
-    expect(pfFrHtml).toContain('Faits du case study');
+    expect(pfFrHtml).toContain('Faits de l’étude de cas');
     expect(pfFrHtml).toContain('release candidate');
     expect(pfFrHtml).toContain('/assets/work/gallery/procureflow-dashboard.webp');
     expect(pfFrHtml).toContain('demo-shell');

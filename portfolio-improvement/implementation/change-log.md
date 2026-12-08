@@ -231,3 +231,10 @@
 - The role now says 340+ commits (the stable non-Dependabot count), and the video chapters add invoice payments and the approver decision.
 - The Discuss test now triggers the explore control directly, removing the Firefox/WebKit carousel-settling flake; the full 608-test run is clean.
 - Dates moved to 2026-12-08 on the home metadata, `portfolio.json`, sitemap and the ProcureFlow notes. No Lighthouse re-run: only static media/copy and the case-study facts changed; the 2026-12-06 home reports remain current. Full 608-test suite passes.
+
+## Lot 15: final polish
+
+- Re-exported the six ProcureFlow gallery images at 1600×900 from the 1600 captures (45–70 KB each), so the 1180 px lightbox and the 2× dialog no longer upscale the old 800×450 files. Intrinsic dimensions in the dossier and both static pages now match.
+- The home dossier's backend CI link now points at run 47947775408 in both languages, matching the static pages. The link label is "Tag v0.1.0" so it no longer implies a signed release.
+- FR copy: "Faits du case study" became "Faits de l'étude de cas" in the dossier and static page. The contact promise is now "within a day" / "moins de 24 heures", consistent with the 24-hour reply badge.
+- No Lighthouse re-run: static media/copy only; the 2026-12-06 reports remain current. Full 608-test suite passes.
