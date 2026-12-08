@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="robots" content="index, follow">
   <title>ProcureFlow case study · Ahmed Ouarrali</title>
-  <meta name="description" content="ProcureFlow case study: solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 245 integration tests and a release candidate.">
+  <meta name="description" content="ProcureFlow case study: solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 247 integration tests and a release candidate.">
   <meta name="author" content="Ahmed Ouarrali">
   <link rel="canonical" href="https://ahmedol0.github.io/work/procureflow/">
   <link rel="alternate" hreflang="en" href="https://ahmedol0.github.io/work/procureflow/">
@@ -18,7 +18,7 @@
   <link rel="alternate" hreflang="x-default" href="https://ahmedol0.github.io/work/procureflow/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="ProcureFlow case study · Ahmed Ouarrali">
-  <meta property="og:description" content="Solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 245 integration tests and a release candidate.">
+  <meta property="og:description" content="Solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 247 integration tests and a release candidate.">
   <meta property="og:url" content="https://ahmedol0.github.io/work/procureflow/">
   <meta property="og:image" content="https://ahmedol0.github.io/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -26,10 +26,10 @@
   <meta property="og:image:alt" content="Ahmed Ouarrali, Full-Stack Software Engineer portfolio preview">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ProcureFlow case study · Ahmed Ouarrali">
-  <meta name="twitter:description" content="Solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 245 integration tests and a release candidate.">
+  <meta name="twitter:description" content="Solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 247 integration tests and a release candidate.">
   <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"TechArticle","headline":"ProcureFlow case study","description":"Solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 245 integration tests and a release candidate.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-07","inLanguage":"en","mainEntityOfPage":"https://ahmedol0.github.io/work/procureflow/"}
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"ProcureFlow case study","description":"Solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 247 integration tests and a release candidate.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-08","inLanguage":"en","mainEntityOfPage":"https://ahmedol0.github.io/work/procureflow/"}
   </script>
   <link rel="stylesheet" href="/work/note.css">
 </head>
@@ -53,7 +53,7 @@
     <main>
       <section>
         <h2>Scope</h2>
-        <p>I built the full-stack platform: tenant isolation, stepped approvals with bounded delegation, budgets, orders, invoices, audit trail and the AI copilot. 12 backend modules, 118 HTTP mappings, 54 entities and 23 Flyway migrations, with an Angular SPA.</p>
+        <p>I built the full-stack platform: tenant isolation, stepped approvals with bounded delegation, budgets, orders, invoices, audit trail and the AI copilot. 12 backend modules, 118 HTTP mappings, 35 JPA entities and 23 Flyway migrations, with an Angular SPA.</p>
       </section>
 
       <section>
@@ -81,12 +81,13 @@
           <li><strong>Tenant isolation:</strong> cross-tenant access returns 404, never 403. A 403 confirms the row exists.</li>
           <li><strong>Budget reservation:</strong> the budget is reserved inside the approval transaction, with a 409 on overspend.</li>
           <li><strong>Contract CI:</strong> OpenAPI types are generated and checked in CI; drift fails the build.</li>
+          <li><strong>Responsive page rhythm:</strong> the page box is border-box and the KPI grid drops to two columns below 1600, so the dashboard fits 1280/1440 without clipping.</li>
         </ul>
       </section>
 
       <section>
         <h2>Quality</h2>
-        <p>245 integration tests plus 90 unit and ArchUnit tests. The latest JaCoCo run (7 December 2026) reports 86.5% line and 69.2% branch coverage; the floors are 0.70 line and 0.40 branch. 85 Vitest and 116 Playwright tests cover the frontend. Backend, frontend, contract, infrastructure and security workflows run in GitHub Actions.</p>
+        <p>247 integration tests plus 90 unit and ArchUnit tests. The latest JaCoCo run (8 December 2026) reports 90.7% line and 70.8% branch coverage; the floors are 0.70 line and 0.40 branch. 85 Vitest and 116 Playwright tests cover the frontend. Backend, frontend, contract, infrastructure and security workflows run in GitHub Actions.</p>
         <p>Security: Trivy reports 0 high/critical vulnerabilities, and <code>npm audit --omit=dev</code> reports 0 production vulnerabilities. One local k6 run (5 VUs, 2 min) measured p95 20.5 ms with 0/2322 failures; it is a floor ruler, not a scale claim.</p>
       </section>
 
@@ -100,7 +101,7 @@
             <span class="demo-badge">LOCAL DEMO</span>
           </div>
           <div class="demo-screen">
-            <video class="demo-video" controls playsinline preload="metadata" width="1280" height="720" poster="/assets/work/gallery/procureflow-dashboard.webp" aria-label="ProcureFlow local demo: sign in, dashboard, suppliers, orders, receipts, approvals, budgets, analytics, audit trail and copilot">
+            <video class="demo-video" controls playsinline preload="metadata" width="1280" height="720" poster="/assets/work/gallery/procureflow-dashboard.webp" aria-label="ProcureFlow local demo: sign in, dashboard, suppliers, orders, goods receipt, invoices, payment, budgets, analytics, audit trail and the approver decision">
               <source src="/assets/work/procureflow-demo.mp4" type="video/mp4">
               <source src="/assets/work/procureflow-demo.webm" type="video/webm">
               Your browser does not support the video tag. <a href="/assets/work/procureflow-demo.mp4">Download the demo</a>.
@@ -123,21 +124,21 @@
           </div>
           <div class="demo-foot">
             <span>Local demo · synthetic data · December 2026</span>
-            <a href="/assets/work/procureflow-demo.mp4" download>MP4 · 1.9 MB</a>
+            <a href="/assets/work/procureflow-demo.mp4" download>MP4 · 2.4 MB</a>
           </div>
         </div>
         <ul class="demo-chapters">
           <li>Dashboard and spend overview</li>
-          <li>Suppliers, orders and goods receipt</li>
+          <li>Suppliers, orders and invoice payments</li>
           <li>Budgets, analytics and the audit trail</li>
-          <li>Approver decision and the copilot landing</li>
+          <li>Approver decision</li>
         </ul>
       </section>
 
       <section>
         <h2>What I'd do differently</h2>
         <p>I built the functional surface before closing the abuse cases and the operational proof. The audit found no login throttling, an open workspace join by slug, unpaginated lists, no backup/restore and no account suspension. I fixed them, but the order was wrong: the invariants should have come before the feature surface.</p>
-        <p>The release semantics did not follow the code. The tag is annotated as a release candidate, the README calls it released, the checklist is still a template, and the changelog is missing. The screenshots now capture the December 2026 UI. A tag is not a release; a release is a signed trail of evidence.</p>
+        <p>The release semantics initially lagged the code. The tag, README and changelog now agree on a release candidate, but the checklist is still unsigned. The screenshots capture the December 2026 UI. A tag is not a release; a release is a signed trail of evidence.</p>
         <p><a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md">Case-study facts and evidence →</a></p>
       </section>
 
@@ -152,7 +153,7 @@
           <a class="primary" href="https://github.com/AhmedOL0/ProcureFlow">Repository</a>
           <a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md">Case-study facts</a>
           <a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/enterprise-readiness/08-release-readiness-checklist.md">Release checklist</a>
-          <a href="https://github.com/AhmedOL0/ProcureFlow/actions/runs/47892709984">Backend CI</a>
+          <a href="https://github.com/AhmedOL0/ProcureFlow/actions/runs/47947775408">Backend CI</a>
           <a href="https://github.com/AhmedOL0/ProcureFlow/releases/tag/v0.1.0">Release v0.1.0</a>
           <a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/architecture/overview.md">Architecture</a>
           <a href="/">Portfolio</a>

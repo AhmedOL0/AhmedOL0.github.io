@@ -221,3 +221,13 @@
 - Kept the release caveat: the tag is annotated as a release candidate, the README says released, the checklist is unsigned and the changelog is missing. Screenshots no longer predate the UI.
 - Fixed the ProcureFlow dev seed in the sibling repo: null-actor supplier updates no longer write an audit outbox row (PR #101), so a fresh demo volume seeds end to end.
 - Dates moved to 2026-12-07 on the home metadata, `portfolio.json`, sitemap and the ProcureFlow notes. No Lighthouse re-run: this lot changes static media/copy, not the measured home shell; the 2026-12-06 reports remain current. Full 608-test suite passes.
+
+## Lot 14: ProcureFlow December 8 refresh
+
+- Re-recorded the 59-second demo against the current ProcureFlow main (`9d6c21d`): dashboard, suppliers, order receipt, invoice payment, budgets, analytics, audit trail and the approver decision. MP4 2.35 MB / WebM 1.92 MB, 1280×720, no audio. The video uses the 1600 desktop layout so the four KPI cards and chart stay in frame; the 1440 two-column layout is captured in the ProcureFlow docs screenshots.
+- Replaced the six 800×450 gallery images with the December 8 captures: dashboard, suppliers, approvals, budgets, analytics, copilot. The poster is the new dashboard.
+- Synced the facts to the current build: 247 integration + 90 unit/ArchUnit, 90.7% line / 70.8% branch, 85 Vitest, 116 Playwright, 35 JPA entities and 23 migrations. The backend CI link now points at run 47947775408.
+- Release semantics now agree: the tag, README and CHANGELOG all say release candidate; the checklist is still unsigned. The dossier and static pages keep that caveat and no longer claim the README says released.
+- The role now says 340+ commits (the stable non-Dependabot count), and the video chapters add invoice payments and the approver decision.
+- The Discuss test now triggers the explore control directly, removing the Firefox/WebKit carousel-settling flake; the full 608-test run is clean.
+- Dates moved to 2026-12-08 on the home metadata, `portfolio.json`, sitemap and the ProcureFlow notes. No Lighthouse re-run: only static media/copy and the case-study facts changed; the 2026-12-06 home reports remain current. Full 608-test suite passes.
