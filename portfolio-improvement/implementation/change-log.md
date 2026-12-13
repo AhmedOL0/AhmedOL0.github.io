@@ -238,3 +238,18 @@
 - The home dossier's backend CI link now points at run 47947775408 in both languages, matching the static pages. The link label is "Tag v0.1.0" so it no longer implies a signed release.
 - FR copy: "Faits du case study" became "Faits de l'étude de cas" in the dossier and static page. The contact promise is now "within a day" / "moins de 24 heures", consistent with the 24-hour reply badge.
 - No Lighthouse re-run: static media/copy only; the 2026-12-06 reports remain current. Full 608-test suite passes.
+
+## Lot 16: December 13 audit fixes
+
+- Fixed the Smart Campus card using render index 2 instead of project index 4, which showed MediCare's PHP/Laravel tags and thumbnail. Added a regression assertion that Campus shows Flutter and not Laravel.
+- Corrected OdemLab's public contract claim everywhere: the generated OpenAPI artifact is diffed in CI, but the web app imports hand-written runtime types. Updated the dossier, Experience, both architecture notes, the gaps intro, llms.txt and both no-JS fallbacks; linked the gaps note.
+- Replaced the generic interest chips with the facts Ahmed supplied: martial arts gym training and public GitHub projects.
+- Mobile hero now names Ahmed and expands PFE with Feb-Jun 2027 in the short lede. Tightened the 320-480 portrait spacing so the French direct email clears the dock at 375x812.
+- Reduced motion now resets the dock transform and stops the remaining top-pill, spinner and status animations.
+- Removed the ProcureFlow play overlay's conflicting aria-label so its accessible name matches the visible text; wrapped the top controls and static back links in landmarks.
+- Deep links to collapsed projects open the disclosure before scrolling; the dock clears its active state at the hero; dialogs and the lightbox wrap Tab focus.
+- The URL now owns the language: a stale saved preference cannot render French on `/`, and client switches update title, description, OG/Twitter fields and image alt text together.
+- "Discuss this project" carries the project into the contact message and subject; form validation now uses the site dictionary instead of the browser language.
+- No-JS fallbacks now link both standalone case studies and state ProcureFlow's 247 integration tests / 90.7% line coverage; llms.txt labels the five hash-only dialogs as interactive.
+- ProcureFlow now links the current operations release checklist, and the About "Currently" duplication is gone. README claims, JSON-LD address/affiliation and the portrait preload sizes were corrected.
+- No Lighthouse re-run yet in this lot; the 2026-12-13 live audit before the fixes measured mobile 96 and desktop 100 performance. Full 608-test suite passes.

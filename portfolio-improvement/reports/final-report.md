@@ -42,6 +42,7 @@
 - Lot 12: post-review fixes: FR CV links, language canonical sync, lazy anchors, screenshot-free dialogs, Discuss landing, cursor idle offsets, contact timer and fullscreen rejection
 - Lot 13: ProcureFlow December demo and screenshots, 245/90/85 test facts, current entity/migration counts and the dev-seed audit fix
 - Lot 14: ProcureFlow December 8 demo with invoices, 247/90/85 facts, 35 JPA entities and release-semantics alignment
+- Lot 16: December 13 audit fixes: Campus metadata, OdemLab contract truth, mobile hero, reduced motion, language metadata, no-JS case links and Discuss context
 - CV endpoints served as PDF
 
 ## Not independently scored

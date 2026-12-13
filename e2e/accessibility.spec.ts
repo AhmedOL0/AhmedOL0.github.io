@@ -73,6 +73,12 @@ test.describe('Accessibility (WCAG 2.2)', () => {
     const menuResults = await new AxeBuilder({ page }).withTags(tags).analyze();
     const menuSerious = menuResults.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
     expect(menuSerious, `CV menu: ${JSON.stringify(menuSerious, null, 2)}`).toEqual([]);
+
+    // Static case-study pages have their own landmarks and the demo overlay.
+    await page.goto('/work/procureflow/');
+    const staticResults = await new AxeBuilder({ page }).withTags(tags).analyze();
+    const staticSerious = staticResults.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+    expect(staticSerious, `ProcureFlow static page: ${JSON.stringify(staticSerious, null, 2)}`).toEqual([]);
   });
 
   test('headings follow sequential order (h1 → h2 → h3)', async ({ page }) => {

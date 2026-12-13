@@ -14,13 +14,37 @@ export default function Contact() {
   const { t } = useLang();
   const [status, setStatus] = useState<'idle' | 'sending' | 'ok' | 'error' | 'mailto'>('idle');
   const [errors, setErrors] = useState<Record<'name' | 'email' | 'message', string>>({ name: '', email: '', message: '' });
+  const [project, setProject] = useState(() => {
+    try { return sessionStorage.getItem('ao-contact-project') ?? ''; } catch { return ''; }
+  });
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => () => {
     if (timerRef.current) clearTimeout(timerRef.current);
     if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
   }, []);
+
+  useEffect(() => {
+    // "Discuss this project" hands the title over once, via sessionStorage for
+    // a late mount and a custom event for an already-mounted contact section.
+    try { sessionStorage.removeItem('ao-contact-project'); } catch { /* ignore */ }
+    const onProject = (event: Event) => {
+      const title = (event as CustomEvent<string>).detail;
+      if (title) setProject(title);
+    };
+    window.addEventListener('ao:contact-project', onProject);
+    return () => window.removeEventListener('ao:contact-project', onProject);
+  }, []);
+
+  useEffect(() => {
+    if (!project) return;
+    const message = messageRef.current;
+    if (message && !message.value) {
+      message.value = t.contact.projectIntro.replace('{project}', project);
+    }
+  }, [project, t.contact.projectIntro]);
 
   const resetStatus = useCallback(() => {
     if (timerRef.current) clearTimeout(timerRef.current);
@@ -70,7 +94,9 @@ export default function Contact() {
     const next = { name: '', email: '', message: '' } as Record<'name' | 'email' | 'message', string>;
     (['name', 'email', 'message'] as const).forEach((key) => {
       const field = form.elements.namedItem(key) as HTMLInputElement | HTMLTextAreaElement | null;
-      if (field && !field.validity.valid) next[key] = field.validationMessage;
+      if (field && !field.validity.valid) {
+        next[key] = field.validity.typeMismatch ? t.contact.errors.email : t.contact.errors.required;
+      }
     });
     if (next.name || next.email || next.message) {
       setErrors(next);
@@ -94,16 +120,22 @@ export default function Contact() {
       const name = String(formData.get('name') ?? '');
       const email = String(formData.get('email') ?? '');
       const message = String(formData.get('message') ?? '');
-      const subject = encodeURIComponent(`Portfolio contact - ${name}`);
+      const subjectText = project
+        ? t.contact.projectSubject.replace('{project}', project)
+        : `Portfolio contact - ${name}`;
+      const subject = encodeURIComponent(subjectText);
       const body = encodeURIComponent(`${message}\n\n- ${name}${email ? ` <${email}>` : ''}`);
       setStatus('mailto');
       form.reset();
+      setProject('');
       resetStatus();
       window.location.href = `mailto:ahmedouarrali12@gmail.com?subject=${subject}&body=${body}`;
       return;
     }
     formData.append('access_key', accessKey);
-    formData.append('subject', 'New message from portfolio');
+    formData.append('subject', project
+      ? t.contact.projectSubject.replace('{project}', project)
+      : 'New message from portfolio');
     formData.append('from_name', 'Portfolio Contact');
 
     const controller = new AbortController();
@@ -118,6 +150,7 @@ export default function Contact() {
       if (data.success) {
         setStatus('ok');
         form.reset();
+        setProject('');
         resetStatus();
       } else {
         setStatus('error');
@@ -163,7 +196,7 @@ export default function Contact() {
           </label>
           {errors.email && <p className="field-error" id="contact-email-err" role="alert">{errors.email}</p>}
           <label className="field" htmlFor="contact-message">
-            <textarea id="contact-message" name="message" rows={5} maxLength={2000} placeholder=" " required disabled={sending} enterKeyHint="send" aria-required="true" aria-invalid={!!errors.message} aria-describedby={errors.message ? 'contact-message-err' : undefined} onInput={() => clearError('message')} />
+            <textarea ref={messageRef} id="contact-message" name="message" rows={5} maxLength={2000} placeholder=" " required disabled={sending} enterKeyHint="send" aria-required="true" aria-invalid={!!errors.message} aria-describedby={errors.message ? 'contact-message-err' : undefined} onInput={() => clearError('message')} />
             <span>{t.contact.msg}</span>
           </label>
           {errors.message && <p className="field-error" id="contact-message-err" role="alert">{errors.message}</p>}

@@ -15,6 +15,9 @@ test.describe('SEO & Meta', () => {
     expect(html).toContain('Zorium');
     expect(html).toContain('ahmedouarrali12@gmail.com');
     expect(html).toContain('CV_Ahmed_Ouarrali_EN.pdf');
+    expect(html).toContain('/work/odemlab/');
+    expect(html).toContain('/work/procureflow/');
+    expect(html).toContain('247 integration tests');
     expect(html, 'phone stays off the public page').not.toContain('645372099');
 
     const notFound = await request.get('/404.html');
@@ -30,6 +33,7 @@ test.describe('SEO & Meta', () => {
     expect(llmsText).toContain('## Experience');
     expect(llmsText).toContain('Zorium');
     expect(llmsText).toContain('#case-odemlab');
+    expect(llmsText).toContain('interactive dialog');
 
     const portfolio = await request.get('/portfolio.json');
     expect(portfolio.ok()).toBeTruthy();
@@ -44,6 +48,8 @@ test.describe('SEO & Meta', () => {
     expect(noteHtml).toContain('OdemLab');
     expect(noteHtml).toContain('Server-side totals');
     expect(noteHtml).toContain('OpenAPI');
+    expect(noteHtml).toContain('hand-written');
+    expect(noteHtml).toContain('companion gaps note');
     expect(noteHtml).toContain('Flyway');
     expect(noteHtml).toContain('sandbox');
     expect(noteHtml).toContain('upgrade-path');
@@ -100,6 +106,8 @@ test.describe('SEO & Meta', () => {
     expect(pfHtml).toContain('/work/demo.js');
     expect(pfHtml).toContain('procureflow-demo.mp4');
     expect(pfHtml).toContain('procureflow-demo.webm');
+    expect(pfHtml).toContain('docs/operations/release-checklist.md');
+    expect(pfHtml).toContain('Tag v0.1.0');
     expect(pfHtml).toContain('hreflang="fr"');
 
     const pfFr = await request.get('/fr/work/procureflow/index.html');

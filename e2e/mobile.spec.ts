@@ -133,6 +133,8 @@ test.describe('Mobile hero cover', () => {
     await expect(portrait).toBeVisible();
     await expect(page.locator('.dock-label')).toBeVisible();
     await expect(page.locator('.dock-label')).toHaveText(/home/i);
+    await expect(page.locator('.lede-short')).toContainText('Ahmed Ouarrali');
+    await expect(page.locator('.lede-short')).toContainText(/final-year internship/i);
     const portraitBox = await portrait.boundingBox();
     const eyebrowBox = await eyebrow.boundingBox();
     const titleBox = await title.boundingBox();
@@ -173,6 +175,28 @@ test.describe('Mobile hero cover', () => {
       await expect(page.locator('.hero-stats')).toBeHidden();
       await expect(page.locator('.plate')).toBeHidden();
     }
+
+    // French is the longer string: check the 375×812 case explicitly.
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/fr/');
+    await page.waitForLoadState('domcontentloaded');
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(500);
+    const frDock = await page.locator('.dock').boundingBox();
+    const frContact = page.locator('.hero-contact');
+    await expect(frContact).toBeVisible();
+    const frContactBox = await frContact.boundingBox();
+    expect(frContactBox!.y + frContactBox!.height, 'FR contact clears the dock at 375×812').toBeLessThanOrEqual(frDock!.y);
+    await expect(page.locator('.lede-short')).toContainText('Ahmed Ouarrali');
+
+    // Reduced motion removes the dock entrance animation; the resting
+    // transform must still be centered and on screen.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await page.waitForTimeout(300);
+    const reducedDock = await page.locator('.dock').boundingBox();
+    expect(reducedDock!.y + reducedDock!.height, 'reduced-motion dock stays on screen').toBeLessThanOrEqual(812);
   });
 });
 

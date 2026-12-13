@@ -48,6 +48,8 @@ test.describe('Navigation & Interaction', () => {
     await expect(page).toHaveURL(/\/fr\/$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/fr\/$/);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /ingénieur/);
+    await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', /ingénieur/i);
 
     const enBtn = page.locator('.langsw button', { hasText: 'EN' });
     await enBtn.click();
@@ -55,7 +57,16 @@ test.describe('Navigation & Interaction', () => {
     await expect(page).toHaveURL(/\/$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/$/);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /full-stack engineer/);
+    await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', /full-stack engineer/);
     expect(await page.locator('h1').innerText()).toBe(initialTitle);
+
+    // The URL owns the language: a stale stored preference must not render
+    // French on the English path while canonical/hreflang say English.
+    await page.evaluate(() => localStorage.setItem('ao-lang', 'fr'));
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('h1')).toContainText('Java backends');
   });
 
   test('work shows three flagships and a collapsed other-projects list', async ({ page }) => {
@@ -69,6 +80,9 @@ test.describe('Navigation & Interaction', () => {
     await other.locator('summary').click();
     await expect(other).toHaveAttribute('open', '');
     await expect(other.locator('.work-other-row')).toHaveCount(4);
+    const campus = page.locator('#work-campus');
+    await expect(campus.locator('.tags')).toContainText('Flutter');
+    await expect(campus.locator('.tags')).not.toContainText('Laravel');
     await other.locator('.work-other-row').first().click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
@@ -140,7 +154,7 @@ test.describe('Navigation & Interaction', () => {
     }
   });
 
-  test('pre-paint init respects saved theme and language', async ({ page }) => {
+  test('pre-paint init respects saved theme and URL language', async ({ page }) => {
     await page.addInitScript(() => {
       localStorage.setItem('ao-theme', 'light');
       localStorage.setItem('ao-lang', 'fr');
@@ -148,9 +162,14 @@ test.describe('Navigation & Interaction', () => {
     await page.goto('/');
     const html = page.locator('html');
     await expect(html).toHaveAttribute('data-theme', 'light');
-    await expect(html).toHaveAttribute('lang', 'fr');
+    // The URL owns the language; a stale saved preference must not override it.
+    await expect(html).toHaveAttribute('lang', 'en');
     await expect(html).toHaveAttribute('dir', 'ltr');
-    // React agrees with the pre-paint values: no theme/language snap.
+    await expect(page.locator('.langsw button.active')).toHaveText('EN');
+
+    await page.goto('/fr/');
+    await expect(html).toHaveAttribute('data-theme', 'light');
+    await expect(html).toHaveAttribute('lang', 'fr');
     await expect(page.locator('.langsw button.active')).toHaveText('FR');
   });
 });
