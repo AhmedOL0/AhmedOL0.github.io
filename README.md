@@ -110,7 +110,7 @@ npx playwright test --workers=4
 - **Asymmetric Work grid, curated hierarchy**: the lead project spans the full grid, the next two alternate 7/5 spans, and the other four projects sit in a compact disclosure. No filters, no equal-weight grid.
 - **Static French route and dedicated notes, no client router**: `/fr/` is a build-time French entry with French meta and a French no-JS fallback; the language toggle updates the URL. OdemLab and ProcureFlow have standalone case-study notes with hreflang. The SPA keeps one entry and code-splits below-fold sections.
 - **One typed copy source**: `src/i18n-data.ts` drives the entire page. The language switch updates copy, `lang` and the document title; a test catches untranslated French.
-- **Custom dossier layer instead of a component library**: fewer runtime dependencies and full control over responsive layout, focus states and the editorial visual language.
+- **Custom dossier layer instead of a component library**: fewer runtime dependencies and full control over responsive layout, focus states and the editorial visual language. The token and component contract is documented in [`DESIGN.md`](DESIGN.md).
 - **Claims audited against the final CVs**: team contributions are labelled; unverified metrics, demos and screenshots stay out.
 </details>
 
@@ -129,6 +129,7 @@ src/
   index.css       tokens, layout and the dossier styling layer
 e2e/              Playwright specs (content, a11y, responsive, SEO, security, print)
 public/           fonts, portraits, four CVs, portfolio.json, llms.txt, manifest
+DESIGN.md         token, typography, motion and component contract
 scripts/          OG image and README banner generators
 index.html        metadata, preloads and the crawlable static summary
 ```

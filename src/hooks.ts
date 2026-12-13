@@ -271,7 +271,7 @@ export function useBackToTop(threshold = 700) {
   return show;
 }
 
-export type ImageStatus = 'loading' | 'ready' | 'error';
+type ImageStatus = 'loading' | 'ready' | 'error';
 
 export function useImageStatus(src: string) {
   const [statuses, setStatuses] = useState<Record<string, ImageStatus>>({});

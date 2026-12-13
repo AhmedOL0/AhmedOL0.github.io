@@ -145,7 +145,6 @@ test.describe('Mobile hero cover', () => {
     expect(portraitBox!.y + portraitBox!.height, 'portrait finishes before the title').toBeLessThan(titleBox!.y);
     expect(actionsBox!.y + actionsBox!.height, 'CTAs clear the dock').toBeLessThanOrEqual(dockBox!.y);
     expect(contactBox!.y + contactBox!.height, 'contact strip clears the dock').toBeLessThanOrEqual(dockBox!.y);
-    await expect(page.locator('.hero-stats')).toBeHidden();
     await expect(page.locator('.plate')).toBeHidden();
   });
 
@@ -172,8 +171,7 @@ test.describe('Mobile hero cover', () => {
         const contactBox = await contact.boundingBox();
         expect(contactBox!.y + contactBox!.height, `contact clears the dock at ${vp.width}×${vp.height}`).toBeLessThanOrEqual(dock!.y);
       }
-      await expect(page.locator('.hero-stats')).toBeHidden();
-      await expect(page.locator('.plate')).toBeHidden();
+        await expect(page.locator('.plate')).toBeHidden();
     }
 
     // French is the longer string: check the 375×812 case explicitly.
@@ -213,7 +211,6 @@ test.describe('Mobile landscape 844×390', () => {
     expect(overflow, 'landscape overflow').toBeLessThanOrEqual(0);
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.locator('.hero-contact')).toBeHidden();
-    await expect(page.locator('.hero-stats')).toBeHidden();
     await expect(page.locator('.plate')).toBeHidden();
     const ctas = page.locator('.hero-actions .btn');
     for (let i = 0; i < await ctas.count(); i++) {

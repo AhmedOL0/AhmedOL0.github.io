@@ -3,7 +3,7 @@ import Section from './Section';
 import ProjectDialog from './ProjectDialog';
 import { useImageStatus } from '../hooks';
 import { useLang } from '../i18n-data';
-import { PROJECT_GALLERIES, PROJECT_TAGS, PROJECT_THUMBS, thumbTitle, type ProjectGalleryImageT } from '../i18n-data';
+import { PROJECT_GALLERIES, PROJECT_IDS, PROJECT_TAGS, PROJECT_THUMBS, thumbTitle, type ProjectGalleryImageT } from '../i18n-data';
 
 const FLAGSHIP_INDICES = [0, 1, 4];
 const OTHER_INDICES = [2, 3, 5, 6];
@@ -35,7 +35,7 @@ export default function Work() {
   const { t } = useLang();
   const [openProject, setOpenProject] = useState<number | null>(null);
   const fromPageRef = useRef(false);
-  const galleryOrder = t.work.projects.map((_, i) => i).filter((i) => PROJECT_GALLERIES[i].length > 0);
+  const galleryOrder = t.work.projects.map((_, i) => i).filter((i) => PROJECT_GALLERIES[PROJECT_IDS[i]].length > 0);
   const openPosition = openProject === null ? -1 : galleryOrder.indexOf(openProject);
 
   const openCaseStudy = (index: number) => {
@@ -141,10 +141,11 @@ export default function Work() {
               key={cardIds[i]}
               p={p}
               th={th}
-              i={i}
               renderIndex={renderIndex}
               cardId={cardIds[i]}
-              gallery={PROJECT_GALLERIES[i]}
+              thumb={PROJECT_THUMBS[PROJECT_IDS[i]]}
+              tags={PROJECT_TAGS[PROJECT_IDS[i]]}
+              gallery={PROJECT_GALLERIES[PROJECT_IDS[i]]}
               onExplore={() => openCaseStudy(i)}
               featured={i === 0}
             />
@@ -183,8 +184,8 @@ export default function Work() {
       {openProject !== null && (
         <ProjectDialog
           project={t.work.projects[openProject]}
-          gallery={PROJECT_GALLERIES[openProject]}
-          tags={PROJECT_TAGS[openProject]}
+          gallery={PROJECT_GALLERIES[PROJECT_IDS[openProject]]}
+          tags={PROJECT_TAGS[PROJECT_IDS[openProject]]}
           position={openPosition}
           total={galleryOrder.length}
           onPrev={() => moveProject(-1)}
@@ -197,7 +198,7 @@ export default function Work() {
   );
 }
 
-function Card({ p, th, i, renderIndex, cardId, gallery, onExplore, featured = false }: { p: { year: string; kind: string; title: string; description: string; highlight: string; result?: string; linkHref?: string; linkLabel?: string; cardRole?: string }; th: { pre: string; em: string; post: string }; i: number; renderIndex: number; cardId: string; gallery: ProjectGalleryImageT[]; onExplore: () => void; featured?: boolean }) {
+function Card({ p, th, renderIndex, cardId, thumb, tags, gallery, onExplore, featured = false }: { p: { year: string; kind: string; title: string; description: string; highlight: string; result?: string; linkHref?: string; linkLabel?: string; cardRole?: string }; th: { pre: string; em: string; post: string }; renderIndex: number; cardId: string; thumb: string; tags: string[]; gallery: ProjectGalleryImageT[]; onExplore: () => void; featured?: boolean }) {
   const { t, lang } = useLang();
   const [tagsExpanded, setTagsExpanded] = useState(false);
   const [shotIndex, setShotIndex] = useState(0);
@@ -230,7 +231,7 @@ function Card({ p, th, i, renderIndex, cardId, gallery, onExplore, featured = fa
       className={`card rise${featured ? ' card--featured' : ''}`} style={{ animationDelay: `${Math.min(renderIndex, 5) * 90}ms` }}
       onAnimationEnd={(e) => { e.currentTarget.classList.remove('rise'); }}
     >
-      <div className={`thumb ${PROJECT_THUMBS[i]}${gallery.length > 0 ? ' thumb--image thumb--carousel' : ''}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+      <div className={`thumb ${thumb}${gallery.length > 0 ? ' thumb--image thumb--carousel' : ''}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         {gallery.length > 0 ? (
           <>
             <img className="thumb-bg" src={gallery[shotIndex].src} alt="" aria-hidden="true" loading="lazy" decoding="async" />
@@ -316,18 +317,18 @@ function Card({ p, th, i, renderIndex, cardId, gallery, onExplore, featured = fa
           </div>
         </details>
         <div className="tags flex flex-wrap gap-1.5 mt-1">
-          {PROJECT_TAGS[i].slice(0, tagsExpanded ? undefined : 6).map((tag) => (
+          {tags.slice(0, tagsExpanded ? undefined : 6).map((tag) => (
             <span key={tag}>{tag}</span>
           ))}
-          {PROJECT_TAGS[i].length > 6 && (
+          {tags.length > 6 && (
             <button
               className="tag-more"
               type="button"
               aria-expanded={tagsExpanded}
-              aria-label={tagsExpanded ? t.work.showFewer : t.work.showMoreTags.replace('{count}', String(PROJECT_TAGS[i].length - 6))}
+              aria-label={tagsExpanded ? t.work.showFewer : t.work.showMoreTags.replace('{count}', String(tags.length - 6))}
               onClick={() => setTagsExpanded((v) => !v)}
             >
-              {tagsExpanded ? t.work.showLess : `+${PROJECT_TAGS[i].length - 6}`}
+              {tagsExpanded ? t.work.showLess : `+${tags.length - 6}`}
             </button>
           )}
         </div>

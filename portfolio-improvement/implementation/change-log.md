@@ -270,3 +270,14 @@
 - Added a Release status section to both static pages with an evidence snapshot: ProcureFlow main `b7c303d` and status wording PR #117.
 - `portfolio.json` now carries `releaseTagged`, `releaseChecklist`, `newerCandidate`, `currentWork` and `statusSource`; `llms.txt` and both no-JS fallbacks carry the same status.
 - Full 608-test suite passes.
+
+## Lot 19: cleanup and code-quality pass
+
+- Project metadata is now keyed by stable IDs: `PROJECT_IDS` plus `PROJECT_TAGS`, `PROJECT_THUMBS` and `PROJECT_GALLERIES` records. The Work card and dialog no longer read positional arrays; the Campus bug class is removed rather than merely fixed.
+- Removed confirmed dead CSS tokens (`--amber`, `--cocoa`, `--thumb-ink`, `--gridline-soft`, `--shadow`), stale `.top-left` rules, a duplicate `.job:hover .job-card` rule, a duplicate `.cap-icon` border, and the old “How I Work” comment. Amber variants now resolve to `--gold`; dark sage is green to match light status semantics.
+- Removed unused i18n fields `namePh`, `emailPh`, `msgPh`, `nav.resume` and `dock.toggle`.
+- Analytics now sends only event paths/counts; the dead `meta` payload the GoatCounter script ignored is gone.
+- Removed stale `.hero-stats` test assertions for an element that no longer exists.
+- Pruned the brand-icon registry from 37 to the 13 icons the current stack renders; the BehindTheWork chunk drops from 45.6 KB to 18.2 KB (gzip 19.4 KB to 7.9 KB). Removed the duplicate `scripts/extract-icons.cjs` and documented the remaining utility.
+- Added `DESIGN.md`: color/type/spacing/radius/motion tokens, component rules, project-data contract, accessibility contract and GitHub Pages constraints.
+- Full 608-test suite passes.
