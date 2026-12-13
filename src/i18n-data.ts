@@ -40,7 +40,7 @@ type Dict = {
   plate: { roleLabel: string; role: string; focusLabel: string; focus: string };
   whatIDo: {
     kicker: string; title: string; sub: string; showDetails: string; showLess: string; proofStack: string; capabilities: Capability[];
-    odemlabAside: { ariaLabel: string; kicker: string; title: string; atLabel: string; atValue: string; teamLabel: string; teamValue: string; stackLabel: string; stackValue: string; linkLabel: string };
+    odemlabAside: { ariaLabel: string; kicker: string; title: string; atLabel: string; atValue: string; teamLabel: string; teamValue: string; stackLabel: string; stackValue: string; linkLabel: string; noteLabel: string };
   };
   work: { kicker: string; title: string; sub: string; featured: string; otherTitle: string; showLess: string; showFewer: string; showMoreTags: string; walkthroughNote: string; notesSummary: string; approachLabel: string; outcomeLabel: string; decisionsLabel: string; differentlyLabel: string; caseStudyFacts: string; roleLabel: string; architectureLabel: string; qualityLabel: string; explore: string; close: string; discuss: string; screensLabel: string; galleryNote: string; previousProject: string; nextProject: string; previousScreen: string; nextScreen: string; enlarge: string; imageUnavailable: string; retryImage: string; projects: ProjectT[] };
   exp: { kicker: string; title: string; latest: string; jobs: JobT[] };
@@ -118,6 +118,7 @@ const en: Dict = {
       stackLabel: 'Stack',
       stackValue: 'Spring Boot · Next.js/React · PostgreSQL/Redis · Flyway',
       linkLabel: 'Read the case study',
+      noteLabel: 'Engineering note',
     },
   },
   work: {
@@ -326,6 +327,7 @@ const fr: Dict = {
       stackLabel: 'Stack',
       stackValue: 'Spring Boot · Next.js/React · PostgreSQL/Redis · Flyway',
       linkLabel: 'Lire l\u2019\u00e9tude de cas',
+      noteLabel: 'Note technique',
     },
   },
   work: {

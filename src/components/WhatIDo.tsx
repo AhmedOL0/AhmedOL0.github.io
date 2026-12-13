@@ -73,17 +73,25 @@ function CapabilityCard({ cap, card, num }: { cap: { title: string; desc: string
         <div className="cap-card-main">
           <h3 className="cap-title">{cap.title}</h3>
           <p className="cap-desc">{cap.desc}</p>
-          <button className="cap-toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={detailsId}>
-            <span className="cap-toggle-text">{open ? t.whatIDo.showLess : t.whatIDo.showDetails}</span>
-            <svg className={`cap-chevron${open ? ' open' : ''}`} aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 4.5l3 3 3-3"/></svg>
-          </button>
-          <div id={detailsId} className={`cap-details-wrap${open ? ' open' : ''}`} role="region" aria-label={cap.title}>
-            <p className="cap-details">{cap.details}</p>
-          </div>
           {!wide && (
-            <a className="cap-proof" href={proof.href}>
-              {proof.label}<span aria-hidden="true">&rarr;</span>
-            </a>
+            <>
+              <button className="cap-toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={detailsId}>
+                <span className="cap-toggle-text">{open ? t.whatIDo.showLess : t.whatIDo.showDetails}</span>
+                <svg className={`cap-chevron${open ? ' open' : ''}`} aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 4.5l3 3 3-3"/></svg>
+              </button>
+              <div id={detailsId} className={`cap-details-wrap${open ? ' open' : ''}`} role="region" aria-label={cap.title}>
+                <p className="cap-details">{cap.details}</p>
+              </div>
+              <a className="cap-proof" href={proof.href}>
+                {proof.label}<span aria-hidden="true">&rarr;</span>
+              </a>
+            </>
+          )}
+          {wide && (
+            <div className="cap-note">
+              <p className="cap-note-label">{t.whatIDo.odemlabAside.noteLabel}</p>
+              <p className="cap-details cap-details--visible">{cap.details}</p>
+            </div>
           )}
         </div>
         {wide && (
