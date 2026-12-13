@@ -262,3 +262,11 @@
 - Raised the gallery note and contact privacy copy from 0.56-0.58rem to 0.72rem, and capped dialog prose at 68ch.
 - Privacy copy now inventories what GoatCounter actually receives: page views plus performance/error events, no cookies or advertising trackers. `llms.txt` matches.
 - Full 608-test suite passes.
+
+## Lot 18: precise ProcureFlow release status
+
+- About now says post-tag hardening and stack modernization (Java 25 LTS / Spring Boot 4.1), not "preparing the release candidate".
+- The ProcureFlow dossier and both static pages state that v0.1.0 is the tagged, unsigned release candidate (29 November 2026), the checklist is still unsigned, no newer candidate or tag exists, and current main is on post-tag hardening and stack modernization, not release signing.
+- Added a Release status section to both static pages with an evidence snapshot: ProcureFlow main `b7c303d` and status wording PR #117.
+- `portfolio.json` now carries `releaseTagged`, `releaseChecklist`, `newerCandidate`, `currentWork` and `statusSource`; `llms.txt` and both no-JS fallbacks carry the same status.
+- Full 608-test suite passes.

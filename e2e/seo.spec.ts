@@ -34,6 +34,8 @@ test.describe('SEO & Meta', () => {
     expect(llmsText).toContain('Zorium');
     expect(llmsText).toContain('#case-odemlab');
     expect(llmsText).toContain('interactive dialog');
+    expect(llmsText).toContain('ProcureFlow release status');
+    expect(llmsText).toContain('b7c303d');
 
     const portfolio = await request.get('/portfolio.json');
     expect(portfolio.ok()).toBeTruthy();
@@ -41,6 +43,10 @@ test.describe('SEO & Meta', () => {
     expect(data.role).toContain('Java');
     expect(data.experience).toHaveLength(4);
     expect(data.projects[0].caseStudy).toContain('#case-odemlab');
+    expect(data.projects[1].releaseTagged).toBe('2026-11-29');
+    expect(data.projects[1].releaseChecklist).toBe('unsigned');
+    expect(data.projects[1].newerCandidate).toBe(false);
+    expect(data.projects[1].statusSource.main).toContain('b7c303d');
 
     const note = await request.get('/work/odemlab/index.html');
     expect(note.ok()).toBeTruthy();
@@ -97,6 +103,11 @@ test.describe('SEO & Meta', () => {
     expect(pfHtml).toContain('247 integration tests');
     expect(pfHtml).toContain('Case-study facts');
     expect(pfHtml).toContain('release candidate');
+    expect(pfHtml).toContain('29 November 2026');
+    expect(pfHtml).toContain('still unsigned');
+    expect(pfHtml).toContain('Java 25 LTS');
+    expect(pfHtml).toContain('b7c303d');
+    expect(pfHtml).toContain('pull/117');
     expect(pfHtml).toContain('/assets/work/gallery/procureflow-dashboard.webp');
     expect(pfHtml).toContain('demo-shell');
     expect(pfHtml).toContain('demo-play');
@@ -117,6 +128,10 @@ test.describe('SEO & Meta', () => {
     expect(pfFrHtml).toContain('247 tests');
     expect(pfFrHtml).toContain('Faits de l’étude de cas');
     expect(pfFrHtml).toContain('release candidate');
+    expect(pfFrHtml).toContain('29 novembre 2026');
+    expect(pfFrHtml).toContain('Java 25 LTS');
+    expect(pfFrHtml).toContain('b7c303d');
+    expect(pfFrHtml).toContain('pull/117');
     expect(pfFrHtml).toContain('/assets/work/gallery/procureflow-dashboard.webp');
     expect(pfFrHtml).toContain('demo-shell');
     expect(pfFrHtml).toContain('demo-play');
