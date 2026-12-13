@@ -801,7 +801,10 @@ main{overflow-x:clip}
   .reveal,.reveal-left,.reveal-right,.reveal-scale,.stagger-item{opacity:1;transform:none}
   .rise{opacity:1;animation:none}
   html{scroll-behavior:auto}
-  .dock,.top-left,.top-right{animation:none}
+  .dock,.top-left,.top-right,.top-pill{animation:none}
+  .dock{transform:translateX(-50%)}
+  .send-spinner{animation:none!important}
+  .form-success-box svg *,.form-error-box svg *{animation:none!important}
   .btn,.card,.tags span,.direct-item,.footer-link,.cap-toggle,.cap-icon,.thumb-img,.pd-shot-open img{transition:none}
   #toTop,.dock-indicator,.cap-chevron,.cap-details-wrap,.cap-details,.hero-actions .btn,.btn .arr,.timeline-fill{transition:none}
   .thumb-img{animation:none}
@@ -950,6 +953,14 @@ main{overflow-x:clip}
    pitch and CTAs on the first screen. */
 @media(max-width:959px) and (max-height:500px) and (orientation:landscape){
   .hero-contact,.plate{display:none}
+}
+/* Narrow portrait phones: the French contact line is longer than the English
+   one. Tighten the portrait frame and the CTA/contact gaps so the direct email
+   clears the fixed dock at 375 px. */
+@media(max-width:480px) and (orientation:portrait){
+  .hero-visual{height:calc(var(--portrait) + 58px)}
+  .hero-actions{margin-top:6px}
+  .hero-contact{margin-top:4px}
 }
 
 /* ── What I Do: capability folios ── */
