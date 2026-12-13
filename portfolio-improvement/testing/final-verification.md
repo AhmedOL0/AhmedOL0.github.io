@@ -10,7 +10,7 @@
 
 - Lint: clean.
 - Production build: passes.
-- Playwright: 608 tests across chromium, firefox, webkit and mobile-chrome.
+- Playwright: 616 tests across chromium, firefox, webkit and mobile-chrome.
 - Axe-core: no serious/critical violations in light, dark or with the CV menu open.
 - Lighthouse 2026-12-06: desktop 100/100/100/100; mobile EN 94/100/100/100 (median of 91/94/94); mobile FR 94/100/100/100. TBT 10 ms mobile, CLS 0.
 - Raw HTML check: contains the name, Zorium experience, selected project content, email and CV links; no phone number.
@@ -49,6 +49,7 @@
 - Lot 19 check: project tags/thumbs/galleries are keyed by `PROJECT_IDS`; the Campus card still shows Flutter and its own thumbnail; no `--amber`/`--cocoa`/`--thumb-ink`/`--gridline-soft`/`--shadow` token consumers remain; no `.top-left`, duplicate `.job:hover .job-card`, duplicate `.cap-icon`, or `.hero-stats` assertions remain; the icon registry is pruned from 37 to 13 entries and the BehindTheWork chunk is 18.2 KB (7.9 KB gzip); `DESIGN.md` documents the system; 608 tests pass.
 - Lot 20 check: MediCare, FitTrack, Smart Campus, SmartSummarizer and Cane counting each have EN/FR static pages with canonical, reciprocal hreflang, OG/Twitter metadata, TechArticle JSON-LD and shared `note.css`; all 10 URLs are in the sitemap and `llms.txt`; cards and dialogs link to them; internal links open in the same tab; static-page axe scans pass in EN and FR; 608 tests pass.
 - Lot 21 check: the five-item meta grid has no empty cell (Repository spans both columns); FitTrack uses a full-width lead screenshot plus two half-width shots; Smart Campus uses a three-up portrait row on desktop and one column on mobile; `Lire en français` has a 44 px tap target; no horizontal overflow at 1440 or 375; 608 tests pass.
+- Lot 22 check: What I do adds a fifth card for OdemLab as private team work at Zorium, naming Spring Boot order-flow ownership (server-side pricing, explicit states, idempotency) and Next.js/React storefront/back-office work, with the hand-written runtime-types gap stated; the card links to `/work/odemlab/`; EN/FR content assertions and a 1440/375 layout test cover the card; 616 tests pass.
 
 ## Not measured
 

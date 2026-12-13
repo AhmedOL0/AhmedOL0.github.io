@@ -27,6 +27,12 @@ const CARDS = [
     accent: 'rust',
     proof: 'stack' as const,
   },
+  {
+    /* private team product: Spring Boot order flow + Next.js storefront */
+    spec: ['JAVA', 'NEXT', 'FLY'],
+    accent: 'gold',
+    proof: 'odemlab' as const,
+  },
 ];
 
 export default function WhatIDo() {
@@ -46,8 +52,11 @@ function CapabilityCard({ cap, card, num }: { cap: { title: string; desc: string
   const { t } = useLang();
   const [open, setOpen] = useState(false);
   const detailsId = useId();
-  const proofHref = card.proof === 'procure' ? '#work-procure' : '#behind';
-  const proofLabel = card.proof === 'procure' ? 'ProcureFlow' : t.whatIDo.proofStack;
+  const proof = card.proof === 'procure'
+    ? { href: '#work-procure', label: 'ProcureFlow' }
+    : card.proof === 'odemlab'
+      ? { href: '/work/odemlab/', label: 'OdemLab' }
+      : { href: '#behind', label: t.whatIDo.proofStack };
   return (
     <div className={`cap-card cap-card--${card.accent}`}>
       <div className="cap-card-head">
@@ -67,8 +76,8 @@ function CapabilityCard({ cap, card, num }: { cap: { title: string; desc: string
       <div id={detailsId} className={`cap-details-wrap${open ? ' open' : ''}`} role="region" aria-label={cap.title}>
         <p className="cap-details">{cap.details}</p>
       </div>
-      <a className="cap-proof" href={proofHref}>
-        {proofLabel}<span aria-hidden="true">&rarr;</span>
+      <a className="cap-proof" href={proof.href}>
+        {proof.label}<span aria-hidden="true">&rarr;</span>
       </a>
     </div>
   );

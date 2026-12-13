@@ -94,7 +94,7 @@ const en: Dict = {
   },
   whatIDo: {
     kicker: 'What I do', title: 'Backend-heavy full-stack, from order flow to deploy.',
-    sub: 'I build Spring Boot services and the Angular or React screens that use them. The work is done when the tests, the contract and the deploy agree.',
+    sub: 'I build Spring Boot services and the Angular, React or Next.js screens that use them. Some of that work is private; the case studies show what I can share.',
     showDetails: 'Details', showLess: 'Less',
     proofStack: 'Stack',
     capabilities: [
@@ -102,6 +102,7 @@ const en: Dict = {
       { title: 'Make the money path legible', desc: 'Approvals, budgets and permissions are product surfaces, not admin screens. I design the states and the copy so a user can see what is blocked and why.', details: 'Stepped approvals, budget reservation, 404 tenant isolation, keyboard and focus states, WCAG 2.2, reduced motion.' },
       { title: 'Treat correctness as a feature', desc: 'Money, permissions and retries are invariants. I test the races, not only the happy path.', details: 'Pessimistic locks, idempotency keys, 409 on overspend, 247 integration tests, ArchUnit, Playwright.' },
       { title: 'Ship EN/FR without drift', desc: 'One typed copy source, two URLs, one test that catches untranslated French. The language toggle changes the URL, not just the state.', details: 'Typed EN/FR dictionary, `/` and `/fr/`, hreflang and canonical URLs, French copy-leak test.' },
+      { title: 'Build the order flow end to end', desc: 'At Zorium I worked on OdemLab, a private skincare commerce platform, with three other developers. I built the Spring Boot order flow: server-side pricing, explicit states, and idempotency. I also worked on the Next.js/React storefront and back office.', details: 'Java 21, Spring Boot, Next.js/React, PostgreSQL/Redis, Flyway, OpenAPI. CI diffs the generated artifact; the web app still uses hand-written runtime types, a documented gap.' },
     ],
   },
   work: {
@@ -289,7 +290,7 @@ const fr: Dict = {
   },
   whatIDo: {
     kicker: 'Ce que je fais', title: 'Du backend Java au full-stack, de la commande au d\u00e9ploiement.',
-    sub: 'Je construis des services Spring Boot et les \u00e9crans Angular ou React qui les utilisent. Le travail est fini quand les tests, le contrat et le d\u00e9ploiement sont d\u2019accord.',
+    sub: 'Je construis des services Spring Boot et les \u00e9crans Angular, React ou Next.js qui les utilisent. Une partie de ce travail est priv\u00e9e ; les \u00e9tudes de cas montrent ce que je peux partager.',
     showDetails: 'D\u00e9tails', showLess: 'Moins',
     proofStack: 'Stack',
     capabilities: [
@@ -297,6 +298,7 @@ const fr: Dict = {
       { title: 'Rendre les flux d\u2019argent lisibles', desc: 'Approbations, budgets et permissions sont des surfaces produit, pas des \u00e9crans admin. Je con\u00e7ois les \u00e9tats et les textes pour qu\u2019un utilisateur voie ce qui bloque et pourquoi.', details: 'Approbations \u00e0 paliers, r\u00e9servation budg\u00e9taire, isolation des tenants en 404, clavier et focus, WCAG 2.2, r\u00e9duction des animations.' },
       { title: 'Traiter la fiabilit\u00e9 comme une fonctionnalit\u00e9', desc: 'L\u2019argent, les permissions et les nouvelles tentatives sont des invariants. Je teste les conditions de concurrence, pas seulement le chemin nominal.', details: 'Verrous pessimistes, cl\u00e9s d\u2019idempotence, 409 en cas de d\u00e9passement, 247 tests d\u2019int\u00e9gration, ArchUnit, Playwright.' },
       { title: 'Livrer EN/FR sans d\u00e9rive', desc: 'Une source de textes typ\u00e9e, deux URLs, un test qui d\u00e9tecte le fran\u00e7ais non traduit. Le s\u00e9lecteur de langue change l\u2019URL, pas seulement l\u2019\u00e9tat.', details: 'Dictionnaire EN/FR typ\u00e9, `/` et `/fr/`, hreflang et canonical, test de fuite de fran\u00e7ais.' },
+      { title: 'Construire le flux de commande de bout en bout', desc: 'Chez Zorium, j\u2019ai travaill\u00e9 sur OdemLab, une plateforme priv\u00e9e d\u2019e-commerce cosm\u00e9tique, avec trois autres d\u00e9veloppeurs. J\u2019ai construit le flux de commande Spring Boot : tarification c\u00f4t\u00e9 serveur, \u00e9tats explicites et idempotence. J\u2019ai aussi travaill\u00e9 sur la vitrine et le back-office Next.js/React.', details: 'Java 21, Spring Boot, Next.js/React, PostgreSQL/Redis, Flyway, OpenAPI. La CI compare l\u2019artefact g\u00e9n\u00e9r\u00e9 ; l\u2019application web utilise encore des types runtime \u00e9crits \u00e0 la main, un \u00e9cart document\u00e9.' },
     ],
   },
   work: {
