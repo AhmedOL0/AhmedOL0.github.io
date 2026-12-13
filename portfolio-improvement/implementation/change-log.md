@@ -252,4 +252,4 @@
 - "Discuss this project" carries the project into the contact message and subject; form validation now uses the site dictionary instead of the browser language.
 - No-JS fallbacks now link both standalone case studies and state ProcureFlow's 247 integration tests / 90.7% line coverage; llms.txt labels the five hash-only dialogs as interactive.
 - ProcureFlow now links the current operations release checklist, and the About "Currently" duplication is gone. README claims, JSON-LD address/affiliation and the portrait preload sizes were corrected.
-- No Lighthouse re-run yet in this lot; the 2026-12-13 live audit before the fixes measured mobile 96 and desktop 100 performance. Full 608-test suite passes.
+- Post-fix live Lighthouse on 2026-12-13: mobile 95/100/100/100 (LCP 1.3 s, CLS 0.034) and desktop 100/100/100/100 (LCP 0.7 s, CLS 0). The mobile drop from 96 is a TBT/lab variance, not a layout or accessibility regression. Full 608-test suite passes.
