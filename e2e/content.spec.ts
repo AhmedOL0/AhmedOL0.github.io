@@ -119,6 +119,9 @@ test.describe('Case-study content', () => {
     await expect(dialog.locator('.pd-case')).toContainText('Solo full-stack');
     await expect(dialog.locator('.pd-case')).toContainText('247 integration tests');
     await expect(dialog.locator('.pd-case')).toContainText('90.7% line');
+    await expect(dialog.locator('.pd-differently')).toContainText('29 November 2026');
+    await expect(dialog.locator('.pd-differently')).toContainText('Java 25 LTS');
+    await expect(dialog.locator('.pd-differently')).toContainText('no newer candidate or tag');
     await expect(dialog.locator('.pd-label').filter({ hasText: 'Delivered' })).toHaveCount(1);
     const galleryNoteSize = await dialog.locator('.pd-gallery-note').evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
     expect(galleryNoteSize, 'gallery note is readable').toBeGreaterThanOrEqual(11.5);
@@ -231,6 +234,8 @@ test.describe('Case-study content', () => {
     expect(about, 'interests are factual').toContain('Martial arts');
     expect(about, 'unsupported chess chip removed').not.toContain('Chess');
     expect(about, 'unsupported system-design chip removed').not.toContain('System design');
+    expect(about, 'status is precise').toContain('post-tag hardening');
+    expect(about, 'stack modernization is named').toContain('Java 25');
   });
 
   test('no em dashes or hype words in rendered copy', async ({ page }) => {

@@ -43,7 +43,7 @@
     <header>
       <p class="kicker">Étude de cas · ProcureFlow</p>
       <h1>Une plateforme d’achats avec des gates de release.</h1>
-      <p class="lede">ProcureFlow est une plateforme d’achats B2B multi-tenant construite seul en 52 jours. v0.1.0 est une release candidate et une version portfolio/démo, pas un lancement SaaS en production.</p>
+      <p class="lede">ProcureFlow est une plateforme d’achats B2B multi-tenant construite seul en 52 jours. v0.1.0 est la release candidate taguée et non signée (29 novembre 2026) ; la checklist reste non signée et il n’existe pas de candidat ni de tag plus récent. Le travail en cours sur main est le durcissement post-tag et la modernisation de la stack (Java 25 LTS / Spring Boot 4.1), pas la signature de la release. C’est une version portfolio/démo, pas un lancement SaaS en production.</p>
       <dl class="meta">
         <div><dt>Rôle</dt><dd>Solo full-stack · projet personnel</dd></div>
         <div><dt>Stack</dt><dd>Spring Boot · Angular · PostgreSQL/MongoDB</dd></div>
@@ -57,6 +57,17 @@
       <section>
         <h2>Périmètre</h2>
         <p>J’ai construit la plateforme full-stack : isolation des tenants, approbations à paliers avec délégation bornée, budgets, commandes, factures, piste d’audit et copilote IA. 12 modules backend, 118 mappings HTTP, 35 entités JPA et 23 migrations Flyway, avec une SPA Angular.</p>
+      </section>
+
+      <section>
+        <h2>État de la release</h2>
+        <ul>
+          <li><strong>Candidat :</strong> v0.1.0, taguée le 29 novembre 2026, non signée.</li>
+          <li><strong>Checklist :</strong> toujours non signée.</li>
+          <li><strong>Candidat/tag plus récent :</strong> aucun.</li>
+          <li><strong>Activité actuelle :</strong> durcissement post-tag et modernisation de la stack (Java 25 LTS / Spring Boot 4.1) sur main, pas la signature de la release.</li>
+        </ul>
+        <p class="note">Instantané de preuve : <a href="https://github.com/AhmedOL0/ProcureFlow/commit/b7c303d">main b7c303d</a> · <a href="https://github.com/AhmedOL0/ProcureFlow/pull/117">PR #117</a>.</p>
       </section>
 
       <section>
@@ -141,7 +152,7 @@
       <section>
         <h2>Ce que je ferais autrement</h2>
         <p>J’ai construit la surface fonctionnelle avant de fermer les cas d’abus et les preuves d’exploitation. L’audit a trouvé : pas de limitation des tentatives de connexion, la possibilité de rejoindre un workspace avec un slug connu, des listes non paginées, pas de sauvegarde/restauration et pas de suspension de compte. Je les ai corrigés, mais l’ordre était faux : les invariants auraient dû venir avant la surface fonctionnelle.</p>
-        <p>La sémantique de release a d’abord pris du retard sur le code. Le tag, le README et le CHANGELOG s’accordent maintenant sur une release candidate, mais la checklist reste non signée. Les captures montrent l’UI de décembre 2026. Un tag n’est pas une release ; une release est une chaîne de preuves signées.</p>
+        <p>J’ai tagué v0.1.0 comme release candidate le 29 novembre 2026, mais la checklist reste non signée. Le travail en cours sur main est le durcissement post-tag et la modernisation de la stack, pas la signature de la release, et il n’existe pas de candidat ni de tag plus récent. Un tag n’est pas une release ; une release est une chaîne de preuves signées.</p>
         <p><a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md">Faits et preuves de l’étude de cas →</a></p>
       </section>
 
@@ -157,7 +168,7 @@
           <a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md">Faits de l’étude de cas</a>
           <a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/operations/release-checklist.md">Checklist de release</a>
           <a href="https://github.com/AhmedOL0/ProcureFlow/actions/runs/47947775408">CI backend</a>
-          <a href="https://github.com/AhmedOL0/ProcureFlow/releases/tag/v0.1.0">Tag v0.1.0</a>
+          <a href="https://github.com/AhmedOL0/ProcureFlow/releases/tag/v0.1.0">Tag v0.1.0 · 29 nov. 2026</a>
           <a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/architecture/overview.md">Architecture</a>
           <a href="/fr/">Portfolio</a>
           <a href="/assets/CV_Ahmed_Ouarrali_FR.pdf">CV · FR</a>
