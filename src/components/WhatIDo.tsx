@@ -32,6 +32,7 @@ const CARDS = [
     spec: ['JAVA', 'NEXT', 'FLY'],
     accent: 'gold',
     proof: 'odemlab' as const,
+    wide: true,
   },
 ];
 
@@ -57,8 +58,9 @@ function CapabilityCard({ cap, card, num }: { cap: { title: string; desc: string
     : card.proof === 'odemlab'
       ? { href: '/work/odemlab/', label: 'OdemLab' }
       : { href: '#behind', label: t.whatIDo.proofStack };
+  const wide = 'wide' in card && card.wide === true;
   return (
-    <div className={`cap-card cap-card--${card.accent}`}>
+    <div className={`cap-card cap-card--${card.accent}${wide ? ' cap-card--wide' : ''}`}>
       <div className="cap-card-head">
         <div className="cap-icon" aria-hidden="true">
           <span className="cap-spec">
@@ -67,18 +69,38 @@ function CapabilityCard({ cap, card, num }: { cap: { title: string; desc: string
         </div>
         <span className="cap-num" aria-hidden="true">{String(num).padStart(2, '0')}</span>
       </div>
-      <h3 className="cap-title">{cap.title}</h3>
-      <p className="cap-desc">{cap.desc}</p>
-      <button className="cap-toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={detailsId}>
-        <span className="cap-toggle-text">{open ? t.whatIDo.showLess : t.whatIDo.showDetails}</span>
-        <svg className={`cap-chevron${open ? ' open' : ''}`} aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 4.5l3 3 3-3"/></svg>
-      </button>
-      <div id={detailsId} className={`cap-details-wrap${open ? ' open' : ''}`} role="region" aria-label={cap.title}>
-        <p className="cap-details">{cap.details}</p>
+      <div className="cap-card-body">
+        <div className="cap-card-main">
+          <h3 className="cap-title">{cap.title}</h3>
+          <p className="cap-desc">{cap.desc}</p>
+          <button className="cap-toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={detailsId}>
+            <span className="cap-toggle-text">{open ? t.whatIDo.showLess : t.whatIDo.showDetails}</span>
+            <svg className={`cap-chevron${open ? ' open' : ''}`} aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 4.5l3 3 3-3"/></svg>
+          </button>
+          <div id={detailsId} className={`cap-details-wrap${open ? ' open' : ''}`} role="region" aria-label={cap.title}>
+            <p className="cap-details">{cap.details}</p>
+          </div>
+          {!wide && (
+            <a className="cap-proof" href={proof.href}>
+              {proof.label}<span aria-hidden="true">&rarr;</span>
+            </a>
+          )}
+        </div>
+        {wide && (
+          <aside className="cap-aside" aria-label={t.whatIDo.odemlabAside.ariaLabel}>
+            <p className="cap-aside-kicker">{t.whatIDo.odemlabAside.kicker}</p>
+            <p className="cap-aside-title">{t.whatIDo.odemlabAside.title}</p>
+            <dl className="cap-aside-facts">
+              <div><dt>{t.whatIDo.odemlabAside.atLabel}</dt><dd>{t.whatIDo.odemlabAside.atValue}</dd></div>
+              <div><dt>{t.whatIDo.odemlabAside.teamLabel}</dt><dd>{t.whatIDo.odemlabAside.teamValue}</dd></div>
+              <div><dt>{t.whatIDo.odemlabAside.stackLabel}</dt><dd>{t.whatIDo.odemlabAside.stackValue}</dd></div>
+            </dl>
+            <a className="cap-aside-link" href={proof.href}>
+              {t.whatIDo.odemlabAside.linkLabel}<span aria-hidden="true">&rarr;</span>
+            </a>
+          </aside>
+        )}
       </div>
-      <a className="cap-proof" href={proof.href}>
-        {proof.label}<span aria-hidden="true">&rarr;</span>
-      </a>
     </div>
   );
 }

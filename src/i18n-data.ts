@@ -38,7 +38,10 @@ type Dict = {
   nav: { home: string; whatIDo: string; work: string; experience: string; behind: string; contact: string; skipToContent: string; langChanged: string };
   hero: { badge: string; titleA: string; titleEm: string; titleB: string; lede: string; ledeShort: string; ctaWork: string; ctaContact: string; avail: string };
   plate: { roleLabel: string; role: string; focusLabel: string; focus: string };
-  whatIDo: { kicker: string; title: string; sub: string; showDetails: string; showLess: string; proofStack: string; capabilities: Capability[] };
+  whatIDo: {
+    kicker: string; title: string; sub: string; showDetails: string; showLess: string; proofStack: string; capabilities: Capability[];
+    odemlabAside: { ariaLabel: string; kicker: string; title: string; atLabel: string; atValue: string; teamLabel: string; teamValue: string; stackLabel: string; stackValue: string; linkLabel: string };
+  };
   work: { kicker: string; title: string; sub: string; featured: string; otherTitle: string; showLess: string; showFewer: string; showMoreTags: string; walkthroughNote: string; notesSummary: string; approachLabel: string; outcomeLabel: string; decisionsLabel: string; differentlyLabel: string; caseStudyFacts: string; roleLabel: string; architectureLabel: string; qualityLabel: string; explore: string; close: string; discuss: string; screensLabel: string; galleryNote: string; previousProject: string; nextProject: string; previousScreen: string; nextScreen: string; enlarge: string; imageUnavailable: string; retryImage: string; projects: ProjectT[] };
   exp: { kicker: string; title: string; latest: string; jobs: JobT[] };
   edu: { kicker: string; title: string; sub: string; entries: EduT[] };
@@ -104,6 +107,18 @@ const en: Dict = {
       { title: 'Ship EN/FR without drift', desc: 'One typed copy source, two URLs, one test that catches untranslated French. The language toggle changes the URL, not just the state.', details: 'Typed EN/FR dictionary, `/` and `/fr/`, hreflang and canonical URLs, French copy-leak test.' },
       { title: 'Build the order flow end to end', desc: 'At Zorium I worked on OdemLab, a private skincare commerce platform, with three other developers. I built the Spring Boot order flow: server-side pricing, explicit states, and idempotency. I also worked on the Next.js/React storefront and back office.', details: 'Java 21, Spring Boot, Next.js/React, PostgreSQL/Redis, Flyway, OpenAPI. CI diffs the generated artifact; the web app still uses hand-written runtime types, a documented gap.' },
     ],
+    odemlabAside: {
+      ariaLabel: 'OdemLab at a glance',
+      kicker: 'Private team project',
+      title: 'OdemLab',
+      atLabel: 'At',
+      atValue: 'Zorium, 2026',
+      teamLabel: 'Team',
+      teamValue: 'Four developers',
+      stackLabel: 'Stack',
+      stackValue: 'Spring Boot · Next.js/React · PostgreSQL/Redis · Flyway',
+      linkLabel: 'Read the case study',
+    },
   },
   work: {
     kicker: 'Selected work', title: 'Systems built to hold up, not demos that run once.',
@@ -300,6 +315,18 @@ const fr: Dict = {
       { title: 'Livrer EN/FR sans d\u00e9rive', desc: 'Une source de textes typ\u00e9e, deux URLs, un test qui d\u00e9tecte le fran\u00e7ais non traduit. Le s\u00e9lecteur de langue change l\u2019URL, pas seulement l\u2019\u00e9tat.', details: 'Dictionnaire EN/FR typ\u00e9, `/` et `/fr/`, hreflang et canonical, test de fuite de fran\u00e7ais.' },
       { title: 'Construire le flux de commande de bout en bout', desc: 'Chez Zorium, j\u2019ai travaill\u00e9 sur OdemLab, une plateforme priv\u00e9e d\u2019e-commerce cosm\u00e9tique, avec trois autres d\u00e9veloppeurs. J\u2019ai construit le flux de commande Spring Boot : tarification c\u00f4t\u00e9 serveur, \u00e9tats explicites et idempotence. J\u2019ai aussi travaill\u00e9 sur la vitrine et le back-office Next.js/React.', details: 'Java 21, Spring Boot, Next.js/React, PostgreSQL/Redis, Flyway, OpenAPI. La CI compare l\u2019artefact g\u00e9n\u00e9r\u00e9 ; l\u2019application web utilise encore des types runtime \u00e9crits \u00e0 la main, un \u00e9cart document\u00e9.' },
     ],
+    odemlabAside: {
+      ariaLabel: 'OdemLab en bref',
+      kicker: 'Projet d\u2019\u00e9quipe priv\u00e9',
+      title: 'OdemLab',
+      atLabel: 'Chez',
+      atValue: 'Zorium, 2026',
+      teamLabel: '\u00c9quipe',
+      teamValue: 'Quatre d\u00e9veloppeurs',
+      stackLabel: 'Stack',
+      stackValue: 'Spring Boot · Next.js/React · PostgreSQL/Redis · Flyway',
+      linkLabel: 'Lire l\u2019\u00e9tude de cas',
+    },
   },
   work: {
     kicker: 'Projets', title: 'Des syst\u00e8mes con\u00e7us pour tenir, pas des d\u00e9mos qui tournent une fois.',

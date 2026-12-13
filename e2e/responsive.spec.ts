@@ -165,6 +165,9 @@ test.describe('What I do card layout', () => {
     const desktopGrid = await grid.boundingBox();
     const desktopLast = await cards.last().boundingBox();
     expect(desktopLast!.width).toBeGreaterThan(desktopGrid!.width * 0.9);
+    const desktopMain = await page.locator('#what-i-do .cap-card--wide .cap-card-main').boundingBox();
+    const desktopAside = await page.locator('#what-i-do .cap-card--wide .cap-aside').boundingBox();
+    expect(desktopAside!.x).toBeGreaterThan(desktopMain!.x + desktopMain!.width);
 
     await page.setViewportSize({ width: 375, height: 812 });
     await page.reload();
@@ -173,6 +176,9 @@ test.describe('What I do card layout', () => {
     const mobileGrid = await grid.boundingBox();
     const mobileLast = await cards.last().boundingBox();
     expect(mobileLast!.width).toBeGreaterThan(mobileGrid!.width * 0.9);
+    const mobileMain = await page.locator('#what-i-do .cap-card--wide .cap-card-main').boundingBox();
+    const mobileAside = await page.locator('#what-i-do .cap-card--wide .cap-aside').boundingBox();
+    expect(mobileAside!.y).toBeGreaterThan(mobileMain!.y + mobileMain!.height - 1);
   });
 });
 
