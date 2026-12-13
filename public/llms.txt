@@ -16,11 +16,11 @@
 - [ProcureFlow case study](https://ahmedol0.github.io/work/procureflow/)
 - [Étude de cas ProcureFlow (FR)](https://ahmedol0.github.io/fr/work/procureflow/)
 - [ProcureFlow case study dialog](https://ahmedol0.github.io/#case-procureflow)
-- [MediCare case study](https://ahmedol0.github.io/#case-medical)
-- [FitTrack case study](https://ahmedol0.github.io/#case-fittrack)
-- [Smart Campus case study](https://ahmedol0.github.io/#case-smart-campus)
-- [SmartSummarizer case study](https://ahmedol0.github.io/#case-smart-summarizer)
-- [Cane counting case study](https://ahmedol0.github.io/#case-iot)
+- [MediCare case study (interactive dialog)](https://ahmedol0.github.io/#case-medical)
+- [FitTrack case study (interactive dialog)](https://ahmedol0.github.io/#case-fittrack)
+- [Smart Campus case study (interactive dialog)](https://ahmedol0.github.io/#case-smart-campus)
+- [SmartSummarizer case study (interactive dialog)](https://ahmedol0.github.io/#case-smart-summarizer)
+- [Cane counting case study (interactive dialog)](https://ahmedol0.github.io/#case-iot)
 - [Full-Stack CV EN (PDF)](https://ahmedol0.github.io/assets/CV_Ahmed_Ouarrali_EN.pdf): full-stack CV in English.
 - [CV Full-Stack FR (PDF)](https://ahmedol0.github.io/assets/CV_Ahmed_Ouarrali_FR.pdf): CV full-stack en français.
 - [QA Automation CV EN (PDF)](https://ahmedol0.github.io/assets/CV_Ahmed_Ouarrali_QA_EN.pdf): QA automation CV in English.
@@ -52,7 +52,7 @@
 
 ## Selected projects
 
-- **OdemLab** (2026, Zorium, team of four): skincare commerce platform with AI diagnosis and a React Native storefront. My work covered backend business modules, the web storefront/back-office and the order flow. Orders use server-side pricing, a state machine and idempotency; frontend types are generated from OpenAPI with CI drift checks; Flyway migrations replay from an empty database with duplicate-version protection, and admin notifications stay in sync across tabs. Private repository. [Case study](https://ahmedol0.github.io/#case-odemlab)
+- **OdemLab** (2026, Zorium, team of four): skincare commerce platform with AI diagnosis and a React Native storefront. My work covered backend business modules, the web storefront/back-office and the order flow. Orders use server-side pricing, a state machine and idempotency; a generated OpenAPI artifact is diffed in CI, while the web app uses hand-written runtime types (documented gap); Flyway migrations replay from an empty database with duplicate-version protection, and admin notifications stay in sync across tabs. Private repository. [Architecture note](https://ahmedol0.github.io/work/odemlab/) · [Engineering gaps](https://ahmedol0.github.io/work/odemlab/engineering-gaps/) · [Interactive case study](https://ahmedol0.github.io/#case-odemlab)
 - **ProcureFlow** (2026): multi-tenant B2B procurement platform with requests, multi-level approvals, budgets, orders, invoices, audit trail and an AI copilot. Spring Boot, Angular, PostgreSQL, MongoDB, Flyway, Playwright, Docker, Groq. [Case study](https://ahmedol0.github.io/#case-procureflow) · [Case study page](https://ahmedol0.github.io/work/procureflow/) · [59-second demo](https://ahmedol0.github.io/assets/work/procureflow-demo.mp4) · [Repository](https://github.com/AhmedOL0/ProcureFlow)
 - **Smart Campus Companion** (2026, team of four): Flutter campus app with QR room sheets, an AR view, timetable, bookings, moderated announcements and incident reports across three roles. Firebase/Firestore, Riverpod, ARCore/ARKit. [Case study](https://ahmedol0.github.io/#case-smart-campus)
 - **FitTrack** (2025): personal fitness web app with programmes, sessions and performance logs, a BMI/daily-energy health profile, an exercise library and an admin area. Java, Spring Boot, Next.js, React, MySQL, Docker. [Case study](https://ahmedol0.github.io/#case-fittrack)
@@ -63,7 +63,7 @@
 ## Site behaviour
 
 - The site has a crawlable static summary without JavaScript. It includes availability, experience, education, selected work, CV links and contact channels.
-- Case studies open from hash URLs such as `#case-odemlab` and remain shareable. OdemLab and ProcureFlow also have standalone EN/FR pages, and the language toggle changes the URL (`/` or `/fr/`).
+- Case studies open from hash URLs such as `#case-odemlab` and remain shareable in a browser. OdemLab and ProcureFlow also have standalone EN/FR pages; the other five are interactive dialogs and return the home summary to non-JS fetchers. The language toggle changes the URL (`/` or `/fr/`).
 - The site uses cookie-less GoatCounter analytics; the contact form posts to Web3Forms; no advertising trackers.
 
 ## Contact

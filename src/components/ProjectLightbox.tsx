@@ -55,6 +55,23 @@ export default function ProjectLightbox({ shot, position, total, onPrev, onNext,
         if (event.target === event.currentTarget) close();
       }}
       onKeyDown={(event) => {
+        if (event.key === 'Tab') {
+          const dialog = dialogRef.current;
+          if (!dialog) return;
+          const focusables = Array.from(dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+            .filter((el) => el.offsetParent !== null);
+          if (focusables.length === 0) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+          return;
+        }
         if (event.key === 'ArrowLeft') {
           event.preventDefault();
           onPrev();

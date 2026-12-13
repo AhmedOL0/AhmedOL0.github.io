@@ -93,10 +93,14 @@ export function useProgress() {
 export function useActiveSection(ids: readonly string[]) {
   const [active, setActive] = useState('');
   useEffect(() => {
+    const visible = new Map<string, boolean>();
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => {
-        if (e.isIntersecting) setActive(e.target.id);
-      }),
+      (entries) => {
+        entries.forEach((e) => visible.set(e.target.id, e.isIntersecting));
+        // Clear the active marker when no observed section is in the band
+        // (for example, back at the hero) instead of keeping the last one.
+        setActive(ids.find((id) => visible.get(id)) ?? '');
+      },
       { rootMargin: '-40% 0px -55% 0px' },
     );
     const observed = new Set<string>();
@@ -181,6 +185,11 @@ export function useHashScroll() {
       if (!targetId) return true;
       const target = document.getElementById(targetId);
       if (!target) return false;
+      // A target inside a closed <details> has no rendered box. Open the
+      // containing disclosure before measuring, so shared #work-* links land
+      // on the project instead of the top of the page.
+      const disclosure = target.closest('details');
+      if (disclosure && !disclosure.open) disclosure.open = true;
       // A far target is measured while the sections above it still use their
       // content-visibility estimate. Render them for one scroll so the first
       // smooth scroll lands accurately, not at the estimated bottom.

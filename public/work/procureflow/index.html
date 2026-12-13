@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#161310" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#F7F4ED" media="(prefers-color-scheme: light)">
@@ -29,13 +30,13 @@
   <meta name="twitter:description" content="Solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 247 integration tests and a release candidate.">
   <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"TechArticle","headline":"ProcureFlow case study","description":"Solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 247 integration tests and a release candidate.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-08","inLanguage":"en","mainEntityOfPage":"https://ahmedol0.github.io/work/procureflow/"}
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"ProcureFlow case study","description":"Solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 247 integration tests and a release candidate.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-13","inLanguage":"en","mainEntityOfPage":"https://ahmedol0.github.io/work/procureflow/"}
   </script>
   <link rel="stylesheet" href="/work/note.css">
 </head>
 <body>
   <div class="wrap">
-    <a class="back" href="/">← Back to the portfolio</a>
+    <nav class="back-nav" aria-label="Case study navigation"><a class="back" href="/">← Back to the portfolio</a></nav>
 
     <header>
       <p class="kicker">Case study · ProcureFlow</p>
@@ -106,7 +107,7 @@
               <source src="/assets/work/procureflow-demo.webm" type="video/webm">
               Your browser does not support the video tag. <a href="/assets/work/procureflow-demo.mp4">Download the demo</a>.
             </video>
-            <button class="demo-play" type="button" hidden data-replay="Replay the ProcureFlow demo" aria-label="Play the 59-second ProcureFlow demo">
+            <button class="demo-play" type="button" hidden data-replay="Replay the ProcureFlow demo">
               <span class="demo-play-icon" aria-hidden="true">&#9654;</span>
               <span class="demo-play-label">Watch the 59-second demo</span>
             </button>
@@ -144,7 +145,7 @@
 
       <div class="callout">
         <h2>What this page does not claim</h2>
-        <p>It does not claim a production SaaS launch, a paying tenant, real users, live AI or live email delivery, an external pentest/DAST, HA or 99.9% uptime, throughput, or a signed release checklist. The repository and the checklist are public; the checklist is a template, not a release record.</p>
+        <p>It does not claim a production SaaS launch, a paying tenant, real users, live AI or live email delivery, an external pentest/DAST, HA or 99.9% uptime, throughput, or a signed release checklist. The repository and the current checklist are public; the checklist is unsigned.</p>
       </div>
 
       <section>
@@ -152,7 +153,7 @@
         <div class="links">
           <a class="primary" href="https://github.com/AhmedOL0/ProcureFlow">Repository</a>
           <a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md">Case-study facts</a>
-          <a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/enterprise-readiness/08-release-readiness-checklist.md">Release checklist</a>
+          <a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/operations/release-checklist.md">Release checklist</a>
           <a href="https://github.com/AhmedOL0/ProcureFlow/actions/runs/47947775408">Backend CI</a>
           <a href="https://github.com/AhmedOL0/ProcureFlow/releases/tag/v0.1.0">Tag v0.1.0</a>
           <a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/architecture/overview.md">Architecture</a>

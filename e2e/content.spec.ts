@@ -142,6 +142,16 @@ test.describe('Case-study content', () => {
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
     await expect(page).not.toHaveURL(/#case-/);
+
+    // A shared #work-* link must open the collapsed disclosure and land on it.
+    await page.goto('/#work-medical');
+    await expect(page.locator('#work details.work-other')).toHaveAttribute('open', '');
+    await expect
+      .poll(async () => page.evaluate(() => {
+        const el = document.getElementById('work-medical');
+        return el ? Math.round(el.getBoundingClientRect().top) : 9999;
+      }), { timeout: 5000 })
+      .toBeLessThan(200);
   });
 
   test('a case study without screens opens without gallery chrome', async ({ page }) => {
@@ -171,6 +181,8 @@ test.describe('Case-study content', () => {
         return el ? Math.round(el.getBoundingClientRect().top) : 9999;
       }), { timeout: 5000 })
       .toBeLessThan(200);
+    // Discuss carries the project into the message instead of losing it.
+    await expect.poll(async () => page.locator('#contact-message').inputValue(), { timeout: 5000 }).toContain('OdemLab');
   });
 
   test('print media reveals lazy sections and closed notes', async ({ page }) => {
@@ -208,6 +220,11 @@ test.describe('Case-study content', () => {
     for (const phrase of ['lead architect', 'principal engineer', 'dental prosthetics', '10x engineer']) {
       expect(body, `must not contain "${phrase}"`).not.toContain(phrase);
     }
+    await page.locator('#about').scrollIntoViewIfNeeded();
+    const about = (await page.locator('#about').textContent()) ?? '';
+    expect(about, 'interests are factual').toContain('Martial arts');
+    expect(about, 'unsupported chess chip removed').not.toContain('Chess');
+    expect(about, 'unsupported system-design chip removed').not.toContain('System design');
   });
 
   test('no em dashes or hype words in rendered copy', async ({ page }) => {
@@ -233,7 +250,7 @@ test.describe('Case-study content', () => {
       await page.waitForTimeout(80);
     }
     const text = await page.evaluate(() => document.body.innerText);
-    for (const phrase of ['shipped', 'Morocco', 'Send message', 'Your name']) {
+    for (const phrase of ['shipped', 'Morocco', 'Send message', 'Your name', 'case studies']) {
       expect(text, `FR page must not contain EN copy "${phrase}"`).not.toContain(phrase);
     }
   });

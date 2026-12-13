@@ -30,17 +30,17 @@
 
 I'm Ahmed, a full-stack engineer focused on Java 21 and Spring Boot. I build and test end-to-end products, from backend contracts to the interface people use.
 
-This repository is the source of my portfolio. It is not just a landing page: it is a set of engineering case studies with the role, architecture, testing evidence and trade-offs behind each project.
+This repository is the source of my portfolio. It is not just a landing page: it is a set of engineering case studies, with role, architecture, testing evidence and trade-offs where the project supports them.
 
 > `EN / FR` · `dark / light` · `3 flagship case studies` · `4 other projects` · `608 Playwright checks` · `4 browser profiles` · `cookie-less analytics`
 
 ## What makes it different
 
-- **Case studies with evidence**: each project opens a dossier with my role, architecture, approach, outcome, quality/testing details and screenshots. ProcureFlow also has a custom-framed 59-second local demo. Case studies are shareable through hashes and through standalone EN/FR pages.
+- **Case studies with evidence**: projects open a dossier with the details that exist; the flagship cases add role, architecture and screenshots, with testing evidence where available. ProcureFlow also has a custom-framed 59-second local demo. Case studies are shareable through hashes; OdemLab and ProcureFlow also have standalone EN/FR pages.
 - **Claims trace to the final CVs**: no invented metrics or demos. OdemLab's mobile app and AI diagnosis are explicitly labelled as teammates' work; my contribution was backend and web.
 - **Crawlable without JavaScript**: a semantic static summary lives in `#root` with the name, projects, contact and CV links. A raw-HTML test protects it; React then replaces it with the interactive app.
-- **Bilingual and accessible by construction**: one typed EN/FR copy source, synchronized `lang` and title, a French copy-leak test, skip link, focus states, reduced motion, 44px touch targets and layouts from 320px to desktop.
-- **The test suite is part of the product**: 608 checks across Chromium, Firefox, WebKit and mobile Chrome cover content, accessibility (including axe-core serious/critical scans in light and dark), keyboard navigation, responsive layout, SEO, security headers, print and mobile journeys.
+- **Bilingual and accessible by construction**: one typed EN/FR copy source, synchronized `lang` and title, a French copy-leak test, skip link, focus states, reduced motion, 44 px primary controls (compact dock icons at 320 px) and layouts from 320px to desktop.
+- **The test suite is part of the product**: 608 checks across Chromium, Firefox, WebKit and mobile Chrome cover content, accessibility (including axe-core serious/critical scans in light and dark), keyboard navigation, responsive layout, SEO, security headers, print and mobile journeys. CI runs the Chromium smoke; the four-profile suite runs locally before shipping.
 - **No UI component library**: only React, React DOM and web-vitals at runtime. Tailwind CSS v4 compiles the utilities; the dossier layer is hand-written in `src/index.css`.
 
 ## Featured case studies
@@ -59,14 +59,14 @@ Three flagship case studies and four other projects are on the [live site](https
 | --- | --- | --- |
 | Build | `tsc -b` and Vite production build | Pass |
 | Lint | oxlint | Clean |
-| E2E | Playwright across 4 browser profiles | 608 checks |
+| E2E | Playwright across 4 profiles locally; Chromium in CI | 608 checks local |
 | Axe | Serious/critical WCAG violations, light + dark + CV menu | 0 |
 | Lighthouse | Local run, desktop preset (2026-12-06) | 100/100/100/100 |
 | Lighthouse | Local run, mobile simulated, EN (2026-12-06) | 94/100/100/100 |
 | Lighthouse | Local run, mobile simulated, FR (2026-12-06) | 94/100/100/100 |
 | SEO | hreflang en/fr/x-default, canonical per route, sitemap | Verified |
 
-**About Lighthouse and axe:** a normal Chrome profile includes extensions such as Bubble, ad blockers and GitHub utilities. They can add seconds of third-party JavaScript and make the audit look much worse than the site. Measure in Incognito with extensions disabled, or use a clean CLI profile. The Lighthouse rows are the 2026-12-06 local runs after the final sharpening and review passes, against `vite preview` with Playwright Chromium; scores are performance / accessibility / best practices / SEO. Home mobile was run three times (91, 94, 94); the committed report is the 94 median. Mobile performance varies with the host load. The JSON reports and the exact command are in [`portfolio-improvement/testing/lighthouse/`](portfolio-improvement/testing/lighthouse/). The live score can vary with GitHub Pages TTFB. The axe scan runs in the Playwright accessibility spec against light, dark and the open CV menu.
+**About Lighthouse and axe:** a normal Chrome profile includes extensions such as Bubble, ad blockers and GitHub utilities. They can add seconds of third-party JavaScript and make the audit look much worse than the site. Measure in Incognito with extensions disabled, or use a clean CLI profile. The Lighthouse rows are the 2026-12-06 local runs after the final sharpening and review passes, against `vite preview` with Playwright Chromium; scores are performance / accessibility / best practices / SEO. Home mobile was run three times (91, 94, 94); the committed report is the 94 median. Mobile performance varies with the host load. The JSON reports and the exact command are in [`portfolio-improvement/testing/lighthouse/`](portfolio-improvement/testing/lighthouse/). A live spot-check on 2026-12-13 measured mobile 96 and desktop 100 performance with 100 accessibility/SEO; the live score can vary with GitHub Pages TTFB. The axe scan runs in the Playwright accessibility spec against light, dark, the open CV menu and the ProcureFlow static page.
 
 ## Run locally
 
@@ -106,7 +106,7 @@ npx playwright test --workers=4
 - **The architecture note has a companion gaps note**: `/work/odemlab/engineering-gaps/` documents the generated-but-unconsumed contract, the ArchUnit layer/module blind spot, and Redis as shared state.
 - **ProcureFlow names its release gates**: the case study says what I would close earlier (login throttling, invite-gated joins, backup/restore) and links the release readiness checklist.
 - **Asymmetric Work grid, curated hierarchy**: the lead project spans the full grid, the next two alternate 7/5 spans, and the other four projects sit in a compact disclosure. No filters, no equal-weight grid.
-- **Static French route and dedicated notes, no client router**: `/fr/` is a build-time French entry with French meta and a French no-JS fallback; the language toggle updates the URL. OdemLab and ProcureFlow have standalone case-study notes with hreflang. The SPA stays a single bundle.
+- **Static French route and dedicated notes, no client router**: `/fr/` is a build-time French entry with French meta and a French no-JS fallback; the language toggle updates the URL. OdemLab and ProcureFlow have standalone case-study notes with hreflang. The SPA keeps one entry and code-splits below-fold sections.
 - **One typed copy source**: `src/i18n-data.ts` drives the entire page. The language switch updates copy, `lang` and the document title; a test catches untranslated French.
 - **Custom dossier layer instead of a component library**: fewer runtime dependencies and full control over responsive layout, focus states and the editorial visual language.
 - **Claims audited against the final CVs**: team contributions are labelled; unverified metrics, demos and screenshots stay out.

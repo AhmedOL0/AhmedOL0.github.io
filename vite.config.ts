@@ -74,7 +74,19 @@ function frenchRoute(): Plugin {
       )
       html = html.replace('<meta property="og:locale" content="en_US" />', '<meta property="og:locale" content="fr_FR" />')
       html = html.replace('<meta property="og:locale:alternate" content="fr_FR" />', '<meta property="og:locale:alternate" content="en_US" />')
-      html = html.replace('<script', '<script>try{localStorage.setItem("ao-lang","fr")}catch(e){}</script><script')
+      html = html.replace(
+        '<meta property="og:image:alt" content="Ahmed Ouarrali, Full-Stack Software Engineer portfolio preview" />',
+        '<meta property="og:image:alt" content="Ahmed Ouarrali, ingénieur full-stack Java / Spring Boot, aperçu du portfolio" />',
+      )
+      html = html.replace(
+        '<meta name="twitter:image:alt" content="Ahmed Ouarrali, Full-Stack Software Engineer portfolio preview" />',
+        '<meta name="twitter:image:alt" content="Ahmed Ouarrali, ingénieur full-stack Java / Spring Boot, aperçu du portfolio" />',
+      )
+      html = html.replace(
+        '"description":"Java / Spring Boot full-stack engineer and software engineering student at ENSIASD."',
+        '"description":"Ingénieur full-stack Java / Spring Boot et élève-ingénieur à l’ENSIASD."',
+      )
+      html = html.replace('"jobTitle":"Full-Stack Software Engineer"', '"jobTitle":"Ingénieur full-stack"')
 
       fs.mkdirSync(path.join(dist, 'fr'), { recursive: true })
       fs.writeFileSync(path.join(dist, 'fr', 'index.html'), html)

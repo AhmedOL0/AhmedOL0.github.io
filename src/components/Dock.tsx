@@ -27,7 +27,7 @@ const P = {
 
 export function TopPills({ theme, onToggle }: { theme: string; onToggle: () => void }) {
   const { lang, setLang, t } = useLang();
-  const wrapRef = useRef<HTMLDivElement>(null);
+  const wrapRef = useRef<HTMLElement>(null);
   const cvRef = useRef<HTMLDetailsElement>(null);
   const [tp, setTp] = useState<{ text: string; x: number; y: number } | null>(null);
   const [hidden, setHidden] = useState(false);
@@ -85,7 +85,7 @@ export function TopPills({ theme, onToggle }: { theme: string; onToggle: () => v
   return (
     <>
       <div aria-live="polite" className="sr-only">{langAnnounce}</div>
-      <div ref={wrapRef} inert={hidden || undefined} className={`top-right fixed right-5 top-5 z-50 flex max-w-[calc(100vw-2.5rem)] flex-wrap items-center justify-end gap-2 md:right-8${hidden ? ' top-pills-hidden' : ''}`}>
+      <header ref={wrapRef} inert={hidden || undefined} className={`top-right fixed right-5 top-5 z-50 flex max-w-[calc(100vw-2.5rem)] flex-wrap items-center justify-end gap-2 md:right-8${hidden ? ' top-pills-hidden' : ''}`}>
         <div className="langsw" role="group" aria-label={t.dock.lang}>
           {LANGS.map((l) => (
             <button key={l.code} className={lang === l.code ? 'active' : ''} onClick={() => { setLang(l.code); setAnnounce(true); }} aria-pressed={lang === l.code} aria-label={`${l.label} · ${l.aria}`}
@@ -111,7 +111,7 @@ export function TopPills({ theme, onToggle }: { theme: string; onToggle: () => v
             </details>
           </div>
         </details>
-      </div>
+      </header>
       {tp && createPortal(
         <span role="tooltip" style={{
           position: 'fixed', left: tp.x, top: tp.y, transform: 'translateX(-50%)',

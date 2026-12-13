@@ -34,6 +34,7 @@ export type TechCategory = { name: string; items: string[]; usedIn: { label: str
 
 export type Dict = {
   dir: 'ltr' | 'rtl';
+  meta: { title: string; description: string; ogTitle: string; ogDescription: string; imageAlt: string };
   nav: { home: string; whatIDo: string; work: string; experience: string; behind: string; contact: string; resume: string; skipToContent: string; langChanged: string };
   hero: { badge: string; titleA: string; titleEm: string; titleB: string; lede: string; ledeShort: string; ctaWork: string; ctaContact: string; avail: string };
   plate: { roleLabel: string; role: string; focusLabel: string; focus: string };
@@ -48,12 +49,14 @@ export type Dict = {
     name: string; namePh: string; email: string; emailPh: string; msg: string; msgPh: string;
     send: string; sending: string; success: string; error: string;
     mailto: string;
+    errors: { required: string; email: string };
+    projectIntro: string; projectSubject: string;
     respondTime: string; retry: string;
     direct: string; linkedin: string; github: string; loc: string;
     briefStatus: string; briefRolesLabel: string; briefRoles: string; briefLocationLabel: string; briefLocation: string; briefReplyLabel: string;
     copy: string; copied: string; copyEmail: string; privacy: string;
   };
-  footer: { top: string; elsewhere: string; explore: string; built: string; pageTitle: string };
+  footer: { top: string; elsewhere: string; explore: string; built: string };
   dock: { home: string; whatIDo: string; work: string; contact: string; lang: string; nav: string; footerNav: string; toggle: string; toggleLight: string; toggleDark: string; resume: string; cvFullStack: string; cvQA: string; linkedin: string; github: string; email: string; backToTop: string };
   error: { label: string; title: string; sub: string; refresh: string; home: string; still: string };
 };
@@ -70,11 +73,18 @@ const tags = {
 
 const en: Dict = {
   dir: 'ltr',
+  meta: {
+    title: 'Ahmed Ouarrali | Java / Spring Boot Full-Stack Engineer',
+    description: 'Ahmed Ouarrali, Java / Spring Boot full-stack engineer. PFE internship, Feb-Jun 2027. Case studies: OdemLab, ProcureFlow, Smart Campus.',
+    ogTitle: 'Ahmed Ouarrali | Java / Spring Boot Full-Stack Engineer',
+    ogDescription: 'Java 21 / Spring Boot full-stack engineer. Case studies: OdemLab, ProcureFlow, Smart Campus. Open to a final-year engineering internship (PFE), Feb-Jun 2027.',
+    imageAlt: 'Ahmed Ouarrali, Full-Stack Software Engineer portfolio preview',
+  },
   nav: { home: 'Home', whatIDo: 'What I Do', work: 'Work', experience: 'Experience', behind: 'Tech Stack', contact: 'Contact', resume: 'Résumé', skipToContent: 'Skip to content', langChanged: 'Language changed to English' },
   hero: {
     badge: 'Open to a final-year engineering internship (PFE)', titleA: 'Java backends, ', titleEm: 'real interfaces', titleB: ', tested delivery.',
     lede: 'I\'m Ahmed Ouarrali. I build Java 21 / Spring Boot backends and the Angular or React interfaces that use them. I care about contracts, tests and deploys that can be rolled back.',
-    ledeShort: 'Java / Spring Boot backends, Angular or React interfaces, tested delivery.',
+    ledeShort: 'I\'m Ahmed Ouarrali. Java / Spring Boot backends, Angular or React interfaces. Final-year internship (PFE), Feb-Jun 2027.',
     ctaWork: 'Read the case studies', ctaContact: 'Email me about a PFE',
     avail: 'PFE 2027 \u00b7 Morocco or Europe \u00b7 on-site or remote',
   },
@@ -108,11 +118,12 @@ const en: Dict = {
       { title: 'OdemLab: skincare commerce platform', year: '2026', kind: 'Team of 4 · Private repo', heading: 'OdemLab', lead: 'd',
         cardRole: 'Backend modules · web · order flow',
         description: 'Team-of-four skincare commerce platform with AI diagnosis and a React Native storefront. I built the backend business modules, web storefront/back-office and order flow.',
-        highlight: 'Orders are priced server-side, guarded by a state machine and idempotency: clients cannot change an amount and duplicate orders are blocked. Frontend types are generated from OpenAPI, and CI fails on contract drift.',
+        highlight: 'Orders are priced server-side, guarded by a state machine and idempotency: clients cannot change an amount and duplicate orders are blocked. The OpenAPI artifact is generated and diffed in CI; the web app still uses hand-written runtime types, a gap the companion note records.',
         result: 'Flyway migrations replay from an empty database, with a duplicate-version test. Admin notifications stay in sync across browser tabs.',
         role: 'Backend and web. I built the business modules and order flow, plus the web storefront/back-office. The AI diagnosis and React Native app were teammates\u2019 work.',
-        architecture: 'Spring Boot modular monolith, Next.js/React web, PostgreSQL/Redis, OpenAPI-generated frontend types, Flyway, Google Cloud Run.',
-        quality: 'Server-side pricing, order state machine and idempotency; CI fails on OpenAPI drift; Flyway replay and duplicate-version protection.',
+        architecture: 'Spring Boot modular monolith, Next.js/React web, PostgreSQL/Redis, OpenAPI artifact diffed in CI, hand-written runtime types, Flyway, Google Cloud Run.',
+        quality: 'Server-side pricing, order state machine and idempotency; CI diffs the generated OpenAPI artifact; runtime types are hand-written (documented gap); Flyway replay and duplicate-version protection.',
+        links: [{ label: 'Engineering gaps', href: '/work/odemlab/engineering-gaps/' }],
         linkHref: '/work/odemlab/', linkLabel: 'Architecture note' },
       { title: 'ProcureFlow: B2B procurement platform', year: '2026', kind: 'Full-stack \u00b7 Spring Boot & Angular', heading: 'ProcureFlow', lead: 'F',
         cardRole: 'Requests · approvals · budgets · AI copilot',
@@ -176,7 +187,7 @@ const en: Dict = {
     jobs: [
       { when: 'JUN 2026 – SEP 2026 · AGADIR, ON-SITE', title: 'End-of-year internship (PFA): Full-Stack Developer', org: 'Zorium, Technoparc Agadir', where: 'OdemLab platform · team of four',
         tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Redis', 'Next.js', 'React', 'TypeScript', 'Docker', 'Google Cloud Run', 'GitHub Actions'],
-        points: ['Backend business modules, especially orders: server-side pricing, state machine and idempotency.', 'Storefront and back-office: catalogue, product page and admin screens; frontend types generated from OpenAPI with CI failing on drift.', 'Notifications with batched delivery and per-recipient read state; Flyway migrations replayable from an empty database with duplicate-version protection.'] },
+        points: ['Backend business modules, especially orders: server-side pricing, state machine and idempotency.', 'Storefront and back-office: catalogue, product page and admin screens; a generated OpenAPI artifact is diffed in CI, while the runtime types are hand-written (documented gap).', 'Notifications with batched delivery and per-recipient read state; Flyway migrations replayable from an empty database with duplicate-version protection.'] },
       { when: 'JUL 2025 – SEP 2025 · REMOTE', title: 'Full-Stack Developer Intern', org: 'MOUSSA SOFT · Agadir',
         tags: ['PHP', 'Laravel', 'MySQL', 'JavaScript', 'Bootstrap'],
         points: ['Built MediCare: specialty search, online booking, schedules and patient records; three roles with slot checks that prevent double bookings.'] },
@@ -219,8 +230,8 @@ const en: Dict = {
     sub: 'A few notes from the work, not a manifesto.',
     role: 'Engineering student \u00b7 Full-stack developer',
     body: 'I started with embedded systems: sensors, firmware, a cane-counting device for my DUT thesis. That is where I learned that a product is only as good as the parts you cannot see. I moved to backend for the same reason: orders, permissions, migrations and failure states are where the real decisions live. I still care about the interface, but I want the system behind it to be correct first.',
-    currentlyLabel: 'Currently', currentlyBuilding: 'Currently preparing the release candidate for', currentlyOpen: 'Open for a PFE internship · February-June 2027.',
-    interests: ['Open source', 'System design', 'Chess', 'Martial arts'],
+    currentlyLabel: 'Currently', currentlyBuilding: 'preparing the release candidate for', currentlyOpen: 'Open for a PFE internship · February-June 2027.',
+    interests: ['Martial arts · gym training', 'Public GitHub projects'],
     langsTitle: 'Languages',
     langs: [{ l: 'Arabic', lvl: 'native' }, { l: 'French', lvl: 'professional' }, { l: 'English', lvl: 'professional' }],
   },
@@ -231,6 +242,8 @@ const en: Dict = {
     msg: 'Project details', msgPh: 'What are you building, and when?', send: 'Send message', sending: 'Sending…',
     success: '\u2713 Message sent. I\'ll get back to you soon.', error: '\u2717 Something went wrong. Try emailing me directly.',
     mailto: '\u2713 Your email app is opening with the message ready to send.',
+    errors: { required: 'Please fill out this field.', email: 'Enter a valid email address.' },
+    projectIntro: 'I\u2019d like to discuss {project}.', projectSubject: 'Portfolio contact: {project}',
     respondTime: 'Typically respond within 24 hours',
     retry: 'Try again',
     direct: 'Direct email', loc: 'Morocco', linkedin: 'LinkedIn', github: 'GitHub',
@@ -238,7 +251,7 @@ const en: Dict = {
     copy: 'Copy', copied: 'Copied', copyEmail: 'Copy email address',
     privacy: 'Contact form via Web3Forms · no advertising trackers.',
   },
-  footer: { top: 'Top', elsewhere: 'Elsewhere', explore: 'Explore', built: 'Built in Morocco \u00b7 Last updated December 2026 \u00b7 Cookie-less analytics \u00b7 no advertising trackers', pageTitle: 'Ahmed Ouarrali, Java / Spring Boot Full-Stack Engineer | PFE Internship' },
+  footer: { top: 'Top', elsewhere: 'Elsewhere', explore: 'Explore', built: 'Built in Morocco \u00b7 Last updated December 2026 \u00b7 Cookie-less analytics \u00b7 no advertising trackers' },
   dock: { home: 'Home', whatIDo: 'What I Do', work: 'Work', contact: 'Contact', lang: 'Language', nav: 'Quick navigation', footerNav: 'Footer navigation', toggle: 'Toggle light / dark mode', toggleLight: 'Switch to light mode', toggleDark: 'Switch to dark mode', resume: 'Résumé', cvFullStack: 'Full-Stack CV', cvQA: 'QA Automation CV', linkedin: 'LinkedIn', github: 'GitHub', email: 'Email', backToTop: 'Back to top' },
   error: {
     label: 'Error', title: 'Something went wrong.',
@@ -250,12 +263,19 @@ const en: Dict = {
 
 const fr: Dict = {
   dir: 'ltr',
+  meta: {
+    title: 'Ahmed Ouarrali | Ing\u00e9nieur Full-Stack Java / Spring Boot',
+    description: 'Ahmed Ouarrali, ing\u00e9nieur full-stack Java / Spring Boot. Stage PFE, f\u00e9vrier-juin 2027. \u00c9tudes de cas : OdemLab, ProcureFlow, Smart Campus.',
+    ogTitle: 'Ahmed Ouarrali | Ing\u00e9nieur Full-Stack Java / Spring Boot',
+    ogDescription: 'Ing\u00e9nieur full-stack Java 21 / Spring Boot. \u00c9tudes de cas : OdemLab, ProcureFlow, Smart Campus. Stage PFE, f\u00e9vrier-juin 2027.',
+    imageAlt: 'Ahmed Ouarrali, ing\u00e9nieur full-stack Java / Spring Boot, aper\u00e7u du portfolio',
+  },
   nav: { home: 'Accueil', whatIDo: 'Ce que je fais', work: 'Projets', experience: 'Parcours', behind: 'Technologies', contact: 'Contact', resume: 'CV', skipToContent: 'Aller au contenu', langChanged: 'Langue changée en français' },
   hero: {
     badge: 'Recherche stage de fin d\u2019\u00e9tudes (PFE)', titleA: 'Des backends Java, ', titleEm: 'des interfaces r\u00e9elles', titleB: ', une livraison test\u00e9e.',
     lede: 'Je suis Ahmed Ouarrali. Je construis des backends Java 21 / Spring Boot et les interfaces Angular ou React qui les utilisent. Je soigne les contrats, les tests et les d\u00e9ploiements que l\u2019on peut annuler proprement.',
-    ledeShort: 'Backends Java / Spring Boot, interfaces Angular ou React, livraison test\u00e9e.',
-    ctaWork: 'Lire les case studies', ctaContact: 'M\u2019\u00e9crire pour un PFE',
+    ledeShort: 'Je suis Ahmed Ouarrali. Backends Java / Spring Boot, interfaces Angular ou React. Stage de fin d\'\u00e9tudes (PFE), f\u00e9vrier-juin 2027.',
+    ctaWork: 'Lire les \u00e9tudes de cas', ctaContact: 'M\u2019\u00e9crire pour un PFE',
     avail: 'PFE 2027 \u00b7 Maroc ou Europe \u00b7 sur site ou \u00e0 distance',
   },
   plate: {
@@ -269,8 +289,8 @@ const fr: Dict = {
     proofStack: 'Stack',
     capabilities: [
       { title: 'Livrer tout le chemin', desc: 'Je construis le backend, la base et l\u2019interface qui les utilise. ProcureFlow : 12 modules, 118 endpoints HTTP, 35 entit\u00e9s JPA, 23 migrations.', details: 'Java 21, Spring Boot, Angular/React, PostgreSQL, Flyway, types g\u00e9n\u00e9r\u00e9s depuis OpenAPI, Docker.' },
-      { title: 'Rendre le chemin de l\u2019argent lisible', desc: 'Approbations, budgets et permissions sont des surfaces produit, pas des \u00e9crans admin. Je con\u00e7ois les \u00e9tats et les textes pour qu\u2019un utilisateur voie ce qui bloque et pourquoi.', details: 'Approbations \u00e0 paliers, r\u00e9servation budg\u00e9taire, isolation des tenants en 404, clavier et focus, WCAG 2.2, r\u00e9duction des animations.' },
-      { title: 'Traiter la justesse comme une fonctionnalit\u00e9', desc: 'L\u2019argent, les permissions et les nouvelles tentatives sont des invariants. Je teste les courses, pas seulement le chemin nominal.', details: 'Verrous pessimistes, cl\u00e9s d\u2019idempotence, 409 en cas de d\u00e9passement, 247 tests d\u2019int\u00e9gration, ArchUnit, Playwright.' },
+      { title: 'Rendre les flux d\u2019argent lisibles', desc: 'Approbations, budgets et permissions sont des surfaces produit, pas des \u00e9crans admin. Je con\u00e7ois les \u00e9tats et les textes pour qu\u2019un utilisateur voie ce qui bloque et pourquoi.', details: 'Approbations \u00e0 paliers, r\u00e9servation budg\u00e9taire, isolation des tenants en 404, clavier et focus, WCAG 2.2, r\u00e9duction des animations.' },
+      { title: 'Traiter la fiabilit\u00e9 comme une fonctionnalit\u00e9', desc: 'L\u2019argent, les permissions et les nouvelles tentatives sont des invariants. Je teste les conditions de concurrence, pas seulement le chemin nominal.', details: 'Verrous pessimistes, cl\u00e9s d\u2019idempotence, 409 en cas de d\u00e9passement, 247 tests d\u2019int\u00e9gration, ArchUnit, Playwright.' },
       { title: 'Livrer EN/FR sans d\u00e9rive', desc: 'Une source de textes typ\u00e9e, deux URLs, un test qui d\u00e9tecte le fran\u00e7ais non traduit. Le s\u00e9lecteur de langue change l\u2019URL, pas seulement l\u2019\u00e9tat.', details: 'Dictionnaire EN/FR typ\u00e9, `/` et `/fr/`, hreflang et canonical, test de fuite de fran\u00e7ais.' },
     ],
   },
@@ -288,17 +308,18 @@ const fr: Dict = {
       { title: 'OdemLab : plateforme e-commerce soins', year: '2026', kind: '\u00c9quipe de 4 \u00b7 D\u00e9p\u00f4t priv\u00e9', heading: 'OdemLab', lead: 'd',
         cardRole: 'Modules m\u00e9tier \u00b7 web \u00b7 commandes',
         description: 'Plateforme de soins de la peau d\u00e9velopp\u00e9e en \u00e9quipe de quatre, avec diagnostic IA et boutique React Native. J\u2019ai construit les modules m\u00e9tier backend, la vitrine web/back-office et le tunnel de commande.',
-        highlight: 'Les commandes sont tarif\u00e9es c\u00f4t\u00e9 serveur, prot\u00e9g\u00e9es par une machine \u00e0 \u00e9tats et l\u2019idempotence : un client ne peut pas modifier un montant et une commande ne peut pas \u00eatre cr\u00e9\u00e9e deux fois. Les types frontend sont g\u00e9n\u00e9r\u00e9s depuis l\u2019OpenAPI, et la CI \u00e9choue en cas de d\u00e9rive.',
+        highlight: 'Les commandes sont tarif\u00e9es c\u00f4t\u00e9 serveur, prot\u00e9g\u00e9es par une machine \u00e0 \u00e9tats et l\u2019idempotence : un client ne peut pas modifier un montant et une commande ne peut pas \u00eatre cr\u00e9\u00e9e deux fois. L\u2019artefact OpenAPI est g\u00e9n\u00e9r\u00e9 et compar\u00e9 en CI ; l\u2019application web utilise encore des types runtime \u00e9crits \u00e0 la main, un \u00e9cart document\u00e9 dans la note.',
         result: 'Les migrations Flyway se rejouent depuis une base vide, avec un test de version dupliqu\u00e9e. Les notifications admin restent synchronis\u00e9es entre les onglets.',
         role: 'Backend et web. J\u2019ai construit les modules m\u00e9tier et le tunnel de commande, ainsi que la vitrine web/back-office. Le diagnostic IA et l\u2019application React Native sont le travail de mes co\u00e9quipiers.',
-        architecture: 'Monolithe modulaire Spring Boot, web Next.js/React, PostgreSQL/Redis, types frontend g\u00e9n\u00e9r\u00e9s depuis OpenAPI, Flyway, Google Cloud Run.',
-        quality: 'Tarification serveur, machine \u00e0 \u00e9tats et idempotence des commandes ; CI en \u00e9chec sur d\u00e9rive OpenAPI ; migrations Flyway rejouables avec protection anti-version dupliqu\u00e9e.',
+        architecture: 'Monolithe modulaire Spring Boot, web Next.js/React, PostgreSQL/Redis, artefact OpenAPI compar\u00e9 en CI, types runtime \u00e9crits \u00e0 la main, Flyway, Google Cloud Run.',
+        quality: 'Tarification serveur, machine \u00e0 \u00e9tats et idempotence des commandes ; CI compare l\u2019artefact OpenAPI g\u00e9n\u00e9r\u00e9 ; types runtime \u00e9crits \u00e0 la main (\u00e9cart document\u00e9) ; migrations Flyway rejouables avec protection anti-version dupliqu\u00e9e.',
+        links: [{ label: 'Gaps d\u2019ing\u00e9nierie', href: '/work/odemlab/engineering-gaps/' }],
         linkHref: '/work/odemlab/', linkLabel: 'Note d\u2019architecture' },
       { title: 'ProcureFlow : approvisionnement B2B', year: '2026', kind: 'Full-stack \u00b7 Spring Boot & Angular', heading: 'ProcureFlow', lead: 'F',
         cardRole: 'Demandes \u00b7 approbations \u00b7 budgets \u00b7 copilote IA',
         description: 'Plateforme d\u2019achats B2B multi-tenant : demandes, approbations, fournisseurs, commandes, factures et budgets. Les demandes suivent un circuit d\u2019approbation \u00e0 paliers avec d\u00e9l\u00e9gation born\u00e9e, et le budget est r\u00e9serv\u00e9 atomiquement \u00e0 l\u2019approbation.',
         highlight: 'Isolement multi-tenant : les acc\u00e8s inter-tenant r\u00e9pondent 404, jamais 403. Les montants sont recalcul\u00e9s c\u00f4t\u00e9 serveur avec des cl\u00e9s d\u2019idempotence, et les types du frontend sont g\u00e9n\u00e9r\u00e9s depuis le contrat d\u2019API.',
-        result: 'Rotation des jetons JWT, interface bilingue FR/EN et copilote IA derri\u00e8re un port provider. Le copilote est d\u00e9sactiv\u00e9 par d\u00e9faut ; il n\u2019y a pas encore de preuve live du provider.',
+        result: 'Rotation des jetons JWT, interface bilingue FR/EN et copilote IA derri\u00e8re une interface de fournisseur. Le copilote est d\u00e9sactiv\u00e9 par d\u00e9faut ; il n\u2019y a pas encore de validation avec un fournisseur r\u00e9el.',
         role: 'Solo full-stack \u00b7 52 jours \u00b7 340+ commits. Workflows d\u2019approvisionnement multi-tenant, approbations, budgets, isolation des donn\u00e9es et copilote IA.',
         architecture: 'Monolithe modulaire Spring Boot, SPA Angular, PostgreSQL/MongoDB, Flyway, JWT courts avec rotation, Docker.',
         quality: '247 tests d\u2019int\u00e9gration + 90 tests unitaires/ArchUnit ; 90,7 % de lignes / 70,8 % de branches ; 85 Vitest ; 116 Playwright. Isolation des tenants, r\u00e9servation budg\u00e9taire atomique, fronti\u00e8res de modules v\u00e9rifi\u00e9es automatiquement.',
@@ -356,7 +377,7 @@ const fr: Dict = {
     jobs: [
       { when: 'JUIN 2026 \u2013 SEPT. 2026 \u00b7 AGADIR, SUR SITE', title: 'Stage de fin d\u2019ann\u00e9e (PFA) : D\u00e9veloppeur Full-Stack', org: 'Zorium, Technoparc Agadir', where: 'Plateforme OdemLab \u00b7 \u00e9quipe de quatre',
         tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Redis', 'Next.js', 'React', 'TypeScript', 'Docker', 'Google Cloud Run', 'GitHub Actions'],
-        points: ['Modules m\u00e9tier backend, en particulier les commandes : tarification serveur, machine \u00e0 \u00e9tats et idempotence.', 'Vitrine et back-office : catalogue, fiche produit et \u00e9crans admin ; types frontend g\u00e9n\u00e9r\u00e9s depuis l\u2019OpenAPI, avec \u00e9chec CI en cas de d\u00e9rive.', 'Notifications group\u00e9es avec \u00e9tat de lecture par destinataire ; migrations Flyway rejouables depuis une base vide avec protection contre les versions dupliqu\u00e9es.'] },
+        points: ['Modules m\u00e9tier backend, en particulier les commandes : tarification serveur, machine \u00e0 \u00e9tats et idempotence.', 'Vitrine et back-office : catalogue, fiche produit et \u00e9crans admin ; un artefact OpenAPI g\u00e9n\u00e9r\u00e9 est compar\u00e9 en CI, tandis que les types runtime sont \u00e9crits \u00e0 la main (\u00e9cart document\u00e9).', 'Notifications group\u00e9es avec \u00e9tat de lecture par destinataire ; migrations Flyway rejouables depuis une base vide avec protection contre les versions dupliqu\u00e9es.'] },
       { when: 'JUIL. 2025 \u2013 SEPT. 2025 \u00b7 DISTANCIEL', title: 'Stagiaire D\u00e9veloppeur Full-Stack', org: 'MOUSSA SOFT \u00b7 Agadir',
         tags: ['PHP', 'Laravel', 'MySQL', 'JavaScript', 'Bootstrap'],
         points: ['MediCare : recherche par sp\u00e9cialit\u00e9, r\u00e9servation en ligne, plannings et dossiers patients ; trois r\u00f4les avec contr\u00f4le des cr\u00e9neaux.'] },
@@ -399,8 +420,8 @@ const fr: Dict = {
     sub: 'Quelques notes de travail, pas un manifeste.',
     role: '\u00c9l\u00e8ve-ing\u00e9nieur \u00b7 D\u00e9veloppeur full-stack',
     body: 'J\u2019ai commenc\u00e9 par l\u2019embarqu\u00e9 : capteurs, firmware, un syst\u00e8me de comptage de cannes pour mon projet de DUT. C\u2019est l\u00e0 que j\u2019ai compris qu\u2019un produit vaut ce que valent ses parties invisibles. Je suis pass\u00e9 au backend pour la m\u00eame raison : commandes, permissions, migrations et \u00e9tats d\u2019\u00e9chec sont l\u00e0 o\u00f9 se prennent les vraies d\u00e9cisions. L\u2019interface compte toujours, mais je veux d\u2019abord que le syst\u00e8me derri\u00e8re soit correct.',
-    currentlyLabel: 'En ce moment', currentlyBuilding: 'Je pr\u00e9pare la release candidate de', currentlyOpen: 'Ouvert \u00e0 un stage PFE \u00b7 f\u00e9vrier-juin 2027.',
-    interests: ['Open source', 'Conception de syst\u00e8mes', '\u00c9checs', 'Arts martiaux'],
+    currentlyLabel: 'En ce moment', currentlyBuilding: 'je pr\u00e9pare la release candidate de', currentlyOpen: 'Ouvert \u00e0 un stage PFE \u00b7 f\u00e9vrier-juin 2027.',
+    interests: ['Arts martiaux \u00b7 entra\u00eenement en salle', 'D\u00e9p\u00f4ts publics sur GitHub'],
     langsTitle: 'Langues',
     langs: [{ l: 'Arabe', lvl: 'maternelle' }, { l: 'Fran\u00e7ais', lvl: 'professionnel' }, { l: 'Anglais', lvl: 'professionnel' }],
   },
@@ -411,6 +432,8 @@ const fr: Dict = {
     msg: 'D\u00e9tails du projet', msgPh: 'Que construisez-vous, et pour quand ?', send: 'Envoyer', sending: 'Envoi…',
     success: '\u2713 Message envoy\u00e9. Je vous r\u00e9ponds vite.', error: '\u2717 Une erreur s\u2019est produite. \u00c9crivez-moi directement.',
     mailto: '\u2713 Votre application e-mail s\u2019ouvre avec le message pr\u00eat \u00e0 envoyer.',
+    errors: { required: 'Merci de remplir ce champ.', email: 'Saisissez une adresse e-mail valide.' },
+    projectIntro: 'Je souhaite discuter de {project}.', projectSubject: 'Contact portfolio : {project}',
     respondTime: 'Je r\u00e9ponds g\u00e9n\u00e9ralement sous 24 heures',
     retry: 'R\u00e9essayer',
     direct: 'E-mail direct', loc: 'Maroc', linkedin: 'LinkedIn', github: 'GitHub',
@@ -418,7 +441,7 @@ const fr: Dict = {
     copy: 'Copier', copied: 'Copi\u00e9', copyEmail: 'Copier l\u2019adresse e-mail',
     privacy: 'Formulaire via Web3Forms \u00b7 pas de traceurs publicitaires.',
   },
-  footer: { top: 'Haut', elsewhere: 'Ailleurs', explore: 'Explorer', built: 'Construit au Maroc \u00b7 Mis \u00e0 jour en d\u00e9cembre 2026 \u00b7 Mesure d\u2019audience sans cookies \u00b7 pas de traceurs publicitaires', pageTitle: 'Ahmed Ouarrali, Ing\u00e9nieur Full-Stack Java / Spring Boot | Stage PFE' },
+  footer: { top: 'Haut', elsewhere: 'Ailleurs', explore: 'Explorer', built: 'Construit au Maroc \u00b7 Mis \u00e0 jour en d\u00e9cembre 2026 \u00b7 Mesure d\u2019audience sans cookies \u00b7 pas de traceurs publicitaires' },
   dock: { home: 'Accueil', whatIDo: 'Ce que je fais', work: 'Projets', contact: 'Contact', lang: 'Langue', nav: 'Navigation rapide', footerNav: 'Navigation du pied de page', toggle: 'Basculer mode clair / sombre', toggleLight: 'Passer en mode clair', toggleDark: 'Passer en mode sombre', resume: 'CV', cvFullStack: 'CV Full-Stack', cvQA: 'CV QA Automatisation', linkedin: 'LinkedIn', github: 'GitHub', email: 'E-mail', backToTop: 'Retour en haut' },
   error: {
     label: 'Erreur', title: 'Un probl\u00e8me est survenu.',
@@ -492,7 +515,7 @@ export const PROJECT_GALLERIES: ProjectGalleryImageT[][] = [
     {
       src: '/assets/work/gallery/procureflow-analytics.webp', width: 1600, height: 900,
       alt: { en: 'ProcureFlow spend analytics', fr: 'Analytique des d\u00e9penses ProcureFlow' },
-      label: { en: 'Analytics', fr: 'Analytique' },
+      label: { en: 'Analytics', fr: 'Analyse des d\u00e9penses' },
     },
     {
       src: '/assets/work/gallery/procureflow-copilot.webp', width: 1600, height: 900,
@@ -530,7 +553,7 @@ export const PROJECT_GALLERIES: ProjectGalleryImageT[][] = [
     {
       src: '/assets/work/gallery/fittrack-mobile.webp', width: 500, height: 545,
       alt: { en: 'FitTrack mobile sessions screen', fr: '\u00c9cran mobile des s\u00e9ances FitTrack' },
-      label: { en: 'Mobile sessions', fr: 'S\u00e9ances mobile' },
+      label: { en: 'Mobile sessions', fr: 'S\u00e9ances sur mobile' },
     },
   ],
   [

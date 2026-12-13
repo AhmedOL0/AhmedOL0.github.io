@@ -6,12 +6,12 @@
     <script>
       /* Pre-paint theme + language: mirrors the React initializers so first-time
          light-mode / FR / AR visitors never see a flash of the wrong theme. */
-      try{(function(){var d=document.documentElement;var t=null;try{t=localStorage.getItem('ao-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark'}d.setAttribute('data-theme',t);var l=null;try{l=localStorage.getItem('ao-lang')}catch(e){}if(l!=='fr'&&l!=='en'){var n=(navigator.language||'en').toLowerCase();l=n.indexOf('fr')===0?'fr':'en'}d.setAttribute('lang',l);d.setAttribute('dir','ltr')})()}catch(e){}
+      try{(function(){var d=document.documentElement;var t=null;try{t=localStorage.getItem('ao-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark'}d.setAttribute('data-theme',t);var p=location.pathname;var l=(p==='/fr'||p.indexOf('/fr/')===0)?'fr':'en';d.setAttribute('lang',l);d.setAttribute('dir','ltr')})()}catch(e){}
     </script>
     <title>Ahmed Ouarrali | Java / Spring Boot Full-Stack Engineer</title>
     <meta name="description" content="Ahmed Ouarrali - Java / Spring Boot full-stack engineer. PFE internship, Feb-Jun 2027. Case studies: OdemLab, ProcureFlow, Smart Campus." />
     <meta name="robots" content="index, follow" />
-    <meta name="date" content="2026-12-08" />
+    <meta name="date" content="2026-12-13" />
     <meta name="author" content="Ahmed Ouarrali" />
     <link rel="canonical" href="https://ahmedol0.github.io/" />
     <link rel="alternate" hreflang="en" href="https://ahmedol0.github.io/" />
@@ -47,7 +47,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preload" as="image" href="/assets/photo-480.webp" imagesrcset="/assets/photo-240.webp 240w, /assets/photo-480.webp 480w" imagesizes="(max-width: 640px) 40vw, 240px" fetchpriority="high" type="image/webp" />
+    <link rel="preload" as="image" href="/assets/photo-480.webp" imagesrcset="/assets/photo-240.webp 240w, /assets/photo-480.webp 480w" imagesizes="(max-width: 959px) 40vw, 300px" fetchpriority="high" type="image/webp" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/newsreader-latin.woff2" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/inter-latin.woff2" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/mono-latin.woff2" />
@@ -57,7 +57,7 @@
          first paint by src/analytics.ts so it never competes with LCP. -->
     <script type="application/ld+json">
     {"@context":"https://schema.org","@graph":[
-      {"@type":"ProfilePage","dateModified":"2026-12-08","mainEntity":{"@id":"https://ahmedol0.github.io/#person"}},
+      {"@type":"ProfilePage","dateModified":"2026-12-13","mainEntity":{"@id":"https://ahmedol0.github.io/#person"}},
       {"@type":"WebSite","@id":"https://ahmedol0.github.io/#site","url":"https://ahmedol0.github.io/","name":"Ahmed Ouarrali · Portfolio","inLanguage":["en","fr"],"author":{"@id":"https://ahmedol0.github.io/#person"}},
       {"@type":"Person","@id":"https://ahmedol0.github.io/#person","name":"Ahmed Ouarrali",
        "description":"Java / Spring Boot full-stack engineer and software engineering student at ENSIASD.",
@@ -65,11 +65,12 @@
        "email":"mailto:ahmedouarrali12@gmail.com",
        "url":"https://ahmedol0.github.io",
        "image":"https://ahmedol0.github.io/assets/photo-480.webp",
-       "address":{"@type":"PostalAddress","addressCountry":"MA","addressLocality":"Morocco"},
+       "address":{"@type":"PostalAddress","addressCountry":"MA"},
        "sameAs":["https://github.com/AhmedOL0","https://www.linkedin.com/in/ahmed-ouarrali"],
        "knowsAbout":["Java 21","Spring Boot","Spring Security","Angular","React","Next.js","PostgreSQL","MongoDB","Redis","Docker","Google Cloud Run","OpenAPI","Playwright"],
        "knowsLanguage":["Arabic","French","English"],
-       "alumniOf":[{"@type":"CollegeOrUniversity","name":"ENSIASD, Ibn Zohr University"},{"@type":"CollegeOrUniversity","name":"EST Oujda, Higher School of Technology"}],
+       "alumniOf":[{"@type":"CollegeOrUniversity","name":"EST Oujda, Higher School of Technology"}],
+        "affiliation":[{"@type":"CollegeOrUniversity","name":"ENSIASD, Ibn Zohr University"}],
        "seeks":"Final-year engineering internship (PFE), February-June 2027, backend or full-stack"}
     ]}
     </script>
@@ -131,8 +132,8 @@
         </ul>
         <h2>Selected work</h2>
         <ul>
-          <li><strong>OdemLab</strong> (Zorium, team of four): skincare commerce platform. Backend business modules and order flow with server-side pricing, state machine and idempotency; web storefront and back-office with OpenAPI-generated frontend types; Flyway migrations and admin notifications.</li>
-          <li><strong>ProcureFlow</strong>: multi-tenant B2B procurement platform with requests, approvals, budgets, invoices and an AI copilot behind a provider port (disabled by default). Spring Boot, Angular, PostgreSQL, MongoDB. <a href="https://github.com/AhmedOL0/ProcureFlow">Repository</a>.</li>
+          <li><strong>OdemLab</strong> (Zorium, team of four): skincare commerce platform. Backend business modules and order flow with server-side pricing, state machine and idempotency; web storefront and back-office; a generated OpenAPI artifact diffed in CI, while the runtime types are hand-written (documented gap); Flyway migrations and admin notifications. <a href="/work/odemlab/">Architecture note</a>.</li>
+          <li><strong>ProcureFlow</strong>: multi-tenant B2B procurement platform with requests, approvals, budgets, invoices and an AI copilot behind a provider port (disabled by default). Spring Boot, Angular, PostgreSQL, MongoDB. 247 integration tests and 90.7% line coverage. <a href="/work/procureflow/">Case study</a> · <a href="https://github.com/AhmedOL0/ProcureFlow">Repository</a>.</li>
           <li><strong>Smart Campus Companion</strong>: Flutter campus app with QR room sheets, an AR view, timetable, bookings, moderated announcements and incident reports across three roles.</li>
           <li><strong>FitTrack</strong>: personal fitness web app with programmes, sessions, performance logs, BMI and daily energy, an exercise library and an admin area.</li>
           <li><strong>SmartSummarizer</strong>: team NLP project turning course PDFs into summaries, audio, quizzes and mind maps with CamemBERT and Groq.</li>
