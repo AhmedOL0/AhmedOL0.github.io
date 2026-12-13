@@ -119,6 +119,9 @@ test.describe('Case-study content', () => {
     await expect(dialog.locator('.pd-case')).toContainText('Solo full-stack');
     await expect(dialog.locator('.pd-case')).toContainText('247 integration tests');
     await expect(dialog.locator('.pd-case')).toContainText('90.7% line');
+    await expect(dialog.locator('.pd-label').filter({ hasText: 'Delivered' })).toHaveCount(1);
+    const galleryNoteSize = await dialog.locator('.pd-gallery-note').evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    expect(galleryNoteSize, 'gallery note is readable').toBeGreaterThanOrEqual(11.5);
 
     await dialog.locator('.pd-shot-open').first().click();
     const lightbox = page.locator('dialog.project-lightbox');
@@ -213,6 +216,9 @@ test.describe('Case-study content', () => {
     await expect(btn).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(btn).toContainText('Copied');
+    const privacy = (await page.locator('.contact-privacy').textContent()) ?? '';
+    expect(privacy).toContain('GoatCounter');
+    expect(privacy).toContain('performance/error');
   });
 
   test('no fabricated-role language anywhere', async ({ page }) => {

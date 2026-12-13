@@ -165,7 +165,7 @@ test.describe('Mobile hero cover', () => {
       const dock = await page.locator('.dock').boundingBox();
       const contact = page.locator('.hero-contact');
       const contactVisible = await contact.isVisible();
-      if (vp.width <= 340 || vp.height <= 700) {
+      if (vp.height <= 700) {
         expect(contactVisible, `secondary contact hidden at ${vp.width}×${vp.height}`).toBe(false);
       } else {
         expect(contactVisible, `primary contact visible at ${vp.width}×${vp.height}`).toBe(true);

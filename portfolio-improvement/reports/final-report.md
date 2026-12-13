@@ -43,6 +43,7 @@
 - Lot 13: ProcureFlow December demo and screenshots, 245/90/85 test facts, current entity/migration counts and the dev-seed audit fix
 - Lot 14: ProcureFlow December 8 demo with invoices, 247/90/85 facts, 35 JPA entities and release-semantics alignment
 - Lot 16: December 13 audit fixes: Campus metadata, OdemLab contract truth, mobile hero, reduced motion, language metadata, no-JS case links and Discuss context
+- Lot 17: small audit pass: desktop PFE, 320px email, Delivered label, readable microcopy and analytics inventory
 - CV endpoints served as PDF
 
 ## Not independently scored

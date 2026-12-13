@@ -253,3 +253,12 @@
 - No-JS fallbacks now link both standalone case studies and state ProcureFlow's 247 integration tests / 90.7% line coverage; llms.txt labels the five hash-only dialogs as interactive.
 - ProcureFlow now links the current operations release checklist, and the About "Currently" duplication is gone. README claims, JSON-LD address/affiliation and the portrait preload sizes were corrected.
 - Post-fix live Lighthouse on 2026-12-13: mobile 95/100/100/100 (LCP 1.3 s, CLS 0.034) and desktop 100/100/100/100 (LCP 0.7 s, CLS 0). The mobile drop from 96 is a TBT/lab variance, not a layout or accessibility regression. Full 608-test suite passes.
+
+## Lot 17: small audit pass
+
+- Desktop hero lede now expands "final-year internship (PFE), Feb-Jun 2027"; the mobile short lede already carried it.
+- Restored the direct email at 320x844, where it clears the dock with 55 px. Only portrait screens at 700 px height or less hide it now.
+- Renamed the project "Outcome" label to "Delivered" / "Livré" because the values describe shipped scope, not measured impact.
+- Raised the gallery note and contact privacy copy from 0.56-0.58rem to 0.72rem, and capped dialog prose at 68ch.
+- Privacy copy now inventories what GoatCounter actually receives: page views plus performance/error events, no cookies or advertising trackers. `llms.txt` matches.
+- Full 608-test suite passes.

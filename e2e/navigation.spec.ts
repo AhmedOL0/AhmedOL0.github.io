@@ -38,6 +38,7 @@ test.describe('Navigation & Interaction', () => {
 
   test('language switcher changes content', async ({ page }) => {
     const initialTitle = await page.locator('h1').innerText();
+    await expect(page.locator('.lede-full')).toContainText('final-year internship (PFE), Feb-Jun 2027');
 
     const frBtn = page.locator('.langsw button', { hasText: 'FR' });
     await frBtn.click();
@@ -45,6 +46,7 @@ test.describe('Navigation & Interaction', () => {
 
     const frTitle = await page.locator('h1').innerText();
     expect(frTitle).not.toBe(initialTitle);
+    await expect(page.locator('.lede-full')).toContainText('stage de fin d’études (PFE), février-juin 2027');
     await expect(page).toHaveURL(/\/fr\/$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/fr\/$/);
