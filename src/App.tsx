@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, type ReactNode } from 'react';
+import { Component, lazy, Suspense, type ReactNode } from 'react';
 import Dock, { TopPills } from './components/Dock';
 import Hero from './components/Hero';
 import MagneticCursor from './components/MagneticCursor';
@@ -105,7 +105,7 @@ function Footer() {
   );
 }
 
-const STICKY_SECTIONS = ['what-i-do', 'work', 'experience', 'education', 'behind', 'about', 'contact'];
+const STICKY_SECTIONS = ['what-i-do', 'work', 'experience', 'behind', 'contact'];
 
 // Reserve space for below-fold chunks on slow networks: avoids a flash of
 // empty page + layout shift when lazy sections stream in. Pure decoration.
@@ -136,7 +136,6 @@ function Site() {
   const showTop = useBackToTop();
   const active = useActiveSection(STICKY_SECTIONS);
   useHashScroll();
-  useEffect(() => { document.title = t.footer.pageTitle; }, [t.footer.pageTitle]);
 
   return (
     <>

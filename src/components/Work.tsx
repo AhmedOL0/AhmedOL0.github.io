@@ -65,10 +65,12 @@ export default function Work() {
     setOpenProject(null);
   };
 
-  const discussProject = () => {
+  const discussProject = (title: string) => {
     // Closing through history.back() would race the anchor navigation, so
     // replace the case entry in place, then move to the contact section once
     // the dialog (and its scroll lock/focus return) has unmounted.
+    try { sessionStorage.setItem('ao-contact-project', title); } catch { /* ignore */ }
+    window.dispatchEvent(new CustomEvent('ao:contact-project', { detail: title }));
     fromPageRef.current = false;
     setOpenProject(null);
     if (window.location.hash.startsWith('#case-')) {
@@ -139,7 +141,8 @@ export default function Work() {
               key={cardIds[i]}
               p={p}
               th={th}
-              i={renderIndex}
+              i={i}
+              renderIndex={renderIndex}
               cardId={cardIds[i]}
               gallery={PROJECT_GALLERIES[i]}
               onExplore={() => openCaseStudy(i)}
@@ -194,7 +197,7 @@ export default function Work() {
   );
 }
 
-function Card({ p, th, i, cardId, gallery, onExplore, featured = false }: { p: { year: string; kind: string; title: string; description: string; highlight: string; result?: string; linkHref?: string; linkLabel?: string; cardRole?: string }; th: { pre: string; em: string; post: string }; i: number; cardId: string; gallery: ProjectGalleryImageT[]; onExplore: () => void; featured?: boolean }) {
+function Card({ p, th, i, renderIndex, cardId, gallery, onExplore, featured = false }: { p: { year: string; kind: string; title: string; description: string; highlight: string; result?: string; linkHref?: string; linkLabel?: string; cardRole?: string }; th: { pre: string; em: string; post: string }; i: number; renderIndex: number; cardId: string; gallery: ProjectGalleryImageT[]; onExplore: () => void; featured?: boolean }) {
   const { t, lang } = useLang();
   const [tagsExpanded, setTagsExpanded] = useState(false);
   const [shotIndex, setShotIndex] = useState(0);
@@ -224,7 +227,7 @@ function Card({ p, th, i, cardId, gallery, onExplore, featured = false }: { p: {
   return (
     <article
       id={`work-${cardId}`}
-      className={`card rise${featured ? ' card--featured' : ''}`} style={{ animationDelay: `${Math.min(i, 5) * 90}ms` }}
+      className={`card rise${featured ? ' card--featured' : ''}`} style={{ animationDelay: `${Math.min(renderIndex, 5) * 90}ms` }}
       onAnimationEnd={(e) => { e.currentTarget.classList.remove('rise'); }}
     >
       <div className={`thumb ${PROJECT_THUMBS[i]}${gallery.length > 0 ? ' thumb--image thumb--carousel' : ''}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>

@@ -14,7 +14,7 @@ type ProjectDialogProps = {
   onPrev: () => void;
   onNext: () => void;
   onClose: () => void;
-  onDiscuss: () => void;
+  onDiscuss: (title: string) => void;
 };
 
 function GalleryShot({ shot, onOpen }: { shot: ProjectGalleryImageT; onOpen: () => void }) {
@@ -113,6 +113,23 @@ export default function ProjectDialog({ project, gallery, tags, position, total,
         }
       }}
       onKeyDown={(event) => {
+        if (event.key === 'Tab' && activeShotIndex === null) {
+          const dialog = dialogRef.current;
+          if (!dialog) return;
+          const focusables = Array.from(dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+            .filter((el) => el.offsetParent !== null);
+          if (focusables.length === 0) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+          return;
+        }
         if (activeShotIndex !== null || position < 0) return;
         if (event.key === 'ArrowLeft') {
           event.preventDefault();
@@ -250,7 +267,7 @@ export default function ProjectDialog({ project, gallery, tags, position, total,
                 {project.linkLabel}<span className="arr">&rarr;</span>
               </a>
             )}
-            <button type="button" className="btn btn-gold btn-sm" onClick={onDiscuss}>
+            <button type="button" className="btn btn-gold btn-sm" onClick={() => onDiscuss(project.title)}>
               {t.work.discuss}<span className="arr">&rarr;</span>
             </button>
           </div>

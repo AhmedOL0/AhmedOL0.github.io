@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#161310" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#F7F4ED" media="(prefers-color-scheme: light)">
@@ -31,18 +32,18 @@
   <meta name="twitter:description" content="Contrat généré mais pas consommé, ArchUnit qui verrouille les couches et pas les modules, Redis comme état partagé.">
   <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"TechArticle","headline":"Gaps d’ingénierie OdemLab","description":"Contrat généré mais pas consommé, ArchUnit qui verrouille les couches et pas les modules, Redis comme état partagé.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-06","inLanguage":"fr","mainEntityOfPage":"https://ahmedol0.github.io/fr/work/odemlab/engineering-gaps/"}
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"Gaps d’ingénierie OdemLab","description":"Contrat généré mais pas consommé, ArchUnit qui verrouille les couches et pas les modules, Redis comme état partagé.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-13","inLanguage":"fr","mainEntityOfPage":"https://ahmedol0.github.io/fr/work/odemlab/engineering-gaps/"}
   </script>
   <link rel="stylesheet" href="/work/note.css">
 </head>
 <body>
   <div class="wrap">
-    <a class="back" href="/fr/work/odemlab/">← Retour à la note d’architecture</a>
+    <nav class="back-nav" aria-label="Navigation de l’étude de cas"><a class="back" href="/fr/work/odemlab/">← Retour à la note d’architecture</a></nav>
 
     <header>
       <p class="kicker">Étude de cas · OdemLab · Gaps d’ingénierie</p>
       <h1>Trois gaps que je fermerais.</h1>
-      <p class="lede">La note d’architecture décrit ce qui a marché. Cette note compagnon décrit trois endroits où l’implémentation était moins complète que l’architecture ne le suggérait : le contrat, les frontières de modules et Redis.</p>
+      <p class="lede">La note d’architecture décrit ce qui a marché et indique désormais l’écart de contrat. Cette note compagnon décrit trois endroits où l’implémentation était moins complète que l’architecture ne le suggérait : le contrat, les frontières de modules et Redis.</p>
       <dl class="meta">
         <div><dt>Rôle</dt><dd>Stagiaire développeur full-stack · backend et web</dd></div>
         <div><dt>Équipe</dt><dd>Quatre personnes · Zorium, Agadir</dd></div>

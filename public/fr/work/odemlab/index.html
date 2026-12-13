@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#161310" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#F7F4ED" media="(prefers-color-scheme: light)">
@@ -31,13 +32,13 @@
   <meta name="twitter:description" content="Flux de commande backend, tarification serveur, états explicites, contrats OpenAPI, migrations Flyway et notifications admin.">
   <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"TechArticle","headline":"Note d’architecture OdemLab","description":"Flux de commande backend, tarification serveur, états explicites, contrats OpenAPI, migrations Flyway et notifications admin.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-01","dateModified":"2026-12-06","inLanguage":"fr","mainEntityOfPage":"https://ahmedol0.github.io/fr/work/odemlab/"}
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"Note d’architecture OdemLab","description":"Flux de commande backend, tarification serveur, états explicites, contrats OpenAPI, migrations Flyway et notifications admin.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-01","dateModified":"2026-12-13","inLanguage":"fr","mainEntityOfPage":"https://ahmedol0.github.io/fr/work/odemlab/"}
   </script>
   <link rel="stylesheet" href="/work/note.css">
 </head>
 <body>
   <div class="wrap">
-    <a class="back" href="/fr/">← Retour au portfolio</a>
+    <nav class="back-nav" aria-label="Navigation de l’étude de cas"><a class="back" href="/fr/">← Retour au portfolio</a></nav>
 
     <header>
       <p class="kicker">Étude de cas · OdemLab</p>
@@ -86,8 +87,9 @@
 
       <section>
         <h2>Contrats</h2>
-        <p>L’application web consomme des types générés depuis le contrat OpenAPI du backend. La CI échoue quand les types générés dérivent du contrat live.</p>
-        <p>C’est moins cher que découvrir un décalage au runtime, et ça rend la frontière frontend/backend explicite.</p>
+        <p>Le backend publie un document OpenAPI. Un artefact généré est versionné et comparé en CI, mais ce n’est pas le contrat runtime de l’application web : elle importe des types écrits à la main. La note d’écarts documente cette frontière.</p>
+        <p>La CI attrape la dérive de l’artefact généré ; elle ne peut pas attraper celle des types écrits à la main. C’est l’écart que je fermerais en important les schémas générés au point d’usage.</p>
+        <p><a href="/fr/work/odemlab/engineering-gaps/">Lire l’écart de contrat →</a></p>
       </section>
 
       <section>
@@ -116,7 +118,7 @@
         <ul>
           <li><strong>Totaux serveur :</strong> un peu plus de travail backend, mais le client n’est jamais responsable de l’argent.</li>
           <li><strong>États explicites :</strong> plus de code qu’une colonne de statut, mais les transitions invalides échouent à un seul endroit.</li>
-          <li><strong>Contrat en CI :</strong> un check de pipeline en plus, mais la dérive est attrapée avant le navigateur.</li>
+          <li><strong>Contrat en CI :</strong> un check de pipeline en plus, mais il ne prouve que l’artefact généré ; les types runtime restent écrits à la main.</li>
           <li><strong>Replay des migrations :</strong> plus lent que tester sur une base chaude, mais ça attrape les erreurs qui comptent.</li>
         </ul>
       </section>

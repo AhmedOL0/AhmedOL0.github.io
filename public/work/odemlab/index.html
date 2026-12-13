@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#161310" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#F7F4ED" media="(prefers-color-scheme: light)">
@@ -29,13 +30,13 @@
   <meta name="twitter:description" content="Backend order flow, server-side pricing, explicit states, OpenAPI contracts, Flyway migrations and admin notifications.">
   <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"TechArticle","headline":"OdemLab architecture note","description":"Backend order flow, server-side pricing, explicit states, OpenAPI contracts, Flyway migrations and admin notifications.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-01","dateModified":"2026-12-06","mainEntityOfPage":"https://ahmedol0.github.io/work/odemlab/"}
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"OdemLab architecture note","description":"Backend order flow, server-side pricing, explicit states, OpenAPI contracts, Flyway migrations and admin notifications.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-01","dateModified":"2026-12-13","mainEntityOfPage":"https://ahmedol0.github.io/work/odemlab/"}
   </script>
   <link rel="stylesheet" href="/work/note.css">
 </head>
 <body>
   <div class="wrap">
-    <a class="back" href="/">← Back to the portfolio</a>
+    <nav class="back-nav" aria-label="Case study navigation"><a class="back" href="/">← Back to the portfolio</a></nav>
 
     <header>
       <p class="kicker">Case study · OdemLab</p>
@@ -84,8 +85,9 @@
 
       <section>
         <h2>Contracts</h2>
-        <p>The web app consumes types generated from the backend's OpenAPI contract. CI fails when the generated types drift from the live contract.</p>
-        <p>This is cheaper than discovering a mismatch at runtime, and it makes the frontend/backend boundary explicit.</p>
+        <p>The backend publishes an OpenAPI document. A generated artifact is committed and diffed in CI, but it is not the web app's runtime contract: the app imports hand-written types. The companion gaps note records that boundary.</p>
+        <p>CI catches drift in the generated artifact; it cannot catch drift in the hand-written types. That is the gap I would close by importing the generated schemas at the call site.</p>
+        <p><a href="/work/odemlab/engineering-gaps/">Read the contract gap →</a></p>
       </section>
 
       <section>
@@ -114,7 +116,7 @@
         <ul>
           <li><strong>Server-side totals:</strong> a little more backend work, but the client is never trusted with money.</li>
           <li><strong>Explicit states:</strong> more code than a status column, but invalid transitions fail in one place.</li>
-          <li><strong>Contract CI:</strong> an extra pipeline check, but drift is caught before it reaches the browser.</li>
+          <li><strong>Contract CI:</strong> an extra pipeline check, but it only proves the generated artifact; the runtime types remain hand-written.</li>
           <li><strong>Migration replay:</strong> slower than testing on a warm database, but it catches the failures that matter.</li>
         </ul>
       </section>

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#161310" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#F7F4ED" media="(prefers-color-scheme: light)">
@@ -29,18 +30,18 @@
   <meta name="twitter:description" content="The contract was generated but not consumed, ArchUnit locked layers not modules, and Redis was shared state rather than a cache.">
   <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"TechArticle","headline":"OdemLab engineering gaps","description":"The contract was generated but not consumed, ArchUnit locked layers not modules, and Redis was shared state rather than a cache.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-06","mainEntityOfPage":"https://ahmedol0.github.io/work/odemlab/engineering-gaps/"}
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"OdemLab engineering gaps","description":"The contract was generated but not consumed, ArchUnit locked layers not modules, and Redis was shared state rather than a cache.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-13","mainEntityOfPage":"https://ahmedol0.github.io/work/odemlab/engineering-gaps/"}
   </script>
   <link rel="stylesheet" href="/work/note.css">
 </head>
 <body>
   <div class="wrap">
-    <a class="back" href="/work/odemlab/">← Back to the architecture note</a>
+    <nav class="back-nav" aria-label="Case study navigation"><a class="back" href="/work/odemlab/">← Back to the architecture note</a></nav>
 
     <header>
       <p class="kicker">Case study · OdemLab · Engineering gaps</p>
       <h1>Three gaps I would close.</h1>
-      <p class="lede">The architecture note describes what worked. This companion note describes three places where the implementation was less complete than the architecture suggested: the contract, the module boundaries and Redis.</p>
+      <p class="lede">The architecture note describes what worked and now states the contract gap. This companion note records three places where the implementation was less complete than the architecture suggested: the contract, the module boundaries and Redis.</p>
       <dl class="meta">
         <div><dt>Role</dt><dd>Full-Stack Developer intern · backend and web</dd></div>
         <div><dt>Team</dt><dd>Four people · Zorium, Agadir</dd></div>
