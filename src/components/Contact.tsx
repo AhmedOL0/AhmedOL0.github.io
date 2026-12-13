@@ -27,7 +27,7 @@ export default function Contact() {
   }, []);
 
   useEffect(() => {
-    // "Discuss this project" hands the title over once, via sessionStorage for
+    // "Talk about this project" hands the title over once, via sessionStorage for
     // a late mount and a custom event for an already-mounted contact section.
     try { sessionStorage.removeItem('ao-contact-project'); } catch { /* ignore */ }
     const onProject = (event: Event) => {

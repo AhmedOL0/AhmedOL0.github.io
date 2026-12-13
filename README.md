@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="#featured-case-studies">Case studies</a> ·
+  <a href="#case-studies">Case studies</a> ·
   <a href="#quality-gates">Quality gates</a> ·
   <a href="#run-locally">Run locally</a> ·
   <a href="#contact">CVs and contact</a>
@@ -32,18 +32,18 @@ I'm Ahmed, a full-stack engineer focused on Java 21 and Spring Boot. I build and
 
 This repository is the source of my portfolio. It is not just a landing page: it is a set of engineering case studies, with role, architecture, testing evidence and trade-offs where the project supports them.
 
-> `EN / FR` · `dark / light` · `3 flagship case studies` · `4 other projects` · `616 Playwright checks` · `4 browser profiles` · `cookie-less analytics`
+> `EN / FR` · `dark / light` · `3 detailed case studies` · `4 other projects` · `616 Playwright checks` · `4 browser profiles` · `cookie-less analytics`
 
 ## What makes it different
 
-- **Case studies with evidence**: projects open a dossier with the details that exist; the flagship cases add role, architecture and screenshots, with testing evidence where available. ProcureFlow also has a custom-framed 59-second local demo. Case studies are shareable through hashes; OdemLab and ProcureFlow also have standalone EN/FR pages.
+- **Case studies with evidence**: projects open a case study with the details that are available; the three main cases add role, architecture and screenshots, with testing evidence where available. ProcureFlow also has a custom-framed 59-second local demo. Case studies are shareable through hashes; OdemLab and ProcureFlow also have standalone EN/FR pages.
 - **Claims trace to the final CVs**: no invented metrics or demos. OdemLab's mobile app and AI diagnosis are explicitly labelled as teammates' work; my contribution was backend and web.
 - **Crawlable without JavaScript**: a semantic static summary lives in `#root` with the name, projects, contact and CV links. A raw-HTML test protects it; React then replaces it with the interactive app.
 - **Bilingual and accessible by construction**: one typed EN/FR copy source, synchronized `lang` and title, a French copy-leak test, skip link, focus states, reduced motion, 44 px primary controls (compact dock icons at 320 px) and layouts from 320px to desktop.
 - **The test suite is part of the product**: 616 checks across Chromium, Firefox, WebKit and mobile Chrome cover content, accessibility (including axe-core serious/critical scans in light and dark), keyboard navigation, responsive layout, SEO, security headers, print and mobile journeys. CI runs the Chromium smoke; the four-profile suite runs locally before shipping.
-- **No UI component library**: only React, React DOM and web-vitals at runtime. Tailwind CSS v4 compiles the utilities; the dossier layer is hand-written in `src/index.css`.
+- **No UI component library**: only React, React DOM and web-vitals at runtime. Tailwind CSS v4 compiles the utilities; the editorial layer is hand-written in `src/index.css`.
 
-## Featured case studies
+## Case studies
 
 | Project | My contribution | Stack | Case study |
 | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ This repository is the source of my portfolio. It is not just a landing page: it
 | **ProcureFlow** | Full-stack: multi-tenant requests, approvals, budgets, tenant isolation and the AI copilot. | Spring Boot, Angular, PostgreSQL/MongoDB, JWT | [Case study](https://ahmedol0.github.io/#case-procureflow) · [Repository](https://github.com/AhmedOL0/ProcureFlow) |
 | **Smart Campus** | Mobile: QR room sheets, AR view, timetable, bookings, announcements and incidents across three roles. Team of four. | Flutter, Firebase/Firestore, ARCore/ARKit | [Case study](https://ahmedol0.github.io/#case-smart-campus) |
 
-Three flagship case studies and four other projects are on the [live site](https://ahmedol0.github.io/#work). All seven also have standalone EN/FR pages: [MediCare](https://ahmedol0.github.io/work/medicare/), [FitTrack](https://ahmedol0.github.io/work/fittrack/), [Smart Campus](https://ahmedol0.github.io/work/smart-campus/), [SmartSummarizer](https://ahmedol0.github.io/work/smart-summarizer/) and [Cane counting](https://ahmedol0.github.io/work/cane-counting/).
+Three detailed case studies and four other projects are on the [live site](https://ahmedol0.github.io/#work). All seven also have standalone EN/FR pages: [MediCare](https://ahmedol0.github.io/work/medicare/), [FitTrack](https://ahmedol0.github.io/work/fittrack/), [Smart Campus](https://ahmedol0.github.io/work/smart-campus/), [SmartSummarizer](https://ahmedol0.github.io/work/smart-summarizer/) and [Cane counting](https://ahmedol0.github.io/work/cane-counting/).
 
 ProcureFlow's v0.1.0 is the tagged, unsigned release candidate (29 November 2026). The checklist is still unsigned, no newer candidate or tag exists, and main ([b7c303d](https://github.com/AhmedOL0/ProcureFlow/commit/b7c303d), clean, no open PRs) is on post-tag hardening and stack modernization (Java 25 LTS / Spring Boot 4.1), not release signing. The status wording was merged in [PR #117](https://github.com/AhmedOL0/ProcureFlow/pull/117).
 
@@ -110,7 +110,7 @@ npx playwright test --workers=4
 - **Asymmetric Work grid, curated hierarchy**: the lead project spans the full grid, the next two alternate 7/5 spans, and the other four projects sit in a compact disclosure. No filters, no equal-weight grid.
 - **Static French route and dedicated notes, no client router**: `/fr/` is a build-time French entry with French meta and a French no-JS fallback; the language toggle updates the URL. OdemLab and ProcureFlow have standalone case-study notes with hreflang. The SPA keeps one entry and code-splits below-fold sections.
 - **One typed copy source**: `src/i18n-data.ts` drives the entire page. The language switch updates copy, `lang` and the document title; a test catches untranslated French.
-- **Custom dossier layer instead of a component library**: fewer runtime dependencies and full control over responsive layout, focus states and the editorial visual language. The token and component contract is documented in [`DESIGN.md`](DESIGN.md).
+- **Custom editorial layer instead of a component library**: fewer runtime dependencies and full control over responsive layout, focus states and the editorial visual language. The token and component contract is documented in [`DESIGN.md`](DESIGN.md).
 - **Claims audited against the final CVs**: team contributions are labelled; unverified metrics, demos and screenshots stay out.
 </details>
 
@@ -126,7 +126,7 @@ src/
   i18n.tsx        language provider and switcher
   hooks.ts        reveal/active-section observers, progress, back-to-top, theme
   analytics.ts    GoatCounter events and web-vitals (idle-loaded)
-  index.css       tokens, layout and the dossier styling layer
+  index.css       tokens, layout and the editorial styling layer
 e2e/              Playwright specs (content, a11y, responsive, SEO, security, print)
 public/           fonts, portraits, four CVs, portfolio.json, llms.txt, manifest
 DESIGN.md         token, typography, motion and component contract

@@ -122,14 +122,14 @@ const en: Dict = {
     },
   },
   work: {
-    kicker: 'Selected work', title: 'Systems built to hold up, not demos that run once.',
-    sub: 'Three flagship dossiers, plus the other projects.',
-    featured: 'Featured case study', otherTitle: 'Other projects',
+    kicker: 'Selected work', title: 'Projects I can walk you through.',
+    sub: 'Three detailed case studies, plus four shorter project pages.',
+    featured: 'Featured case study', otherTitle: 'More projects',
     showLess: 'show less', showFewer: 'Show fewer tags', showMoreTags: 'Show {count} more tags',
-    walkthroughNote: 'Guided demos, private repositories and hardware: code walkthroughs and screen-share demos available on request.',
+    walkthroughNote: 'Some of this work is private. I\'m happy to walk through the code, the screens or the trade-offs on a call.',
     notesSummary: 'Engineering notes', approachLabel: 'Approach', outcomeLabel: 'Delivered', decisionsLabel: 'Decisions', differentlyLabel: 'What I\'d do differently', caseStudyFacts: 'Case-study facts',
     roleLabel: 'My role', architectureLabel: 'Architecture', qualityLabel: 'Quality and tests',
-    explore: 'Explore project', close: 'Close', discuss: 'Discuss this project', screensLabel: 'Project screens', galleryNote: 'Screens captured October–December 2026; some UI details may have changed.',
+    explore: 'Open the case study', close: 'Close', discuss: 'Talk about this project', screensLabel: 'Screens', galleryNote: 'Captured between October and December 2026. Some UI details may have changed since.',
     previousProject: 'Previous project', nextProject: 'Next project', previousScreen: 'Previous screen', nextScreen: 'Next screen', enlarge: 'Enlarge screen', imageUnavailable: 'Preview unavailable', retryImage: 'Retry image',
     projects: [
       { title: 'OdemLab: skincare commerce platform', year: '2026', kind: 'Team of 4 · Private repo', heading: 'OdemLab', lead: 'd',
@@ -158,7 +158,7 @@ const en: Dict = {
         ],
         differently: [
           'I built the functional surface before closing the abuse cases and the operational proof. The audit found no login throttling, an open workspace join by slug, unpaginated lists, no backup/restore and no account suspension. I fixed them, but the order was wrong.',
-          'v0.1.0 is the tagged, unsigned release candidate (29 November 2026). The checklist is still unsigned, and no newer candidate or tag exists. Current work on main is post-tag hardening and stack modernization (Java 25 LTS / Spring Boot 4.1), not release signing. The screenshots capture the December 2026 UI. A tag is not a release; a release is a signed trail of evidence.',
+          'v0.1.0 is the tagged, unsigned release candidate (29 November 2026). The checklist is still unsigned, and no newer candidate or tag exists. Current work on main is post-tag hardening and stack modernization (Java 25 LTS / Spring Boot 4.1), not release signing. The screenshots capture the December 2026 UI.',
         ],
         differentlyHref: 'https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md',
         links: [
@@ -331,14 +331,14 @@ const fr: Dict = {
     },
   },
   work: {
-    kicker: 'Projets', title: 'Des syst\u00e8mes con\u00e7us pour tenir, pas des d\u00e9mos qui tournent une fois.',
-    sub: 'Trois dossiers phares, plus les autres projets.',
+    kicker: 'Projets', title: 'Des projets que je peux vous expliquer.',
+    sub: 'Trois \u00e9tudes de cas d\u00e9taill\u00e9es, et quatre projets pr\u00e9sent\u00e9s plus bri\u00e8vement.',
     featured: '\u00c9tude de cas \u00e0 la une', otherTitle: 'Autres projets',
     showLess: 'voir moins', showFewer: 'Afficher moins', showMoreTags: 'Afficher {count} autres tags',
-    walkthroughNote: 'D\u00e9mos guid\u00e9es, d\u00e9p\u00f4ts priv\u00e9s et mat\u00e9riel : revues de code et d\u00e9monstrations en partage d\u2019\u00e9cran sur demande.',
+    walkthroughNote: 'Une partie de ce travail est priv\u00e9e. Je peux vous montrer le code, les \u00e9crans ou les choix techniques lors d\u2019un appel.',
     notesSummary: 'Notes techniques', approachLabel: 'Approche', outcomeLabel: 'Livr\u00e9', decisionsLabel: 'D\u00e9cisions', differentlyLabel: 'Ce que je ferais autrement', caseStudyFacts: 'Faits de l\u2019\u00e9tude de cas',
     roleLabel: 'Mon r\u00f4le', architectureLabel: 'Architecture', qualityLabel: 'Qualit\u00e9 et tests',
-    explore: 'Explorer le projet', close: 'Fermer', discuss: 'Discuter de ce projet', screensLabel: '\u00c9crans du projet', galleryNote: 'Captures d\u2019\u00e9cran d\u2019octobre \u00e0 d\u00e9cembre 2026 ; certains d\u00e9tails de l\u2019UI peuvent avoir chang\u00e9.',
+    explore: 'Ouvrir l\u2019\u00e9tude de cas', close: 'Fermer', discuss: 'Parler de ce projet', screensLabel: '\u00c9crans', galleryNote: 'Captures entre octobre et d\u00e9cembre 2026. Certains d\u00e9tails de l\u2019interface ont pu changer depuis.',
     previousProject: 'Projet pr\u00e9c\u00e9dent', nextProject: 'Projet suivant', previousScreen: '\u00c9cran pr\u00e9c\u00e9dent', nextScreen: '\u00c9cran suivant', enlarge: 'Agrandir l\u2019\u00e9cran', imageUnavailable: 'Aper\u00e7u indisponible', retryImage: 'R\u00e9essayer l\u2019image',
     projects: [
       { title: 'OdemLab : plateforme e-commerce soins', year: '2026', kind: '\u00c9quipe de 4 \u00b7 D\u00e9p\u00f4t priv\u00e9', heading: 'OdemLab', lead: 'd',
@@ -367,7 +367,7 @@ const fr: Dict = {
         ],
         differently: [
           'J\u2019ai construit la surface fonctionnelle avant de fermer les cas d\u2019abus et les preuves d\u2019exploitation. L\u2019audit a trouv\u00e9 : pas de limitation des tentatives de connexion, la possibilit\u00e9 de rejoindre un workspace avec un slug connu, des listes non pagin\u00e9es, pas de sauvegarde/restauration et pas de suspension de compte. Je les ai corrig\u00e9s, mais l\u2019ordre \u00e9tait faux.',
-          'v0.1.0 est la release candidate tagu\u00e9e et non sign\u00e9e (29 novembre 2026). La checklist reste non sign\u00e9e et il n\u2019existe pas de candidat ni de tag plus r\u00e9cent. Le travail en cours sur main est le durcissement post-tag et la modernisation de la stack (Java 25 LTS / Spring Boot 4.1), pas la signature de la release. Les captures montrent l\u2019UI de d\u00e9cembre 2026. Un tag n\u2019est pas une release ; une release est une cha\u00eene de preuves sign\u00e9es.',
+          'v0.1.0 est la release candidate tagu\u00e9e et non sign\u00e9e (29 novembre 2026). La checklist reste non sign\u00e9e et il n\u2019existe pas de candidat ni de tag plus r\u00e9cent. Le travail en cours sur main est le durcissement post-tag et la modernisation de la stack (Java 25 LTS / Spring Boot 4.1), pas la signature de la release. Les captures montrent l\u2019UI de d\u00e9cembre 2026.',
         ],
         differentlyHref: 'https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md',
         links: [
