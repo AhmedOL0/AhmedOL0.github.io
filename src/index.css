@@ -968,9 +968,13 @@ main{overflow-x:clip}
 .cap-aside-link:hover{color:var(--gold-hi)}
 .cap-aside-link:hover span{transform:translateX(3px)}
 .cap-aside-link:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:2px}
+.cap-note{margin-top:18px;padding-top:14px;border-top:1px solid var(--line-soft)}
+.cap-note-label{margin:0 0 6px;font-family:var(--mono);font-size:.58rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.cap-note .cap-details{padding-top:0;border-top:0;overflow:visible}
 @media(min-width:900px){
-  .cap-card--wide .cap-card-body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.72fr);gap:44px;align-items:start}
-  .cap-card--wide .cap-aside{border-left:1px solid var(--line-soft);padding-left:36px}
+  .cap-card--wide .cap-card-body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.72fr);gap:44px;align-items:stretch}
+  .cap-card--wide .cap-aside{display:flex;flex-direction:column;border-left:1px solid var(--line-soft);padding-left:36px}
+  .cap-card--wide .cap-aside-link{margin-top:auto;padding-top:22px}
   .cap-card--wide .cap-desc{max-width:70ch}
 }
 @media(max-width:899px){

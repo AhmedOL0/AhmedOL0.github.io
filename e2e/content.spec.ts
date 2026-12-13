@@ -46,6 +46,9 @@ test.describe('Case-study content', () => {
     await expect(enCard).toContainText('Spring Boot order flow');
     await expect(enCard.locator('.cap-aside')).toContainText('Private team project');
     await expect(enCard.locator('.cap-aside')).toContainText('Four developers');
+    await expect(enCard.locator('.cap-toggle')).toHaveCount(0);
+    await expect(enCard.locator('.cap-note')).toContainText('Engineering note');
+    await expect(enCard.locator('.cap-note')).toContainText('hand-written runtime types');
     await expect(enCard.locator('a[href="/work/odemlab/"]')).toHaveCount(1);
 
     await page.locator('.langsw button', { hasText: 'FR' }).click();
@@ -55,6 +58,7 @@ test.describe('Case-study content', () => {
     await expect(frCard).toContainText('plateforme privée');
     await expect(frCard.locator('.cap-aside')).toContainText('Projet d’équipe privé');
     await expect(frCard.locator('.cap-aside')).toContainText('Quatre développeurs');
+    await expect(frCard.locator('.cap-note')).toContainText('Note technique');
     await expect(frCard.locator('a[href="/work/odemlab/"]')).toHaveCount(1);
   });
 
