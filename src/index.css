@@ -958,9 +958,9 @@ main{overflow-x:clip}
    one. Tighten the portrait frame and the CTA/contact gaps so the direct email
    clears the fixed dock at 375 px. */
 @media(max-width:480px) and (orientation:portrait){
-  .hero-visual{height:calc(var(--portrait) + 58px)}
-  .hero-actions{margin-top:6px}
-  .hero-contact{margin-top:4px}
+  .hero-visual{--portrait:clamp(100px, 38vw, 190px);height:calc(var(--portrait) + 58px)}
+  .hero-actions{margin-top:4px}
+  .hero-contact{margin-top:0}
 }
 
 /* ── What I Do: capability folios ── */
