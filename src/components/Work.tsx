@@ -8,6 +8,8 @@ import { PROJECT_GALLERIES, PROJECT_IDS, PROJECT_TAGS, PROJECT_THUMBS, thumbTitl
 const FLAGSHIP_INDICES = [0, 1, 4];
 const OTHER_INDICES = [2, 3, 5, 6];
 
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+
 const cardIds = ['odemlab', 'procure', 'medical', 'fittrack', 'campus', 'summarizer', 'iot'];
 const caseSlugs = ['odemlab', 'procureflow', 'medical', 'fittrack', 'smart-campus', 'smart-summarizer', 'iot'];
 
@@ -340,7 +342,12 @@ function Card({ p, th, renderIndex, cardId, thumb, tags, gallery, onExplore, fea
               </button>
             )}
             {p.linkHref && (
-              <a className="btn btn-ghost btn-sm" href={p.linkHref} target="_blank" rel="noopener noreferrer">
+              <a
+                className="btn btn-ghost btn-sm"
+                href={p.linkHref}
+                target={isExternal(p.linkHref) ? '_blank' : undefined}
+                rel={isExternal(p.linkHref) ? 'noopener noreferrer' : undefined}
+              >
                 {p.linkLabel}<span className="arr">&rarr;</span>
               </a>
             )}

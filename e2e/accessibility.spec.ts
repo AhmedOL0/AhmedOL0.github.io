@@ -75,10 +75,12 @@ test.describe('Accessibility (WCAG 2.2)', () => {
     expect(menuSerious, `CV menu: ${JSON.stringify(menuSerious, null, 2)}`).toEqual([]);
 
     // Static case-study pages have their own landmarks and the demo overlay.
-    await page.goto('/work/procureflow/');
-    const staticResults = await new AxeBuilder({ page }).withTags(tags).analyze();
-    const staticSerious = staticResults.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
-    expect(staticSerious, `ProcureFlow static page: ${JSON.stringify(staticSerious, null, 2)}`).toEqual([]);
+    for (const path of ['/work/procureflow/', '/fr/work/procureflow/', '/work/medicare/', '/fr/work/medicare/', '/work/fittrack/', '/fr/work/fittrack/', '/work/smart-campus/', '/fr/work/smart-campus/', '/work/smart-summarizer/', '/fr/work/smart-summarizer/', '/work/cane-counting/', '/fr/work/cane-counting/']) {
+      await page.goto(path);
+      const staticResults = await new AxeBuilder({ page }).withTags(tags).analyze();
+      const staticSerious = staticResults.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+      expect(staticSerious, `${path}: ${JSON.stringify(staticSerious, null, 2)}`).toEqual([]);
+    }
   });
 
   test('headings follow sequential order (h1 → h2 → h3)', async ({ page }) => {

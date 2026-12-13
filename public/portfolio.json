@@ -98,35 +98,45 @@
       "year": "2025",
       "summary": "Laravel clinic management with specialty search, booking and patient records (internship)",
       "stack": ["PHP", "Laravel", "MySQL", "JavaScript", "Bootstrap"],
-      "caseStudy": "https://ahmedol0.github.io/#case-medical"
+      "caseStudy": "https://ahmedol0.github.io/#case-medical",
+      "caseStudyPage": "https://ahmedol0.github.io/work/medicare/",
+      "caseStudyPageFr": "https://ahmedol0.github.io/fr/work/medicare/"
     },
     {
       "title": "FitTrack",
       "year": "2025",
       "summary": "Fitness training and progress platform",
       "stack": ["Java", "Spring Boot", "Next.js", "React", "TypeScript", "MySQL", "Docker"],
-      "caseStudy": "https://ahmedol0.github.io/#case-fittrack"
+      "caseStudy": "https://ahmedol0.github.io/#case-fittrack",
+      "caseStudyPage": "https://ahmedol0.github.io/work/fittrack/",
+      "caseStudyPageFr": "https://ahmedol0.github.io/fr/work/fittrack/"
     },
     {
       "title": "Smart Campus Companion",
       "year": "2026",
       "summary": "Flutter campus app with QR room sheets, AR view, timetable, bookings and incident reports",
       "stack": ["Flutter", "Dart", "Firebase", "Firestore", "Riverpod", "ARCore/ARKit", "QR Scanner"],
-      "caseStudy": "https://ahmedol0.github.io/#case-smart-campus"
+      "caseStudy": "https://ahmedol0.github.io/#case-smart-campus",
+      "caseStudyPage": "https://ahmedol0.github.io/work/smart-campus/",
+      "caseStudyPageFr": "https://ahmedol0.github.io/fr/work/smart-campus/"
     },
     {
       "title": "SmartSummarizer",
       "year": "2025",
       "summary": "PDFs to summaries, quizzes and mind maps (NLP)",
       "stack": ["Flask", "PyTorch", "CamemBERT", "spaCy", "Groq"],
-      "caseStudy": "https://ahmedol0.github.io/#case-smart-summarizer"
+      "caseStudy": "https://ahmedol0.github.io/#case-smart-summarizer",
+      "caseStudyPage": "https://ahmedol0.github.io/work/smart-summarizer/",
+      "caseStudyPageFr": "https://ahmedol0.github.io/fr/work/smart-summarizer/"
     },
     {
       "title": "Cane counting system",
       "year": "2024",
       "summary": "ESP8266 + laser sensor IoT (DUT thesis)",
       "stack": ["ESP8266", "VL53L0X", "PHP", "MySQL"],
-      "caseStudy": "https://ahmedol0.github.io/#case-iot"
+      "caseStudy": "https://ahmedol0.github.io/#case-iot",
+      "caseStudyPage": "https://ahmedol0.github.io/work/cane-counting/",
+      "caseStudyPageFr": "https://ahmedol0.github.io/fr/work/cane-counting/"
     }
   ],
   "languages": [

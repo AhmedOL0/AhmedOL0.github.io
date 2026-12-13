@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#161310" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F7F4ED" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="robots" content="index, follow">
+  <title>FitTrack case study · Ahmed Ouarrali</title>
+  <meta name="description" content="FitTrack case study: a two-person training platform with programmes, sessions, performance logs, BMI/daily energy, an exercise library and admin.">
+  <meta name="author" content="Ahmed Ouarrali">
+  <link rel="canonical" href="https://ahmedol0.github.io/work/fittrack/">
+  <link rel="alternate" hreflang="en" href="https://ahmedol0.github.io/work/fittrack/">
+  <link rel="alternate" hreflang="fr" href="https://ahmedol0.github.io/fr/work/fittrack/">
+  <link rel="alternate" hreflang="x-default" href="https://ahmedol0.github.io/work/fittrack/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="FitTrack case study · Ahmed Ouarrali">
+  <meta property="og:description" content="FitTrack case study: a two-person training platform with programmes, sessions, performance logs, BMI/daily energy, an exercise library and admin.">
+  <meta property="og:url" content="https://ahmedol0.github.io/work/fittrack/">
+  <meta property="og:image" content="https://ahmedol0.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Training programmes, sessions and health data.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FitTrack case study · Ahmed Ouarrali">
+  <meta name="twitter:description" content="FitTrack case study: a two-person training platform with programmes, sessions, performance logs, BMI/daily energy, an exercise library and admin.">
+  <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
+  <meta name="twitter:image:alt" content="Training programmes, sessions and health data.">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"Training programmes, sessions and health data.","description":"FitTrack case study: a two-person training platform with programmes, sessions, performance logs, BMI/daily energy, an exercise library and admin.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"en","mainEntityOfPage":"https://ahmedol0.github.io/work/fittrack/","image":"https://ahmedol0.github.io/og-image.png"}
+  </script>
+  <link rel="stylesheet" href="/work/note.css">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="back-nav" aria-label="Case study navigation"><a class="back" href="/">← Back to the portfolio</a></nav>
+
+    <header>
+      <p class="kicker">Case study · FitTrack</p>
+      <h1>Training programmes, sessions and health data.</h1>
+      <p class="lede">FitTrack is a personal fitness web app built by a two-person team in 2025. It combines training programmes, sessions and performance logs with a health profile, an exercise library and an admin area.</p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Full-stack · team of two</dd></div>
+        <div><dt>Context</dt><dd>Team project</dd></div>
+        <div><dt>When</dt><dd>2025</dd></div>
+        <div><dt>Stack</dt><dd>Spring Boot, Next.js/React, MySQL, Docker</dd></div>
+        <div><dt>Repository</dt><dd>Not public · walkthrough on request</dd></div>
+      </dl>
+      <p class="lang-switch"><a href="https://ahmedol0.github.io/fr/work/fittrack/" hreflang="fr" lang="fr">Lire en français</a></p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Context</h2>
+        <p>Personal fitness tools often split planning, logging and health data across screens that do not share a model. FitTrack keeps the programme, the session and the performance log on one path, then adds the health profile and the exercise library around it.</p>
+      </section>
+
+      <section>
+        <h2>What I built</h2>
+        <ul>
+          <li>Programme and session flows: plan a programme, run a session, record performance.</li>
+          <li>A health profile with BMI and daily energy next to the training data.</li>
+          <li>An exercise library with an admin area.</li>
+          <li>The Spring Boot/MySQL API and the Next.js/React interface, in a two-person team.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Decisions</h2>
+        <ul>
+          <li><strong>Keep the programme, session and log chain visible.</strong> The user can see why a session exists and where its numbers go.</li>
+          <li><strong>Put health data in context.</strong> BMI and daily energy sit with the training record instead of becoming a separate dashboard.</li>
+          <li><strong>Treat the exercise library as an admin product.</strong> The library is only useful if it can be maintained, so the admin area is part of the scope.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Selected screens</h2>
+        <div class="screens">
+          <figure>
+            <img src="/assets/work/gallery/fittrack-landing.webp" width="800" height="580" loading="lazy" alt="FitTrack landing page">
+            <figcaption>Landing page</figcaption>
+          </figure>
+          <figure>
+            <img src="/assets/work/gallery/fittrack-programs.webp" width="800" height="604" loading="lazy" alt="FitTrack programme catalogue">
+            <figcaption>Programmes</figcaption>
+          </figure>
+          <figure>
+            <img src="/assets/work/gallery/fittrack-mobile.webp" width="500" height="545" loading="lazy" alt="FitTrack mobile sessions screen">
+            <figcaption>Sessions on mobile</figcaption>
+          </figure>
+        </div>
+        <p class="note">Captured in October 2026; some UI details may have changed.</p>
+      </section>
+
+      <section>
+        <h2>Limits</h2>
+        <ul>
+          <li>Team of two. The page describes the project, not a solo claim.</li>
+          <li>No public repository or hosted demo is linked.</li>
+          <li>No user count, retention or training-outcome metric is claimed.</li>
+        </ul>
+      </section>
+
+      <div class="callout">
+        <h2>What this page does not claim</h2>
+        <p>It does not claim a live product, public users or measured fitness outcomes. It describes the training model and the scope the team built.</p>
+      </div>
+
+      <section>
+        <h2>Links</h2>
+        <div class="links">
+          <a class="primary" href="/">Portfolio</a>
+          <a href="/assets/CV_Ahmed_Ouarrali_EN.pdf">CV · EN</a>
+          <a href="mailto:ahmedouarrali12@gmail.com">Email</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Ahmed Ouarrali · Java 21 / Spring Boot · Morocco · Last updated December 2026</p>
+    </footer>
+  </div>
+</body>
+</html>

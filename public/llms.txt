@@ -16,11 +16,12 @@
 - [ProcureFlow case study](https://ahmedol0.github.io/work/procureflow/)
 - [Étude de cas ProcureFlow (FR)](https://ahmedol0.github.io/fr/work/procureflow/)
 - [ProcureFlow case study dialog](https://ahmedol0.github.io/#case-procureflow)
-- [MediCare case study (interactive dialog)](https://ahmedol0.github.io/#case-medical)
-- [FitTrack case study (interactive dialog)](https://ahmedol0.github.io/#case-fittrack)
-- [Smart Campus case study (interactive dialog)](https://ahmedol0.github.io/#case-smart-campus)
-- [SmartSummarizer case study (interactive dialog)](https://ahmedol0.github.io/#case-smart-summarizer)
-- [Cane counting case study (interactive dialog)](https://ahmedol0.github.io/#case-iot)
+- [MediCare case study](https://ahmedol0.github.io/work/medicare/) · [Étude de cas MediCare (FR)](https://ahmedol0.github.io/fr/work/medicare/)
+- [FitTrack case study](https://ahmedol0.github.io/work/fittrack/) · [Étude de cas FitTrack (FR)](https://ahmedol0.github.io/fr/work/fittrack/)
+- [Smart Campus case study](https://ahmedol0.github.io/work/smart-campus/) · [Étude de cas Smart Campus (FR)](https://ahmedol0.github.io/fr/work/smart-campus/)
+- [SmartSummarizer case study](https://ahmedol0.github.io/work/smart-summarizer/) · [Étude de cas SmartSummarizer (FR)](https://ahmedol0.github.io/fr/work/smart-summarizer/)
+- [Cane counting case study](https://ahmedol0.github.io/work/cane-counting/) · [Étude de cas comptage de cannes (FR)](https://ahmedol0.github.io/fr/work/cane-counting/)
+- [Interactive case-study dialogs](https://ahmedol0.github.io/#case-medical): MediCare, FitTrack, Smart Campus, SmartSummarizer and cane counting remain shareable by hash.
 - [Full-Stack CV EN (PDF)](https://ahmedol0.github.io/assets/CV_Ahmed_Ouarrali_EN.pdf): full-stack CV in English.
 - [CV Full-Stack FR (PDF)](https://ahmedol0.github.io/assets/CV_Ahmed_Ouarrali_FR.pdf): CV full-stack en français.
 - [QA Automation CV EN (PDF)](https://ahmedol0.github.io/assets/CV_Ahmed_Ouarrali_QA_EN.pdf): QA automation CV in English.
@@ -54,11 +55,11 @@
 
 - **OdemLab** (2026, Zorium, team of four): skincare commerce platform with AI diagnosis and a React Native storefront. My work covered backend business modules, the web storefront/back-office and the order flow. Orders use server-side pricing, a state machine and idempotency; a generated OpenAPI artifact is diffed in CI, while the web app uses hand-written runtime types (documented gap); Flyway migrations replay from an empty database with duplicate-version protection, and admin notifications stay in sync across tabs. Private repository. [Architecture note](https://ahmedol0.github.io/work/odemlab/) · [Engineering gaps](https://ahmedol0.github.io/work/odemlab/engineering-gaps/) · [Interactive case study](https://ahmedol0.github.io/#case-odemlab)
 - **ProcureFlow** (2026): multi-tenant B2B procurement platform with requests, multi-level approvals, budgets, orders, invoices, audit trail and an AI copilot. Spring Boot, Angular, PostgreSQL, MongoDB, Flyway, Playwright, Docker, Groq. v0.1.0 is the tagged, unsigned release candidate (29 November 2026). [Case study](https://ahmedol0.github.io/#case-procureflow) · [Case study page](https://ahmedol0.github.io/work/procureflow/) · [59-second demo](https://ahmedol0.github.io/assets/work/procureflow-demo.mp4) · [Repository](https://github.com/AhmedOL0/ProcureFlow)
-- **Smart Campus Companion** (2026, team of four): Flutter campus app with QR room sheets, an AR view, timetable, bookings, moderated announcements and incident reports across three roles. Firebase/Firestore, Riverpod, ARCore/ARKit. [Case study](https://ahmedol0.github.io/#case-smart-campus)
-- **FitTrack** (2025): personal fitness web app with programmes, sessions and performance logs, a BMI/daily-energy health profile, an exercise library and an admin area. Java, Spring Boot, Next.js, React, MySQL, Docker. [Case study](https://ahmedol0.github.io/#case-fittrack)
-- **MediCare** (2025, internship): Laravel clinic management with specialty search, online booking, schedules and patient records across patient, doctor and admin roles. [Case study](https://ahmedol0.github.io/#case-medical)
-- **SmartSummarizer** (2025, team of four): NLP study tool that turns course PDFs into summaries, audio, quizzes and mind maps with CamemBERT and Groq. [Case study](https://ahmedol0.github.io/#case-smart-summarizer)
-- **Cane counting system** (2024, DUT final project): ESP8266 and laser sensor counting on a production line, with OLED display and a PHP/MySQL Wi-Fi dashboard. [Case study](https://ahmedol0.github.io/#case-iot)
+- **Smart Campus Companion** (2026, team of four): Flutter campus app with QR room sheets, an AR view, timetable, bookings, moderated announcements and incident reports across three roles. Firebase/Firestore, Riverpod, ARCore/ARKit. [Case study](https://ahmedol0.github.io/work/smart-campus/) · [Étude de cas (FR)](https://ahmedol0.github.io/fr/work/smart-campus/)
+- **FitTrack** (2025): personal fitness web app with programmes, sessions and performance logs, a BMI/daily-energy health profile, an exercise library and an admin area. Java, Spring Boot, Next.js, React, MySQL, Docker. [Case study](https://ahmedol0.github.io/work/fittrack/) · [Étude de cas (FR)](https://ahmedol0.github.io/fr/work/fittrack/)
+- **MediCare** (2025, internship): Laravel clinic management with specialty search, online booking, schedules and patient records across patient, doctor and admin roles. [Case study](https://ahmedol0.github.io/work/medicare/) · [Étude de cas (FR)](https://ahmedol0.github.io/fr/work/medicare/)
+- **SmartSummarizer** (2025, team of four): NLP study tool that turns course PDFs into summaries, audio, quizzes and mind maps with CamemBERT and Groq. [Case study](https://ahmedol0.github.io/work/smart-summarizer/) · [Étude de cas (FR)](https://ahmedol0.github.io/fr/work/smart-summarizer/)
+- **Cane counting system** (2024, DUT final project): ESP8266 and laser sensor counting on a production line, with OLED display and a PHP/MySQL Wi-Fi dashboard. [Case study](https://ahmedol0.github.io/work/cane-counting/) · [Étude de cas (FR)](https://ahmedol0.github.io/fr/work/cane-counting/)
 
 ## ProcureFlow release status
 
@@ -70,7 +71,7 @@
 ## Site behaviour
 
 - The site has a crawlable static summary without JavaScript. It includes availability, experience, education, selected work, CV links and contact channels.
-- Case studies open from hash URLs such as `#case-odemlab` and remain shareable in a browser. OdemLab and ProcureFlow also have standalone EN/FR pages; the other five are interactive dialogs and return the home summary to non-JS fetchers. The language toggle changes the URL (`/` or `/fr/`).
+- All seven projects have standalone EN/FR case-study pages. Case studies also open from hash URLs such as `#case-odemlab` and remain shareable in a browser. The language toggle changes the URL (`/` or `/fr/`).
 - The site uses cookie-less GoatCounter analytics for page views and basic performance/error event counts; the contact form posts to Web3Forms; no cookies or advertising trackers.
 
 ## Contact

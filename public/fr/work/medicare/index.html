@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#161310" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F7F4ED" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="robots" content="index, follow">
+  <title>Étude de cas MediCare · Ahmed Ouarrali</title>
+  <meta name="description" content="Étude de cas MediCare : gestion de cabinet avec recherche par spécialité, réservation en ligne, plannings et dossiers patients sur trois rôles.">
+  <meta name="author" content="Ahmed Ouarrali">
+  <link rel="canonical" href="https://ahmedol0.github.io/fr/work/medicare/">
+  <link rel="alternate" hreflang="en" href="https://ahmedol0.github.io/work/medicare/">
+  <link rel="alternate" hreflang="fr" href="https://ahmedol0.github.io/fr/work/medicare/">
+  <link rel="alternate" hreflang="x-default" href="https://ahmedol0.github.io/work/medicare/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Étude de cas MediCare · Ahmed Ouarrali">
+  <meta property="og:description" content="Étude de cas MediCare : gestion de cabinet avec recherche par spécialité, réservation en ligne, plannings et dossiers patients sur trois rôles.">
+  <meta property="og:url" content="https://ahmedol0.github.io/fr/work/medicare/">
+  <meta property="og:image" content="https://ahmedol0.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Un parcours de cabinet avec trois espaces.">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Étude de cas MediCare · Ahmed Ouarrali">
+  <meta name="twitter:description" content="Étude de cas MediCare : gestion de cabinet avec recherche par spécialité, réservation en ligne, plannings et dossiers patients sur trois rôles.">
+  <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
+  <meta name="twitter:image:alt" content="Un parcours de cabinet avec trois espaces.">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"Un parcours de cabinet avec trois espaces.","description":"Étude de cas MediCare : gestion de cabinet avec recherche par spécialité, réservation en ligne, plannings et dossiers patients sur trois rôles.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"fr","mainEntityOfPage":"https://ahmedol0.github.io/fr/work/medicare/","image":"https://ahmedol0.github.io/og-image.png"}
+  </script>
+  <link rel="stylesheet" href="/work/note.css">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="back-nav" aria-label="Navigation de l’étude de cas"><a class="back" href="/fr/">← Retour au portfolio</a></nav>
+
+    <header>
+      <p class="kicker">Étude de cas · MediCare</p>
+      <h1>Un parcours de cabinet avec trois espaces.</h1>
+      <p class="lede">MediCare est une plateforme de gestion de cabinet construite pendant un stage full-stack chez MOUSSA SOFT. Elle réunit recherche par spécialité, réservation en ligne, plannings et dossiers patients dans un même parcours, avec des espaces séparés pour les patients, les médecins et les administrateurs.</p>
+      <dl class="meta">
+        <div><dt>Rôle</dt><dd>Stagiaire full-stack</dd></div>
+        <div><dt>Contexte</dt><dd>MOUSSA SOFT · distanciel</dd></div>
+        <div><dt>Période</dt><dd>juil.-sept. 2025</dd></div>
+        <div><dt>Stack</dt><dd>PHP, Laravel, MySQL, JavaScript, Bootstrap</dd></div>
+        <div><dt>Dépôt</dt><dd>Privé · démonstration sur demande</dd></div>
+      </dl>
+      <p class="lang-switch"><a href="https://ahmedol0.github.io/work/medicare/" hreflang="en" lang="en">Read in English</a></p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Contexte</h2>
+        <p>Un cabinet n’a pas besoin d’un annuaire de plus. Il a besoin d’un parcours de réservation qui respecte les plannings des médecins, d’un dossier patient utilisable par le médecin et d’un espace admin qui garde les spécialités et les créneaux cohérents. Le stage demandait de construire ce parcours comme un seul produit.</p>
+      </section>
+
+      <section>
+        <h2>Ce que j’ai construit</h2>
+        <ul>
+          <li>Recherche par spécialité et réservation en ligne, de la première recherche du patient au créneau confirmé.</li>
+          <li>Plannings des médecins et créneaux, avec des contrôles qui empêchent une double réservation du même créneau.</li>
+          <li>Dossiers patients et trois espaces : patient, médecin et administrateur.</li>
+          <li>Le backend Laravel/MySQL et l’interface navigateur qui l’utilise.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Décisions</h2>
+        <ul>
+          <li><strong>Un modèle de rendez-vous, trois vues.</strong> Patients, médecins et administrateurs voient des écrans différents, mais lisent le même état du rendez-vous. Cela évite une seconde source de vérité pour une réservation.</li>
+          <li><strong>Vérifier le créneau à l’écriture.</strong> Un créneau peut sembler libre alors que deux requêtes sont en cours. Le chemin d’écriture rejette la collision au lieu de faire confiance à la liste affichée.</li>
+          <li><strong>Garder le parcours du cabinet ensemble.</strong> Recherche, réservation, plannings et dossiers partagent une application ; les séparer ajouterait des hand-offs sans améliorer le résultat pour le cabinet.</li>
+        </ul>
+      </section>
+
+
+      <section>
+        <h2>Limites</h2>
+        <ul>
+          <li>Le code et les captures sont privés car il s’agissait d’un projet de stage. Une démonstration est disponible sur demande.</li>
+          <li>Aucun cabinet en production, nombre d’utilisateurs ou gain de réservation n’est revendiqué.</li>
+          <li>La page décrit le parcours que j’ai construit, pas l’ensemble du produit de l’employeur.</li>
+        </ul>
+      </section>
+
+      <div class="callout">
+        <h2>Ce que cette page ne prétend pas</h2>
+        <p>Elle ne prétend pas à un cabinet déployé, à un dépôt public ou à des gains de réservation mesurés. Elle décrit le périmètre et les décisions visibles dans le travail.</p>
+      </div>
+
+      <section>
+        <h2>Liens</h2>
+        <div class="links">
+          <a class="primary" href="/fr/">Portfolio</a>
+          <a href="/assets/CV_Ahmed_Ouarrali_FR.pdf">CV · FR</a>
+          <a href="mailto:ahmedouarrali12@gmail.com">E-mail</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Ahmed Ouarrali · Java 21 / Spring Boot · Maroc · Mis à jour en décembre 2026</p>
+    </footer>
+  </div>
+</body>
+</html>

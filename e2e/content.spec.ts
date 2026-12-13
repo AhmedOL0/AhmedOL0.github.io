@@ -6,6 +6,7 @@ test.describe('Case-study content', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
+    await page.locator('#work .card').first().waitFor({ state: 'attached' });
   });
 
   for (const lang of ['EN', 'FR'] as const) {
@@ -30,6 +31,7 @@ test.describe('Case-study content', () => {
         const text = (await card.locator('.eh-text').textContent()) ?? '';
         expect(text.trim().length, `card ${i} highlight text`).toBeGreaterThan(40);
         expect(text, `card ${i} no placeholder`).not.toMatch(/lorem|todo|tbd|xxx/i);
+        await expect(card.locator('.card-actions a[href*="/work/"]'), `card ${i} has a static case study`).toHaveCount(1);
       }
     });
   }
@@ -44,7 +46,9 @@ test.describe('Case-study content', () => {
 
     await summary.scrollIntoViewIfNeeded();
     await expect(summary).toBeInViewport();
-    await summary.click();
+    // Trigger the disclosure directly: the Firefox/WebKit click can miss while
+    // the card entrance animation is still settling.
+    await summary.evaluate((el) => (el as HTMLElement).click());
     await expect(notes).toHaveAttribute('open', '');
     await expect(notes.locator('.eh-text')).toBeVisible();
   });

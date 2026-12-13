@@ -71,6 +71,7 @@ export default function ProjectDialog({ project, gallery, tags, position, total,
   const scrollRef = useRef<HTMLDivElement>(null);
   const [activeShotIndex, setActiveShotIndex] = useState<number | null>(null);
   const activeShot = activeShotIndex === null ? null : gallery[activeShotIndex] ?? null;
+  const linkExternal = project.linkHref ? /^https?:\/\//.test(project.linkHref) : false;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -263,7 +264,12 @@ export default function ProjectDialog({ project, gallery, tags, position, total,
 
           <div className="pd-actions">
             {project.linkHref && (
-              <a className="btn btn-ghost btn-sm" href={project.linkHref} target="_blank" rel="noopener noreferrer">
+              <a
+                className="btn btn-ghost btn-sm"
+                href={project.linkHref}
+                target={linkExternal ? '_blank' : undefined}
+                rel={linkExternal ? 'noopener noreferrer' : undefined}
+              >
                 {project.linkLabel}<span className="arr">&rarr;</span>
               </a>
             )}

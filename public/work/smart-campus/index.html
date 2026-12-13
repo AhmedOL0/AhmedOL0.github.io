@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#161310" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F7F4ED" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="robots" content="index, follow">
+  <title>Smart Campus case study · Ahmed Ouarrali</title>
+  <meta name="description" content="Smart Campus case study: a Flutter campus app with QR room sheets, AR view, timetable, bookings, moderated announcements and incident reports across three roles.">
+  <meta name="author" content="Ahmed Ouarrali">
+  <link rel="canonical" href="https://ahmedol0.github.io/work/smart-campus/">
+  <link rel="alternate" hreflang="en" href="https://ahmedol0.github.io/work/smart-campus/">
+  <link rel="alternate" hreflang="fr" href="https://ahmedol0.github.io/fr/work/smart-campus/">
+  <link rel="alternate" hreflang="x-default" href="https://ahmedol0.github.io/work/smart-campus/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Smart Campus case study · Ahmed Ouarrali">
+  <meta property="og:description" content="Smart Campus case study: a Flutter campus app with QR room sheets, AR view, timetable, bookings, moderated announcements and incident reports across three roles.">
+  <meta property="og:url" content="https://ahmedol0.github.io/work/smart-campus/">
+  <meta property="og:image" content="https://ahmedol0.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A campus app that starts at the room door.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Smart Campus case study · Ahmed Ouarrali">
+  <meta name="twitter:description" content="Smart Campus case study: a Flutter campus app with QR room sheets, AR view, timetable, bookings, moderated announcements and incident reports across three roles.">
+  <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
+  <meta name="twitter:image:alt" content="A campus app that starts at the room door.">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"A campus app that starts at the room door.","description":"Smart Campus case study: a Flutter campus app with QR room sheets, AR view, timetable, bookings, moderated announcements and incident reports across three roles.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"en","mainEntityOfPage":"https://ahmedol0.github.io/work/smart-campus/","image":"https://ahmedol0.github.io/og-image.png"}
+  </script>
+  <link rel="stylesheet" href="/work/note.css">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="back-nav" aria-label="Case study navigation"><a class="back" href="/">← Back to the portfolio</a></nav>
+
+    <header>
+      <p class="kicker">Case study · Smart Campus</p>
+      <h1>A campus app that starts at the room door.</h1>
+      <p class="lede">Smart Campus Companion is a Flutter app built by a team of four in 2026. A QR code on a room door opens the room sheet; timetable, bookings, announcements and incident reports sit around that anchor.</p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Mobile · team of four</dd></div>
+        <div><dt>Context</dt><dd>Team project</dd></div>
+        <div><dt>When</dt><dd>2026</dd></div>
+        <div><dt>Stack</dt><dd>Flutter, Firebase/Firestore, Riverpod, ARCore/ARKit</dd></div>
+        <div><dt>Repository</dt><dd>Not public · walkthrough on request</dd></div>
+      </dl>
+      <p class="lang-switch"><a href="https://ahmedol0.github.io/fr/work/smart-campus/" hreflang="fr" lang="fr">Lire en français</a></p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Context</h2>
+        <p>Campus information is usually spread across timetables, PDFs, signs and group chats. The project asked what happens if the room itself becomes the entry point: scan the QR code, see capacity and equipment, then act.</p>
+      </section>
+
+      <section>
+        <h2>What I built</h2>
+        <ul>
+          <li>QR-to-room sheet: scan a door code, open capacity and equipment.</li>
+          <li>An AR view for the room.</li>
+          <li>Timetable, bookings, moderated announcements and incident reports across three roles.</li>
+          <li>Flutter mobile work with Firebase/Firestore and Riverpod.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Decisions</h2>
+        <ul>
+          <li><strong>Anchor the app on the room.</strong> The QR code gives the user a concrete object before asking them to book, report or read.</li>
+          <li><strong>Use one mobile codebase.</strong> Flutter and Firebase/Firestore let a small team ship the same flows on both platforms.</li>
+          <li><strong>Make moderation a flow, not a static page.</strong> Announcements are moderated and incidents are reported, so the app has a path for content that is not ready to publish.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Selected screens</h2>
+        <div class="screens">
+          <figure>
+            <img src="/assets/work/gallery/campus-home.webp" width="500" height="1073" loading="lazy" alt="Smart Campus home screen">
+            <figcaption>Home</figcaption>
+          </figure>
+          <figure>
+            <img src="/assets/work/gallery/campus-schedule.webp" width="500" height="1073" loading="lazy" alt="Smart Campus schedule screen">
+            <figcaption>Schedule</figcaption>
+          </figure>
+          <figure>
+            <img src="/assets/work/gallery/campus-reservations.webp" width="500" height="1073" loading="lazy" alt="Smart Campus room reservations screen">
+            <figcaption>Reservations</figcaption>
+          </figure>
+        </div>
+        <p class="note">Captured in December 2026; some UI details may have changed.</p>
+      </section>
+
+      <section>
+        <h2>Limits</h2>
+        <ul>
+          <li>Team of four. The page describes the project, not a solo claim.</li>
+          <li>No public repository or hosted demo is linked.</li>
+          <li>AR behavior depends on device support; no usage or adoption metric is claimed.</li>
+        </ul>
+      </section>
+
+      <div class="callout">
+        <h2>What this page does not claim</h2>
+        <p>It does not claim a live campus deployment, public users or measured adoption. It describes the room-first flow and the team scope.</p>
+      </div>
+
+      <section>
+        <h2>Links</h2>
+        <div class="links">
+          <a class="primary" href="/">Portfolio</a>
+          <a href="/assets/CV_Ahmed_Ouarrali_EN.pdf">CV · EN</a>
+          <a href="mailto:ahmedouarrali12@gmail.com">Email</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Ahmed Ouarrali · Java 21 / Spring Boot · Morocco · Last updated December 2026</p>
+    </footer>
+  </div>
+</body>
+</html>
