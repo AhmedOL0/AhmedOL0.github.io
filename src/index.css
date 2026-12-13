@@ -955,10 +955,26 @@ main{overflow-x:clip}
 
 /* ── What I Do: capability folios ── */
 .cap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-@media(min-width:641px){
-  .cap-grid>.cap-card:last-child:nth-child(odd){grid-column:1/-1}
-  .cap-grid>.cap-card:last-child:nth-child(odd) .cap-desc,
-  .cap-grid>.cap-card:last-child:nth-child(odd) .cap-details{max-width:82ch}
+.cap-card--wide{grid-column:1/-1}
+.cap-card-body,.cap-card-main{min-width:0}
+.cap-aside-kicker{margin:0 0 8px;font-family:var(--mono);font-size:.6rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.cap-aside-title{margin:0 0 18px;font-family:var(--serif);font-size:1.55rem;font-weight:500;line-height:1.1;color:var(--ink)}
+.cap-aside-facts{display:grid;gap:12px;margin:0}
+.cap-aside-facts>div{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px}
+.cap-aside-facts dt{padding-top:2px;font-family:var(--mono);font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.cap-aside-facts dd{margin:0;font-size:.82rem;line-height:1.5;color:var(--muted)}
+.cap-aside-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:22px;font-family:var(--mono);font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-decoration:none;width:fit-content}
+.cap-aside-link span{font-family:var(--sans);font-size:1rem;line-height:1;transition:transform .2s}
+.cap-aside-link:hover{color:var(--gold-hi)}
+.cap-aside-link:hover span{transform:translateX(3px)}
+.cap-aside-link:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:2px}
+@media(min-width:900px){
+  .cap-card--wide .cap-card-body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.72fr);gap:44px;align-items:start}
+  .cap-card--wide .cap-aside{border-left:1px solid var(--line-soft);padding-left:36px}
+  .cap-card--wide .cap-desc{max-width:70ch}
+}
+@media(max-width:899px){
+  .cap-card--wide .cap-aside{margin-top:24px;padding-top:24px;border-top:1px solid var(--line-soft)}
 }
 .cap-card{--cap-accent:var(--gold-deep);border:1px solid var(--line-soft);border-radius:var(--r);padding:36px 32px;background:var(--card);transition:border-color .25s;position:relative;overflow:hidden}
 .cap-card--amber{--cap-accent:var(--gold)}

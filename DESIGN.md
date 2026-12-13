@@ -70,7 +70,7 @@ Rules:
 - **Dock:** fixed bottom, 42px controls on desktop, 32px at 320px wide. It is navigation, not a toolbar; it must not cover the hero contact strip.
 - **Top pills:** language, theme and CV. Live inside a `<header>` landmark.
 - **Project card:** one thumbnail carousel, role, description, optional delivered scope, engineering notes, tags, explore action. The featured card is the first flagship.
-- **What I do:** four capability cards in a two-column grid. The fifth card spans both columns and caps prose at 82ch, so private team work (OdemLab) is named without implying a public repository.
+- **What I do:** four capability cards in a two-column grid. The fifth card spans both columns with a two-column feature layout: capability copy on the left, and an OdemLab at-a-glance panel with client, year, team and stack on the right. It stacks below 900px, so private team work is named without implying a public repository.
 - **Project dialog:** native `<dialog>`, focus trap, Escape, scroll lock, focus return. Tab wraps inside the dialog and lightbox.
 - **Static case-study pages:** the meta grid spans a final odd item across both columns, so a five-item record never leaves an empty cell. Three screenshots use either a full-width lead image plus two halves, or a three-up portrait row; both collapse to one column below 640px.
 - **Buttons:** ink primary (`btn-gold`), hairline ghost. No sheen or glow.

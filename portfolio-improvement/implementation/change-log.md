@@ -306,7 +306,7 @@
 - Added a fifth capability card, "Build the order flow end to end" / "Construire le flux de commande de bout en bout", naming OdemLab as private team work at Zorium.
 - The card records the Spring Boot order-flow ownership (server-side pricing, explicit states, idempotency), the Next.js/React storefront and back-office work, and the documented hand-written runtime-types gap.
 - The card links to the existing `/work/odemlab/` case study. The section sub now names Next.js and states that some work is private.
-- The fifth card spans both columns on desktop and one column on mobile; prose is capped at 82ch.
+- The fifth card uses a two-column feature layout: capability copy on the left and an OdemLab at-a-glance panel on the right with the client, year, team size and stack. It stacks below 900px and on mobile.
 - Added Next.js to the Frontend row in Tech Stack, with its icon, in both languages.
 - Added EN/FR content regression coverage and a desktop/mobile layout test.
 - Full 616-test suite passes.

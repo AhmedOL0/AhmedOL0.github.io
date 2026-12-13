@@ -44,15 +44,18 @@ test.describe('Case-study content', () => {
     await expect(enCard).toHaveCount(1);
     await expect(enCard).toContainText('private skincare commerce platform');
     await expect(enCard).toContainText('Spring Boot order flow');
-    await expect(enCard.locator('a.cap-proof')).toHaveAttribute('href', '/work/odemlab/');
-    await expect(enCard.locator('a.cap-proof')).toContainText('OdemLab');
+    await expect(enCard.locator('.cap-aside')).toContainText('Private team project');
+    await expect(enCard.locator('.cap-aside')).toContainText('Four developers');
+    await expect(enCard.locator('a[href="/work/odemlab/"]')).toHaveCount(1);
 
     await page.locator('.langsw button', { hasText: 'FR' }).click();
     await page.waitForTimeout(500);
     const frCard = page.locator('#what-i-do .cap-card', { hasText: 'OdemLab' });
     await expect(frCard).toHaveCount(1);
     await expect(frCard).toContainText('plateforme privée');
-    await expect(frCard.locator('a.cap-proof')).toHaveAttribute('href', '/work/odemlab/');
+    await expect(frCard.locator('.cap-aside')).toContainText('Projet d’équipe privé');
+    await expect(frCard.locator('.cap-aside')).toContainText('Quatre développeurs');
+    await expect(frCard.locator('a[href="/work/odemlab/"]')).toHaveCount(1);
   });
 
   test('engineering notes are opt-in and keep their copy', async ({ page }) => {
