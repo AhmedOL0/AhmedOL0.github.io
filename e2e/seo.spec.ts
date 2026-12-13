@@ -18,6 +18,7 @@ test.describe('SEO & Meta', () => {
     expect(html).toContain('/work/odemlab/');
     expect(html).toContain('/work/procureflow/');
     expect(html).toContain('247 integration tests');
+    expect(html).toContain('b7c303d');
     expect(html, 'phone stays off the public page').not.toContain('645372099');
 
     const notFound = await request.get('/404.html');
@@ -36,6 +37,7 @@ test.describe('SEO & Meta', () => {
     expect(llmsText).toContain('interactive dialog');
     expect(llmsText).toContain('ProcureFlow release status');
     expect(llmsText).toContain('b7c303d');
+    expect(llmsText).toContain('pull/117');
 
     const portfolio = await request.get('/portfolio.json');
     expect(portfolio.ok()).toBeTruthy();
