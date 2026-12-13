@@ -1,3 +1,5 @@
+// One-off utility: print the icon paths used by src/lib/techIcons.ts.
+// Requires `simple-icons`; it is not a runtime dependency.
 import * as si from 'simple-icons';
 
 const icons = {

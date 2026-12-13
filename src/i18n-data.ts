@@ -27,15 +27,15 @@ export function thumbTitle(p: ProjectT): { pre: string; em: string; post: string
 }
 
 export type JobT = { when: string; title: string; org: string; where?: string; points: string[]; tags: string[] };
-export type EduT = { years: string; title: string; school: string; desc: string };
+type EduT = { years: string; title: string; school: string; desc: string };
 
-export type Capability = { title: string; desc: string; details: string };
-export type TechCategory = { name: string; items: string[]; usedIn: { label: string; href: string }[] };
+type Capability = { title: string; desc: string; details: string };
+type TechCategory = { name: string; items: string[]; usedIn: { label: string; href: string }[] };
 
-export type Dict = {
+type Dict = {
   dir: 'ltr' | 'rtl';
   meta: { title: string; description: string; ogTitle: string; ogDescription: string; imageAlt: string };
-  nav: { home: string; whatIDo: string; work: string; experience: string; behind: string; contact: string; resume: string; skipToContent: string; langChanged: string };
+  nav: { home: string; whatIDo: string; work: string; experience: string; behind: string; contact: string; skipToContent: string; langChanged: string };
   hero: { badge: string; titleA: string; titleEm: string; titleB: string; lede: string; ledeShort: string; ctaWork: string; ctaContact: string; avail: string };
   plate: { roleLabel: string; role: string; focusLabel: string; focus: string };
   whatIDo: { kicker: string; title: string; sub: string; showDetails: string; showLess: string; proofStack: string; capabilities: Capability[] };
@@ -46,7 +46,7 @@ export type Dict = {
   aboutMe: { kicker: string; title: string; sub: string; role: string; body: string; currentlyLabel: string; currentlyBuilding: string; currentlyOpen: string; interests: string[]; langsTitle: string; langs: { l: string; lvl: string }[] };
   contact: {
     kicker: string; title: string; sub: string; subEm: string; subEnd: string;
-    name: string; namePh: string; email: string; emailPh: string; msg: string; msgPh: string;
+    name: string; email: string; msg: string;
     send: string; sending: string; success: string; error: string;
     mailto: string;
     errors: { required: string; email: string };
@@ -57,7 +57,7 @@ export type Dict = {
     copy: string; copied: string; copyEmail: string; privacy: string;
   };
   footer: { top: string; elsewhere: string; explore: string; built: string };
-  dock: { home: string; whatIDo: string; work: string; contact: string; lang: string; nav: string; footerNav: string; toggle: string; toggleLight: string; toggleDark: string; resume: string; cvFullStack: string; cvQA: string; linkedin: string; github: string; email: string; backToTop: string };
+  dock: { home: string; whatIDo: string; work: string; contact: string; lang: string; nav: string; footerNav: string; toggleLight: string; toggleDark: string; resume: string; cvFullStack: string; cvQA: string; linkedin: string; github: string; email: string; backToTop: string };
   error: { label: string; title: string; sub: string; refresh: string; home: string; still: string };
 };
 
@@ -80,7 +80,7 @@ const en: Dict = {
     ogDescription: 'Java 21 / Spring Boot full-stack engineer. Case studies: OdemLab, ProcureFlow, Smart Campus. Open to a final-year engineering internship (PFE), Feb-Jun 2027.',
     imageAlt: 'Ahmed Ouarrali, Full-Stack Software Engineer portfolio preview',
   },
-  nav: { home: 'Home', whatIDo: 'What I Do', work: 'Work', experience: 'Experience', behind: 'Tech Stack', contact: 'Contact', resume: 'Résumé', skipToContent: 'Skip to content', langChanged: 'Language changed to English' },
+  nav: { home: 'Home', whatIDo: 'What I Do', work: 'Work', experience: 'Experience', behind: 'Tech Stack', contact: 'Contact', skipToContent: 'Skip to content', langChanged: 'Language changed to English' },
   hero: {
     badge: 'Open to a final-year engineering internship (PFE)', titleA: 'Java backends, ', titleEm: 'real interfaces', titleB: ', tested delivery.',
     lede: 'I\'m Ahmed Ouarrali. I build Java 21 / Spring Boot backends and the Angular or React interfaces that use them. I\'m looking for a final-year internship (PFE), Feb-Jun 2027. I care about contracts, tests and deploys that can be rolled back.',
@@ -238,8 +238,8 @@ const en: Dict = {
   contact: {
     kicker: 'Contact', title: 'Let\'s talk about your PFE.',
     sub: 'Looking for a ', subEm: 'PFE internship', subEnd: ', backend or full-stack, Morocco or Europe, on-site or remote. I usually reply within a day.',
-    name: 'Your name', namePh: 'Your full name', email: 'Email address', emailPh: 'you@company.com',
-    msg: 'Project details', msgPh: 'What are you building, and when?', send: 'Send message', sending: 'Sending…',
+    name: 'Your name', email: 'Email address',
+    msg: 'Project details', send: 'Send message', sending: 'Sending…',
     success: '\u2713 Message sent. I\'ll get back to you soon.', error: '\u2717 Something went wrong. Try emailing me directly.',
     mailto: '\u2713 Your email app is opening with the message ready to send.',
     errors: { required: 'Please fill out this field.', email: 'Enter a valid email address.' },
@@ -252,7 +252,7 @@ const en: Dict = {
     privacy: 'Contact form via Web3Forms · GoatCounter page views and performance/error events · no cookies or advertising trackers.',
   },
   footer: { top: 'Top', elsewhere: 'Elsewhere', explore: 'Explore', built: 'Built in Morocco \u00b7 Last updated December 2026 \u00b7 GoatCounter page views + performance/error events \u00b7 no cookies or ad trackers' },
-  dock: { home: 'Home', whatIDo: 'What I Do', work: 'Work', contact: 'Contact', lang: 'Language', nav: 'Quick navigation', footerNav: 'Footer navigation', toggle: 'Toggle light / dark mode', toggleLight: 'Switch to light mode', toggleDark: 'Switch to dark mode', resume: 'Résumé', cvFullStack: 'Full-Stack CV', cvQA: 'QA Automation CV', linkedin: 'LinkedIn', github: 'GitHub', email: 'Email', backToTop: 'Back to top' },
+  dock: { home: 'Home', whatIDo: 'What I Do', work: 'Work', contact: 'Contact', lang: 'Language', nav: 'Quick navigation', footerNav: 'Footer navigation', toggleLight: 'Switch to light mode', toggleDark: 'Switch to dark mode', resume: 'Résumé', cvFullStack: 'Full-Stack CV', cvQA: 'QA Automation CV', linkedin: 'LinkedIn', github: 'GitHub', email: 'Email', backToTop: 'Back to top' },
   error: {
     label: 'Error', title: 'Something went wrong.',
     sub: 'The page hit an unexpected error. Refreshing usually fixes it.',
@@ -270,7 +270,7 @@ const fr: Dict = {
     ogDescription: 'Ing\u00e9nieur full-stack Java 21 / Spring Boot. \u00c9tudes de cas : OdemLab, ProcureFlow, Smart Campus. Stage PFE, f\u00e9vrier-juin 2027.',
     imageAlt: 'Ahmed Ouarrali, ing\u00e9nieur full-stack Java / Spring Boot, aper\u00e7u du portfolio',
   },
-  nav: { home: 'Accueil', whatIDo: 'Ce que je fais', work: 'Projets', experience: 'Parcours', behind: 'Technologies', contact: 'Contact', resume: 'CV', skipToContent: 'Aller au contenu', langChanged: 'Langue changée en français' },
+  nav: { home: 'Accueil', whatIDo: 'Ce que je fais', work: 'Projets', experience: 'Parcours', behind: 'Technologies', contact: 'Contact', skipToContent: 'Aller au contenu', langChanged: 'Langue changée en français' },
   hero: {
     badge: 'Recherche stage de fin d\u2019\u00e9tudes (PFE)', titleA: 'Des backends Java, ', titleEm: 'des interfaces r\u00e9elles', titleB: ', une livraison test\u00e9e.',
     lede: 'Je suis Ahmed Ouarrali. Je construis des backends Java 21 / Spring Boot et les interfaces Angular ou React qui les utilisent. Je cherche un stage de fin d\u2019\u00e9tudes (PFE), f\u00e9vrier-juin 2027. Je soigne les contrats, les tests et les d\u00e9ploiements que l\u2019on peut annuler proprement.',
@@ -428,8 +428,8 @@ const fr: Dict = {
   contact: {
     kicker: 'Contact', title: 'Parlons de votre PFE.',
     sub: 'Je cherche un ', subEm: 'stage PFE', subEnd: ', backend ou full-stack, Maroc ou Europe, sur site ou \u00e0 distance. Je r\u00e9ponds g\u00e9n\u00e9ralement en moins de 24 heures.',
-    name: 'Votre nom', namePh: 'Votre nom complet', email: 'Adresse e-mail', emailPh: 'vous@entreprise.com',
-    msg: 'D\u00e9tails du projet', msgPh: 'Que construisez-vous, et pour quand ?', send: 'Envoyer', sending: 'Envoi…',
+    name: 'Votre nom', email: 'Adresse e-mail',
+    msg: 'D\u00e9tails du projet', send: 'Envoyer', sending: 'Envoi…',
     success: '\u2713 Message envoy\u00e9. Je vous r\u00e9ponds vite.', error: '\u2717 Une erreur s\u2019est produite. \u00c9crivez-moi directement.',
     mailto: '\u2713 Votre application e-mail s\u2019ouvre avec le message pr\u00eat \u00e0 envoyer.',
     errors: { required: 'Merci de remplir ce champ.', email: 'Saisissez une adresse e-mail valide.' },
@@ -442,7 +442,7 @@ const fr: Dict = {
     privacy: 'Formulaire via Web3Forms \u00b7 pages vues et \u00e9v\u00e9nements de performance/erreur GoatCounter \u00b7 pas de cookies ni de traceurs publicitaires.',
   },
   footer: { top: 'Haut', elsewhere: 'Ailleurs', explore: 'Explorer', built: 'Construit au Maroc \u00b7 Mis \u00e0 jour en d\u00e9cembre 2026 \u00b7 pages vues + \u00e9v\u00e9nements performance/erreur GoatCounter \u00b7 pas de cookies ni de traceurs publicitaires' },
-  dock: { home: 'Accueil', whatIDo: 'Ce que je fais', work: 'Projets', contact: 'Contact', lang: 'Langue', nav: 'Navigation rapide', footerNav: 'Navigation du pied de page', toggle: 'Basculer mode clair / sombre', toggleLight: 'Passer en mode clair', toggleDark: 'Passer en mode sombre', resume: 'CV', cvFullStack: 'CV Full-Stack', cvQA: 'CV QA Automatisation', linkedin: 'LinkedIn', github: 'GitHub', email: 'E-mail', backToTop: 'Retour en haut' },
+  dock: { home: 'Accueil', whatIDo: 'Ce que je fais', work: 'Projets', contact: 'Contact', lang: 'Langue', nav: 'Navigation rapide', footerNav: 'Navigation du pied de page', toggleLight: 'Passer en mode clair', toggleDark: 'Passer en mode sombre', resume: 'CV', cvFullStack: 'CV Full-Stack', cvQA: 'CV QA Automatisation', linkedin: 'LinkedIn', github: 'GitHub', email: 'E-mail', backToTop: 'Retour en haut' },
   error: {
     label: 'Erreur', title: 'Un probl\u00e8me est survenu.',
     sub: 'La page a rencontr\u00e9 une erreur inattendue. L\u2019actualiser suffit g\u00e9n\u00e9ralement.',
@@ -453,13 +453,30 @@ const fr: Dict = {
 
 export const DICTS: Record<Lang, Dict> = { en, fr };
 
-export const PROJECT_TAGS: string[][] = [
-  tags.odemlab, tags.procure, tags.med, tags.fit, tags.campus, tags.sum, tags.iot,
-];
-export const PROJECT_THUMBS = ['thumb-odem', 'thumb-procure', 'thumb-med', 'thumb-fit', 'thumb-campus', 'thumb-sum', 'thumb-iot'];
+export const PROJECT_IDS = ['odemlab', 'procure', 'med', 'fit', 'campus', 'sum', 'iot'] as const;
+type ProjectId = typeof PROJECT_IDS[number];
 
-export const PROJECT_GALLERIES: ProjectGalleryImageT[][] = [
-  [
+export const PROJECT_TAGS: Record<ProjectId, string[]> = {
+  odemlab: tags.odemlab,
+  procure: tags.procure,
+  med: tags.med,
+  fit: tags.fit,
+  campus: tags.campus,
+  sum: tags.sum,
+  iot: tags.iot,
+};
+export const PROJECT_THUMBS: Record<ProjectId, string> = {
+  odemlab: 'thumb-odem',
+  procure: 'thumb-procure',
+  med: 'thumb-med',
+  fit: 'thumb-fit',
+  campus: 'thumb-campus',
+  sum: 'thumb-sum',
+  iot: 'thumb-iot',
+};
+
+export const PROJECT_GALLERIES: Record<ProjectId, ProjectGalleryImageT[]> = {
+  odemlab: [
     {
       src: '/assets/work/gallery/odemlab-site.webp', width: 800, height: 397,
       alt: { en: 'OdemLab website storefront', fr: 'Vitrine web OdemLab' },
@@ -491,7 +508,7 @@ export const PROJECT_GALLERIES: ProjectGalleryImageT[][] = [
       label: { en: 'Catalogue', fr: 'Catalogue' },
     },
   ],
-  [
+  procure: [
     {
       src: '/assets/work/gallery/procureflow-dashboard.webp', width: 1600, height: 900,
       alt: { en: 'ProcureFlow procurement dashboard', fr: 'Tableau de bord ProcureFlow' },
@@ -523,8 +540,8 @@ export const PROJECT_GALLERIES: ProjectGalleryImageT[][] = [
       label: { en: 'Copilot', fr: 'Copilote' },
     },
   ],
-  [],
-  [
+  med: [],
+  fit: [
     {
       src: '/assets/work/gallery/fittrack-landing.webp', width: 800, height: 580,
       alt: { en: 'FitTrack landing page', fr: 'Page d\u2019accueil FitTrack' },
@@ -556,7 +573,7 @@ export const PROJECT_GALLERIES: ProjectGalleryImageT[][] = [
       label: { en: 'Mobile sessions', fr: 'S\u00e9ances sur mobile' },
     },
   ],
-  [
+  campus: [
     {
       src: '/assets/work/gallery/campus-home.webp', width: 500, height: 1073,
       alt: { en: 'Smart Campus home screen', fr: '\u00c9cran d\u2019accueil Smart Campus' },
@@ -578,9 +595,9 @@ export const PROJECT_GALLERIES: ProjectGalleryImageT[][] = [
       label: { en: 'Reservations', fr: 'R\u00e9servations' },
     },
   ],
-  [],
-  [],
-];
+  sum: [],
+  iot: [],
+};
 
 type LangCtx = { lang: Lang; setLang: (l: Lang) => void; t: Dict };
 

@@ -1,0 +1,111 @@
+# Portfolio design system
+
+This is the working source of truth for the visual and interaction layer. It documents what exists today, not an aspirational system. Update it when a token or rule changes.
+
+## Principles
+
+- Editorial dossier, not a SaaS landing page: serif display type, mono metadata, hairline rules, restrained color.
+- The work is the proof. Decoration stays quiet; the ProcureFlow evidence and case-study copy carry the page.
+- One accent family (gold/rust) plus a muted sage for availability/success. No gradients used as decoration, no glassmorphism, no floating card shadows.
+- Accessibility is part of the system: focus, reduced motion, contrast and touch sizing are not optional polish.
+
+## Color tokens
+
+Defined in `src/index.css` under `:root`, `:root[data-theme="dark"]` and `:root[data-theme="light"]`.
+
+| Token | Dark | Light | Use |
+|---|---|---|---|
+| `--bg` | `#161310` | `#F7F4ED` | Page background |
+| `--bg2` | `#0E0B08` | `#EFECE3` | Insets, hover surfaces |
+| `--card` | `#211A13` | `#FCF9F2` | Cards, panels |
+| `--line` | `#3B2F23` | `#DDD8CD` | Visible hairlines |
+| `--line-soft` | `#2A2118` | `#E7E2D6` | Internal dividers |
+| `--ink` | `#F2EAE0` | `#191713` | Primary text |
+| `--muted` | `#CFC5B8` | `#57534D` | Body copy |
+| `--faint` | `#A89C8D` | `#5F5A52` | Metadata, captions |
+| `--gold` | `#D9A441` | `#7C5C2E` | Accent, links, focus |
+| `--gold-hi` | `#F0C778` | `#5C4421` | Hover accent |
+| `--gold-deep` | `#B57F2E` | `#5C4421` | Borders, active accent |
+| `--rust` | `#C97E4E` | `#8A5A33` | Secondary warm accent |
+| `--sage` | `#8FB58A` | `#6B7F5E` | Availability/success |
+| `--danger` | `#EF4444` | `#B91C1C` | Errors |
+
+Rules:
+
+- `--sage` is a status color, not a decorative accent. Keep it green in both themes.
+- Do not add a one-off accent variable. The amber variants intentionally resolve to `--gold`; the palette is already small.
+- Contrast is measured after animations settle. Reveal transitions must not be used as evidence of final contrast.
+
+## Typography
+
+- **Display:** Newsreader, 500, tight leading (`1.06` hero, `1.1` section headings). Italic is used for the emphasised phrase in the hero.
+- **Body and UI:** Inter, 400/500/600, body `1.65`, small metadata `1.6`.
+- **Metadata:** JetBrains Mono, uppercase, `0.56`–`0.72rem`, letter-spacing `0.04`–`0.14em`.
+- Meaningful explanatory copy must not drop below **0.72rem / 11.52px**. Mono labels may be smaller when they are purely structural.
+- Long prose is capped at **68ch** in dialogs. Section subtitles use the existing `max-width` rules; do not let a paragraph span the full 1040px dialog.
+- Fonts are self-hosted, `font-display: optional`, preloaded for the normal faces. The italic Newsreader face is not preloaded; do not add it to the critical path without a measured reason.
+
+## Spacing and layout
+
+- Tailwind utilities and the component layer share a 4px rhythm. Prefer `4, 8, 12, 16, 20, 24, 32, 40, 48, 64` steps.
+- The page max width is 1120px for content; the hero can expand to 1360px on wide screens.
+- Mobile hero uses a named portrait scale below 480px (`38vw`, clipped to 100–190px). The contact strip must clear the fixed dock; the mobile suite checks 320, 375, 390 and 430px.
+- `content-visibility: auto` is used for below-fold sections. Any screenshot or text assertion must render the section first.
+
+## Radius, elevation and borders
+
+- One radius token: `--r` = 4px dark, 0px light. Circles use `50%`.
+- Elevation is flat. Cards use a 1px hairline, not a shadow. Dialog and thumbnail shadows are deliberate one-off depth for overlays; do not add shadows to normal cards.
+- The tooltip’s 8px radius is a one-off overlay treatment, not a card rule.
+
+## Motion
+
+- Tokens: `--ease-snap` and `--ease-drift`.
+- Durations: 0.2–0.6s for UI; reveal and entrance motion stays under 0.6s.
+- `@media (prefers-reduced-motion: reduce)` must reset transforms, not just remove animations. The dock’s resting transform is `translateX(-50%)`, and it must remain on screen.
+- No autoplaying media. The ProcureFlow demo is click-to-play with native controls when JavaScript is unavailable.
+
+## Components
+
+- **Dock:** fixed bottom, 42px controls on desktop, 32px at 320px wide. It is navigation, not a toolbar; it must not cover the hero contact strip.
+- **Top pills:** language, theme and CV. Live inside a `<header>` landmark.
+- **Project card:** one thumbnail carousel, role, description, optional delivered scope, engineering notes, tags, explore action. The featured card is the first flagship.
+- **Project dialog:** native `<dialog>`, focus trap, Escape, scroll lock, focus return. Tab wraps inside the dialog and lightbox.
+- **Buttons:** ink primary (`btn-gold`), hairline ghost. No sheen or glow.
+- **Contact form:** floating labels, inline errors from the typed dictionary, Web3Forms or `mailto:` fallback.
+
+## Project data
+
+`src/i18n-data.ts` exports:
+
+- `PROJECT_IDS` — stable order: `odemlab`, `procure`, `med`, `fit`, `campus`, `sum`, `iot`.
+- `PROJECT_TAGS`, `PROJECT_THUMBS`, `PROJECT_GALLERIES` — records keyed by those IDs, not positional arrays.
+- Copy lives in `t.work.projects`, in the same order as `PROJECT_IDS`. If you reorder the copy, update `PROJECT_IDS` and the metadata assertions; Smart Campus is the canary in `e2e/navigation.spec.ts`.
+
+The card receives its thumb, tags and gallery from the ID. Do not reintroduce `PROJECT_TAGS[i]` indexing.
+
+## Content surfaces
+
+One fact often appears in several places:
+
+- `src/i18n-data.ts` for the React app.
+- `index.html` and `scripts/fr-fallback.html` for no-JS.
+- `public/work/*/index.html` for static case studies.
+- `public/portfolio.json` and `public/llms.txt` for machine-readable data.
+- `README.md` for the repository.
+
+When a release fact changes, update all of them and run the raw-HTML SEO test. The ProcureFlow status is the current example: v0.1.0 is the tagged, unsigned release candidate (29 November 2026), and main is on post-tag hardening and stack modernization, not release signing.
+
+## Accessibility contract
+
+- Skip link, one `<main>`, labelled navigation landmarks, sequential headings.
+- Visible `:focus-visible` outline: 2px `--gold`, 3px offset.
+- Minimum target 24×24 CSS px; primary controls aim for 44px. Dock controls at 320px are intentionally compact and documented.
+- Dialog and lightbox: initial focus, Tab wrap, Escape, focus return, body scroll lock.
+- Reduced motion: no entrance transforms left behind, no shimmer or spinner animation.
+- Custom cursors only on fine pointers and only when reduced motion is not requested.
+
+## Hosting constraints
+
+- GitHub Pages serves static files and cannot set response headers. The homepage uses a meta CSP; the static notes carry a meta CSP too. Do not describe `http-equiv` as equivalent to a server header.
+- GoatCounter is loaded after first paint. It records page views and event counts; the site does not send custom `meta` values because the current script ignores them.

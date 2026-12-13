@@ -3,7 +3,7 @@ import Section from './Section';
 import { useLang } from '../i18n-data';
 import type { JobT } from '../i18n-data';
 
-export function Timeline({ items }: { items: JobT[] }) {
+function Timeline({ items }: { items: JobT[] }) {
   const { t } = useLang();
   const wrapRef = useRef<HTMLOListElement | null>(null);
   const fillRef = useRef<HTMLDivElement | null>(null);

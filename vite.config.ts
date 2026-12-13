@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, type Plugin } from 'vite'
@@ -20,7 +21,7 @@ function productionCsp(): Plugin {
 // the French one. The plugin serves `/fr/` in dev and emits a French copy of
 // the built index with French meta, a French no-JS fallback and hreflang.
 function frenchRoute(): Plugin {
-  const projectRoot = process.cwd()
+  const projectRoot = path.dirname(fileURLToPath(import.meta.url))
 
   return {
     name: 'french-route',

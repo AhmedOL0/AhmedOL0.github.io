@@ -45,6 +45,7 @@
 - Lot 16: December 13 audit fixes: Campus metadata, OdemLab contract truth, mobile hero, reduced motion, language metadata, no-JS case links and Discuss context
 - Lot 17: small audit pass: desktop PFE, 320px email, Delivered label, readable microcopy and analytics inventory
 - Lot 18: precise ProcureFlow release status, main `b7c303d` and PR #117 evidence
+- Lot 19: cleanup pass: stable project IDs, dead tokens/fields/rules and 24 unused icons removed, `DESIGN.md` added
 - CV endpoints served as PDF
 
 ## Not independently scored

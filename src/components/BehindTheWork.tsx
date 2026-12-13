@@ -3,11 +3,11 @@ import { useLang } from '../i18n-data';
 import techIcons from '../lib/techIcons';
 
 const TECH_ALIASES: Record<string, string> = {
-  'java 21': 'java', 'google cloud run': 'googlecloud', 'gemini ai': 'gemini',
-  'firebase firestore': 'firebase', 'node.js': 'nodejs', 'react native': 'reactnative',
-  'spring boot': 'springboot', 'tailwind css': 'tailwindcss', 'github actions': 'githubactions',
-  'junit 5': 'junit5', 'testcontainers': 'testcontainers', 'axe-core': 'axecore', 'camembert': 'camembert',
-  'c++': 'cpp',
+  'java 21': 'java',
+  'spring boot': 'springboot',
+  'github actions': 'githubactions',
+  'junit 5': 'junit5',
+  'axe-core': 'axecore',
 };
 function techKey(name: string): string {
   const lower = name.toLowerCase();
