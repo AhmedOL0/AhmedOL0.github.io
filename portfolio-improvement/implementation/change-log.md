@@ -292,3 +292,11 @@
 - Updated `portfolio.json`, `llms.txt`, sitemap (10 new URLs), both no-JS fallbacks and README.
 - Added regression coverage for all 10 pages, sitemap entries, machine-readable links, card links and static-page axe scans in both languages.
 - Full 608-test suite passes.
+
+## Lot 21: secondary-page UI/UX polish
+
+- The five-item meta grid now spans the last odd item across both columns, removing the empty dark cell visible under Repository. Four-item pages are unchanged.
+- Split redundant Role/Context values on FitTrack, Smart Campus and SmartSummarizer: role is the actual role, context carries the project type and team size.
+- `Lire en français` / `Read in English` now has a 44 px tap target.
+- FitTrack screens use a full-width lead image followed by two half-width images; Smart Campus uses a three-up portrait row on desktop and one column on mobile. No horizontal overflow at 1440 or 375.
+- Full 608-test suite passes; static-page axe scans pass in both languages.

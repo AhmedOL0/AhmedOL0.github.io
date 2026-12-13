@@ -47,6 +47,7 @@
 - Lot 18: precise ProcureFlow release status, main `b7c303d` and PR #117 evidence
 - Lot 19: cleanup pass: stable project IDs, dead tokens/fields/rules and 24 unused icons removed, `DESIGN.md` added
 - Lot 20: standalone EN/FR pages for the five secondary projects, with sitemap, no-JS and machine-readable links
+- Lot 21: secondary-page meta/screenshot layout polish and clearer role/context metadata
 - CV endpoints served as PDF
 
 ## Not independently scored

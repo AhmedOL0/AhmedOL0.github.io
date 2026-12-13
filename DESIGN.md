@@ -71,6 +71,7 @@ Rules:
 - **Top pills:** language, theme and CV. Live inside a `<header>` landmark.
 - **Project card:** one thumbnail carousel, role, description, optional delivered scope, engineering notes, tags, explore action. The featured card is the first flagship.
 - **Project dialog:** native `<dialog>`, focus trap, Escape, scroll lock, focus return. Tab wraps inside the dialog and lightbox.
+- **Static case-study pages:** the meta grid spans a final odd item across both columns, so a five-item record never leaves an empty cell. Three screenshots use either a full-width lead image plus two halves, or a three-up portrait row; both collapse to one column below 640px.
 - **Buttons:** ink primary (`btn-gold`), hairline ghost. No sheen or glow.
 - **Contact form:** floating labels, inline errors from the typed dictionary, Web3Forms or `mailto:` fallback.
 
