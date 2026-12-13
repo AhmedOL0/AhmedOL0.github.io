@@ -220,7 +220,7 @@ const en: Dict = {
       { name: 'Backend', items: ['Java 21', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'Flyway', 'OpenAPI'], usedIn: [
         { label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' },
       ] },
-      { name: 'Frontend', items: ['Angular', 'React', 'TypeScript'], usedIn: [
+      { name: 'Frontend', items: ['Angular', 'React', 'Next.js', 'TypeScript'], usedIn: [
         { label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' },
       ] },
       { name: 'Quality', items: ['Playwright', 'JUnit 5', 'Testcontainers', 'ArchUnit', 'axe-core'], usedIn: [
@@ -416,7 +416,7 @@ const fr: Dict = {
       { name: 'Backend', items: ['Java 21', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'Flyway', 'OpenAPI'], usedIn: [
         { label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' },
       ] },
-      { name: 'Frontend', items: ['Angular', 'React', 'TypeScript'], usedIn: [
+      { name: 'Frontend', items: ['Angular', 'React', 'Next.js', 'TypeScript'], usedIn: [
         { label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' },
       ] },
       { name: 'Qualit\u00e9', items: ['Playwright', 'JUnit 5', 'Testcontainers', 'ArchUnit', 'axe-core'], usedIn: [

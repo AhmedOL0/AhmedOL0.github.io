@@ -307,5 +307,6 @@
 - The card records the Spring Boot order-flow ownership (server-side pricing, explicit states, idempotency), the Next.js/React storefront and back-office work, and the documented hand-written runtime-types gap.
 - The card links to the existing `/work/odemlab/` case study. The section sub now names Next.js and states that some work is private.
 - The fifth card spans both columns on desktop and one column on mobile; prose is capped at 82ch.
+- Added Next.js to the Frontend row in Tech Stack, with its icon, in both languages.
 - Added EN/FR content regression coverage and a desktop/mobile layout test.
 - Full 616-test suite passes.
