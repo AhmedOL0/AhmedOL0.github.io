@@ -153,6 +153,29 @@ for (const vp of VIEWPORTS) {
   });
 }
 
+test.describe('What I do card layout', () => {
+  test('the fifth OdemLab card spans the row on desktop and stacks on mobile', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await page.waitForLoadState('domcontentloaded');
+    const grid = page.locator('#what-i-do .cap-grid');
+    const cards = page.locator('#what-i-do .cap-card');
+    await expect(cards).toHaveCount(5);
+    expect(await grid.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(2);
+    const desktopGrid = await grid.boundingBox();
+    const desktopLast = await cards.last().boundingBox();
+    expect(desktopLast!.width).toBeGreaterThan(desktopGrid!.width * 0.9);
+
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.reload();
+    await page.waitForLoadState('domcontentloaded');
+    expect(await grid.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(1);
+    const mobileGrid = await grid.boundingBox();
+    const mobileLast = await cards.last().boundingBox();
+    expect(mobileLast!.width).toBeGreaterThan(mobileGrid!.width * 0.9);
+  });
+});
+
 test.describe('Short laptop hero', () => {
   test.use({ viewport: { width: 1024, height: 768 } });
 

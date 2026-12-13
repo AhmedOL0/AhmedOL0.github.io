@@ -955,6 +955,11 @@ main{overflow-x:clip}
 
 /* ── What I Do: capability folios ── */
 .cap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+@media(min-width:641px){
+  .cap-grid>.cap-card:last-child:nth-child(odd){grid-column:1/-1}
+  .cap-grid>.cap-card:last-child:nth-child(odd) .cap-desc,
+  .cap-grid>.cap-card:last-child:nth-child(odd) .cap-details{max-width:82ch}
+}
 .cap-card{--cap-accent:var(--gold-deep);border:1px solid var(--line-soft);border-radius:var(--r);padding:36px 32px;background:var(--card);transition:border-color .25s;position:relative;overflow:hidden}
 .cap-card--amber{--cap-accent:var(--gold)}
 .cap-card--gold{--cap-accent:var(--gold)}

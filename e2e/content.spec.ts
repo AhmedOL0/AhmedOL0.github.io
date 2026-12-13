@@ -36,6 +36,25 @@ test.describe('Case-study content', () => {
     });
   }
 
+  test('What I do names the private OdemLab work with a case-study link', async ({ page }) => {
+    const section = page.locator('#what-i-do');
+    await expect(section.locator('.cap-card')).toHaveCount(5);
+
+    const enCard = section.locator('.cap-card', { hasText: 'OdemLab' });
+    await expect(enCard).toHaveCount(1);
+    await expect(enCard).toContainText('private skincare commerce platform');
+    await expect(enCard).toContainText('Spring Boot order flow');
+    await expect(enCard.locator('a.cap-proof')).toHaveAttribute('href', '/work/odemlab/');
+    await expect(enCard.locator('a.cap-proof')).toContainText('OdemLab');
+
+    await page.locator('.langsw button', { hasText: 'FR' }).click();
+    await page.waitForTimeout(500);
+    const frCard = page.locator('#what-i-do .cap-card', { hasText: 'OdemLab' });
+    await expect(frCard).toHaveCount(1);
+    await expect(frCard).toContainText('plateforme privée');
+    await expect(frCard.locator('a.cap-proof')).toHaveAttribute('href', '/work/odemlab/');
+  });
+
   test('engineering notes are opt-in and keep their copy', async ({ page }) => {
     const card = page.locator('#work .card').first();
     await card.evaluate((el) => (el as HTMLElement).scrollIntoView({ block: 'center' }));

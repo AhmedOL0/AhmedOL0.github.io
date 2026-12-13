@@ -16,7 +16,7 @@
 
 - `npm run lint`: clean
 - `npm run build`: passes
-- Playwright: 608 tests passed
+- Playwright: 616 tests passed
 - Axe-core: no serious/critical violations in light, dark or the open CV menu
 - Lighthouse 2026-12-06: desktop 100/100/100/100, mobile EN 94/100/100/100 (median of 91/94/94), mobile FR 94/100/100/100; TBT 10 ms mobile, CLS 0
 - Raw HTML contains name, Zorium experience, projects, contact and CV links; no phone number
@@ -48,6 +48,7 @@
 - Lot 19: cleanup pass: stable project IDs, dead tokens/fields/rules and 24 unused icons removed, `DESIGN.md` added
 - Lot 20: standalone EN/FR pages for the five secondary projects, with sitemap, no-JS and machine-readable links
 - Lot 21: secondary-page meta/screenshot layout polish and clearer role/context metadata
+- Lot 22: OdemLab added to What I do as private team work, with Spring Boot order-flow and Next.js/React proof
 - CV endpoints served as PDF
 
 ## Not independently scored

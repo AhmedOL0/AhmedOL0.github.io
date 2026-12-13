@@ -300,3 +300,12 @@
 - `Lire en français` / `Read in English` now has a 44 px tap target.
 - FitTrack screens use a full-width lead image followed by two half-width images; Smart Campus uses a three-up portrait row on desktop and one column on mobile. No horizontal overflow at 1440 or 375.
 - Full 608-test suite passes; static-page axe scans pass in both languages.
+
+## Lot 22: OdemLab in What I do
+
+- Added a fifth capability card, "Build the order flow end to end" / "Construire le flux de commande de bout en bout", naming OdemLab as private team work at Zorium.
+- The card records the Spring Boot order-flow ownership (server-side pricing, explicit states, idempotency), the Next.js/React storefront and back-office work, and the documented hand-written runtime-types gap.
+- The card links to the existing `/work/odemlab/` case study. The section sub now names Next.js and states that some work is private.
+- The fifth card spans both columns on desktop and one column on mobile; prose is capped at 82ch.
+- Added EN/FR content regression coverage and a desktop/mobile layout test.
+- Full 616-test suite passes.
