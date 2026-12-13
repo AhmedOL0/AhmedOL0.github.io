@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#161310" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F7F4ED" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="robots" content="index, follow">
+  <title>Cane counting case study · Ahmed Ouarrali</title>
+  <meta name="description" content="Cane counting case study: an ESP8266 and laser-sensor prototype with on-device counting, an OLED display and a PHP/MySQL Wi-Fi dashboard.">
+  <meta name="author" content="Ahmed Ouarrali">
+  <link rel="canonical" href="https://ahmedol0.github.io/work/cane-counting/">
+  <link rel="alternate" hreflang="en" href="https://ahmedol0.github.io/work/cane-counting/">
+  <link rel="alternate" hreflang="fr" href="https://ahmedol0.github.io/fr/work/cane-counting/">
+  <link rel="alternate" hreflang="x-default" href="https://ahmedol0.github.io/work/cane-counting/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cane counting case study · Ahmed Ouarrali">
+  <meta property="og:description" content="Cane counting case study: an ESP8266 and laser-sensor prototype with on-device counting, an OLED display and a PHP/MySQL Wi-Fi dashboard.">
+  <meta property="og:url" content="https://ahmedol0.github.io/work/cane-counting/">
+  <meta property="og:image" content="https://ahmedol0.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Counting canes on a production line.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cane counting case study · Ahmed Ouarrali">
+  <meta name="twitter:description" content="Cane counting case study: an ESP8266 and laser-sensor prototype with on-device counting, an OLED display and a PHP/MySQL Wi-Fi dashboard.">
+  <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
+  <meta name="twitter:image:alt" content="Counting canes on a production line.">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"Counting canes on a production line.","description":"Cane counting case study: an ESP8266 and laser-sensor prototype with on-device counting, an OLED display and a PHP/MySQL Wi-Fi dashboard.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"en","mainEntityOfPage":"https://ahmedol0.github.io/work/cane-counting/","image":"https://ahmedol0.github.io/og-image.png"}
+  </script>
+  <link rel="stylesheet" href="/work/note.css">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="back-nav" aria-label="Case study navigation"><a class="back" href="/">← Back to the portfolio</a></nav>
+
+    <header>
+      <p class="kicker">Case study · Cane counting</p>
+      <h1>Counting canes on a production line.</h1>
+      <p class="lede">The cane counting system was my DUT final-year project in 2024. It counts canes on a production line with a laser sensor and an ESP8266, shows the count on an OLED display, and publishes it to a PHP/MySQL dashboard over Wi-Fi.</p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Embedded developer</dd></div>
+        <div><dt>Context</dt><dd>DUT final-year project · MOUSSA SOFT</dd></div>
+        <div><dt>When</dt><dd>Mar-Jun 2024</dd></div>
+        <div><dt>Stack</dt><dd>ESP8266, VL53L0X, OLED, PHP, MySQL</dd></div>
+        <div><dt>Repository</dt><dd>Not public · walkthrough on request</dd></div>
+      </dl>
+      <p class="lang-switch"><a href="https://ahmedol0.github.io/fr/work/cane-counting/" hreflang="fr" lang="fr">Lire en français</a></p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Context</h2>
+        <p>Manual counting on a production line is repetitive and easy to lose. The brief was a small, local device that could count canes as they pass and make the count visible at the line.</p>
+      </section>
+
+      <section>
+        <h2>What I built</h2>
+        <ul>
+          <li>Laser sensing with the VL53L0X and ESP8266 firmware.</li>
+          <li>On-device counting and an OLED display at the line.</li>
+          <li>A Wi-Fi dashboard in PHP/MySQL for the count.</li>
+          <li>A production-line prototype, not a deployed industrial system.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Decisions</h2>
+        <ul>
+          <li><strong>Count on the device.</strong> The local counter is the source of truth; the dashboard is a readout.</li>
+          <li><strong>Show the count where the operator is.</strong> The OLED display avoids a trip to a browser for the basic check.</li>
+          <li><strong>Keep the dashboard simple.</strong> PHP/MySQL is enough for a readout and keeps the prototype small.</li>
+        </ul>
+      </section>
+
+
+      <section>
+        <h2>Limits</h2>
+        <ul>
+          <li>DUT final-year prototype; hardware-specific and not a deployed industrial system.</li>
+          <li>No production throughput, uptime or accuracy metric is claimed.</li>
+          <li>No public repository or screenshots are linked.</li>
+        </ul>
+      </section>
+
+      <div class="callout">
+        <h2>What this page does not claim</h2>
+        <p>It does not claim an industrial deployment, measured counting accuracy or production throughput. It describes the prototype and the decisions behind it.</p>
+      </div>
+
+      <section>
+        <h2>Links</h2>
+        <div class="links">
+          <a class="primary" href="/">Portfolio</a>
+          <a href="/assets/CV_Ahmed_Ouarrali_EN.pdf">CV · EN</a>
+          <a href="mailto:ahmedouarrali12@gmail.com">Email</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Ahmed Ouarrali · Java 21 / Spring Boot · Morocco · Last updated December 2026</p>
+    </footer>
+  </div>
+</body>
+</html>

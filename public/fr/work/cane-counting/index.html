@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#161310" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F7F4ED" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="robots" content="index, follow">
+  <title>Étude de cas comptage de cannes · Ahmed Ouarrali</title>
+  <meta name="description" content="Étude de cas comptage de cannes : prototype ESP8266 et capteur laser avec comptage embarqué, affichage OLED et tableau de bord Wi-Fi PHP/MySQL.">
+  <meta name="author" content="Ahmed Ouarrali">
+  <link rel="canonical" href="https://ahmedol0.github.io/fr/work/cane-counting/">
+  <link rel="alternate" hreflang="en" href="https://ahmedol0.github.io/work/cane-counting/">
+  <link rel="alternate" hreflang="fr" href="https://ahmedol0.github.io/fr/work/cane-counting/">
+  <link rel="alternate" hreflang="x-default" href="https://ahmedol0.github.io/work/cane-counting/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Étude de cas comptage de cannes · Ahmed Ouarrali">
+  <meta property="og:description" content="Étude de cas comptage de cannes : prototype ESP8266 et capteur laser avec comptage embarqué, affichage OLED et tableau de bord Wi-Fi PHP/MySQL.">
+  <meta property="og:url" content="https://ahmedol0.github.io/fr/work/cane-counting/">
+  <meta property="og:image" content="https://ahmedol0.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Compter des cannes sur une ligne de production.">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Étude de cas comptage de cannes · Ahmed Ouarrali">
+  <meta name="twitter:description" content="Étude de cas comptage de cannes : prototype ESP8266 et capteur laser avec comptage embarqué, affichage OLED et tableau de bord Wi-Fi PHP/MySQL.">
+  <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
+  <meta name="twitter:image:alt" content="Compter des cannes sur une ligne de production.">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"Compter des cannes sur une ligne de production.","description":"Étude de cas comptage de cannes : prototype ESP8266 et capteur laser avec comptage embarqué, affichage OLED et tableau de bord Wi-Fi PHP/MySQL.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"fr","mainEntityOfPage":"https://ahmedol0.github.io/fr/work/cane-counting/","image":"https://ahmedol0.github.io/og-image.png"}
+  </script>
+  <link rel="stylesheet" href="/work/note.css">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="back-nav" aria-label="Navigation de l’étude de cas"><a class="back" href="/fr/">← Retour au portfolio</a></nav>
+
+    <header>
+      <p class="kicker">Étude de cas · Comptage de cannes</p>
+      <h1>Compter des cannes sur une ligne de production.</h1>
+      <p class="lede">Le système de comptage de cannes était mon projet de fin d’études DUT en 2024. Il compte des cannes sur une ligne de production avec un capteur laser et un ESP8266, affiche le comptage sur un écran OLED et le publie sur un tableau de bord PHP/MySQL en Wi-Fi.</p>
+      <dl class="meta">
+        <div><dt>Rôle</dt><dd>Développeur embarqué</dd></div>
+        <div><dt>Contexte</dt><dd>Projet de fin d’études DUT · MOUSSA SOFT</dd></div>
+        <div><dt>Période</dt><dd>mars-juin 2024</dd></div>
+        <div><dt>Stack</dt><dd>ESP8266, VL53L0X, OLED, PHP, MySQL</dd></div>
+        <div><dt>Dépôt</dt><dd>Non public · démonstration sur demande</dd></div>
+      </dl>
+      <p class="lang-switch"><a href="https://ahmedol0.github.io/work/cane-counting/" hreflang="en" lang="en">Read in English</a></p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Contexte</h2>
+        <p>Le comptage manuel sur une ligne de production est répétitif et facile à perdre. Le brief demandait un petit appareil local capable de compter les cannes au passage et de rendre le comptage visible sur la ligne.</p>
+      </section>
+
+      <section>
+        <h2>Ce que j’ai construit</h2>
+        <ul>
+          <li>Détection laser avec le VL53L0X et le firmware ESP8266.</li>
+          <li>Comptage embarqué et affichage OLED sur la ligne.</li>
+          <li>Un tableau de bord Wi-Fi en PHP/MySQL pour le comptage.</li>
+          <li>Un prototype de ligne de production, pas un système industriel déployé.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Décisions</h2>
+        <ul>
+          <li><strong>Compter sur l’appareil.</strong> Le compteur local est la source de vérité ; le tableau de bord est un affichage.</li>
+          <li><strong>Afficher le comptage là où est l’opérateur.</strong> L’écran OLED évite un passage par le navigateur pour la vérification de base.</li>
+          <li><strong>Garder le tableau de bord simple.</strong> PHP/MySQL suffit pour un affichage et garde le prototype petit.</li>
+        </ul>
+      </section>
+
+
+      <section>
+        <h2>Limites</h2>
+        <ul>
+          <li>Prototype de fin d’études DUT ; matériel spécifique et pas un système industriel déployé.</li>
+          <li>Aucun débit de production, taux de disponibilité ou précision de comptage n’est revendiqué.</li>
+          <li>Aucun dépôt public ni capture d’écran n’est lié.</li>
+        </ul>
+      </section>
+
+      <div class="callout">
+        <h2>Ce que cette page ne prétend pas</h2>
+        <p>Elle ne prétend pas à un déploiement industriel, à une précision de comptage mesurée ou à un débit de production. Elle décrit le prototype et les décisions derrière.</p>
+      </div>
+
+      <section>
+        <h2>Liens</h2>
+        <div class="links">
+          <a class="primary" href="/fr/">Portfolio</a>
+          <a href="/assets/CV_Ahmed_Ouarrali_FR.pdf">CV · FR</a>
+          <a href="mailto:ahmedouarrali12@gmail.com">E-mail</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Ahmed Ouarrali · Java 21 / Spring Boot · Maroc · Mis à jour en décembre 2026</p>
+    </footer>
+  </div>
+</body>
+</html>

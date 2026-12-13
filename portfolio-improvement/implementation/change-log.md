@@ -281,3 +281,14 @@
 - Pruned the brand-icon registry from 37 to the 13 icons the current stack renders; the BehindTheWork chunk drops from 45.6 KB to 18.2 KB (gzip 19.4 KB to 7.9 KB). Removed the duplicate `scripts/extract-icons.cjs` and documented the remaining utility.
 - Added `DESIGN.md`: color/type/spacing/radius/motion tokens, component rules, project-data contract, accessibility contract and GitHub Pages constraints.
 - Full 608-test suite passes.
+
+## Lot 20: secondary static case studies
+
+- Added standalone EN/FR pages for the five secondary projects: MediCare, FitTrack, Smart Campus, SmartSummarizer and Cane counting.
+- Each page has a distinct problem, scope, decisions and honest limits drawn from existing verified facts. No metrics, public repos, demos or team ownership are invented.
+- Each page carries canonical, hreflang EN/FR/x-default, OG/Twitter metadata, TechArticle JSON-LD, a mobile back link and shared `note.css`.
+- FitTrack and Smart Campus include selected existing screenshots; MediCare, SmartSummarizer and Cane counting state that screens/repositories are private.
+- The project cards and dialogs now link to the standalone pages; internal links open in the same tab, external links keep `target="_blank"`.
+- Updated `portfolio.json`, `llms.txt`, sitemap (10 new URLs), both no-JS fallbacks and README.
+- Added regression coverage for all 10 pages, sitemap entries, machine-readable links, card links and static-page axe scans in both languages.
+- Full 608-test suite passes.

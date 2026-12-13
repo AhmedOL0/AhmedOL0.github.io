@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#161310" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F7F4ED" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="robots" content="index, follow">
+  <title>MediCare case study · Ahmed Ouarrali</title>
+  <meta name="description" content="MediCare case study: clinic management with specialty search, online booking, schedules and patient records across patient, doctor and admin roles.">
+  <meta name="author" content="Ahmed Ouarrali">
+  <link rel="canonical" href="https://ahmedol0.github.io/work/medicare/">
+  <link rel="alternate" hreflang="en" href="https://ahmedol0.github.io/work/medicare/">
+  <link rel="alternate" hreflang="fr" href="https://ahmedol0.github.io/fr/work/medicare/">
+  <link rel="alternate" hreflang="x-default" href="https://ahmedol0.github.io/work/medicare/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MediCare case study · Ahmed Ouarrali">
+  <meta property="og:description" content="MediCare case study: clinic management with specialty search, online booking, schedules and patient records across patient, doctor and admin roles.">
+  <meta property="og:url" content="https://ahmedol0.github.io/work/medicare/">
+  <meta property="og:image" content="https://ahmedol0.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A clinic workflow with three role spaces.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MediCare case study · Ahmed Ouarrali">
+  <meta name="twitter:description" content="MediCare case study: clinic management with specialty search, online booking, schedules and patient records across patient, doctor and admin roles.">
+  <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
+  <meta name="twitter:image:alt" content="A clinic workflow with three role spaces.">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"A clinic workflow with three role spaces.","description":"MediCare case study: clinic management with specialty search, online booking, schedules and patient records across patient, doctor and admin roles.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"en","mainEntityOfPage":"https://ahmedol0.github.io/work/medicare/","image":"https://ahmedol0.github.io/og-image.png"}
+  </script>
+  <link rel="stylesheet" href="/work/note.css">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="back-nav" aria-label="Case study navigation"><a class="back" href="/">← Back to the portfolio</a></nav>
+
+    <header>
+      <p class="kicker">Case study · MediCare</p>
+      <h1>A clinic workflow with three role spaces.</h1>
+      <p class="lede">MediCare is a clinic management platform I built during a full-stack internship at MOUSSA SOFT. It brings specialty search, online booking, schedules and patient records into one workflow, with separate spaces for patients, doctors and administrators.</p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Full-stack intern</dd></div>
+        <div><dt>Context</dt><dd>MOUSSA SOFT · remote</dd></div>
+        <div><dt>When</dt><dd>Jul-Sep 2025</dd></div>
+        <div><dt>Stack</dt><dd>PHP, Laravel, MySQL, JavaScript, Bootstrap</dd></div>
+        <div><dt>Repository</dt><dd>Private · walkthrough on request</dd></div>
+      </dl>
+      <p class="lang-switch"><a href="https://ahmedol0.github.io/fr/work/medicare/" hreflang="fr" lang="fr">Lire en français</a></p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Context</h2>
+        <p>Clinics do not need another directory. They need a booking path that respects doctor schedules, a patient record the doctor can use, and an admin view that keeps specialties and slots coherent. The internship brief was to build that workflow as one product.</p>
+      </section>
+
+      <section>
+        <h2>What I built</h2>
+        <ul>
+          <li>Specialty search and online booking, from the patient’s first search to a confirmed slot.</li>
+          <li>Doctor schedules and appointment slots, with checks that prevent the same slot from being booked twice.</li>
+          <li>Patient records and three role spaces: patient, doctor and administrator.</li>
+          <li>The Laravel/MySQL back end and the browser interface that uses it.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Decisions</h2>
+        <ul>
+          <li><strong>One appointment model, three views.</strong> Patients, doctors and admins see different screens, but they read the same appointment state. That avoids a second source of truth for a booking.</li>
+          <li><strong>Check the slot when writing.</strong> A slot can look free while two requests are in flight. The write path rejects the collision instead of trusting the rendered list.</li>
+          <li><strong>Keep the clinic flow together.</strong> Search, booking, schedules and records share one application; splitting them would add hand-offs without a better clinic outcome.</li>
+        </ul>
+      </section>
+
+
+      <section>
+        <h2>Limits</h2>
+        <ul>
+          <li>The code and screenshots are private because this was an internship project. A walkthrough is available on request.</li>
+          <li>No production clinic, user count or booking metric is claimed.</li>
+          <li>The page describes the workflow I built, not the whole employer product.</li>
+        </ul>
+      </section>
+
+      <div class="callout">
+        <h2>What this page does not claim</h2>
+        <p>It does not claim a deployed clinic, a public repository, or measured booking improvements. It describes the scope and the decisions that are visible in the work.</p>
+      </div>
+
+      <section>
+        <h2>Links</h2>
+        <div class="links">
+          <a class="primary" href="/">Portfolio</a>
+          <a href="/assets/CV_Ahmed_Ouarrali_EN.pdf">CV · EN</a>
+          <a href="mailto:ahmedouarrali12@gmail.com">Email</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Ahmed Ouarrali · Java 21 / Spring Boot · Morocco · Last updated December 2026</p>
+    </footer>
+  </div>
+</body>
+</html>

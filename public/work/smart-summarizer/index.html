@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#161310" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F7F4ED" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="robots" content="index, follow">
+  <title>SmartSummarizer case study · Ahmed Ouarrali</title>
+  <meta name="description" content="SmartSummarizer case study: a four-person NLP project turning course PDFs into summaries, audio, quizzes and mind maps with CamemBERT and Groq.">
+  <meta name="author" content="Ahmed Ouarrali">
+  <link rel="canonical" href="https://ahmedol0.github.io/work/smart-summarizer/">
+  <link rel="alternate" hreflang="en" href="https://ahmedol0.github.io/work/smart-summarizer/">
+  <link rel="alternate" hreflang="fr" href="https://ahmedol0.github.io/fr/work/smart-summarizer/">
+  <link rel="alternate" hreflang="x-default" href="https://ahmedol0.github.io/work/smart-summarizer/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SmartSummarizer case study · Ahmed Ouarrali">
+  <meta property="og:description" content="SmartSummarizer case study: a four-person NLP project turning course PDFs into summaries, audio, quizzes and mind maps with CamemBERT and Groq.">
+  <meta property="og:url" content="https://ahmedol0.github.io/work/smart-summarizer/">
+  <meta property="og:image" content="https://ahmedol0.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Turning course PDFs into study tools.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SmartSummarizer case study · Ahmed Ouarrali">
+  <meta name="twitter:description" content="SmartSummarizer case study: a four-person NLP project turning course PDFs into summaries, audio, quizzes and mind maps with CamemBERT and Groq.">
+  <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
+  <meta name="twitter:image:alt" content="Turning course PDFs into study tools.">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"Turning course PDFs into study tools.","description":"SmartSummarizer case study: a four-person NLP project turning course PDFs into summaries, audio, quizzes and mind maps with CamemBERT and Groq.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"en","mainEntityOfPage":"https://ahmedol0.github.io/work/smart-summarizer/","image":"https://ahmedol0.github.io/og-image.png"}
+  </script>
+  <link rel="stylesheet" href="/work/note.css">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="back-nav" aria-label="Case study navigation"><a class="back" href="/">← Back to the portfolio</a></nav>
+
+    <header>
+      <p class="kicker">Case study · SmartSummarizer</p>
+      <h1>Turning course PDFs into study tools.</h1>
+      <p class="lede">SmartSummarizer is a four-person NLP project from 2025. It turns course PDFs into summaries, audio, quizzes and mind maps using CamemBERT extraction and Groq generation.</p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Team of four</dd></div>
+        <div><dt>Context</dt><dd>NLP study tool</dd></div>
+        <div><dt>When</dt><dd>2025</dd></div>
+        <div><dt>Stack</dt><dd>Python, Flask, PyTorch, CamemBERT, spaCy, Groq</dd></div>
+        <div><dt>Repository</dt><dd>Not public · walkthrough on request</dd></div>
+      </dl>
+      <p class="lang-switch"><a href="https://ahmedol0.github.io/fr/work/smart-summarizer/" hreflang="fr" lang="fr">Lire en français</a></p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Context</h2>
+        <p>A PDF is a poor study surface: it is long, hard to scan and does not turn itself into practice. The project asked whether the same source could produce several study formats without the student rebuilding the material by hand.</p>
+      </section>
+
+      <section>
+        <h2>What I built</h2>
+        <ul>
+          <li>PDF ingestion and the study-tool workflow: summaries, audio, quizzes and mind maps.</li>
+          <li>CamemBERT-based extraction and Groq generation.</li>
+          <li>The Flask/Python surface that connects the pipeline to the outputs.</li>
+          <li>Team delivery; this page describes the project, not a solo ownership claim.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Decisions</h2>
+        <ul>
+          <li><strong>Separate extraction from generation.</strong> CamemBERT and Groq do different jobs; keeping the stages distinct makes the pipeline easier to reason about and replace.</li>
+          <li><strong>Produce more than a summary.</strong> Audio, quizzes and mind maps give the student different ways to revisit the same source.</li>
+          <li><strong>Start from the course PDF.</strong> The input constraint is the product constraint; the tool does not pretend to replace the course.</li>
+        </ul>
+      </section>
+
+
+      <section>
+        <h2>Limits</h2>
+        <ul>
+          <li>Team of four. The page describes the project, not individual ownership.</li>
+          <li>No public repository or hosted demo is linked.</li>
+          <li>Model output quality is not benchmarked; no accuracy or production-use claim is made.</li>
+        </ul>
+      </section>
+
+      <div class="callout">
+        <h2>What this page does not claim</h2>
+        <p>It does not claim a measured learning improvement, production use or model accuracy. It describes the study-tool workflow the team built.</p>
+      </div>
+
+      <section>
+        <h2>Links</h2>
+        <div class="links">
+          <a class="primary" href="/">Portfolio</a>
+          <a href="/assets/CV_Ahmed_Ouarrali_EN.pdf">CV · EN</a>
+          <a href="mailto:ahmedouarrali12@gmail.com">Email</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Ahmed Ouarrali · Java 21 / Spring Boot · Morocco · Last updated December 2026</p>
+    </footer>
+  </div>
+</body>
+</html>

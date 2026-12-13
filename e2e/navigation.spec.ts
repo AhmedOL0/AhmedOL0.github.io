@@ -85,6 +85,9 @@ test.describe('Navigation & Interaction', () => {
     const campus = page.locator('#work-campus');
     await expect(campus.locator('.tags')).toContainText('Flutter');
     await expect(campus.locator('.tags')).not.toContainText('Laravel');
+    const campusLink = campus.locator('.card-actions a[href="/work/smart-campus/"]');
+    await expect(campusLink).toHaveCount(1);
+    await expect(campusLink).not.toHaveAttribute('target', '_blank');
     await other.locator('.work-other-row').first().click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();

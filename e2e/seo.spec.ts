@@ -17,6 +17,11 @@ test.describe('SEO & Meta', () => {
     expect(html).toContain('CV_Ahmed_Ouarrali_EN.pdf');
     expect(html).toContain('/work/odemlab/');
     expect(html).toContain('/work/procureflow/');
+    expect(html).toContain('/work/medicare/');
+    expect(html).toContain('/work/fittrack/');
+    expect(html).toContain('/work/smart-campus/');
+    expect(html).toContain('/work/smart-summarizer/');
+    expect(html).toContain('/work/cane-counting/');
     expect(html).toContain('247 integration tests');
     expect(html).toContain('b7c303d');
     expect(html, 'phone stays off the public page').not.toContain('645372099');
@@ -34,7 +39,7 @@ test.describe('SEO & Meta', () => {
     expect(llmsText).toContain('## Experience');
     expect(llmsText).toContain('Zorium');
     expect(llmsText).toContain('#case-odemlab');
-    expect(llmsText).toContain('interactive dialog');
+    expect(llmsText).toContain('Interactive case-study dialogs');
     expect(llmsText).toContain('ProcureFlow release status');
     expect(llmsText).toContain('b7c303d');
     expect(llmsText).toContain('pull/117');
@@ -82,6 +87,11 @@ test.describe('SEO & Meta', () => {
     expect(frHtml).toContain('hreflang="fr"');
     expect(frHtml).toContain('https://ahmedol0.github.io/fr/');
     expect(frHtml).toContain('Stage de fin');
+    expect(frHtml).toContain('/fr/work/medicare/');
+    expect(frHtml).toContain('/fr/work/fittrack/');
+    expect(frHtml).toContain('/fr/work/smart-campus/');
+    expect(frHtml).toContain('/fr/work/smart-summarizer/');
+    expect(frHtml).toContain('/fr/work/cane-counting/');
 
     const noteFr = await request.get('/fr/work/odemlab/index.html');
     expect(noteFr.ok()).toBeTruthy();
@@ -145,12 +155,56 @@ test.describe('SEO & Meta', () => {
     expect(pfFrHtml).toContain('procureflow-demo.webm');
     expect(pfFrHtml).toContain('hreflang="en"');
 
+    const secondary = [
+      { slug: 'medicare', en: 'A clinic workflow with three role spaces.', fr: 'Un parcours de cabinet avec trois espaces.' },
+      { slug: 'fittrack', en: 'Training programmes, sessions and health data.', fr: 'Programmes, séances et données de santé.' },
+      { slug: 'smart-campus', en: 'A campus app that starts at the room door.', fr: 'Une application de campus qui commence à la porte.' },
+      { slug: 'smart-summarizer', en: 'Turning course PDFs into study tools.', fr: 'Transformer des PDF de cours en outils d’étude.' },
+      { slug: 'cane-counting', en: 'Counting canes on a production line.', fr: 'Compter des cannes sur une ligne de production.' },
+    ];
+    for (const page of secondary) {
+      const en = await request.get(`/work/${page.slug}/index.html`);
+      expect(en.ok(), `${page.slug} EN exists`).toBeTruthy();
+      const enHtml = await en.text();
+      expect(enHtml).toContain('<html lang="en"');
+      expect(enHtml).toContain(`https://ahmedol0.github.io/work/${page.slug}/`);
+      expect(enHtml).toContain(`https://ahmedol0.github.io/fr/work/${page.slug}/`);
+      expect(enHtml).toContain(page.en);
+      expect(enHtml).toContain('/work/note.css');
+      expect(enHtml).toContain('hreflang="fr"');
+
+      const fr = await request.get(`/fr/work/${page.slug}/index.html`);
+      expect(fr.ok(), `${page.slug} FR exists`).toBeTruthy();
+      const frHtml = await fr.text();
+      expect(frHtml).toContain('<html lang="fr"');
+      expect(frHtml).toContain(`https://ahmedol0.github.io/fr/work/${page.slug}/`);
+      expect(frHtml).toContain(`https://ahmedol0.github.io/work/${page.slug}/`);
+      expect(frHtml).toContain(page.fr);
+      expect(frHtml).toContain('/work/note.css');
+      expect(frHtml).toContain('hreflang="en"');
+    }
+
+    for (const project of data.projects.slice(2)) {
+      expect(project.caseStudyPage, `${project.title} static page`).toContain('/work/');
+      expect(project.caseStudyPageFr, `${project.title} FR static page`).toContain('/fr/work/');
+    }
+    expect(llmsText).toContain('/work/medicare/');
+    expect(llmsText).toContain('/work/fittrack/');
+    expect(llmsText).toContain('/work/smart-campus/');
+    expect(llmsText).toContain('/work/smart-summarizer/');
+    expect(llmsText).toContain('/work/cane-counting/');
+
     const sitemap = await request.get('/sitemap.xml');
     expect(sitemap.ok()).toBeTruthy();
     const sitemapText = await sitemap.text();
     expect(sitemapText).toContain('/work/odemlab/');
     expect(sitemapText).toContain('/work/odemlab/engineering-gaps/');
     expect(sitemapText).toContain('/work/procureflow/');
+    expect(sitemapText).toContain('/work/medicare/');
+    expect(sitemapText).toContain('/work/fittrack/');
+    expect(sitemapText).toContain('/work/smart-campus/');
+    expect(sitemapText).toContain('/work/smart-summarizer/');
+    expect(sitemapText).toContain('/work/cane-counting/');
     expect(sitemapText).toContain('/fr/');
   });
 
