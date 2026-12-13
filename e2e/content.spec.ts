@@ -200,7 +200,7 @@ test.describe('Case-study content', () => {
     await expect(dialog.locator('.pd-nav')).toHaveCount(0);
   });
 
-  test('Discuss this project closes the dialog and lands on the contact section', async ({ page }) => {
+  test('Talk about this project closes the dialog and lands on the contact section', async ({ page }) => {
     const explore = page.locator('#work .card .explore-project').first();
     await explore.scrollIntoViewIfNeeded();
     // Trigger the control directly: the Firefox/WebKit click can miss while the
@@ -217,7 +217,7 @@ test.describe('Case-study content', () => {
         return el ? Math.round(el.getBoundingClientRect().top) : 9999;
       }), { timeout: 5000 })
       .toBeLessThan(200);
-    // Discuss carries the project into the message instead of losing it.
+    // Talking about the project carries its title into the message instead of losing it.
     await expect.poll(async () => page.locator('#contact-message').inputValue(), { timeout: 5000 }).toContain('OdemLab');
   });
 

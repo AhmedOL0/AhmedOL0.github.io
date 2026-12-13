@@ -71,13 +71,13 @@ test.describe('Navigation & Interaction', () => {
     await expect(page.locator('h1')).toContainText('Java backends');
   });
 
-  test('work shows three flagships and a collapsed other-projects list', async ({ page }) => {
+  test('work shows three main case studies and a collapsed more-projects list', async ({ page }) => {
     await page.evaluate(() => document.querySelector('#work')?.scrollIntoView());
     await page.waitForTimeout(400);
     await expect(page.locator('#work .work-grid > .card')).toHaveCount(3);
     const other = page.locator('#work details.work-other');
     await expect(other).not.toHaveAttribute('open', '');
-    await expect(other.locator('summary')).toContainText(/other projects|autres projets/i);
+    await expect(other.locator('summary')).toContainText(/more projects|autres projets/i);
     await expect(other.locator('.work-other-row')).toHaveCount(4);
     await other.locator('summary').click();
     await expect(other).toHaveAttribute('open', '');

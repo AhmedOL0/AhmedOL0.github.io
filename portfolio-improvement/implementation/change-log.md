@@ -310,3 +310,12 @@
 - Added Next.js to the Frontend row in Tech Stack, with its icon, in both languages.
 - Added EN/FR content regression coverage and a desktop/mobile layout test.
 - Full 616-test suite passes.
+
+## Lot 23: Selected work copy pass
+
+- The section title is now "Projects I can walk you through." / "Des projets que je peux vous expliquer."
+- The subtitle now reads "Three detailed case studies, plus four shorter project pages." / "Trois études de cas détaillées, et quatre projets présentés plus brièvement."
+- Replaced "Other projects" with "More projects", "Explore project" with "Open the case study", "Discuss this project" with "Talk about this project", and "Project screens" with "Screens".
+- Rewrote the walkthrough note and gallery caption in plain language. Removed the "A tag is not a release; a release is a signed trail of evidence" slogan from ProcureFlow's differently section; the release facts remain unchanged.
+- Updated the public README from "flagship/dossier" wording to "detailed case studies" and "editorial layer".
+- Full 616-test suite passes.

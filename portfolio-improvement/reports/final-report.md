@@ -49,6 +49,7 @@
 - Lot 20: standalone EN/FR pages for the five secondary projects, with sitemap, no-JS and machine-readable links
 - Lot 21: secondary-page meta/screenshot layout polish and clearer role/context metadata
 - Lot 22: OdemLab added to What I do as private team work, with a two-column feature card, Spring Boot order-flow and Next.js/React proof; Next.js added to the Frontend stack row
+- Lot 23: Selected work copy pass: plainer title, subtitle and action labels; removed the release slogan; README wording aligned
 - CV endpoints served as PDF
 
 ## Not independently scored
