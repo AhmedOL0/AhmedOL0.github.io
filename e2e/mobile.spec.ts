@@ -134,7 +134,8 @@ test.describe('Mobile hero cover', () => {
     await expect(page.locator('.dock-label')).toBeVisible();
     await expect(page.locator('.dock-label')).toHaveText(/home/i);
     await expect(page.locator('.lede-short')).toContainText('Ahmed Ouarrali');
-    await expect(page.locator('.lede-short')).toContainText(/final-year internship/i);
+    await expect(page.locator('.lede-short')).toContainText(/PFE/i);
+    await expect(page.locator('.lede-short')).toContainText('Feb-Jun 2027');
     const portraitBox = await portrait.boundingBox();
     const eyebrowBox = await eyebrow.boundingBox();
     const titleBox = await title.boundingBox();

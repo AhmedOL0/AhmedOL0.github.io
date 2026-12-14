@@ -113,7 +113,7 @@ test.describe('SEO & Meta', () => {
     const pfHtml = await pf.text();
     expect(pfHtml).toContain('release gates');
     expect(pfHtml).toContain('247 integration tests');
-    expect(pfHtml).toContain('Case-study facts');
+    expect(pfHtml).toContain('Facts and sources');
     expect(pfHtml).toContain('release candidate');
     expect(pfHtml).toContain('29 November 2026');
     expect(pfHtml).toContain('still unsigned');
@@ -138,7 +138,7 @@ test.describe('SEO & Meta', () => {
     const pfFrHtml = await pfFr.text();
     expect(pfFrHtml).toContain('gates de release');
     expect(pfFrHtml).toContain('247 tests');
-    expect(pfFrHtml).toContain('Faits de l’étude de cas');
+    expect(pfFrHtml).toContain('Faits et sources');
     expect(pfFrHtml).toContain('release candidate');
     expect(pfFrHtml).toContain('29 novembre 2026');
     expect(pfFrHtml).toContain('Java 25 LTS');

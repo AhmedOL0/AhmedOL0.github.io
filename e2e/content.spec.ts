@@ -152,7 +152,7 @@ test.describe('Case-study content', () => {
     await expect(dialog.locator('.pd-differently')).toContainText('29 November 2026');
     await expect(dialog.locator('.pd-differently')).toContainText('Java 25 LTS');
     await expect(dialog.locator('.pd-differently')).toContainText('no newer candidate or tag');
-    await expect(dialog.locator('.pd-label').filter({ hasText: 'Delivered' })).toHaveCount(1);
+    await expect(dialog.locator('.pd-label').filter({ hasText: 'What shipped' })).toHaveCount(1);
     const galleryNoteSize = await dialog.locator('.pd-gallery-note').evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
     expect(galleryNoteSize, 'gallery note is readable').toBeGreaterThanOrEqual(11.5);
 
