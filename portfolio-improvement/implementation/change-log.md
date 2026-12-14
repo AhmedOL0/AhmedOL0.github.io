@@ -349,3 +349,13 @@
 - The justified set is limited to real reading text: hero lede, section intros, About, project dialog descriptions/notes/decisions, job points and education descriptions. Metadata, labels, buttons, card snippets and short UI copy stay ragged or left-aligned.
 - Static case-study pages now use a 760px wrap and a 68ch prose measure, so text keeps a comfortable line length while meta blocks and screenshots can run wider.
 - Full 616-test suite passes.
+
+## Lot 27: design-craft and engineering-craft audit pass
+
+- Ran the design-craft CSS scanner, contrast checks and state audit. Key token pairs pass contrast: faint 6.88 dark / 6.23 light, muted 10.87 / 6.95, gold 8.23 / 5.58.
+- Raised the remaining desktop targets to 44px: language switch, theme button, footer social icons, footer links, back-to-top, copy-email button, project-dialog links, case-notes summary and capability proof links. Compact dock icons at 320px and the <=430px short-height hero rule remain documented exceptions.
+- Added shared disabled styles for buttons, fields and form controls, plus pressed/active feedback for secondary controls.
+- Added active states to static case studies and the 404, plus reduced-motion handling for static smooth scrolling.
+- The design-craft state scan now reports focus-visible, hover, active, disabled, error and reduced-motion all present in the main stylesheet.
+- Remaining finding: the CSS token scan still reports raw spacing/type/motion/color literals across the existing stylesheet (G7). That is pre-existing structural debt, not introduced here; resolving it requires a separate tokenization pass.
+- Full 616-test suite passes.

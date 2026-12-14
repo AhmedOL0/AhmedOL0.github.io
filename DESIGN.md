@@ -107,6 +107,7 @@ When a release fact changes, update all of them and run the raw-HTML SEO test. T
 - Skip link, one `<main>`, labelled navigation landmarks, sequential headings.
 - Visible `:focus-visible` outline: 2px `--gold`, 3px offset.
 - Minimum target 24×24 CSS px; primary controls aim for 44px. Dock controls at 320px are intentionally compact and documented.
+- Disabled controls use reduced opacity and `cursor: not-allowed`; pressed controls get an opacity or 1px press state. Static case studies and the 404 also carry active and reduced-motion rules.
 - Dialog and lightbox: initial focus, Tab wrap, Escape, focus return, body scroll lock.
 - Reduced motion: no entrance transforms left behind, no shimmer or spinner animation.
 - Custom cursors only on fine pointers and only when reduced motion is not requested.
