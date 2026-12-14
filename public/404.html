@@ -17,7 +17,8 @@
     :root {
       color-scheme: dark;
       --bg: #161310;
-      --panel: #1d1915;
+      --panel: #211A13;
+      --radius: 4px;
       --ink: #F2EAE0;
       --muted: #CFC5B8;
       --faint: #A89C8D;
@@ -28,7 +29,8 @@
       :root {
         color-scheme: light;
         --bg: #F7F4ED;
-        --panel: #FFFDF8;
+        --panel: #FCF9F2;
+        --radius: 0;
         --ink: #191713;
         --muted: #57534D;
         --faint: #5F5A52;
@@ -54,9 +56,9 @@
       width: min(680px, 100%);
       border: 1px solid var(--line);
       border-top: 2px solid var(--gold);
+      border-radius: var(--radius);
       background: var(--panel);
       padding: clamp(28px, 6vw, 56px);
-      box-shadow: 0 28px 70px -34px rgba(0,0,0,.55);
     }
     .kicker {
       margin: 0 0 18px;
@@ -73,6 +75,7 @@
       font-size: clamp(2rem, 6vw, 3.4rem);
       line-height: 1.06;
       letter-spacing: -.02em;
+      text-wrap: balance;
     }
     h1 span {
       display: block;
@@ -126,8 +129,8 @@
 </head>
 <body>
   <main>
-    <p class="kicker">404 · Dossier not found</p>
-    <h1>This page doesn't exist.<span lang="fr">Cette page n'existe pas.</span></h1>
+    <p class="kicker">404 · Page not found</p>
+    <h1>This page doesn't exist. <span lang="fr">Cette page n'existe pas.</span></h1>
     <p>The link may be incomplete, or the page moved. <span lang="fr">Le lien est peut-être incomplet, ou la page a été déplacée.</span></p>
     <div class="links">
       <a class="primary" href="/">Back to the portfolio · Retour au portfolio</a>

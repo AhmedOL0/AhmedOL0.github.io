@@ -73,6 +73,8 @@ Rules:
 - **What I do:** four capability cards in a two-column grid. The fifth card spans both columns with a two-column feature layout: capability copy and a visible engineering note on the left, and an OdemLab at-a-glance panel with client, year, team and stack on the right. It stacks below 900px, so private team work is named without implying a public repository.
 - **Project dialog:** native `<dialog>`, focus trap, Escape, scroll lock, focus return. Tab wraps inside the dialog and lightbox.
 - **Static case-study pages:** the meta grid spans a final odd item across both columns, so a five-item record never leaves an empty cell. Three screenshots use either a full-width lead image plus two halves, or a three-up portrait row; both collapse to one column below 640px.
+- **Error and 404 states:** the React fallback is a `<main>` with automatic heading focus; both it and the 404 use a flat card-matched panel with a 2px gold top border, no shadow, and 100svh centering on mobile.
+- **Image states:** loading is a silent skeleton with no layout shift and reduced-motion-safe animation. Failures show a short label and a 44px retry, never an empty frame.
 - **Buttons:** ink primary (`btn-gold`), hairline ghost. No sheen or glow.
 - **Contact form:** floating labels, inline errors from the typed dictionary, Web3Forms or `mailto:` fallback.
 

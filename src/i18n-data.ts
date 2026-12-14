@@ -276,10 +276,10 @@ const en: Dict = {
   footer: { top: 'Top', elsewhere: 'Elsewhere', explore: 'Explore', built: 'Built in Morocco \u00b7 Last updated December 2026 \u00b7 GoatCounter page views + performance/error events \u00b7 no cookies or ad trackers' },
   dock: { home: 'Home', whatIDo: 'What I Do', work: 'Work', contact: 'Contact', lang: 'Language', nav: 'Quick navigation', footerNav: 'Footer navigation', toggleLight: 'Switch to light mode', toggleDark: 'Switch to dark mode', resume: 'Résumé', cvFullStack: 'Full-Stack CV', cvQA: 'QA Automation CV', linkedin: 'LinkedIn', github: 'GitHub', email: 'Email', backToTop: 'Back to top' },
   error: {
-    label: 'Error', title: 'Something went wrong.',
-    sub: 'The page hit an unexpected error. Refreshing usually fixes it.',
-    refresh: 'Refresh the page', home: 'Back to homepage',
-    still: 'Still broken? Email me:',
+    label: 'Error', title: 'This page hit a problem.',
+    sub: 'Reloading usually fixes it. If not, email me and I\'ll take a look.',
+    refresh: 'Reload the page', home: 'Back to homepage',
+    still: 'Still stuck? Email me:',
   },
 };
 
@@ -485,9 +485,9 @@ const fr: Dict = {
   footer: { top: 'Haut', elsewhere: 'Ailleurs', explore: 'Explorer', built: 'Construit au Maroc \u00b7 Mis \u00e0 jour en d\u00e9cembre 2026 \u00b7 pages vues + \u00e9v\u00e9nements performance/erreur GoatCounter \u00b7 pas de cookies ni de traceurs publicitaires' },
   dock: { home: 'Accueil', whatIDo: 'Ce que je fais', work: 'Projets', contact: 'Contact', lang: 'Langue', nav: 'Navigation rapide', footerNav: 'Navigation du pied de page', toggleLight: 'Passer en mode clair', toggleDark: 'Passer en mode sombre', resume: 'CV', cvFullStack: 'CV Full-Stack', cvQA: 'CV QA Automatisation', linkedin: 'LinkedIn', github: 'GitHub', email: 'E-mail', backToTop: 'Retour en haut' },
   error: {
-    label: 'Erreur', title: 'Un probl\u00e8me est survenu.',
-    sub: 'La page a rencontr\u00e9 une erreur inattendue. L\u2019actualiser suffit g\u00e9n\u00e9ralement.',
-    refresh: 'Actualiser la page', home: 'Retour \u00e0 l\u2019accueil',
+    label: 'Erreur', title: 'Cette page a rencontr\u00e9 un probl\u00e8me.',
+    sub: 'Rechargez-la, cela r\u00e8gle souvent le cas. Sinon, \u00e9crivez-moi et je regarde.',
+    refresh: 'Recharger la page', home: 'Retour \u00e0 l\u2019accueil',
     still: 'Toujours bloqu\u00e9 ? \u00c9crivez-moi :',
   },
 };

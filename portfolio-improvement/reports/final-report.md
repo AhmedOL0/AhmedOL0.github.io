@@ -50,6 +50,7 @@
 - Lot 21: secondary-page meta/screenshot layout polish and clearer role/context metadata
 - Lot 22: OdemLab added to What I do as private team work, with a two-column feature card, Spring Boot order-flow and Next.js/React proof; Next.js added to the Frontend stack row
 - Lot 23: site-wide human copy pass: hero, What I do, About, Tech Stack, labels and static case studies; release slogan removed; README wording aligned
+- Lot 24: secondary-surface polish: 404 panel, React error fallback, mobile and image-state audit
 - CV endpoints served as PDF
 
 ## Not independently scored
