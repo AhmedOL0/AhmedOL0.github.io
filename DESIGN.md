@@ -43,7 +43,8 @@ Rules:
 - **Metadata:** JetBrains Mono, uppercase, `0.56`-`0.72rem`, letter-spacing `0.04`-`0.14em`.
 - Reading prose in cards, dialogs and notes is **0.9rem / 14.4px** at `1.65`; captions and secondary metadata are `0.62`-`0.68rem`. Purely structural mono labels may be smaller.
 - Headings use `text-wrap: balance`; paragraphs and list items use `text-wrap: pretty`.
-- Long prose is capped at **68ch** in dialogs. Section subtitles use the existing `max-width` rules; do not let a paragraph span the full 1040px dialog.
+- Long prose is justified from **720px** up with `hyphens: auto`, `text-align-last: left` and `text-justify: inter-word`. Below 720px it stays left-aligned: narrow justified columns create rivers and stretched gaps.
+- Long prose is capped at **68ch**. Static pages use a **760px** wrap so the text keeps a readable measure while meta blocks and screenshots can run wider.
 - Fonts are self-hosted and preloaded, including the italic Newsreader face used above the fold. `font-display: optional` is deliberate: the page must not wait on a font.
 
 ## Spacing and layout

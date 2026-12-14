@@ -341,3 +341,11 @@
 - Raised static-page captions, stack chips, meta labels, demo labels and footer text from `0.52`-`0.64rem` into the `0.6`-`0.68rem` range.
 - Preloaded the italic Newsreader face used above the fold. Normal, italic and mono faces now load on the same critical path.
 - Full 616-test suite passes.
+
+## Lot 26: justified prose and text placement
+
+- Long prose is justified from 720px up with `hyphens: auto`, `text-align-last: left` and `text-justify: inter-word`.
+- Below 720px the same prose stays left-aligned, avoiding rivers and stretched gaps in narrow columns.
+- The justified set is limited to real reading text: hero lede, section intros, About, project dialog descriptions/notes/decisions, job points and education descriptions. Metadata, labels, buttons, card snippets and short UI copy stay ragged or left-aligned.
+- Static case-study pages now use a 760px wrap and a 68ch prose measure, so text keeps a comfortable line length while meta blocks and screenshots can run wider.
+- Full 616-test suite passes.
