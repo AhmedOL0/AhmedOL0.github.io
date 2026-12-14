@@ -54,6 +54,7 @@
 - Lot 25: typography comfort: larger reading prose, balanced headings, prettier wrapping and italic preload
 - Lot 26: justified long prose with hyphenation, 68ch text measure and a 760px static-page wrap
 - Lot 27: design/engineering skill audit: 44px targets, disabled/active states, static reduced motion; token debt documented
+- Lot 28: ProcureFlow refresh: six new 1600×900 screens and a new 59-second demo from the 14 December UI; main 7c9627e, Java 25 LTS / Spring Boot 4.1.3, 90.6%/70.7% coverage, 117 Playwright runs
 - CV endpoints served as PDF
 
 ## Not independently scored

@@ -144,13 +144,16 @@ test.describe('Case-study content', () => {
     await expect(dialog.locator('.pd-differently-link')).toHaveAttribute('href', /case-study-facts\.md/);
     await expect(dialog.locator('.pd-links a')).toHaveCount(4);
     await expect(dialog.locator('.pd-links a[href="https://github.com/AhmedOL0/ProcureFlow"]')).toHaveCount(1);
-    await expect(dialog.locator('.pd-links a[href*="actions/runs/"]')).toHaveCount(1);
+    await expect(dialog.locator('.pd-links a[href*="actions/runs/49161571957"]')).toHaveCount(1);
     await expect(dialog.locator('.pd-links a[href*="releases/tag/v0.1.0"]')).toHaveCount(1);
     await expect(dialog.locator('.pd-case')).toContainText('Solo full-stack');
     await expect(dialog.locator('.pd-case')).toContainText('247 integration tests');
-    await expect(dialog.locator('.pd-case')).toContainText('90.7% line');
+    await expect(dialog.locator('.pd-case')).toContainText('90.6% line');
+    await expect(dialog.locator('.pd-case')).toContainText('70.7% branch');
+    await expect(dialog.locator('.pd-case')).toContainText('117 Playwright runs');
     await expect(dialog.locator('.pd-differently')).toContainText('29 November 2026');
     await expect(dialog.locator('.pd-differently')).toContainText('Java 25 LTS');
+    await expect(dialog.locator('.pd-differently')).toContainText('Spring Boot 4.1.3');
     await expect(dialog.locator('.pd-differently')).toContainText('no newer candidate or tag');
     await expect(dialog.locator('.pd-label').filter({ hasText: 'What shipped' })).toHaveCount(1);
     const galleryNoteSize = await dialog.locator('.pd-gallery-note').evaluate((el) => parseFloat(getComputedStyle(el).fontSize));

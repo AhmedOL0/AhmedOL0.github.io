@@ -48,12 +48,12 @@ This repository is the source of my portfolio. It is not just a landing page: it
 | Project | My contribution | Stack | Case study |
 | --- | --- | --- | --- |
 | **OdemLab** · Zorium | Backend business modules and order flow; web storefront and back-office. Mobile app and AI diagnosis were teammates' work. | Spring Boot, Next.js/React, PostgreSQL/Redis, GCP | [Case study](https://ahmedol0.github.io/#case-odemlab) |
-| **ProcureFlow** | Full-stack: multi-tenant requests, approvals, budgets, tenant isolation and the AI copilot. | Spring Boot, Angular, PostgreSQL/MongoDB, JWT | [Case study](https://ahmedol0.github.io/#case-procureflow) · [Repository](https://github.com/AhmedOL0/ProcureFlow) |
+| **ProcureFlow** | Full-stack: multi-tenant requests, approvals, budgets, tenant isolation and the AI copilot. | Java 25 LTS, Spring Boot 4.1.3, Angular 21, PostgreSQL/MongoDB, JWT | [Case study](https://ahmedol0.github.io/#case-procureflow) · [Repository](https://github.com/AhmedOL0/ProcureFlow) |
 | **Smart Campus** | Mobile: QR room sheets, AR view, timetable, bookings, announcements and incidents across three roles. Team of four. | Flutter, Firebase/Firestore, ARCore/ARKit | [Case study](https://ahmedol0.github.io/#case-smart-campus) |
 
 Three detailed case studies and four other projects are on the [live site](https://ahmedol0.github.io/#work). All seven also have standalone EN/FR pages: [MediCare](https://ahmedol0.github.io/work/medicare/), [FitTrack](https://ahmedol0.github.io/work/fittrack/), [Smart Campus](https://ahmedol0.github.io/work/smart-campus/), [SmartSummarizer](https://ahmedol0.github.io/work/smart-summarizer/) and [Cane counting](https://ahmedol0.github.io/work/cane-counting/).
 
-ProcureFlow's v0.1.0 is the tagged, unsigned release candidate (29 November 2026). The checklist is still unsigned, no newer candidate or tag exists, and main ([b7c303d](https://github.com/AhmedOL0/ProcureFlow/commit/b7c303d), clean, no open PRs) is on post-tag hardening and stack modernization (Java 25 LTS / Spring Boot 4.1), not release signing. The status wording was merged in [PR #117](https://github.com/AhmedOL0/ProcureFlow/pull/117).
+ProcureFlow's v0.1.0 is the tagged, unsigned release candidate (29 November 2026). The checklist is still unsigned, no newer candidate or tag exists, and main ([7c9627e](https://github.com/AhmedOL0/ProcureFlow/commit/7c9627e), clean, no open PRs) runs on Java 25 LTS and Spring Boot 4.1.3 with the post-tag hardening and December UI maturity pass, not release signing. The status wording was merged in [PR #117](https://github.com/AhmedOL0/ProcureFlow/pull/117) and the UI maturity pass in [PR #124](https://github.com/AhmedOL0/ProcureFlow/pull/124).
 
 ## Quality gates
 
