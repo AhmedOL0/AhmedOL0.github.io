@@ -332,3 +332,12 @@
 - Mobile audit at 320, 375, 390 and 430 px: no horizontal overflow; contact form fits after its reveal; top controls, dock, cards, footer, 404 links and static case-study screens remain inside the viewport.
 - Skeleton and image-failure audit: delayed gallery images show 3 skeletons and clear to 0; blocked images show 3 error panels with 44 px retry buttons; no overflow.
 - Full 616-test suite passes.
+
+## Lot 25: typography comfort pass
+
+- Kept the Newsreader / Inter / JetBrains Mono pairing. No font swap was needed.
+- Raised reading prose in project cards, dialogs, capability cards, engineering notes and education descriptions to `0.9rem` at `1.65` line-height. Metadata and captions stay smaller so the hierarchy holds.
+- Added `text-wrap: balance` to display headings and `text-wrap: pretty` to paragraphs and list items.
+- Raised static-page captions, stack chips, meta labels, demo labels and footer text from `0.52`-`0.64rem` into the `0.6`-`0.68rem` range.
+- Preloaded the italic Newsreader face used above the fold. Normal, italic and mono faces now load on the same critical path.
+- Full 616-test suite passes.

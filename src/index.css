@@ -60,6 +60,8 @@
 html{scroll-behavior:smooth;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-color:var(--line) var(--bg);scrollbar-width:thin}
 a,button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(124,92,46,.25)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased;transition:background .35s,color .35s;overscroll-behavior-y:auto}
+p,li{text-wrap:pretty}
+.hero-title,.section-block h2,.pd-title,.error-title,.work-other-title,.card h3{text-wrap:balance}
 ::selection{background:var(--gold-deep);color:#fff}
 :root[data-theme="dark"] ::selection{color:var(--on-gold)}
 ::-webkit-scrollbar{width:10px}
@@ -203,7 +205,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .tag-more:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .result{font-size:.84rem;font-weight:500;color:var(--ink);margin-top:2px;border-left:2px solid var(--gold-deep);padding-left:10px}
 .result-label{display:block;margin-bottom:2px;font-family:var(--mono);font-size:.6rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.card-role{display:flex;flex-wrap:wrap;gap:4px 8px;margin:1px 0 0;font-size:.78rem;line-height:1.5;color:var(--muted)}
+.card-role{display:flex;flex-wrap:wrap;gap:4px 8px;margin:1px 0 0;font-size:.82rem;line-height:1.55;color:var(--muted)}
 .card-role span{font-family:var(--serif);font-style:italic;font-size:.82rem;letter-spacing:0;text-transform:none;color:var(--gold);flex:none;padding-top:1px}
 .card-featured-label{align-self:flex-start;font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line-soft);border-radius:var(--r);padding:3px 8px;background:var(--bg2);margin-bottom:2px}
 /* Featured case study: the first card becomes an editorial lead on desktop. */
@@ -229,7 +231,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 /* Engineering highlight: case-study inset: label + human-first explanation */
 .engineering-highlight{margin-top:10px;border:1px solid var(--line-soft);border-left:2px solid var(--gold-deep);border-radius:var(--r);background:var(--bg2);padding:12px 14px}
 .eh-label{margin:0 0 4px;font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.eh-text{margin:0;font-size:.84rem;line-height:1.6;color:var(--muted)}
+.eh-text{margin:0;font-size:.9rem;line-height:1.65;color:var(--muted)}
 .note{font-size:.78rem;color:var(--faint);font-style:italic}
 .work-other{margin-top:28px;border-top:1px solid var(--line)}
 .work-other summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;cursor:pointer;list-style:none;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
@@ -244,7 +246,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .work-other-year{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--faint)}
 .work-other-main{display:flex;flex-direction:column;gap:2px;min-width:0}
 .work-other-title{font-family:var(--serif);font-size:1.05rem;line-height:1.3;color:var(--ink)}
-.work-other-kind{font-size:.78rem;color:var(--muted)}
+.work-other-kind{font-size:.82rem;color:var(--muted)}
 .work-other-arrow{font-size:1rem;color:var(--gold);justify-self:end}
 @media(max-width:640px){.work-other-row{grid-template-columns:56px minmax(0,1fr) 20px;gap:10px;min-height:60px}}
 .work-footnote{margin-top:20px;max-width:70ch}
@@ -271,9 +273,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .pd-scroll{overflow-y:auto;overscroll-behavior:contain;padding:22px 28px 28px}
 .pd-desc{margin:0 0 18px;max-width:68ch;color:var(--muted);font-size:.94rem;line-height:1.7}
 .pd-case{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-bottom:16px;padding:16px 18px;border:1px solid var(--line-soft);border-radius:var(--r);background:var(--bg2)}
-.pd-case p:not(.pd-label){margin:0;color:var(--muted);font-size:.82rem;line-height:1.6}
+.pd-case p:not(.pd-label){margin:0;color:var(--muted);font-size:.9rem;line-height:1.65}
 .pd-notes{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);margin-bottom:16px}
-.pd-notes p:not(.pd-label){margin:0;max-width:68ch;color:var(--muted);font-size:.84rem;line-height:1.6}
+.pd-notes p:not(.pd-label){margin:0;max-width:68ch;color:var(--muted);font-size:.9rem;line-height:1.65}
 .pd-label{margin:0 0 6px;font-family:var(--mono);font-size:.6rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .pd-decisions{margin:0 0 24px}
 .pd-decisions ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
@@ -305,7 +307,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .pd-shot-open:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 .pd-shot-zoom{position:absolute;top:10px;right:10px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.28);border-radius:var(--r);background:rgba(10,8,6,.62);color:#fff;font-size:1rem;line-height:1;opacity:0;transform:translateY(-3px);transition:opacity .2s,transform .2s;backdrop-filter:blur(4px)}
 .pd-shot:hover .pd-shot-zoom,.pd-shot-open:focus-visible .pd-shot-zoom{opacity:1;transform:none}
-.pd-shot figcaption{padding:8px 12px;border-top:1px solid var(--line-soft);font-family:var(--mono);font-size:.61rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pd-shot figcaption{padding:8px 12px;border-top:1px solid var(--line-soft);font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .pd-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .project-lightbox{position:fixed;inset:0;margin:auto;width:min(1180px,calc(100vw - 32px));max-height:92dvh;padding:0;border:0;background:transparent;color:var(--ink);overflow:visible}
 .project-lightbox::backdrop{background:rgba(4,4,4,.88);backdrop-filter:blur(8px)}
@@ -333,7 +335,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   .pd-scroll{padding:16px 16px 24px}
   .pd-gallery{column-gap:10px}
   .pd-shot{margin-bottom:10px}
-  .pd-shot figcaption{font-size:.56rem;padding:7px 9px}
+  .pd-shot figcaption{font-size:.62rem;padding:7px 9px}
   .project-lightbox{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0}
   .pl-panel{width:100%;height:100%;max-height:100%;margin:0;border:0;border-radius:0}
   .pl-frame{padding:10px}
@@ -434,7 +436,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .edu-row-title{display:flex;align-items:flex-start;gap:12px}
 .edu-row-title h3{font-family:var(--serif);font-size:1.4rem;font-weight:500;line-height:1.2;margin:0}
 .edu-school{font-size:.82rem;color:var(--muted);margin:0;line-height:1.5}
-.edu-desc{font-size:.85rem;color:var(--faint);margin-top:8px;line-height:1.55}
+.edu-desc{font-size:.9rem;color:var(--faint);margin-top:8px;line-height:1.6}
 @media(max-width:1023px){
   .edu-row{grid-template-columns:1fr;gap:12px;padding:20px 0 20px 16px}
   .edu-row-title h3{font-size:1.25rem}
@@ -997,7 +999,7 @@ main{overflow-x:clip}
 .cap-spec span:nth-child(2){opacity:.7}
 .cap-card:hover .cap-icon{transform:translateY(-2px);border-color:var(--cap-accent)}
 .cap-title{margin:0 0 8px;font-size:1.12rem;color:var(--ink);font-weight:600}
-.cap-desc{margin:0;color:var(--muted);font-size:.85rem;line-height:1.6}
+.cap-desc{margin:0;color:var(--muted);font-size:.9rem;line-height:1.65}
 .cap-toggle{display:inline-flex;align-items:center;gap:5px;margin-top:14px;padding:6px 14px;border:1px solid var(--line-soft);border-radius:var(--r);background:transparent;color:var(--faint);font-size:.76rem;cursor:pointer;transition:border-color .2s,color .2s;font-family:var(--mono);letter-spacing:.04em}
 .cap-toggle:hover{border-color:var(--gold);color:var(--gold)}
 .cap-toggle-text{transition:color .2s}
