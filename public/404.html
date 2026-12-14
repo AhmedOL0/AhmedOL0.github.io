@@ -117,9 +117,15 @@
       border-color: var(--gold);
       color: var(--gold);
     }
+    a:active {
+      opacity: .78;
+    }
     a:focus-visible {
       outline: 2px solid var(--gold);
       outline-offset: 3px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
     }
     .note {
       margin: 26px 0 0;

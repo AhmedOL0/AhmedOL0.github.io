@@ -53,6 +53,7 @@
 - Lot 24: secondary-surface polish: 404 panel, React error fallback, mobile and image-state audit
 - Lot 25: typography comfort: larger reading prose, balanced headings, prettier wrapping and italic preload
 - Lot 26: justified long prose with hyphenation, 68ch text measure and a 760px static-page wrap
+- Lot 27: design/engineering skill audit: 44px targets, disabled/active states, static reduced motion; token debt documented
 - CV endpoints served as PDF
 
 ## Not independently scored
