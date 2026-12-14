@@ -40,10 +40,11 @@ Rules:
 
 - **Display:** Newsreader, 500, tight leading (`1.06` hero, `1.1` section headings). Italic is used for the emphasised phrase in the hero.
 - **Body and UI:** Inter, 400/500/600, body `1.65`, small metadata `1.6`.
-- **Metadata:** JetBrains Mono, uppercase, `0.56`–`0.72rem`, letter-spacing `0.04`–`0.14em`.
-- Meaningful explanatory copy must not drop below **0.72rem / 11.52px**. Mono labels may be smaller when they are purely structural.
+- **Metadata:** JetBrains Mono, uppercase, `0.56`-`0.72rem`, letter-spacing `0.04`-`0.14em`.
+- Reading prose in cards, dialogs and notes is **0.9rem / 14.4px** at `1.65`; captions and secondary metadata are `0.62`-`0.68rem`. Purely structural mono labels may be smaller.
+- Headings use `text-wrap: balance`; paragraphs and list items use `text-wrap: pretty`.
 - Long prose is capped at **68ch** in dialogs. Section subtitles use the existing `max-width` rules; do not let a paragraph span the full 1040px dialog.
-- Fonts are self-hosted, `font-display: optional`, preloaded for the normal faces. The italic Newsreader face is not preloaded; do not add it to the critical path without a measured reason.
+- Fonts are self-hosted and preloaded, including the italic Newsreader face used above the fold. `font-display: optional` is deliberate: the page must not wait on a font.
 
 ## Spacing and layout
 
