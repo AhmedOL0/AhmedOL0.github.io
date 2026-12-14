@@ -88,7 +88,7 @@
       </section>
 
       <section>
-        <h2>Decisions</h2>
+        <h2>Choices I made</h2>
         <ul>
           <li><strong>Tenant isolation:</strong> cross-tenant access returns 404, never 403. A 403 confirms the row exists.</li>
           <li><strong>Budget reservation:</strong> the budget is reserved inside the approval transaction, with a 409 on overspend.</li>
@@ -150,12 +150,12 @@
       <section>
         <h2>What I'd do differently</h2>
         <p>I built the functional surface before closing the abuse cases and the operational proof. The audit found no login throttling, an open workspace join by slug, unpaginated lists, no backup/restore and no account suspension. I fixed them, but the order was wrong: the invariants should have come before the feature surface.</p>
-        <p>I tagged v0.1.0 as a release candidate on 29 November 2026, but the checklist is still unsigned. Current work on main is post-tag hardening and stack modernization, not release signing, and there is no newer candidate or tag. A tag is not a release; a release is a signed trail of evidence.</p>
-        <p><a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md">Case-study facts and evidence →</a></p>
+        <p>I tagged v0.1.0 as a release candidate on 29 November 2026, but the checklist is still unsigned. Current work on main is post-tag hardening and stack modernization, not release signing, and there is no newer candidate or tag.</p>
+        <p><a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md">Facts, sources and evidence →</a></p>
       </section>
 
       <div class="callout">
-        <h2>What this page does not claim</h2>
+        <h2>What I'm not claiming</h2>
         <p>It does not claim a production SaaS launch, a paying tenant, real users, live AI or live email delivery, an external pentest/DAST, HA or 99.9% uptime, throughput, or a signed release checklist. The repository and the current checklist are public; the checklist is unsigned.</p>
       </div>
 
@@ -163,7 +163,7 @@
         <h2>Links</h2>
         <div class="links">
           <a class="primary" href="https://github.com/AhmedOL0/ProcureFlow">Repository</a>
-          <a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md">Case-study facts</a>
+          <a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md">Facts and sources</a>
           <a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/operations/release-checklist.md">Release checklist</a>
           <a href="https://github.com/AhmedOL0/ProcureFlow/actions/runs/47947775408">Backend CI</a>
           <a href="https://github.com/AhmedOL0/ProcureFlow/releases/tag/v0.1.0">Tag v0.1.0 · 29 Nov 2026</a>

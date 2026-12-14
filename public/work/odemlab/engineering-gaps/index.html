@@ -55,7 +55,7 @@
       <section>
         <h2>1. The contract was generated, not consumed.</h2>
         <p>The backend exposed <code>/v3/api-docs</code>, and the frontend generated types with <code>openapi-typescript</code>. But the generated file was not the runtime contract: the types the app actually imported were handwritten. CI could catch drift in the generated artifact; it could not catch drift in the types the app used.</p>
-        <p><strong>What I'd do differently:</strong> write the contract with the frontend consumer first, then use the generated types at runtime. If a generated artifact is not imported, the check is theater.</p>
+        <p><strong>What I'd do differently:</strong> write the contract with the frontend consumer first, then use the generated types at runtime. If a generated artifact is not imported, the check does not prove the runtime contract.</p>
       </section>
 
       <section>

@@ -57,7 +57,7 @@
       <section>
         <h2>1. Le contrat était généré, pas consommé.</h2>
         <p>Le backend exposait <code>/v3/api-docs</code>, et le frontend générait des types avec <code>openapi-typescript</code>. Mais le fichier généré n’était pas le contrat runtime : les types réellement importés par l’application étaient écrits à la main. La CI pouvait attraper une dérive dans l’artefact généré ; elle ne pouvait pas attraper une dérive dans les types utilisés par l’app.</p>
-        <p><strong>Ce que je ferais autrement :</strong> écrire le contrat avec le consommateur frontend d’abord, puis utiliser les types générés au runtime. Si un artefact généré n’est pas importé, le check est du théâtre.</p>
+        <p><strong>Ce que je ferais autrement :</strong> écrire le contrat avec le consommateur frontend d’abord, puis utiliser les types générés au runtime. Si un artefact généré n’est pas importé, le check ne prouve pas le contrat runtime.</p>
       </section>
 
       <section>
