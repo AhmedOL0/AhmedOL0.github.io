@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, type ReactNode } from 'react';
+import { Component, lazy, Suspense, useEffect, useRef, type ReactNode } from 'react';
 import Dock, { TopPills } from './components/Dock';
 import Hero from './components/Hero';
 import MagneticCursor from './components/MagneticCursor';
@@ -28,23 +28,31 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { hasError: boole
 
 function ErrorFallback() {
   const { t, lang } = useLang();
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { headingRef.current?.focus(); }, []);
   return (
-    <div className="error-block" role="alert">
-      <p className="error-eyebrow">{t.error.label}</p>
-      <h1 className="error-title font-serif-d">{t.error.title}</h1>
-      <p className="error-sub">{t.error.sub}</p>
-      <div className="error-actions">
-        <button className="btn btn-gold" onClick={() => window.location.reload()}>
-          {t.error.refresh}
-        </button>
-        <a className="btn btn-ghost" href={lang === 'fr' ? '/fr/' : '/'}>
-          {t.error.home}
-        </a>
-      </div>
-      <p className="error-contact">
-        {t.error.still} <a href="mailto:ahmedouarrali12@gmail.com">ahmedouarrali12@gmail.com</a>
-      </p>
-    </div>
+    <>
+      <div className="folio-grid" aria-hidden="true" />
+      <div className="folio-frame" aria-hidden="true" />
+      <main id="main" className="error-block">
+        <div className="error-panel" role="alert">
+          <p className="error-eyebrow">{t.error.label}</p>
+          <h1 ref={headingRef} tabIndex={-1} className="error-title font-serif-d">{t.error.title}</h1>
+          <p className="error-sub">{t.error.sub}</p>
+          <div className="error-actions">
+            <button className="btn btn-gold" onClick={() => window.location.reload()}>
+              {t.error.refresh}
+            </button>
+            <a className="btn btn-ghost" href={lang === 'fr' ? '/fr/' : '/'}>
+              {t.error.home}
+            </a>
+          </div>
+          <p className="error-contact">
+            {t.error.still} <a href="mailto:ahmedouarrali12@gmail.com">ahmedouarrali12@gmail.com</a>
+          </p>
+        </div>
+      </main>
+    </>
   );
 }
 

@@ -30,7 +30,9 @@ test.describe('SEO & Meta', () => {
     expect(notFound.ok()).toBeTruthy();
     const notFoundHtml = await notFound.text();
     expect(notFoundHtml).toContain('404');
+    expect(notFoundHtml).toContain('Page not found');
     expect(notFoundHtml).toContain('Cette page');
+    expect(notFoundHtml).not.toContain('Dossier not found');
     expect(notFoundHtml, '404 must not auto-redirect').not.toContain('location.replace');
 
     const llms = await request.get('/llms.txt');

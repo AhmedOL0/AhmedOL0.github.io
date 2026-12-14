@@ -324,3 +324,11 @@
 - Removed the "A tag is not a release; a release is a signed trail of evidence" slogan from ProcureFlow; the release facts remain unchanged.
 - Updated the public README from "flagship/dossier" wording to "detailed case studies" and "editorial layer".
 - Full 616-test suite passes.
+
+## Lot 24: secondary surface polish
+
+- 404: the kicker now reads "Page not found" instead of "Dossier not found"; the panel uses the site card color, follows the light/dark radius, drops the elevation shadow and balances the bilingual heading.
+- React error fallback: now a real `<main>` with the site atmosphere, a flat card panel, automatic focus on the error heading, and human EN/FR copy ("This page hit a problem." / "Cette page a rencontré un problème.").
+- Mobile audit at 320, 375, 390 and 430 px: no horizontal overflow; contact form fits after its reveal; top controls, dock, cards, footer, 404 links and static case-study screens remain inside the viewport.
+- Skeleton and image-failure audit: delayed gallery images show 3 skeletons and clear to 0; blocked images show 3 error panels with 44 px retry buttons; no overflow.
+- Full 616-test suite passes.
