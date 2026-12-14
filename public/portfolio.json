@@ -1,6 +1,6 @@
 {
   "name": "Ahmed Ouarrali",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "role": "Java / Spring Boot full-stack engineer",
   "seeking": "Final-year engineering internship (PFE), February-June 2027, backend or full-stack (Java / Spring Boot)",
   "location": "Morocco (UTC+1), open to Morocco and Europe, on-site or remote",
@@ -74,7 +74,7 @@
       "title": "ProcureFlow",
       "year": "2026",
       "summary": "Multi-tenant B2B procurement platform (requests, approvals, suppliers, orders, invoices, budgets)",
-      "stack": ["Spring Boot", "Angular", "TypeScript", "PostgreSQL", "MongoDB", "Flyway", "Playwright", "Docker"],
+      "stack": ["Java 25 LTS", "Spring Boot 4.1.3", "Angular 21", "TypeScript", "PostgreSQL", "MongoDB", "Flyway", "Playwright", "Docker"],
       "anchor": "#work-procure",
       "caseStudy": "https://ahmedol0.github.io/#case-procureflow",
       "caseStudyPage": "https://ahmedol0.github.io/work/procureflow/",
@@ -87,10 +87,11 @@
       "releaseTagged": "2026-11-29",
       "releaseChecklist": "unsigned",
       "newerCandidate": false,
-      "currentWork": "Post-tag hardening and stack modernization (Java 25 LTS / Spring Boot 4.1) on main; not release signing.",
+      "currentWork": "Main runs on Java 25 LTS and Spring Boot 4.1.3 with post-tag hardening and the December UI maturity pass; maintenance, not release signing.",
       "statusSource": {
-        "main": "https://github.com/AhmedOL0/ProcureFlow/commit/b7c303d",
-        "statusPr": "https://github.com/AhmedOL0/ProcureFlow/pull/117"
+        "main": "https://github.com/AhmedOL0/ProcureFlow/commit/7c9627e",
+        "statusPr": "https://github.com/AhmedOL0/ProcureFlow/pull/117",
+        "uiPassPr": "https://github.com/AhmedOL0/ProcureFlow/pull/124"
       }
     },
     {

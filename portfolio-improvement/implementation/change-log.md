@@ -359,3 +359,13 @@
 - The design-craft state scan now reports focus-visible, hover, active, disabled, error and reduced-motion all present in the main stylesheet.
 - Remaining finding: the CSS token scan still reports raw spacing/type/motion/color literals across the existing stylesheet (G7). That is pre-existing structural debt, not introduced here; resolving it requires a separate tokenization pass.
 - Full 616-test suite passes.
+
+## Lot 28: ProcureFlow screens, demo and facts refresh
+
+- Refreshed the ProcureFlow case study against `main` `7c9627e` (UI maturity pass PR #124, merged 14 December 2026).
+- Replaced the six gallery images with 1600×900 WebP captures from the updated live seeded-demo build: dashboard, approvals, suppliers, budgets, analytics, copilot. Updated bilingual alt text to match the new layouts.
+- Re-recorded the 59.0 s silent local demo at 1280×720, 30 fps, no audio (MP4 2.16 MB / WebM 1.63 MB): sign-in, dashboard financial pulse, supplier dossier, Cloud credits request, approval inbox, budget filters, populated all-time analytics, audit trail and copilot modes. Updated poster, aria labels, chapters, size labels and dates on both static pages.
+- Synced the facts: Java 25 LTS and Spring Boot 4.1.3 on main, 247 integration + 90 unit/ArchUnit tests, JaCoCo 90.6% line / 70.7% branch, 85 Vitest and 117 Playwright runs, 370+ commits. Kept v0.1.0 as the tagged, unsigned release candidate with no newer tag or candidate.
+- Updated the EN/FR dossier, About status, static pages, meta/JSON-LD dates, `portfolio.json`, `llms.txt`, sitemap, no-JS fallbacks, README and `DESIGN.md`. Backend CI now links run 49161571957; static pages also link frontend run 49377622916.
+- Added SEO and dossier assertions for the new main commit, PR #124, coverage, Playwright runs, Spring Boot 4.1.3 and CI links.
+- Build, lint and 41 targeted Chromium checks pass; full 616-test suite passes.

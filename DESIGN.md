@@ -100,7 +100,7 @@ One fact often appears in several places:
 - `public/portfolio.json` and `public/llms.txt` for machine-readable data.
 - `README.md` for the repository.
 
-When a release fact changes, update all of them and run the raw-HTML SEO test. The ProcureFlow status is the current example: v0.1.0 is the tagged, unsigned release candidate (29 November 2026), and main is on post-tag hardening and stack modernization, not release signing.
+When a release fact changes, update all of them and run the raw-HTML SEO test. The ProcureFlow status is the current example: v0.1.0 is the tagged, unsigned release candidate (29 November 2026), main runs Java 25 LTS and Spring Boot 4.1.3 with post-tag hardening, and no newer candidate or tag exists.
 
 ## Accessibility contract
 

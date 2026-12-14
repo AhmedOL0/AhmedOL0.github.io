@@ -30,7 +30,7 @@
   <meta name="twitter:description" content="Solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 247 integration tests and a release candidate.">
   <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"TechArticle","headline":"ProcureFlow case study","description":"Solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 247 integration tests and a release candidate.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-13","inLanguage":"en","mainEntityOfPage":"https://ahmedol0.github.io/work/procureflow/"}
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"ProcureFlow case study","description":"Solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 247 integration tests and a release candidate.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-14","inLanguage":"en","mainEntityOfPage":"https://ahmedol0.github.io/work/procureflow/"}
   </script>
   <link rel="stylesheet" href="/work/note.css">
 </head>
@@ -41,10 +41,10 @@
     <header>
       <p class="kicker">Case study · ProcureFlow</p>
       <h1>A procurement platform with release gates.</h1>
-      <p class="lede">ProcureFlow is a multi-tenant B2B procurement platform built solo in 52 days. v0.1.0 is the tagged, unsigned release candidate (29 November 2026); the checklist is still unsigned and no newer candidate or tag exists. Current work on main is post-tag hardening and stack modernization (Java 25 LTS / Spring Boot 4.1), not release signing. This is a portfolio/demo build, not a production SaaS launch.</p>
+      <p class="lede">ProcureFlow is a multi-tenant B2B procurement platform built solo in 52 days. v0.1.0 is the tagged, unsigned release candidate (29 November 2026); the checklist is still unsigned and no newer candidate or tag exists. Main now runs on Java 25 LTS and Spring Boot 4.1.3 and carries the post-tag hardening; that is maintenance, not release signing. This is a portfolio/demo build, not a production SaaS launch.</p>
       <dl class="meta">
         <div><dt>Role</dt><dd>Solo full-stack · personal project</dd></div>
-        <div><dt>Stack</dt><dd>Spring Boot · Angular · PostgreSQL/MongoDB</dd></div>
+        <div><dt>Stack</dt><dd>Java 25 LTS · Spring Boot 4.1.3 · Angular 21 · PostgreSQL/MongoDB</dd></div>
         <div><dt>When</dt><dd>Oct-Nov 2026 · 52 days</dd></div>
         <div><dt>Repository</dt><dd>Public · GitHub</dd></div>
       </dl>
@@ -63,28 +63,28 @@
           <li><strong>Candidate:</strong> v0.1.0, tagged 29 November 2026, unsigned.</li>
           <li><strong>Checklist:</strong> still unsigned.</li>
           <li><strong>Newer candidate/tag:</strong> none.</li>
-          <li><strong>Current activity:</strong> post-tag hardening and stack modernization (Java 25 LTS / Spring Boot 4.1) on main, not release signing.</li>
+          <li><strong>Current main:</strong> Java 25 LTS and Spring Boot 4.1.3, with the post-tag hardening; maintenance, not release signing.</li>
         </ul>
-        <p class="note">Evidence snapshot: <a href="https://github.com/AhmedOL0/ProcureFlow/commit/b7c303d">main b7c303d</a> · <a href="https://github.com/AhmedOL0/ProcureFlow/pull/117">status wording PR #117</a>.</p>
+        <p class="note">Evidence snapshot: <a href="https://github.com/AhmedOL0/ProcureFlow/commit/7c9627e">main 7c9627e</a> · <a href="https://github.com/AhmedOL0/ProcureFlow/pull/124">UI maturity pass PR #124</a>.</p>
       </section>
 
       <section>
         <h2>Selected screens</h2>
         <div class="screens">
           <figure>
-            <img src="/assets/work/gallery/procureflow-dashboard.webp" width="1600" height="900" loading="lazy" alt="ProcureFlow procurement dashboard">
+            <img src="/assets/work/gallery/procureflow-dashboard.webp" width="1600" height="900" loading="lazy" alt="ProcureFlow procurement overview with workspace summary and financial pulse">
             <figcaption>Dashboard · December 2026</figcaption>
           </figure>
           <figure>
-            <img src="/assets/work/gallery/procureflow-approvals.webp" width="1600" height="900" loading="lazy" alt="ProcureFlow approval inbox">
+            <img src="/assets/work/gallery/procureflow-approvals.webp" width="1600" height="900" loading="lazy" alt="ProcureFlow approval inbox with pending and recent decisions">
             <figcaption>Approvals · December 2026</figcaption>
           </figure>
           <figure>
-            <img src="/assets/work/gallery/procureflow-budgets.webp" width="1600" height="900" loading="lazy" alt="ProcureFlow budget tracking">
+            <img src="/assets/work/gallery/procureflow-budgets.webp" width="1600" height="900" loading="lazy" alt="ProcureFlow budgets and spend table">
             <figcaption>Budgets · December 2026</figcaption>
           </figure>
         </div>
-        <p class="note">Captured in December 2026; the UI may still change.</p>
+        <p class="note">Captured from the seeded demo workspace on 14 December 2026; the UI may still change.</p>
       </section>
 
       <section>
@@ -93,19 +93,19 @@
           <li><strong>Tenant isolation:</strong> cross-tenant access returns 404, never 403. A 403 confirms the row exists.</li>
           <li><strong>Budget reservation:</strong> the budget is reserved inside the approval transaction, with a 409 on overspend.</li>
           <li><strong>Contract CI:</strong> OpenAPI types are generated and checked in CI; drift fails the build.</li>
-          <li><strong>Responsive page rhythm:</strong> the page box is border-box and the KPI grid drops to two columns below 1600, so the dashboard fits 1280/1440 without clipping.</li>
+          <li><strong>Server-side totals:</strong> spend analytics come from server aggregates. A single currency leads with one primary row; mixed currencies stay in a per-currency table.</li>
         </ul>
       </section>
 
       <section>
         <h2>Quality</h2>
-        <p>247 integration tests plus 90 unit and ArchUnit tests. The latest JaCoCo run (8 December 2026) reports 90.7% line and 70.8% branch coverage; the floors are 0.70 line and 0.40 branch. 85 Vitest and 116 Playwright tests cover the frontend. Backend, frontend, contract, infrastructure and security workflows run in GitHub Actions.</p>
+        <p>247 integration tests plus 90 unit and ArchUnit tests. The latest JaCoCo run reports 90.6% line and 70.7% branch coverage; the floors are 0.70 line and 0.40 branch. 85 Vitest and 117 Playwright runs cover the frontend. Backend, frontend, contract, infrastructure and security workflows run in GitHub Actions.</p>
         <p>Security: Trivy reports 0 high/critical vulnerabilities, and <code>npm audit --omit=dev</code> reports 0 production vulnerabilities. One local k6 run (5 VUs, 2 min) measured p95 20.5 ms with 0/2322 failures; it is a floor ruler, not a scale claim.</p>
       </section>
 
       <section>
         <h2>Demo</h2>
-        <p>There is no public instance. The demo runs locally with synthetic seed data. AI is disabled by default, email is log-only, and the Playwright suite uses deterministic API doubles. The screenshots and the demo capture the December 2026 UI.</p>
+        <p>There is no public instance. The demo runs locally with synthetic seed data. AI is disabled by default, email is log-only, and the Playwright suite uses deterministic API doubles. The screenshots and the 59-second demo capture the 14 December 2026 UI.</p>
         <div class="demo-shell">
           <div class="demo-chrome" aria-hidden="true">
             <span class="demo-dots"><i></i><i></i><i></i></span>
@@ -113,7 +113,7 @@
             <span class="demo-badge">LOCAL DEMO</span>
           </div>
           <div class="demo-screen">
-            <video class="demo-video" controls playsinline preload="metadata" width="1280" height="720" poster="/assets/work/gallery/procureflow-dashboard.webp" aria-label="ProcureFlow local demo: sign in, dashboard, suppliers, orders, goods receipt, invoices, payment, budgets, analytics, audit trail and the approver decision">
+            <video class="demo-video" controls playsinline preload="metadata" width="1280" height="720" poster="/assets/work/gallery/procureflow-dashboard.webp" aria-label="ProcureFlow local demo: sign in, procurement overview, supplier dossier, purchase request, approval inbox, budgets, spend analytics, audit trail and copilot modes">
               <source src="/assets/work/procureflow-demo.mp4" type="video/mp4">
               <source src="/assets/work/procureflow-demo.webm" type="video/webm">
               Your browser does not support the video tag. <a href="/assets/work/procureflow-demo.mp4">Download the demo</a>.
@@ -135,22 +135,22 @@
             </button>
           </div>
           <div class="demo-foot">
-            <span>Local demo · synthetic data · December 2026</span>
-            <a href="/assets/work/procureflow-demo.mp4" download>MP4 · 2.4 MB</a>
+            <span>Local demo · synthetic data · 14 December 2026</span>
+            <a href="/assets/work/procureflow-demo.mp4" download>MP4 · 2.2 MB</a>
           </div>
         </div>
         <ul class="demo-chapters">
-          <li>Dashboard and spend overview</li>
-          <li>Suppliers, orders and invoice payments</li>
-          <li>Budgets, analytics and the audit trail</li>
-          <li>Approver decision</li>
+          <li>Dashboard and financial pulse</li>
+          <li>Suppliers, requests and approval inbox</li>
+          <li>Budgets and server-side analytics</li>
+          <li>Audit trail and ProcureAI copilot</li>
         </ul>
       </section>
 
       <section>
         <h2>What I'd do differently</h2>
         <p>I built the functional surface before closing the abuse cases and the operational proof. The audit found no login throttling, an open workspace join by slug, unpaginated lists, no backup/restore and no account suspension. I fixed them, but the order was wrong: the invariants should have come before the feature surface.</p>
-        <p>I tagged v0.1.0 as a release candidate on 29 November 2026, but the checklist is still unsigned. Current work on main is post-tag hardening and stack modernization, not release signing, and there is no newer candidate or tag.</p>
+        <p>I tagged v0.1.0 as a release candidate on 29 November 2026, but the checklist is still unsigned. Main now runs on Java 25 LTS and Spring Boot 4.1.3 and carries the post-tag hardening; that is maintenance, not release signing, and there is no newer candidate or tag.</p>
         <p><a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md">Facts, sources and evidence →</a></p>
       </section>
 
@@ -165,7 +165,8 @@
           <a class="primary" href="https://github.com/AhmedOL0/ProcureFlow">Repository</a>
           <a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md">Facts and sources</a>
           <a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/operations/release-checklist.md">Release checklist</a>
-          <a href="https://github.com/AhmedOL0/ProcureFlow/actions/runs/47947775408">Backend CI</a>
+          <a href="https://github.com/AhmedOL0/ProcureFlow/actions/runs/49161571957">Backend CI</a>
+          <a href="https://github.com/AhmedOL0/ProcureFlow/actions/runs/49377622916">Frontend CI</a>
           <a href="https://github.com/AhmedOL0/ProcureFlow/releases/tag/v0.1.0">Tag v0.1.0 · 29 Nov 2026</a>
           <a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/architecture/overview.md">Architecture</a>
           <a href="/">Portfolio</a>
