@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="robots" content="index, follow">
   <title>Note d’architecture OdemLab · Ahmed Ouarrali</title>
-  <meta name="description" content="Étude de cas OdemLab : flux de commande backend, tarification serveur, états explicites, contrats OpenAPI, migrations Flyway et notifications admin.">
+  <meta name="description" content="Étude de cas OdemLab : flux de commande backend, types runtime générés depuis OpenAPI et vérifiés en CI, système de design partagé, tunnel d’achat, opérations longues annulables, notifications PostgreSQL NOTIFY/LISTEN et audits back-office seedés.">
   <meta name="author" content="Ahmed Ouarrali">
   <link rel="canonical" href="https://ahmedol0.github.io/fr/work/odemlab/">
   <link rel="alternate" hreflang="en" href="https://ahmedol0.github.io/work/odemlab/">
@@ -19,7 +19,7 @@
   <link rel="alternate" hreflang="x-default" href="https://ahmedol0.github.io/work/odemlab/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Note d’architecture OdemLab · Ahmed Ouarrali">
-  <meta property="og:description" content="Flux de commande backend, tarification serveur, états explicites, contrats OpenAPI, migrations Flyway et notifications admin.">
+  <meta property="og:description" content="Flux de commande backend, types runtime générés depuis OpenAPI, système de design partagé, tunnel d’achat, opérations longues annulables, notifications PostgreSQL NOTIFY/LISTEN et audits back-office seedés.">
   <meta property="og:url" content="https://ahmedol0.github.io/fr/work/odemlab/">
   <meta property="og:image" content="https://ahmedol0.github.io/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -29,16 +29,16 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Note d’architecture OdemLab · Ahmed Ouarrali">
-  <meta name="twitter:description" content="Flux de commande backend, tarification serveur, états explicites, contrats OpenAPI, migrations Flyway et notifications admin.">
+  <meta name="twitter:description" content="Flux de commande backend, types runtime générés depuis OpenAPI, système de design partagé, tunnel d’achat, opérations longues annulables, notifications PostgreSQL NOTIFY/LISTEN et audits back-office seedés.">
   <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"TechArticle","headline":"Note d’architecture OdemLab","description":"Flux de commande backend, tarification serveur, états explicites, contrats OpenAPI, migrations Flyway et notifications admin.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-01","dateModified":"2026-12-13","inLanguage":"fr","mainEntityOfPage":"https://ahmedol0.github.io/fr/work/odemlab/"}
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"Note d’architecture OdemLab","description":"Flux de commande backend, types runtime générés depuis OpenAPI, système de design partagé, tunnel d’achat, opérations longues annulables, notifications PostgreSQL NOTIFY/LISTEN et audits back-office seedés.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-01","dateModified":"2026-12-17","inLanguage":"fr","mainEntityOfPage":"https://ahmedol0.github.io/fr/work/odemlab/"}
   </script>
   <link rel="stylesheet" href="/work/note.css">
 </head>
 <body>
   <div class="wrap">
-    <nav class="back-nav" aria-label="Navigation de l’étude de cas"><a class="back" href="/fr/">← Retour au portfolio</a></nav>
+    <nav class="back-nav" aria-label="Navigation de l’étude de cas"><a class="back" href="/fr/">Retour au portfolio</a></nav>
 
     <header>
       <p class="kicker">Étude de cas · OdemLab</p>
@@ -56,7 +56,7 @@
     <main>
       <section>
         <h2>Périmètre</h2>
-        <p>J’ai travaillé sur les modules métier backend et le flux de commande, la vitrine web et le back-office, les migrations Flyway et les notifications admin.</p>
+        <p>J’ai travaillé sur les modules métier backend et le flux de commande, la vitrine web et le back-office, le système de design partagé, le tunnel d’achat, les migrations Flyway et les notifications admin.</p>
         <p><strong>Pas mon travail :</strong> l’application React Native et le diagnostic IA. Ils ont été construits par des coéquipiers.</p>
       </section>
 
@@ -86,21 +86,44 @@
       </section>
 
       <section>
+        <h2>Opérations longues et frontières de service</h2>
+        <p>Le paiement, l’import et le scan mobile peuvent être annulés, et affichent un statut « lent » explicite plutôt qu’un spinner ambigu (PR #42, commit 905d144f). La suite Playwright <code>feedback-latency.spec.ts</code> vérifie le statut lent et l’annulation, et elle est verte en CI.</p>
+        <p>Derrière ces écrans, les grands services de commande ont été découpés en unités plus petites sous tests de caractérisation, avec les contrats HTTP inchangés (PR #44, commits 5a à 5g, 1d7414d6 à 5a8dd332). Chaque service résultant fait 800 lignes ou moins.</p>
+      </section>
+
+      <section>
         <h2>Contrats</h2>
-        <p>Le backend publie un document OpenAPI. Un artefact généré est versionné et comparé en CI, mais ce n’est pas le contrat runtime de l’application web : elle importe des types écrits à la main. La note d’écarts documente cette frontière.</p>
-        <p>La CI attrape la dérive de l’artefact généré ; elle ne peut pas attraper celle des types écrits à la main. C’est l’écart que je fermerais en important les schémas générés au point d’usage.</p>
-        <p><a href="/fr/work/odemlab/engineering-gaps/">Lire l’écart de contrat →</a></p>
+        <p>Le backend publie un document OpenAPI. L’application web dérive maintenant ses types runtime des schémas générés : 52 DTO proviennent du document généré (PR #43, commit 3d4939f8), et le job CI <code>api-contract</code> échoue à la moindre dérive. Il est vert sur l’exécution 49671482093.</p>
+        <p>Avant ce changement, l’application importait des types écrits à la main et la CI ne pouvait attraper que la dérive de l’artefact généré. Cet écart est fermé. La note compagnon garde les deux gaps d’ingénierie encore ouverts : les frontières ArchUnit et Redis.</p>
+        <p><a href="/fr/work/odemlab/engineering-gaps/">Lire les gaps d’ingénierie</a></p>
+      </section>
+
+      <section>
+        <h2>Système de design</h2>
+        <p>La vitrine et le back-office partagent un même système de design : tokens en trois niveaux, échelle en huit pas, états accessibles pour le focus, l’erreur et le chargement, dialogues, onglets et toasts cohérents (PR #33, #35, #38, #40 et #41). Une garde <code>design-system.test.ts</code> tourne en CI pour garder tokens et états alignés.</p>
+      </section>
+
+      <section>
+        <h2>Tunnel d’achat</h2>
+        <p>J’ai aussi travaillé sur le tunnel d’achat : variantes de produit, options de livraison stockées en base, recommandations, panier invité et recherche par pertinence.</p>
       </section>
 
       <section>
         <h2>Données et migrations</h2>
-        <p>Les migrations Flyway se rejouent depuis une base vide. Un test de version dupliquée protège contre deux migrations qui partagent une version.</p>
+        <p>Les migrations Flyway se rejouent depuis une base vide. Un test de version dupliquée protège contre deux migrations qui partagent une version. J’ai aussi corrigé un défaut de migration qui empêchait de modifier les comptes existants.</p>
         <p>Une migration qui ne marche que sur une base existante n’est pas une migration. Le replay depuis une base vide est le check qui attrape les erreurs d’ordre et de baseline.</p>
       </section>
 
       <section>
         <h2>Notifications admin</h2>
-        <p>Les notifications admin utilisent une livraison groupée et un état de lecture par destinataire. L’état de lecture reste synchronisé entre les onglets, donc deux onglets ouverts ne se contredisent pas sur ce qui a été lu.</p>
+        <p>Les notifications admin aux clients utilisent une livraison groupée et un état de lecture par destinataire. Les e-mails partent immédiatement via PostgreSQL NOTIFY/LISTEN : la migration <code>V99__pg_notify_email_outbox.sql</code> alimente l’outbox et <code>PgNotifyEmailListener.java</code> traite la notification. L’état de lecture reste aussi synchronisé entre les onglets sans rechargement, donc deux onglets ouverts ne se contredisent pas sur ce qui a été lu.</p>
+      </section>
+
+      <section>
+        <h2>Tests et audits back-office</h2>
+        <p>Les tests d’intégration tournent sur un vrai PostgreSQL via Testcontainers. Un test de concurrence sur le dernier article en stock vérifie qu’un acheteur réussit, que l’autre est rejeté, que le stock finit à zéro, sans deadlock ni survente. Un test de parité a attrapé l’aperçu de prix qui utilisait des points de fidélité que la commande créée refusait ; le correctif a été vérifié en réintroduisant le défaut et en regardant le test échouer. Trois contrôles CI verts qui ne vérifiaient rien ont été remplacés par des contrôles qui échouent dès que le défaut revient.</p>
+        <p>Les 15 et 16 décembre 2026, j’ai lancé des audits back-office seedés : mise en page, accessibilité, arbre d’accessibilité, clavier et niveaux de gris. Aucune violation bloquante : <code>layout:audit</code> 0 échec, <code>a11y:admin</code> 0 violation sur 80 scans en base de dev et 77 en base fraîche, le parcours de l’arbre d’accessibilité a exécuté 23 contrôles et l’audit en niveaux de gris a couvert 5 pages. Le job CI <code>admin-audit.yml</code> réinitialise la base et rejoue les audits chaque nuit.</p>
+        <p>J’ai aussi mené une passe QA pilotée par les risques : matrice scorée pour paiements, authentification et commandes, tests tracés aux défauts corrigés, auto-critique de la suite (CLEAN), verdict go/no-go documenté et quarantaine datée pour deux tests instables jusqu’au 30 décembre 2026. Une relecture de copie a couvert les catalogues fr/en/ar et 612 chaînes admin ; 6 correctifs ont été livrés dans la PR #44. Sur les PR #33 à #44, les checks CI backend, frontend, mobile, contrat, scans et Playwright sont verts sur l’exécution 49671482093.</p>
       </section>
 
       <section>
@@ -118,7 +141,8 @@
         <ul>
           <li><strong>Totaux serveur :</strong> un peu plus de travail backend, mais le client n’est jamais responsable de l’argent.</li>
           <li><strong>États explicites :</strong> plus de code qu’une colonne de statut, mais les transitions invalides échouent à un seul endroit.</li>
-          <li><strong>Contrat en CI :</strong> un check de pipeline en plus, mais il ne prouve que l’artefact généré ; les types runtime restent écrits à la main.</li>
+          <li><strong>Contrat en CI :</strong> un check de pipeline en plus, mais l’application importe désormais les types dérivés des schémas générés et la CI échoue en cas de dérive ; le check couvre donc le contrat runtime.</li>
+          <li><strong>Opérations longues :</strong> des requêtes annulables et un statut « lent » explicite ajoutent de la gestion d’état, mais une personne qui attend peut annuler au lieu de deviner.</li>
           <li><strong>Replay des migrations :</strong> plus lent que tester sur une base chaude, mais ça attrape les erreurs qui comptent.</li>
         </ul>
       </section>
@@ -128,12 +152,12 @@
         <p>J’ai passé du temps à rendre le flux de commande prouvable avant d’avoir prouvé qu’il correspondait à la façon dont l’équipe vendait. Le flux était correct, mais il imposait un compte pour commander, et les paiements ont été implémentés sans validation de bout en bout en sandbox.</p>
         <p>Aujourd’hui, je passerais une journée avec les personnes qui utilisent le back-office avant de figer les états, et je ne considérerais pas un paiement terminé tant qu’il n’a pas été testé de bout en bout en sandbox. La preuve technique n’est pas la preuve produit.</p>
         <p>Un regret plus petit : le replay Flyway partait toujours d’une base vide. Il prouvait l’ordre des migrations, pas qu’une base existante pouvait monter de version. J’ajouterais un test d’upgrade depuis la release précédente.</p>
-        <p><a href="/fr/work/odemlab/engineering-gaps/">Lire les gaps d’ingénierie : contrat, ArchUnit, Redis →</a></p>
+        <p><a href="/fr/work/odemlab/engineering-gaps/">Lire les gaps d’ingénierie : ArchUnit et Redis</a></p>
       </section>
 
       <div class="callout">
         <h2>Ce que cette note ne prétend pas</h2>
-        <p>Elle ne revendique pas l’application mobile ni le diagnostic IA. Elle ne revendique pas de métriques de production ni de dépôt public. Le code est privé ; une démonstration est disponible sur demande.</p>
+        <p>Elle ne revendique pas l’application mobile ni le diagnostic IA. Elle ne revendique pas de métriques de production, de passe manuelle lecteur d’écran ni de dépôt public. Le code est privé ; une démonstration est disponible sur demande.</p>
       </div>
 
       <section>
@@ -148,7 +172,7 @@
     </main>
 
     <footer>
-      <p>Ahmed Ouarrali · Java 21 / Spring Boot · Maroc · Mis à jour en décembre 2026</p>
+      <p>Ahmed Ouarrali · Java 21 / Spring Boot · Maroc · Mis à jour le 17 décembre 2026</p>
     </footer>
   </div>
 </body>

@@ -48,7 +48,7 @@ test.describe('Case-study content', () => {
     await expect(enCard.locator('.cap-aside')).toContainText('Four developers');
     await expect(enCard.locator('.cap-toggle')).toHaveCount(0);
     await expect(enCard.locator('.cap-note')).toContainText('Engineering note');
-    await expect(enCard.locator('.cap-note')).toContainText('hand-written runtime types');
+    await expect(enCard.locator('.cap-note')).toContainText('generated from OpenAPI schemas');
     await expect(enCard.locator('a[href="/work/odemlab/"]')).toHaveCount(1);
 
     await page.locator('.langsw button', { hasText: 'FR' }).click();
@@ -59,6 +59,7 @@ test.describe('Case-study content', () => {
     await expect(frCard.locator('.cap-aside')).toContainText('Projet d’équipe privé');
     await expect(frCard.locator('.cap-aside')).toContainText('Quatre développeurs');
     await expect(frCard.locator('.cap-note')).toContainText('Note technique');
+    await expect(frCard.locator('.cap-note')).toContainText('générés depuis les schémas OpenAPI');
     await expect(frCard.locator('a[href="/work/odemlab/"]')).toHaveCount(1);
   });
 
@@ -144,17 +145,19 @@ test.describe('Case-study content', () => {
     await expect(dialog.locator('.pd-differently-link')).toHaveAttribute('href', /case-study-facts\.md/);
     await expect(dialog.locator('.pd-links a')).toHaveCount(4);
     await expect(dialog.locator('.pd-links a[href="https://github.com/AhmedOL0/ProcureFlow"]')).toHaveCount(1);
-    await expect(dialog.locator('.pd-links a[href*="actions/runs/49161571957"]')).toHaveCount(1);
+    await expect(dialog.locator('.pd-links a[href*="actions/runs/50063625940"]')).toHaveCount(1);
     await expect(dialog.locator('.pd-links a[href*="releases/tag/v0.1.0"]')).toHaveCount(1);
     await expect(dialog.locator('.pd-case')).toContainText('Solo full-stack');
     await expect(dialog.locator('.pd-case')).toContainText('247 integration tests');
-    await expect(dialog.locator('.pd-case')).toContainText('90.6% line');
-    await expect(dialog.locator('.pd-case')).toContainText('70.7% branch');
-    await expect(dialog.locator('.pd-case')).toContainText('117 Playwright runs');
+    await expect(dialog.locator('.pd-case')).toContainText('123 unit/ArchUnit');
+    await expect(dialog.locator('.pd-case')).toContainText('91.8% line');
+    await expect(dialog.locator('.pd-case')).toContainText('73.3% branch');
+    await expect(dialog.locator('.pd-case')).toContainText('121 Playwright runs');
     await expect(dialog.locator('.pd-differently')).toContainText('29 November 2026');
     await expect(dialog.locator('.pd-differently')).toContainText('Java 25 LTS');
     await expect(dialog.locator('.pd-differently')).toContainText('Spring Boot 4.1.3');
     await expect(dialog.locator('.pd-differently')).toContainText('no newer candidate or tag');
+    await expect(dialog.locator('.pd-differently')).toContainText('NO-GO');
     await expect(dialog.locator('.pd-label').filter({ hasText: 'What shipped' })).toHaveCount(1);
     const galleryNoteSize = await dialog.locator('.pd-gallery-note').evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
     expect(galleryNoteSize, 'gallery note is readable').toBeGreaterThanOrEqual(11.5);

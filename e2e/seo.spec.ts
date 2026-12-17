@@ -23,9 +23,9 @@ test.describe('SEO & Meta', () => {
     expect(html).toContain('/work/smart-summarizer/');
     expect(html).toContain('/work/cane-counting/');
     expect(html).toContain('247 integration tests');
-    expect(html).toContain('90.6% line coverage');
-    expect(html).toContain('117 Playwright runs');
-    expect(html).toContain('7c9627e');
+    expect(html).toContain('91.8% line coverage');
+    expect(html).toContain('121 Playwright runs');
+    expect(html).toContain('70d5e50');
     expect(html, 'phone stays off the public page').not.toContain('645372099');
 
     const notFound = await request.get('/404.html');
@@ -45,9 +45,9 @@ test.describe('SEO & Meta', () => {
     expect(llmsText).toContain('#case-odemlab');
     expect(llmsText).toContain('Interactive case-study dialogs');
     expect(llmsText).toContain('ProcureFlow release status');
-    expect(llmsText).toContain('7c9627e');
-    expect(llmsText).toContain('pull/117');
-    expect(llmsText).toContain('pull/124');
+    expect(llmsText).toContain('70d5e50');
+    expect(llmsText).toContain('pull/125');
+    expect(llmsText).toContain('pull/126');
 
     const portfolio = await request.get('/portfolio.json');
     expect(portfolio.ok()).toBeTruthy();
@@ -58,8 +58,9 @@ test.describe('SEO & Meta', () => {
     expect(data.projects[1].releaseTagged).toBe('2026-11-29');
     expect(data.projects[1].releaseChecklist).toBe('unsigned');
     expect(data.projects[1].newerCandidate).toBe(false);
-    expect(data.projects[1].statusSource.main).toContain('7c9627e');
-    expect(data.projects[1].statusSource.uiPassPr).toContain('pull/124');
+    expect(data.projects[1].statusSource.main).toContain('70d5e50');
+    expect(data.projects[1].statusSource.qaPassPr).toContain('pull/125');
+    expect(data.projects[1].statusSource.errorContractPr).toContain('pull/126');
 
     const note = await request.get('/work/odemlab/index.html');
     expect(note.ok()).toBeTruthy();
@@ -67,8 +68,9 @@ test.describe('SEO & Meta', () => {
     expect(noteHtml).toContain('OdemLab');
     expect(noteHtml).toContain('Server-side totals');
     expect(noteHtml).toContain('OpenAPI');
-    expect(noteHtml).toContain('hand-written');
-    expect(noteHtml).toContain('companion gaps note');
+    expect(noteHtml).toContain('52 DTOs');
+    expect(noteHtml).toContain('generated schemas');
+    expect(noteHtml).toContain('companion note');
     expect(noteHtml).toContain('Flyway');
     expect(noteHtml).toContain('sandbox');
     expect(noteHtml).toContain('upgrade-path');
@@ -110,7 +112,8 @@ test.describe('SEO & Meta', () => {
     const gapsFr = await request.get('/fr/work/odemlab/engineering-gaps/index.html');
     expect(gapsFr.ok()).toBeTruthy();
     const gapsFrHtml = await gapsFr.text();
-    expect(gapsFrHtml).toContain('Trois gaps');
+    expect(gapsFrHtml).toContain('contrat est fermé');
+    expect(gapsFrHtml).toContain('52 DTO');
     expect(gapsFrHtml).toContain('ArchUnit');
     expect(gapsFrHtml).toContain('hreflang="en"');
 
@@ -119,18 +122,21 @@ test.describe('SEO & Meta', () => {
     const pfHtml = await pf.text();
     expect(pfHtml).toContain('release gates');
     expect(pfHtml).toContain('247 integration tests');
-    expect(pfHtml).toContain('90.6% line and 70.7% branch');
-    expect(pfHtml).toContain('117 Playwright runs');
+    expect(pfHtml).toContain('123 unit and ArchUnit tests');
+    expect(pfHtml).toContain('91.77% line and 73.30% branch');
+    expect(pfHtml).toContain('121 Playwright runs');
+    expect(pfHtml).toContain('NO-GO');
     expect(pfHtml).toContain('Facts and sources');
     expect(pfHtml).toContain('release candidate');
     expect(pfHtml).toContain('29 November 2026');
     expect(pfHtml).toContain('still unsigned');
     expect(pfHtml).toContain('Java 25 LTS');
     expect(pfHtml).toContain('Spring Boot 4.1.3');
-    expect(pfHtml).toContain('7c9627e');
-    expect(pfHtml).toContain('pull/124');
-    expect(pfHtml).toContain('actions/runs/49161571957');
-    expect(pfHtml).toContain('actions/runs/49377622916');
+    expect(pfHtml).toContain('70d5e50');
+    expect(pfHtml).toContain('pull/125');
+    expect(pfHtml).toContain('pull/126');
+    expect(pfHtml).toContain('actions/runs/50063625940');
+    expect(pfHtml).toContain('actions/runs/50063622544');
     expect(pfHtml).toContain('/assets/work/gallery/procureflow-dashboard.webp');
     expect(pfHtml).toContain('demo-shell');
     expect(pfHtml).toContain('demo-play');
@@ -149,17 +155,19 @@ test.describe('SEO & Meta', () => {
     const pfFrHtml = await pfFr.text();
     expect(pfFrHtml).toContain('gates de release');
     expect(pfFrHtml).toContain('247 tests');
-    expect(pfFrHtml).toContain('90,6 % de lignes et 70,7 % de branches');
-    expect(pfFrHtml).toContain('117 exécutions Playwright');
+    expect(pfFrHtml).toContain('91,77 % de lignes et 73,30 % de branches');
+    expect(pfFrHtml).toContain('121 exécutions Playwright');
+    expect(pfFrHtml).toContain('NO-GO');
     expect(pfFrHtml).toContain('Faits et sources');
     expect(pfFrHtml).toContain('release candidate');
     expect(pfFrHtml).toContain('29 novembre 2026');
     expect(pfFrHtml).toContain('Java 25 LTS');
     expect(pfFrHtml).toContain('Spring Boot 4.1.3');
-    expect(pfFrHtml).toContain('7c9627e');
-    expect(pfFrHtml).toContain('pull/124');
-    expect(pfFrHtml).toContain('actions/runs/49161571957');
-    expect(pfFrHtml).toContain('actions/runs/49377622916');
+    expect(pfFrHtml).toContain('70d5e50');
+    expect(pfFrHtml).toContain('pull/125');
+    expect(pfFrHtml).toContain('pull/126');
+    expect(pfFrHtml).toContain('actions/runs/50063625940');
+    expect(pfFrHtml).toContain('actions/runs/50063622544');
     expect(pfFrHtml).toContain('/assets/work/gallery/procureflow-dashboard.webp');
     expect(pfFrHtml).toContain('demo-shell');
     expect(pfFrHtml).toContain('demo-play');

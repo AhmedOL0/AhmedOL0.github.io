@@ -369,3 +369,12 @@
 - Updated the EN/FR dossier, About status, static pages, meta/JSON-LD dates, `portfolio.json`, `llms.txt`, sitemap, no-JS fallbacks, README and `DESIGN.md`. Backend CI now links run 49161571957; static pages also link frontend run 49377622916.
 - Added SEO and dossier assertions for the new main commit, PR #124, coverage, Playwright runs, Spring Boot 4.1.3 and CI links.
 - Build, lint and 41 targeted Chromium checks pass; full 616-test suite passes.
+
+## Lot 29: CV and project evidence sync (17 December 2026)
+
+- Replaced the four portfolio CV PDFs in place (`CV_Ahmed_Ouarrali_EN.pdf`, `CV_Ahmed_Ouarrali_FR.pdf`, `CV_Ahmed_Ouarrali_QA_EN.pdf`, `CV_Ahmed_Ouarrali_QA_FR.pdf`) with the 17 December builds, keeping the existing URLs.
+- Refreshed OdemLab from the updated CV and project evidence: the OpenAPI runtime-types gap is closed (PR #43 `3d4939f8`, 52 DTOs, `api-contract` CI job green on run 49671482093); added the shared design system, purchase funnel, cancellable long operations (PR #42 `905d144f`), order service split under characterization tests (PR #44), PostgreSQL NOTIFY/LISTEN admin emails and tab sync, seeded back-office audits and the risk-based QA pass with dated flake quarantine.
+- Rewrote the EN/FR engineering-gaps notes around "One gap closed, two still open." / "Un écart fermé, deux encore ouverts." while keeping the ArchUnit and Redis gaps.
+- Refreshed ProcureFlow against main `70d5e50`: 123 unit/ArchUnit tests, CI JaCoCo artifact 91.77% line / 73.30% branch (phrased 91.8% / 73.3%), PIT 99% (100 of 101 mutants killed), 121 Playwright runs, 378 non-Dependabot commits, PRs #125/#126, runs 50063625940, 50063622544, 50063622634, 50063622522 and 50063622693. Kept v0.1.0 as the tagged, unsigned release candidate (29 November 2026) with no newer tag or candidate, and added the QA NO-GO for production gate (automated quality CLEAN; rollback, staging smoke, live provider proof and fresh performance evidence unverified).
+- Synced `src/i18n-data.ts`, `index.html`, `scripts/fr-fallback.html`, `public/llms.txt`, `public/portfolio.json`, `public/sitemap.xml`, `README.md`, meta/JSON-LD dates (2026-12-17) and the EN/FR content and SEO assertions.
+- Build, lint and full 616-test suite pass.

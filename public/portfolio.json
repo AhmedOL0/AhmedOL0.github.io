@@ -1,6 +1,6 @@
 {
   "name": "Ahmed Ouarrali",
-  "updated": "2026-12-14",
+  "updated": "2026-12-17",
   "role": "Java / Spring Boot full-stack engineer",
   "seeking": "Final-year engineering internship (PFE), February-June 2027, backend or full-stack (Java / Spring Boot)",
   "location": "Morocco (UTC+1), open to Morocco and Europe, on-site or remote",
@@ -28,7 +28,7 @@
       "role": "Full-Stack Developer Intern",
       "when": "Jun-Sep 2026",
       "location": "Agadir, on-site",
-      "summary": "OdemLab skincare commerce platform (team of four): backend order flow, storefront and back-office, Flyway migrations and admin notifications."
+      "summary": "OdemLab skincare commerce platform (team of four): backend order flow, storefront and back-office, shared design system, purchase funnel, OpenAPI-generated runtime types, Flyway migrations and PostgreSQL NOTIFY/LISTEN admin notifications."
     },
     {
       "org": "MOUSSA SOFT, Agadir",
@@ -61,7 +61,7 @@
     {
       "title": "OdemLab",
       "year": "2026",
-      "summary": "Skincare commerce platform (Zorium, team of four); backend and web contributions",
+      "summary": "Skincare commerce platform (Zorium, team of four); backend and web: order flow, shared design system, purchase funnel and OpenAPI-generated runtime types",
       "stack": ["Java 21", "Spring Boot", "Next.js", "React", "TypeScript", "PostgreSQL", "Redis", "Flyway", "OpenAPI", "Docker", "Google Cloud Run", "GitHub Actions"],
       "anchor": "#work-odemlab",
       "caseStudy": "https://ahmedol0.github.io/#case-odemlab",
@@ -87,11 +87,23 @@
       "releaseTagged": "2026-11-29",
       "releaseChecklist": "unsigned",
       "newerCandidate": false,
-      "currentWork": "Main runs on Java 25 LTS and Spring Boot 4.1.3 with post-tag hardening and the December UI maturity pass; maintenance, not release signing.",
+      "qaRecommendation": "NO-GO for production: automated quality CLEAN; rollback, staging smoke, live provider proof and fresh performance evidence remain UNVERIFIED.",
+      "qualityEvidence": {
+        "integrationTests": 247,
+        "unitAndArchUnitTests": 123,
+        "lineCoverage": "91.8% (CI JaCoCo artifact 91.77%)",
+        "branchCoverage": "73.3% (CI JaCoCo artifact 73.30%)",
+        "pitMutation": "99% (100 of 101 mutants killed)",
+        "vitestTests": 85,
+        "playwrightRuns": 121
+      },
+      "currentWork": "Main at 70d5e50 runs on Java 25 LTS and Spring Boot 4.1.3 with the post-tag hardening and the QA-craft pass; maintenance, not release signing.",
       "statusSource": {
-        "main": "https://github.com/AhmedOL0/ProcureFlow/commit/7c9627e",
-        "statusPr": "https://github.com/AhmedOL0/ProcureFlow/pull/117",
-        "uiPassPr": "https://github.com/AhmedOL0/ProcureFlow/pull/124"
+        "main": "https://github.com/AhmedOL0/ProcureFlow/commit/70d5e50",
+        "qaPassPr": "https://github.com/AhmedOL0/ProcureFlow/pull/125",
+        "errorContractPr": "https://github.com/AhmedOL0/ProcureFlow/pull/126",
+        "backendCi": "https://github.com/AhmedOL0/ProcureFlow/actions/runs/50063625940",
+        "frontendCi": "https://github.com/AhmedOL0/ProcureFlow/actions/runs/50063622544"
       }
     },
     {

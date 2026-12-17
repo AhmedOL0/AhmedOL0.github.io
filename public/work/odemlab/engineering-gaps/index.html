@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="robots" content="index, follow">
   <title>OdemLab engineering gaps · Ahmed Ouarrali</title>
-  <meta name="description" content="Three OdemLab engineering gaps: the OpenAPI contract was generated but not consumed, ArchUnit locked layers not modules, and Redis was shared state rather than a cache.">
+  <meta name="description" content="OdemLab engineering gaps: the OpenAPI contract gap is closed with generated runtime types (52 DTOs) and a CI drift check; ArchUnit still locks layers not modules, and Redis is shared state rather than a cache.">
   <meta name="author" content="Ahmed Ouarrali">
   <link rel="canonical" href="https://ahmedol0.github.io/work/odemlab/engineering-gaps/">
   <link rel="alternate" hreflang="en" href="https://ahmedol0.github.io/work/odemlab/engineering-gaps/">
@@ -19,7 +19,7 @@
   <link rel="alternate" hreflang="x-default" href="https://ahmedol0.github.io/work/odemlab/engineering-gaps/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="OdemLab engineering gaps · Ahmed Ouarrali">
-  <meta property="og:description" content="The contract was generated but not consumed, ArchUnit locked layers not modules, and Redis was shared state rather than a cache.">
+  <meta property="og:description" content="The contract gap is closed with generated runtime types and a CI drift check; ArchUnit still locks layers not modules, and Redis is shared state.">
   <meta property="og:url" content="https://ahmedol0.github.io/work/odemlab/engineering-gaps/">
   <meta property="og:image" content="https://ahmedol0.github.io/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -27,21 +27,21 @@
   <meta property="og:image:alt" content="Ahmed Ouarrali, Full-Stack Software Engineer portfolio preview">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="OdemLab engineering gaps · Ahmed Ouarrali">
-  <meta name="twitter:description" content="The contract was generated but not consumed, ArchUnit locked layers not modules, and Redis was shared state rather than a cache.">
+  <meta name="twitter:description" content="The contract gap is closed with generated runtime types and a CI drift check; ArchUnit still locks layers not modules, and Redis is shared state.">
   <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"TechArticle","headline":"OdemLab engineering gaps","description":"The contract was generated but not consumed, ArchUnit locked layers not modules, and Redis was shared state rather than a cache.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-13","mainEntityOfPage":"https://ahmedol0.github.io/work/odemlab/engineering-gaps/"}
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"OdemLab engineering gaps","description":"The contract gap is closed with generated runtime types and a CI drift check; ArchUnit still locks layers not modules, and Redis is shared state.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-17","inLanguage":"en","mainEntityOfPage":"https://ahmedol0.github.io/work/odemlab/engineering-gaps/"}
   </script>
   <link rel="stylesheet" href="/work/note.css">
 </head>
 <body>
   <div class="wrap">
-    <nav class="back-nav" aria-label="Case study navigation"><a class="back" href="/work/odemlab/">← Back to the architecture note</a></nav>
+    <nav class="back-nav" aria-label="Case study navigation"><a class="back" href="/work/odemlab/">Back to the architecture note</a></nav>
 
     <header>
       <p class="kicker">Case study · OdemLab · Engineering gaps</p>
-      <h1>Three gaps I would close.</h1>
-      <p class="lede">The architecture note describes what worked and now states the contract gap. This companion note records three places where the implementation was less complete than the architecture suggested: the contract, the module boundaries and Redis.</p>
+      <h1>One gap closed, two still open.</h1>
+      <p class="lede">This companion note used to list three gaps. The contract gap is closed: the web app now imports types derived from the generated OpenAPI schemas and CI fails on drift. Two gaps remain open here, the module boundaries ArchUnit does not enforce and Redis acting as shared state.</p>
       <dl class="meta">
         <div><dt>Role</dt><dd>Full-Stack Developer intern · backend and web</dd></div>
         <div><dt>Team</dt><dd>Four people · Zorium, Agadir</dd></div>
@@ -53,9 +53,9 @@
 
     <main>
       <section>
-        <h2>1. The contract was generated, not consumed.</h2>
-        <p>The backend exposed <code>/v3/api-docs</code>, and the frontend generated types with <code>openapi-typescript</code>. But the generated file was not the runtime contract: the types the app actually imported were handwritten. CI could catch drift in the generated artifact; it could not catch drift in the types the app used.</p>
-        <p><strong>What I'd do differently:</strong> write the contract with the frontend consumer first, then use the generated types at runtime. If a generated artifact is not imported, the check does not prove the runtime contract.</p>
+        <h2>1. The contract gap is closed.</h2>
+        <p>The backend exposed <code>/v3/api-docs</code>, and the frontend generated types with <code>openapi-typescript</code>, but the app used to import hand-written types. CI could only catch drift in the generated artifact. PR #43 (<code>3d4939f8</code>) changed that: the runtime types now derive from the generated schemas, 52 DTOs in total, and the <code>api-contract</code> CI job fails on any drift. The job is green on run 49671482093.</p>
+        <p>A generated artifact that is not imported proves nothing about the runtime contract. The check now covers the types the app actually uses.</p>
       </section>
 
       <section>
@@ -72,7 +72,7 @@
 
       <div class="callout">
         <h2>What this note is not</h2>
-        <p>It is not a postmortem, and it does not claim production metrics. It is a gap list from the implementation, written after the fact.</p>
+        <p>It is not a postmortem, and it does not claim production metrics. It is a gap list from the implementation, updated after the contract fix.</p>
       </div>
 
       <section>
@@ -88,7 +88,7 @@
     </main>
 
     <footer>
-      <p>Ahmed Ouarrali · Java 21 / Spring Boot · Morocco · Last updated December 2026</p>
+      <p>Ahmed Ouarrali · Java 21 / Spring Boot · Morocco · Last updated 17 December 2026</p>
     </footer>
   </div>
 </body>
