@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="robots" content="index, follow">
   <title>Gaps d’ingénierie OdemLab · Ahmed Ouarrali</title>
-  <meta name="description" content="Trois gaps OdemLab : le contrat OpenAPI généré mais pas consommé, ArchUnit qui verrouille les couches et pas les modules, Redis comme état partagé plutôt qu’un cache.">
+  <meta name="description" content="Gaps d’ingénierie OdemLab : l’écart de contrat OpenAPI est fermé avec des types runtime générés (52 DTO) et un contrôle CI anti-dérive ; ArchUnit verrouille encore les couches et pas les modules, et Redis est de l’état partagé plutôt qu’un cache.">
   <meta name="author" content="Ahmed Ouarrali">
   <link rel="canonical" href="https://ahmedol0.github.io/fr/work/odemlab/engineering-gaps/">
   <link rel="alternate" hreflang="en" href="https://ahmedol0.github.io/work/odemlab/engineering-gaps/">
@@ -19,7 +19,7 @@
   <link rel="alternate" hreflang="x-default" href="https://ahmedol0.github.io/work/odemlab/engineering-gaps/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Gaps d’ingénierie OdemLab · Ahmed Ouarrali">
-  <meta property="og:description" content="Contrat généré mais pas consommé, ArchUnit qui verrouille les couches et pas les modules, Redis comme état partagé.">
+  <meta property="og:description" content="L’écart de contrat est fermé avec des types runtime générés et un contrôle CI anti-dérive ; ArchUnit verrouille encore les couches et pas les modules, et Redis est de l’état partagé.">
   <meta property="og:url" content="https://ahmedol0.github.io/fr/work/odemlab/engineering-gaps/">
   <meta property="og:image" content="https://ahmedol0.github.io/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -29,21 +29,21 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Gaps d’ingénierie OdemLab · Ahmed Ouarrali">
-  <meta name="twitter:description" content="Contrat généré mais pas consommé, ArchUnit qui verrouille les couches et pas les modules, Redis comme état partagé.">
+  <meta name="twitter:description" content="L’écart de contrat est fermé avec des types runtime générés et un contrôle CI anti-dérive ; ArchUnit verrouille encore les couches et pas les modules, et Redis est de l’état partagé.">
   <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"TechArticle","headline":"Gaps d’ingénierie OdemLab","description":"Contrat généré mais pas consommé, ArchUnit qui verrouille les couches et pas les modules, Redis comme état partagé.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-13","inLanguage":"fr","mainEntityOfPage":"https://ahmedol0.github.io/fr/work/odemlab/engineering-gaps/"}
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"Gaps d’ingénierie OdemLab","description":"L’écart de contrat est fermé avec des types runtime générés et un contrôle CI anti-dérive ; ArchUnit verrouille encore les couches et pas les modules, et Redis est de l’état partagé.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-17","inLanguage":"fr","mainEntityOfPage":"https://ahmedol0.github.io/fr/work/odemlab/engineering-gaps/"}
   </script>
   <link rel="stylesheet" href="/work/note.css">
 </head>
 <body>
   <div class="wrap">
-    <nav class="back-nav" aria-label="Navigation de l’étude de cas"><a class="back" href="/fr/work/odemlab/">← Retour à la note d’architecture</a></nav>
+    <nav class="back-nav" aria-label="Navigation de l’étude de cas"><a class="back" href="/fr/work/odemlab/">Retour à la note d’architecture</a></nav>
 
     <header>
       <p class="kicker">Étude de cas · OdemLab · Gaps d’ingénierie</p>
-      <h1>Trois gaps que je fermerais.</h1>
-      <p class="lede">La note d’architecture décrit ce qui a marché et indique désormais l’écart de contrat. Cette note compagnon décrit trois endroits où l’implémentation était moins complète que l’architecture ne le suggérait : le contrat, les frontières de modules et Redis.</p>
+      <h1>Un écart fermé, deux encore ouverts.</h1>
+      <p class="lede">Cette note compagnon listait trois gaps. L’écart de contrat est fermé : l’application web importe maintenant des types dérivés des schémas OpenAPI générés et la CI échoue en cas de dérive. Deux gaps restent ouverts ici, les frontières de modules qu’ArchUnit n’applique pas et Redis comme état partagé.</p>
       <dl class="meta">
         <div><dt>Rôle</dt><dd>Stagiaire développeur full-stack · backend et web</dd></div>
         <div><dt>Équipe</dt><dd>Quatre personnes · Zorium, Agadir</dd></div>
@@ -55,9 +55,9 @@
 
     <main>
       <section>
-        <h2>1. Le contrat était généré, pas consommé.</h2>
-        <p>Le backend exposait <code>/v3/api-docs</code>, et le frontend générait des types avec <code>openapi-typescript</code>. Mais le fichier généré n’était pas le contrat runtime : les types réellement importés par l’application étaient écrits à la main. La CI pouvait attraper une dérive dans l’artefact généré ; elle ne pouvait pas attraper une dérive dans les types utilisés par l’app.</p>
-        <p><strong>Ce que je ferais autrement :</strong> écrire le contrat avec le consommateur frontend d’abord, puis utiliser les types générés au runtime. Si un artefact généré n’est pas importé, le check ne prouve pas le contrat runtime.</p>
+        <h2>1. L’écart de contrat est fermé.</h2>
+        <p>Le backend exposait <code>/v3/api-docs</code> et le frontend générait des types avec <code>openapi-typescript</code>, mais l’application importait des types écrits à la main. La CI ne pouvait attraper que la dérive de l’artefact généré. La PR #43 (<code>3d4939f8</code>) a changé cela : les types runtime dérivent maintenant des schémas générés, 52 DTO au total, et le job CI <code>api-contract</code> échoue à la moindre dérive. Le job est vert sur l’exécution 49671482093.</p>
+        <p>Un artefact généré qui n’est pas importé ne prouve rien sur le contrat runtime. Le contrôle couvre maintenant les types réellement utilisés par l’application.</p>
       </section>
 
       <section>
@@ -74,7 +74,7 @@
 
       <div class="callout">
         <h2>Ce que cette note n’est pas</h2>
-        <p>Ce n’est pas un postmortem, et elle ne revendique pas de métriques de production. C’est une liste de gaps issue de l’implémentation, écrite après coup.</p>
+        <p>Ce n’est pas un postmortem, et elle ne revendique pas de métriques de production. C’est une liste de gaps issue de l’implémentation, mise à jour après le correctif de contrat.</p>
       </div>
 
       <section>
@@ -90,7 +90,7 @@
     </main>
 
     <footer>
-      <p>Ahmed Ouarrali · Java 21 / Spring Boot · Maroc · Mis à jour en décembre 2026</p>
+      <p>Ahmed Ouarrali · Java 21 / Spring Boot · Maroc · Mis à jour le 17 décembre 2026</p>
     </footer>
   </div>
 </body>

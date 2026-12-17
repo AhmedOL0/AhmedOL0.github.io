@@ -47,13 +47,13 @@ This repository is the source of my portfolio. It is not just a landing page: it
 
 | Project | My contribution | Stack | Case study |
 | --- | --- | --- | --- |
-| **OdemLab** · Zorium | Backend business modules and order flow; web storefront and back-office. Mobile app and AI diagnosis were teammates' work. | Spring Boot, Next.js/React, PostgreSQL/Redis, GCP | [Case study](https://ahmedol0.github.io/#case-odemlab) |
+| **OdemLab** · Zorium | Backend business modules and order flow; web storefront and back-office, shared design system and purchase funnel. Mobile app and AI diagnosis were teammates' work. | Spring Boot, Next.js/React, PostgreSQL/Redis, GCP | [Case study](https://ahmedol0.github.io/#case-odemlab) |
 | **ProcureFlow** | Full-stack: multi-tenant requests, approvals, budgets, tenant isolation and the AI copilot. | Java 25 LTS, Spring Boot 4.1.3, Angular 21, PostgreSQL/MongoDB, JWT | [Case study](https://ahmedol0.github.io/#case-procureflow) · [Repository](https://github.com/AhmedOL0/ProcureFlow) |
 | **Smart Campus** | Mobile: QR room sheets, AR view, timetable, bookings, announcements and incidents across three roles. Team of four. | Flutter, Firebase/Firestore, ARCore/ARKit | [Case study](https://ahmedol0.github.io/#case-smart-campus) |
 
 Three detailed case studies and four other projects are on the [live site](https://ahmedol0.github.io/#work). All seven also have standalone EN/FR pages: [MediCare](https://ahmedol0.github.io/work/medicare/), [FitTrack](https://ahmedol0.github.io/work/fittrack/), [Smart Campus](https://ahmedol0.github.io/work/smart-campus/), [SmartSummarizer](https://ahmedol0.github.io/work/smart-summarizer/) and [Cane counting](https://ahmedol0.github.io/work/cane-counting/).
 
-ProcureFlow's v0.1.0 is the tagged, unsigned release candidate (29 November 2026). The checklist is still unsigned, no newer candidate or tag exists, and main ([7c9627e](https://github.com/AhmedOL0/ProcureFlow/commit/7c9627e), clean, no open PRs) runs on Java 25 LTS and Spring Boot 4.1.3 with the post-tag hardening and December UI maturity pass, not release signing. The status wording was merged in [PR #117](https://github.com/AhmedOL0/ProcureFlow/pull/117) and the UI maturity pass in [PR #124](https://github.com/AhmedOL0/ProcureFlow/pull/124).
+ProcureFlow's v0.1.0 is the tagged, unsigned release candidate (29 November 2026). The checklist is still unsigned, no newer candidate or tag exists, and main ([70d5e50](https://github.com/AhmedOL0/ProcureFlow/commit/70d5e50)) runs on Java 25 LTS and Spring Boot 4.1.3 with the post-tag hardening and the QA-craft pass, not release signing. The QA-craft pass ([PR #125](https://github.com/AhmedOL0/ProcureFlow/pull/125)) and the error-contract and mutation evidence ([PR #126](https://github.com/AhmedOL0/ProcureFlow/pull/126)) rate automated quality CLEAN and recommend NO-GO for production: rollback, staging smoke, live provider proof and fresh performance evidence are still unverified.
 
 ## Quality gates
 
@@ -105,7 +105,7 @@ npx playwright test --workers=4
 - **Human signals over demo effects**: a personal About written as a path, an editorial colophon, serif metadata and no on-site test-count chorus; the magnetic cursor stays as the desktop signature interaction, and the ProcureFlow demo uses a custom frame and controls with a native no-JS fallback.
 - **Subtract before decorating**: no hero counters, no capability metric wall, one primary CV path, and a footer that states what analytics actually does.
 - **Quality is a layer, not a footnote**: the stack has a dedicated Quality row (Playwright, JUnit 5, Testcontainers, ArchUnit, axe-core), and the OdemLab note names what the tests did not cover.
-- **The architecture note has a companion gaps note**: `/work/odemlab/engineering-gaps/` documents the generated-but-unconsumed contract, the ArchUnit layer/module blind spot, and Redis as shared state.
+- **The architecture note has a companion gaps note**: `/work/odemlab/engineering-gaps/` records the closed contract gap (runtime types generated from OpenAPI schemas, 52 DTOs, CI drift check), the ArchUnit layer/module blind spot, and Redis as shared state.
 - **ProcureFlow names its release gates**: the case study says what I would close earlier (login throttling, invite-gated joins, backup/restore) and links the release readiness checklist.
 - **Asymmetric Work grid, curated hierarchy**: the lead project spans the full grid, the next two alternate 7/5 spans, and the other four projects sit in a compact disclosure. No filters, no equal-weight grid.
 - **Static French route and dedicated notes, no client router**: `/fr/` is a build-time French entry with French meta and a French no-JS fallback; the language toggle updates the URL. OdemLab and ProcureFlow have standalone case-study notes with hreflang. The SPA keeps one entry and code-splits below-fold sections.

@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="robots" content="index, follow">
   <title>OdemLab architecture note · Ahmed Ouarrali</title>
-  <meta name="description" content="OdemLab case study: backend order flow, server-side pricing, explicit states, OpenAPI contracts, Flyway migrations and admin notifications.">
+  <meta name="description" content="OdemLab case study: backend order flow, OpenAPI-generated runtime types checked in CI, shared design system, purchase funnel, cancellable long operations, PostgreSQL NOTIFY/LISTEN notifications and seeded back-office audits.">
   <meta name="author" content="Ahmed Ouarrali">
   <link rel="canonical" href="https://ahmedol0.github.io/work/odemlab/">
   <link rel="alternate" hreflang="en" href="https://ahmedol0.github.io/work/odemlab/">
@@ -19,7 +19,7 @@
   <link rel="alternate" hreflang="x-default" href="https://ahmedol0.github.io/work/odemlab/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="OdemLab architecture note · Ahmed Ouarrali">
-  <meta property="og:description" content="Backend order flow, server-side pricing, explicit states, OpenAPI contracts, Flyway migrations and admin notifications.">
+  <meta property="og:description" content="Backend order flow, OpenAPI-generated runtime types, shared design system, purchase funnel, cancellable long operations, PostgreSQL NOTIFY/LISTEN notifications and seeded back-office audits.">
   <meta property="og:url" content="https://ahmedol0.github.io/work/odemlab/">
   <meta property="og:image" content="https://ahmedol0.github.io/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -27,16 +27,16 @@
   <meta property="og:image:alt" content="Ahmed Ouarrali, Full-Stack Software Engineer portfolio preview">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="OdemLab architecture note · Ahmed Ouarrali">
-  <meta name="twitter:description" content="Backend order flow, server-side pricing, explicit states, OpenAPI contracts, Flyway migrations and admin notifications.">
+  <meta name="twitter:description" content="Backend order flow, OpenAPI-generated runtime types, shared design system, purchase funnel, cancellable long operations, PostgreSQL NOTIFY/LISTEN notifications and seeded back-office audits.">
   <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"TechArticle","headline":"OdemLab architecture note","description":"Backend order flow, server-side pricing, explicit states, OpenAPI contracts, Flyway migrations and admin notifications.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-01","dateModified":"2026-12-13","mainEntityOfPage":"https://ahmedol0.github.io/work/odemlab/"}
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"OdemLab architecture note","description":"Backend order flow, OpenAPI-generated runtime types, shared design system, purchase funnel, cancellable long operations, PostgreSQL NOTIFY/LISTEN notifications and seeded back-office audits.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-01","dateModified":"2026-12-17","inLanguage":"en","mainEntityOfPage":"https://ahmedol0.github.io/work/odemlab/"}
   </script>
   <link rel="stylesheet" href="/work/note.css">
 </head>
 <body>
   <div class="wrap">
-    <nav class="back-nav" aria-label="Case study navigation"><a class="back" href="/">← Back to the portfolio</a></nav>
+    <nav class="back-nav" aria-label="Case study navigation"><a class="back" href="/">Back to the portfolio</a></nav>
 
     <header>
       <p class="kicker">Case study · OdemLab</p>
@@ -54,7 +54,7 @@
     <main>
       <section>
         <h2>Scope</h2>
-        <p>I worked on the backend business modules and the order flow, the web storefront and back-office, the Flyway migrations and the admin notifications.</p>
+        <p>I worked on the backend business modules and the order flow, the web storefront and back-office, the shared design system, the purchase funnel, the Flyway migrations and the admin notifications.</p>
         <p><strong>Not my work:</strong> the React Native app and the AI diagnosis. Those were built by teammates.</p>
       </section>
 
@@ -84,21 +84,44 @@
       </section>
 
       <section>
+        <h2>Long operations and service boundaries</h2>
+        <p>Checkout, import and the mobile scan can be cancelled, and they show a clear slow status instead of an ambiguous spinner (PR #42, commit 905d144f). The Playwright suite <code>feedback-latency.spec.ts</code> checks the slow status and the cancel path, and it is green in CI.</p>
+        <p>Behind those screens, the large order services were split into smaller units under characterization tests, with the HTTP contracts unchanged (PR #44, commits 5a to 5g, 1d7414d6 to 5a8dd332). Every resulting service is 800 lines or fewer.</p>
+      </section>
+
+      <section>
         <h2>Contracts</h2>
-        <p>The backend publishes an OpenAPI document. A generated artifact is committed and diffed in CI, but it is not the web app's runtime contract: the app imports hand-written types. The companion gaps note records that boundary.</p>
-        <p>CI catches drift in the generated artifact; it cannot catch drift in the hand-written types. That is the gap I would close by importing the generated schemas at the call site.</p>
-        <p><a href="/work/odemlab/engineering-gaps/">Read the contract gap →</a></p>
+        <p>The backend publishes an OpenAPI document. The web app now derives its runtime types from the generated schemas: 52 DTOs come from the generated document (PR #43, commit 3d4939f8), and the <code>api-contract</code> CI job fails on any drift. It is green on run 49671482093.</p>
+        <p>Before that change the app imported hand-written types and CI could only catch drift in the generated artifact. That gap is closed. The companion note keeps the two engineering gaps that remain open: ArchUnit boundaries and Redis.</p>
+        <p><a href="/work/odemlab/engineering-gaps/">Read the engineering gaps</a></p>
+      </section>
+
+      <section>
+        <h2>Design system</h2>
+        <p>The storefront and the back-office share one design system: three token levels, an eight-step scale, accessible states for focus, error and loading, and consistent dialogs, tabs and toasts (PRs #33, #35, #38, #40 and #41). A <code>design-system.test.ts</code> guard runs in CI so the tokens and states stay aligned.</p>
+      </section>
+
+      <section>
+        <h2>Purchase funnel</h2>
+        <p>I also worked on the purchase funnel: product variants, shipping options stored in the database, recommendations, a guest cart and relevance-ranked search.</p>
       </section>
 
       <section>
         <h2>Data and migrations</h2>
-        <p>Flyway migrations replay from an empty database. A duplicate-version test guards against two migrations sharing a version.</p>
+        <p>Flyway migrations replay from an empty database. A duplicate-version test guards against two migrations sharing a version. I also fixed a migration defect that stopped existing accounts from being edited.</p>
         <p>A migration that only works on an existing database is not a migration. Replaying from empty is the check that catches ordering and baseline mistakes.</p>
       </section>
 
       <section>
         <h2>Admin notifications</h2>
-        <p>Admin notifications use batched delivery and per-recipient read state. The read state stays in sync across browser tabs, so two open tabs do not disagree about what has been read.</p>
+        <p>Admin-to-customer notifications use batched delivery and per-recipient read state. Emails are sent immediately through PostgreSQL NOTIFY/LISTEN: migration <code>V99__pg_notify_email_outbox.sql</code> feeds the outbox and <code>PgNotifyEmailListener.java</code> handles the notification. The read state also stays in sync across browser tabs without a reload, so two open tabs do not disagree about what has been read.</p>
+      </section>
+
+      <section>
+        <h2>Tests and back-office audits</h2>
+        <p>Integration tests run against a real PostgreSQL through Testcontainers. A concurrency test on the last item in stock checks that one buyer succeeds, the other is rejected, stock ends at zero, with no deadlock and no overselling. A parity test caught the price preview redeeming loyalty points that the created order refused; the fix was verified by reintroducing the defect and watching the test fail. Three CI checks that were green while verifying nothing were replaced with checks that fail when the defect returns.</p>
+        <p>On 15 and 16 December 2026 I ran seeded back-office audits: layout, accessibility, accessibility tree, keyboard and grayscale. They found no blocking violation: <code>layout:audit</code> had 0 failures, <code>a11y:admin</code> had 0 violations across 80 scans on the dev database and 77 on a fresh database, the accessibility-tree walkthrough ran 23 checks and the grayscale audit covered 5 pages. The <code>admin-audit.yml</code> CI job reseeds the database and replays the audits every night.</p>
+        <p>I also ran a risk-based QA pass with a scored matrix for payments, authentication and orders, tests traced to fixed defects, a self-critique of the suite (CLEAN), a documented go/no-go verdict and a dated quarantine for two flaky tests until 30 December 2026. A copy audit covered the fr/en/ar catalogues and 612 admin strings; 6 fixes landed in PR #44. Across PRs #33 to #44, the backend, frontend, mobile, contract, scan and Playwright checks are green on run 49671482093.</p>
       </section>
 
       <section>
@@ -116,7 +139,8 @@
         <ul>
           <li><strong>Server-side totals:</strong> a little more backend work, but the client is never trusted with money.</li>
           <li><strong>Explicit states:</strong> more code than a status column, but invalid transitions fail in one place.</li>
-          <li><strong>Contract CI:</strong> an extra pipeline check, but it only proves the generated artifact; the runtime types remain hand-written.</li>
+          <li><strong>Contract CI:</strong> an extra pipeline check, but the app now imports types derived from the generated schemas and CI fails on drift, so the check covers the runtime contract.</li>
+          <li><strong>Long operations:</strong> cancellable requests and an explicit slow status add state handling, but a person waiting can cancel instead of guessing.</li>
           <li><strong>Migration replay:</strong> slower than testing on a warm database, but it catches the failures that matter.</li>
         </ul>
       </section>
@@ -126,12 +150,12 @@
         <p>I spent time making the order flow provable before I had proved it matched how the team actually sold. The flow was correct, but it required an account to order, and payments were implemented without an end-to-end sandbox validation.</p>
         <p>Today I would spend a day with the people who use the back-office before freezing the states, and I would not call a payment done until it has been tested end to end in a sandbox. Technical proof is not product proof.</p>
         <p>A smaller regret: the Flyway replay always started from an empty database. It proved the migration order, not that an existing database could upgrade. I would add an upgrade-path test from the previous release.</p>
-        <p><a href="/work/odemlab/engineering-gaps/">Read the engineering gaps: contract, ArchUnit, Redis &rarr;</a></p>
+        <p><a href="/work/odemlab/engineering-gaps/">Read the engineering gaps: ArchUnit and Redis</a></p>
       </section>
 
       <div class="callout">
         <h2>What this note does not claim</h2>
-        <p>It does not claim the mobile app or the AI diagnosis. It does not claim production metrics or a public repository. The code is private; a walkthrough is available on request.</p>
+        <p>It does not claim the mobile app or the AI diagnosis. It does not claim production metrics, a manual screen-reader pass or a public repository. The code is private; a walkthrough is available on request.</p>
       </div>
 
       <section>
@@ -146,7 +170,7 @@
     </main>
 
     <footer>
-      <p>Ahmed Ouarrali · Java 21 / Spring Boot · Morocco · Last updated December 2026</p>
+      <p>Ahmed Ouarrali · Java 21 / Spring Boot · Morocco · Last updated 17 December 2026</p>
     </footer>
   </div>
 </body>
