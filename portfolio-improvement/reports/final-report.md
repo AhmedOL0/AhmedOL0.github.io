@@ -3,7 +3,7 @@
 ## Delivered
 
 - Crawlable static content for non-JS clients and search tools.
-- Java 21 / Spring Boot positioning across hero, metadata and JSON-LD.
+- Java / Spring Boot positioning across hero, metadata and JSON-LD.
 - Final Full-Stack and QA Automation CVs in EN and FR.
 - CV menu above the fold and explicit CV links in the footer.
 - Project case studies with role, architecture, approach, outcome, quality/testing evidence and full screenshot galleries.
@@ -55,6 +55,8 @@
 - Lot 26: justified long prose with hyphenation, 68ch text measure and a 760px static-page wrap
 - Lot 27: design/engineering skill audit: 44px targets, disabled/active states, static reduced motion; token debt documented
 - Lot 28: ProcureFlow refresh: six new 1600×900 screens and a new 59-second demo from the 14 December UI; main 7c9627e, Java 25 LTS / Spring Boot 4.1.3, 90.6%/70.7% coverage, 117 Playwright runs
+- Lot 29: CV and project evidence sync: four Dec 17 CVs replaced in place, OdemLab OpenAPI gap closure (PR #43, 52 DTOs), ProcureFlow main `70d5e50` and unsigned v0.1.0 RC, 123 unit/ArchUnit and 121 Playwright runs; e2e content/SEO assertions updated and 616 tests pass
+- Lot 30: post-sync audit: static meta/OG/Twitter/JSON-LD descriptions trimmed to 137-158 characters, Java / Spring Boot role alignment across home metadata, 404, README, `llms.txt`, `portfolio.json`, FR build metadata and static footers, footer role lines updated on 14 case pages, stale improvement and report records refreshed, static meta-length and role regression assertions added to the existing SEO test
 - CV endpoints served as PDF
 
 ## Not independently scored

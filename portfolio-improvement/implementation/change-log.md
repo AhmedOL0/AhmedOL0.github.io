@@ -378,3 +378,13 @@
 - Refreshed ProcureFlow against main `70d5e50`: 123 unit/ArchUnit tests, CI JaCoCo artifact 91.77% line / 73.30% branch (phrased 91.8% / 73.3%), PIT 99% (100 of 101 mutants killed), 121 Playwright runs, 378 non-Dependabot commits, PRs #125/#126, runs 50063625940, 50063622544, 50063622634, 50063622522 and 50063622693. Kept v0.1.0 as the tagged, unsigned release candidate (29 November 2026) with no newer tag or candidate, and added the QA NO-GO for production gate (automated quality CLEAN; rollback, staging smoke, live provider proof and fresh performance evidence unverified).
 - Synced `src/i18n-data.ts`, `index.html`, `scripts/fr-fallback.html`, `public/llms.txt`, `public/portfolio.json`, `public/sitemap.xml`, `README.md`, meta/JSON-LD dates (2026-12-17) and the EN/FR content and SEO assertions.
 - Build, lint and full 616-test suite pass.
+
+## Lot 30: post-sync audit pass
+
+- Trimmed static case-study descriptions across meta, Open Graph, Twitter and JSON-LD to 137-158 characters so search snippets do not cut mid-sentence; all 14 EN/FR pages now stay within the 160-character limit.
+- Aligned positioning copy with the CVs: role strings read Java / Spring Boot across home metadata, 404, README, `llms.txt`, `portfolio.json`, FR build metadata and static footers. Java 21 stays only on OdemLab facts; ProcureFlow's stack still says Java 25 LTS.
+- Refreshed the improvement records: removed the stale dedicated-case-study item from `remaining-improvements.md`, added Lot 29 and Lot 30 to `final-report.md`, and aligned the positioning line in `portfolio-improvement/README.md` and the initial audit.
+- Added static description-length and role-string assertions to the existing raw-HTML SEO test.
+- Audited all 37 external links: 35 return 200; `api.web3forms.com` returns 403 and LinkedIn returns 999 to automated clients, both expected anti-bot responses for the form endpoint and profile link.
+- Performance inputs stay sane: hero image preloaded with `fetchpriority="high"`, four font faces preloaded (211 KB total), gallery images lazy WebP with dimensions, static video `preload="metadata"` with a poster, main JS 92.7 KB gzip.
+- Full 616-test suite passes.

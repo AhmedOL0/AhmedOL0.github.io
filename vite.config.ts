@@ -67,11 +67,11 @@ function frenchRoute(): Plugin {
       )
       html = html.replace(
         /<meta property="og:description" content="[^"]*"/,
-        '<meta property="og:description" content="Ingénieur full-stack Java 21 / Spring Boot. Études de cas : OdemLab, ProcureFlow, Smart Campus. Stage PFE, février-juin 2027."',
+        '<meta property="og:description" content="Ingénieur full-stack Java / Spring Boot. Études de cas : OdemLab, ProcureFlow, Smart Campus. Stage PFE, février-juin 2027."',
       )
       html = html.replace(
         /<meta name="twitter:description" content="[^"]*"/,
-        '<meta name="twitter:description" content="Ingénieur full-stack Java 21 / Spring Boot. Études de cas : OdemLab, ProcureFlow, Smart Campus. Stage PFE, février-juin 2027."',
+        '<meta name="twitter:description" content="Ingénieur full-stack Java / Spring Boot. Études de cas : OdemLab, ProcureFlow, Smart Campus. Stage PFE, février-juin 2027."',
       )
       html = html.replace('<meta property="og:locale" content="en_US" />', '<meta property="og:locale" content="fr_FR" />')
       html = html.replace('<meta property="og:locale:alternate" content="fr_FR" />', '<meta property="og:locale:alternate" content="en_US" />')

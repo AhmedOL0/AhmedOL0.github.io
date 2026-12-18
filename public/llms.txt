@@ -46,7 +46,7 @@
 
 ## Core stack
 
-- Backend: Java 21, Spring Boot, Spring Security, JPA/Hibernate, REST APIs, OpenAPI, Laravel, Flask.
+- Backend: Java, Spring Boot, Spring Security, JPA/Hibernate, REST APIs, OpenAPI, Laravel, Flask.
 - Frontend: Angular, React, Next.js, TypeScript, Tailwind CSS, Flutter.
 - Data: PostgreSQL, MySQL, MongoDB, Redis, Flyway, Firebase Firestore.
 - Tools and quality: Docker, Git, GitHub Actions, Google Cloud Run, JUnit 5, Mockito, Testcontainers, Playwright, Vitest, ArchUnit, axe-core, Selenium.

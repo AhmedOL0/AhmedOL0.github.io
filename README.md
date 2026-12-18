@@ -7,7 +7,7 @@
 <h1 align="center">Ahmed Ouarrali · Portfolio</h1>
 
 <p align="center">
-  <strong>Java 21 / Spring Boot full-stack engineer</strong><br>
+  <strong>Java / Spring Boot full-stack engineer</strong><br>
   Open to a final-year engineering internship (PFE) · February-June 2027 · Morocco / Europe / remote
 </p>
 
@@ -28,7 +28,7 @@
 
 ---
 
-I'm Ahmed, a full-stack engineer focused on Java 21 and Spring Boot. I build and test end-to-end products, from backend contracts to the interface people use.
+I'm Ahmed, a full-stack engineer focused on Java and Spring Boot. I build and test end-to-end products, from backend contracts to the interface people use.
 
 This repository is the source of my portfolio. It is not just a landing page: it is a set of engineering case studies, with role, architecture, testing evidence and trade-offs where the project supports them.
 

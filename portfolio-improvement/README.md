@@ -7,7 +7,7 @@ This directory records the evidence-based work on the portfolio. It is not deplo
 - Repository: `AhmedOL0/AhmedOL0.github.io`
 - App: Vite + React single-page portfolio on GitHub Pages
 - Goal: PFE internship, February-June 2027
-- Primary positioning: Java 21 / Spring Boot full-stack engineer
+- Primary positioning: Java / Spring Boot full-stack engineer
 
 ## Documents
 

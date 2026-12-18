@@ -52,7 +52,7 @@
     }
   ],
   "stack": {
-    "backend": ["Spring Boot", "Java 21", "Laravel", "Flask", "Flyway", "JUnit 5", "Testcontainers"],
+    "backend": ["Spring Boot", "Java", "Laravel", "Flask", "Flyway", "JUnit 5", "Testcontainers"],
     "frontend_mobile": ["Next.js", "React", "Angular", "Flutter", "TypeScript", "Tailwind CSS"],
     "data_ai": ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Flyway", "Firebase", "PyTorch", "CamemBERT", "spaCy", "Groq"],
     "devops_quality": ["Docker", "Git", "GitHub Actions", "Google Cloud Run", "OpenAPI", "Playwright", "axe-core"]
