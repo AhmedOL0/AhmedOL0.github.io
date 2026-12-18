@@ -80,7 +80,7 @@ const en: Dict = {
     title: 'Ahmed Ouarrali | Java / Spring Boot Full-Stack Engineer',
     description: 'Ahmed Ouarrali, Java / Spring Boot full-stack engineer. PFE internship, Feb-Jun 2027. Case studies: OdemLab, ProcureFlow, Smart Campus.',
     ogTitle: 'Ahmed Ouarrali | Java / Spring Boot Full-Stack Engineer',
-    ogDescription: 'Java 21 / Spring Boot full-stack engineer. Case studies: OdemLab, ProcureFlow, Smart Campus. Open to a final-year engineering internship (PFE), Feb-Jun 2027.',
+    ogDescription: 'Java / Spring Boot full-stack engineer. Case studies: OdemLab, ProcureFlow, Smart Campus. Open to a final-year engineering internship (PFE), Feb-Jun 2027.',
     imageAlt: 'Ahmed Ouarrali, Full-Stack Software Engineer portfolio preview',
   },
   nav: { home: 'Home', whatIDo: 'What I Do', work: 'Work', experience: 'Experience', behind: 'Tech Stack', contact: 'Contact', skipToContent: 'Skip to content', langChanged: 'Language changed to English' },
@@ -101,7 +101,7 @@ const en: Dict = {
     showDetails: 'Details', showLess: 'Less',
     proofStack: 'Stack',
     capabilities: [
-      { title: 'Build the backend and the interface', desc: 'I build the backend, the database and the interface that uses it. ProcureFlow: 12 modules, 118 HTTP endpoints, 35 JPA entities, 23 migrations.', details: 'Java 21, Spring Boot, Angular/React, PostgreSQL, Flyway, OpenAPI-generated types, Docker.' },
+      { title: 'Build the backend and the interface', desc: 'I build the backend, the database and the interface that uses it. ProcureFlow: 12 modules, 118 HTTP endpoints, 35 JPA entities, 23 migrations.', details: 'Java, Spring Boot, Angular/React, PostgreSQL, Flyway, OpenAPI-generated types, Docker.' },
       { title: 'Make approvals and budgets clear', desc: 'Approvals, budgets and permissions are part of the product, not just admin screens. I design the states and the copy so a user can see what is blocked and why.', details: 'Stepped approvals, budget reservation, 404 tenant isolation, keyboard and focus states, WCAG 2.2, reduced motion.' },
       { title: 'Test the paths that matter', desc: 'Money, permissions and retries are where bugs get expensive. I test the races, not only the happy path.', details: 'Pessimistic locks, idempotency keys, 409 on overspend, 247 integration tests, 123 unit/ArchUnit tests, Playwright.' },
       { title: 'Keep English and French in sync', desc: 'One typed copy source, two URLs, one test that catches untranslated French. The language toggle changes the URL, not just the state.', details: 'Typed EN/FR dictionary, `/` and `/fr/`, hreflang and canonical URLs, French copy-leak test.' },
@@ -233,7 +233,7 @@ const en: Dict = {
     sub: 'The ones I use most. The CV has the longer list.',
     layerLabel: 'Layer', stackLabel: 'Stack', usedInLabel: 'Used in',
     categories: [
-      { name: 'Backend', items: ['Java 21', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'Flyway', 'OpenAPI'], usedIn: [
+      { name: 'Backend', items: ['Java', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'Flyway', 'OpenAPI'], usedIn: [
         { label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' },
       ] },
       { name: 'Frontend', items: ['Angular', 'React', 'Next.js', 'TypeScript'], usedIn: [
@@ -289,7 +289,7 @@ const fr: Dict = {
     title: 'Ahmed Ouarrali | Ing\u00e9nieur Full-Stack Java / Spring Boot',
     description: 'Ahmed Ouarrali, ing\u00e9nieur full-stack Java / Spring Boot. Stage PFE, f\u00e9vrier-juin 2027. \u00c9tudes de cas : OdemLab, ProcureFlow, Smart Campus.',
     ogTitle: 'Ahmed Ouarrali | Ing\u00e9nieur Full-Stack Java / Spring Boot',
-    ogDescription: 'Ing\u00e9nieur full-stack Java 21 / Spring Boot. \u00c9tudes de cas : OdemLab, ProcureFlow, Smart Campus. Stage PFE, f\u00e9vrier-juin 2027.',
+    ogDescription: 'Ing\u00e9nieur full-stack Java / Spring Boot. \u00c9tudes de cas : OdemLab, ProcureFlow, Smart Campus. Stage PFE, f\u00e9vrier-juin 2027.',
     imageAlt: 'Ahmed Ouarrali, ing\u00e9nieur full-stack Java / Spring Boot, aper\u00e7u du portfolio',
   },
   nav: { home: 'Accueil', whatIDo: 'Ce que je fais', work: 'Projets', experience: 'Parcours', behind: 'Technologies', contact: 'Contact', skipToContent: 'Aller au contenu', langChanged: 'Langue changée en français' },
@@ -310,7 +310,7 @@ const fr: Dict = {
     showDetails: 'D\u00e9tails', showLess: 'Moins',
     proofStack: 'Stack',
     capabilities: [
-      { title: 'Construire le backend et l\u2019interface', desc: 'Je construis le backend, la base et l\u2019interface qui les utilise. ProcureFlow : 12 modules, 118 endpoints HTTP, 35 entit\u00e9s JPA, 23 migrations.', details: 'Java 21, Spring Boot, Angular/React, PostgreSQL, Flyway, types g\u00e9n\u00e9r\u00e9s depuis OpenAPI, Docker.' },
+      { title: 'Construire le backend et l\u2019interface', desc: 'Je construis le backend, la base et l\u2019interface qui les utilise. ProcureFlow : 12 modules, 118 endpoints HTTP, 35 entit\u00e9s JPA, 23 migrations.', details: 'Java, Spring Boot, Angular/React, PostgreSQL, Flyway, types g\u00e9n\u00e9r\u00e9s depuis OpenAPI, Docker.' },
       { title: 'Clarifier les approbations et les budgets', desc: 'Les approbations, les budgets et les permissions font partie du produit, pas seulement de l\u2019administration. Je con\u00e7ois les \u00e9tats et les textes pour qu\u2019un utilisateur voie ce qui bloque et pourquoi.', details: 'Approbations \u00e0 paliers, r\u00e9servation budg\u00e9taire, isolation des tenants en 404, clavier et focus, WCAG 2.2, r\u00e9duction des animations.' },
       { title: 'Tester les chemins qui comptent', desc: 'L\u2019argent, les permissions et les nouvelles tentatives sont les endroits o\u00f9 les bugs co\u00fbtent cher. Je teste les conditions de concurrence, pas seulement le chemin nominal.', details: 'Verrous pessimistes, cl\u00e9s d\u2019idempotence, 409 en cas de d\u00e9passement, 247 tests d\u2019int\u00e9gration, 123 tests unitaires/ArchUnit, Playwright.' },
       { title: 'Garder l\u2019anglais et le fran\u00e7ais align\u00e9s', desc: 'Une source de textes typ\u00e9e, deux URLs, un test qui d\u00e9tecte le fran\u00e7ais non traduit. Le s\u00e9lecteur de langue change l\u2019URL, pas seulement l\u2019\u00e9tat.', details: 'Dictionnaire EN/FR typ\u00e9, `/` et `/fr/`, hreflang et canonical, test de fuite de fran\u00e7ais.' },
@@ -442,7 +442,7 @@ const fr: Dict = {
     sub: 'Ceux que j\u2019utilise le plus. Le CV a la liste compl\u00e8te.',
     layerLabel: 'Couche', stackLabel: 'Stack', usedInLabel: 'Utilis\u00e9 dans',
     categories: [
-      { name: 'Backend', items: ['Java 21', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'Flyway', 'OpenAPI'], usedIn: [
+      { name: 'Backend', items: ['Java', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'Flyway', 'OpenAPI'], usedIn: [
         { label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' },
       ] },
       { name: 'Frontend', items: ['Angular', 'React', 'Next.js', 'TypeScript'], usedIn: [

@@ -62,9 +62,18 @@ test.describe('SEO & Meta', () => {
     expect(data.projects[1].statusSource.qaPassPr).toContain('pull/125');
     expect(data.projects[1].statusSource.errorContractPr).toContain('pull/126');
 
+    const metaDesc = (html: string) => html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
+    const expectStaticMeta = (html: string, label: string) => {
+      const desc = metaDesc(html);
+      expect(desc.length, `${label} description length`).toBeGreaterThan(50);
+      expect(desc.length, `${label} description length`).toBeLessThanOrEqual(160);
+      expect(html, `${label} role string`).not.toContain('Java 21 / Spring Boot');
+    };
+
     const note = await request.get('/work/odemlab/index.html');
     expect(note.ok()).toBeTruthy();
     const noteHtml = await note.text();
+    expectStaticMeta(noteHtml, 'odemlab EN');
     expect(noteHtml).toContain('OdemLab');
     expect(noteHtml).toContain('Server-side totals');
     expect(noteHtml).toContain('OpenAPI');
@@ -81,6 +90,7 @@ test.describe('SEO & Meta', () => {
     const gaps = await request.get('/work/odemlab/engineering-gaps/index.html');
     expect(gaps.ok()).toBeTruthy();
     const gapsHtml = await gaps.text();
+    expectStaticMeta(gapsHtml, 'odemlab gaps EN');
     expect(gapsHtml).toContain('generated');
     expect(gapsHtml).toContain('ArchUnit');
     expect(gapsHtml).toContain('Redis');
@@ -104,6 +114,7 @@ test.describe('SEO & Meta', () => {
     const noteFr = await request.get('/fr/work/odemlab/index.html');
     expect(noteFr.ok()).toBeTruthy();
     const noteFrHtml = await noteFr.text();
+    expectStaticMeta(noteFrHtml, 'odemlab FR');
     expect(noteFrHtml).toContain('Commandes, contrats et migrations');
     expect(noteFrHtml).toContain('Ce que je ferais autrement');
     expect(noteFrHtml).toContain('/assets/work/gallery/odemlab-site.webp');
@@ -112,6 +123,7 @@ test.describe('SEO & Meta', () => {
     const gapsFr = await request.get('/fr/work/odemlab/engineering-gaps/index.html');
     expect(gapsFr.ok()).toBeTruthy();
     const gapsFrHtml = await gapsFr.text();
+    expectStaticMeta(gapsFrHtml, 'odemlab gaps FR');
     expect(gapsFrHtml).toContain('contrat est fermé');
     expect(gapsFrHtml).toContain('52 DTO');
     expect(gapsFrHtml).toContain('ArchUnit');
@@ -120,6 +132,7 @@ test.describe('SEO & Meta', () => {
     const pf = await request.get('/work/procureflow/index.html');
     expect(pf.ok()).toBeTruthy();
     const pfHtml = await pf.text();
+    expectStaticMeta(pfHtml, 'procureflow EN');
     expect(pfHtml).toContain('release gates');
     expect(pfHtml).toContain('247 integration tests');
     expect(pfHtml).toContain('123 unit and ArchUnit tests');
@@ -153,6 +166,7 @@ test.describe('SEO & Meta', () => {
     const pfFr = await request.get('/fr/work/procureflow/index.html');
     expect(pfFr.ok()).toBeTruthy();
     const pfFrHtml = await pfFr.text();
+    expectStaticMeta(pfFrHtml, 'procureflow FR');
     expect(pfFrHtml).toContain('gates de release');
     expect(pfFrHtml).toContain('247 tests');
     expect(pfFrHtml).toContain('91,77 % de lignes et 73,30 % de branches');
@@ -190,6 +204,7 @@ test.describe('SEO & Meta', () => {
       const en = await request.get(`/work/${page.slug}/index.html`);
       expect(en.ok(), `${page.slug} EN exists`).toBeTruthy();
       const enHtml = await en.text();
+      expectStaticMeta(enHtml, `${page.slug} EN`);
       expect(enHtml).toContain('<html lang="en"');
       expect(enHtml).toContain(`https://ahmedol0.github.io/work/${page.slug}/`);
       expect(enHtml).toContain(`https://ahmedol0.github.io/fr/work/${page.slug}/`);
@@ -200,6 +215,7 @@ test.describe('SEO & Meta', () => {
       const fr = await request.get(`/fr/work/${page.slug}/index.html`);
       expect(fr.ok(), `${page.slug} FR exists`).toBeTruthy();
       const frHtml = await fr.text();
+      expectStaticMeta(frHtml, `${page.slug} FR`);
       expect(frHtml).toContain('<html lang="fr"');
       expect(frHtml).toContain(`https://ahmedol0.github.io/fr/work/${page.slug}/`);
       expect(frHtml).toContain(`https://ahmedol0.github.io/work/${page.slug}/`);
