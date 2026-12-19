@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="robots" content="index, follow">
   <title>ProcureFlow case study · Ahmed Ouarrali</title>
-  <meta name="description" content="ProcureFlow case study: solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 247 integration and 123 unit tests, QA NO-GO.">
+  <meta name="description" content="ProcureFlow case study: solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 248 integration and 150 unit tests, QA NO-GO.">
   <meta name="author" content="Ahmed Ouarrali">
   <link rel="canonical" href="https://ahmedol0.github.io/work/procureflow/">
   <link rel="alternate" hreflang="en" href="https://ahmedol0.github.io/work/procureflow/">
@@ -19,7 +19,7 @@
   <link rel="alternate" hreflang="x-default" href="https://ahmedol0.github.io/work/procureflow/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="ProcureFlow case study · Ahmed Ouarrali">
-  <meta property="og:description" content="ProcureFlow case study: solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 247 integration and 123 unit tests, QA NO-GO.">
+  <meta property="og:description" content="ProcureFlow case study: solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 248 integration and 150 unit tests, QA NO-GO.">
   <meta property="og:url" content="https://ahmedol0.github.io/work/procureflow/">
   <meta property="og:image" content="https://ahmedol0.github.io/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -27,10 +27,10 @@
   <meta property="og:image:alt" content="Ahmed Ouarrali, Full-Stack Software Engineer portfolio preview">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ProcureFlow case study · Ahmed Ouarrali">
-  <meta name="twitter:description" content="ProcureFlow case study: solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 247 integration and 123 unit tests, QA NO-GO.">
+  <meta name="twitter:description" content="ProcureFlow case study: solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 248 integration and 150 unit tests, QA NO-GO.">
   <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"TechArticle","headline":"ProcureFlow case study","description":"ProcureFlow case study: solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 247 integration and 123 unit tests, QA NO-GO.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-17","inLanguage":"en","mainEntityOfPage":"https://ahmedol0.github.io/work/procureflow/"}
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"ProcureFlow case study","description":"ProcureFlow case study: solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 248 integration and 150 unit tests, QA NO-GO.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-19","inLanguage":"en","mainEntityOfPage":"https://ahmedol0.github.io/work/procureflow/"}
   </script>
   <link rel="stylesheet" href="/work/note.css">
 </head>
@@ -41,7 +41,7 @@
     <header>
       <p class="kicker">Case study · ProcureFlow</p>
       <h1>A procurement platform with release gates.</h1>
-      <p class="lede">I built ProcureFlow solo in 52 days as a multi-tenant B2B procurement platform. v0.1.0 is the tagged, unsigned release candidate (29 November 2026); the checklist is still unsigned and no newer candidate or tag exists. Main at 70d5e50 runs on Java 25 LTS and Spring Boot 4.1.3 and carries the post-tag hardening and the QA-craft pass, which is maintenance, not release signing. The QA pass rates automated quality CLEAN and recommends NO-GO for production, because rollback, staging smoke, live provider proof and fresh performance evidence are still unverified. It stays a portfolio/demo build, not a production SaaS launch.</p>
+      <p class="lede">I built ProcureFlow solo in 52 days as a multi-tenant B2B procurement platform. v0.1.0 is the tagged, unsigned release candidate (29 November 2026); the checklist is still unsigned and no newer candidate or tag exists. Main at 368add3 runs on Java 25 LTS and Spring Boot 4.1.3 and carries the post-tag hardening through 19 December 2026, which is maintenance, not release signing; the last full CI verify remains the 17 December run at 70d5e50. The QA pass rates automated quality CLEAN and recommends NO-GO for production, because rollback, staging smoke, live provider proof and fresh performance evidence are still unverified. It stays a portfolio/demo build, not a production SaaS launch.</p>
       <dl class="meta">
         <div><dt>Role</dt><dd>Solo full-stack · personal project</dd></div>
         <div><dt>Stack</dt><dd>Java 25 LTS · Spring Boot 4.1.3 · Angular 21 · PostgreSQL/MongoDB</dd></div>
@@ -54,7 +54,7 @@
     <main>
       <section>
         <h2>Scope</h2>
-        <p>I built the full-stack platform: tenant isolation, stepped approvals with bounded delegation, budgets, orders, invoices, audit trail and the AI copilot. It has 12 backend modules, 19 controllers, 118 HTTP mappings, 35 JPA entities and 23 Flyway migrations, with an Angular SPA. I started it on 8 October 2026; the repository now has 378 non-Dependabot commits (393 total).</p>
+        <p>I built the full-stack platform: tenant isolation, stepped approvals with bounded delegation, budgets, orders, invoices, audit trail and the AI copilot. It has 12 backend modules, 19 controllers, 118 HTTP mappings, 35 JPA entities and 23 Flyway migrations, with an Angular SPA. I started it on 8 October 2026; the repository now has 382 non-Dependabot commits (397 total).</p>
       </section>
 
       <section>
@@ -63,11 +63,11 @@
           <li><strong>Candidate:</strong> v0.1.0, tagged 29 November 2026 at 66f042f, unsigned.</li>
           <li><strong>Checklist:</strong> still unsigned.</li>
           <li><strong>Newer candidate/tag:</strong> none.</li>
-          <li><strong>Current main:</strong> 70d5e50, Java 25 LTS and Spring Boot 4.1.3, with the post-tag hardening and the QA-craft pass; maintenance, not release signing.</li>
+          <li><strong>Current main:</strong> 368add3, Java 25 LTS and Spring Boot 4.1.3, with the post-tag hardening through 19 December 2026; maintenance, not release signing. The last full CI verify remains 17 December at 70d5e50.</li>
           <li><strong>Automated quality:</strong> CLEAN from the QA-craft pass (phases 0 to 6, gates G0 to G5 PASS).</li>
           <li><strong>Release gate:</strong> NO-GO for production. Rollback, staging smoke, live provider proof and fresh performance evidence are still UNVERIFIED.</li>
         </ul>
-        <p class="note">Evidence snapshot: <a href="https://github.com/AhmedOL0/ProcureFlow/commit/70d5e50">main 70d5e50</a> · <a href="https://github.com/AhmedOL0/ProcureFlow/pull/125">QA-craft pass PR #125</a> · <a href="https://github.com/AhmedOL0/ProcureFlow/pull/126">error-contract and mutation evidence PR #126</a> · <a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/qa-craft-pass-2026-12-16.md">QA-craft pass report</a>.</p>
+        <p class="note">Evidence snapshot: <a href="https://github.com/AhmedOL0/ProcureFlow/commit/368add3">main 368add3</a> · <a href="https://github.com/AhmedOL0/ProcureFlow/pull/127">test-count sweep PR #127</a> · <a href="https://github.com/AhmedOL0/ProcureFlow/pull/125">QA-craft pass PR #125</a> · <a href="https://github.com/AhmedOL0/ProcureFlow/pull/126">error-contract and mutation evidence PR #126</a> · <a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/qa-craft-pass-2026-12-16.md">QA-craft pass report</a>. Test counts were amended on 19 December after a local rerun; the linked CI runs above are the 17 December full verify at 70d5e50.</p>
       </section>
 
       <section>
@@ -101,7 +101,7 @@
 
       <section>
         <h2>Quality</h2>
-        <p>247 integration tests plus 123 unit and ArchUnit tests. The latest JaCoCo CI artifact reports 91.77% line and 73.30% branch coverage, rounded here to 91.8% line and 73.3% branch; the floors are 0.70 line and 0.40 branch. 85 Vitest tests and 121 Playwright runs cover the frontend, with zero retries and dedicated reflow checks. A targeted PIT mutation run killed 100 of 101 mutants (99%); the survivor is an equivalent <code>MoneyParse</code> mutant. Over the 30 days to 16 December 2026, 613 CI runs across 546 workflow and commit groups showed no flake (0.0%).</p>
+        <p>The suite now has 248 integration tests plus 150 unit and ArchUnit tests, for 604 automated tests in total including 85 Vitest tests and 121 Playwright runs; the 19 December counts were re-run locally. Eighteen two-thread race tests across 12 IT classes pin one-winner approval verdicts, a single budget hold and refresh-token reuse, among other money invariants. The 17 December full verify at 70d5e50 reported 247 integration and 123 unit tests, and its JaCoCo CI artifact reports 91.77% line and 73.30% branch coverage, rounded here to 91.8% line and 73.3% branch; the floors are 0.70 line and 0.40 branch. That CI run also had zero retries and dedicated reflow checks. A targeted PIT mutation run killed 100 of 101 mutants (99%); the survivor is an equivalent <code>MoneyParse</code> mutant. Over the 30 days to 16 December 2026, 613 CI runs across 546 workflow and commit groups showed no flake (0.0%).</p>
         <p>Security: Trivy reports 0 high/critical vulnerabilities, and <code>npm audit --omit=dev</code> reports 0 production vulnerabilities. One local k6 run (5 VUs, 2 min) measured p95 20.5 ms with 0/2322 failures; it is a floor ruler, not a scale claim, and there is no fresh performance evidence on the candidate.</p>
       </section>
 
@@ -152,7 +152,7 @@
       <section>
         <h2>What I'd do differently</h2>
         <p>I built the functional surface before closing the abuse cases and the operational proof. The audit found no login throttling, an open workspace join by slug, unpaginated lists, no backup/restore and no account suspension. I fixed them, but the order was wrong: the invariants should have come before the feature surface.</p>
-        <p>I tagged v0.1.0 as a release candidate on 29 November 2026, but the checklist is still unsigned and the QA-craft pass recommends NO-GO for production: it rates the automated quality CLEAN, while rollback, staging smoke, live provider proof and fresh performance evidence remain unverified. I agree with that verdict. Main at 70d5e50 runs on Java 25 LTS and Spring Boot 4.1.3 and carries the post-tag hardening and the QA artifacts from PRs #125 and #126; that is maintenance, not release signing, and there is no newer candidate or tag.</p>
+        <p>I tagged v0.1.0 as a release candidate on 29 November 2026, but the checklist is still unsigned and the QA-craft pass recommends NO-GO for production: it rates the automated quality CLEAN, while rollback, staging smoke, live provider proof and fresh performance evidence remain unverified. I agree with that verdict. Main at 368add3 runs on Java 25 LTS and Spring Boot 4.1.3 and carries the post-tag hardening through 19 December 2026, including the test-count sweep in PR #127; that is maintenance, not release signing, and there is no newer candidate or tag. The last full CI verify remains 17 December at 70d5e50.</p>
         <p><a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/audit/case-study-facts.md">Facts, sources and evidence</a></p>
       </section>
 
@@ -184,7 +184,7 @@
     </main>
 
     <footer>
-      <p>Ahmed Ouarrali · Java 25 LTS / Spring Boot 4.1.3 · Morocco · Last updated 17 December 2026</p>
+      <p>Ahmed Ouarrali · Java 25 LTS / Spring Boot 4.1.3 · Morocco · Last updated 19 December 2026</p>
     </footer>
   </div>
   <script src="/work/demo.js" defer></script>
