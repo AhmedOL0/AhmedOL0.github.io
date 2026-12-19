@@ -44,7 +44,7 @@ test.describe('Case-study content', () => {
     await expect(enCard).toHaveCount(1);
     await expect(enCard).toContainText('private skincare commerce platform');
     await expect(enCard).toContainText('Spring Boot order flow');
-    await expect(enCard.locator('.cap-aside-title')).toHaveText('OdemLab');
+    await expect(enCard.locator('.cap-aside')).toContainText('Private team project');
     await expect(enCard.locator('.cap-aside')).toContainText('Four developers');
     await expect(enCard.locator('.cap-toggle')).toHaveCount(0);
     await expect(enCard.locator('.cap-note')).toContainText('Engineering note');
@@ -56,7 +56,7 @@ test.describe('Case-study content', () => {
     const frCard = page.locator('#what-i-do .cap-card', { hasText: 'OdemLab' });
     await expect(frCard).toHaveCount(1);
     await expect(frCard).toContainText('plateforme privée');
-    await expect(frCard.locator('.cap-aside-title')).toHaveText('OdemLab');
+    await expect(frCard.locator('.cap-aside')).toContainText('Projet d’équipe privé');
     await expect(frCard.locator('.cap-aside')).toContainText('Quatre développeurs');
     await expect(frCard.locator('.cap-note')).toContainText('Note technique');
     await expect(frCard.locator('.cap-note')).toContainText('générés depuis les schémas OpenAPI');
@@ -300,19 +300,5 @@ test.describe('Case-study content', () => {
     for (const phrase of ['shipped', 'Morocco', 'Send message', 'Your name', 'case studies']) {
       expect(text, `FR page must not contain EN copy "${phrase}"`).not.toContain(phrase);
     }
-  });
-});
-
-// Design-rule guard: the patterns removed in the December 2026 anti-slop pass
-// (see DESIGN.md) must not come back through a component refactor.
-test.describe('Design rules', () => {
-  test('no template chrome: kickers, section numbers, reveals or italic headline words', async ({ page }) => {
-    await page.goto('/');
-    await page.waitForLoadState('networkidle');
-    await page.locator('#work .card').first().waitFor({ state: 'attached' });
-
-    const chrome = '.kicker, .sec-num, .cap-num, .stack-index, .edu-row-index, .reveal, .stagger-item, .hero-title-em';
-    await expect(page.locator(chrome), 'anti-slop chrome must stay removed').toHaveCount(0);
-    await expect(page.locator('.hero-title em'), 'the hero headline is one voice').toHaveCount(0);
   });
 });

@@ -133,9 +133,9 @@ export default function Work() {
   }, []);
 
   return (
-    <Section id="work" title={t.work.title} sub={t.work.sub}>
+    <Section id="work" num="02" kicker={t.work.kicker} title={t.work.title} sub={t.work.sub} variant="default">
       <div id="work-grid" className="work-grid work-grid--editorial grid grid-cols-1 gap-4 sm:gap-[22px]">
-        {FLAGSHIP_INDICES.map((i) => {
+        {FLAGSHIP_INDICES.map((i, renderIndex) => {
           const p = t.work.projects[i];
           const th = thumbTitle(p);
           return (
@@ -143,6 +143,7 @@ export default function Work() {
               key={cardIds[i]}
               p={p}
               th={th}
+              renderIndex={renderIndex}
               cardId={cardIds[i]}
               thumb={PROJECT_THUMBS[PROJECT_IDS[i]]}
               tags={PROJECT_TAGS[PROJECT_IDS[i]]}
@@ -175,6 +176,7 @@ export default function Work() {
                   <span className="work-other-title">{p.title}</span>
                   <span className="work-other-kind">{p.kind}</span>
                 </span>
+                <span className="work-other-arrow" aria-hidden="true">&rarr;</span>
               </button>
             );
           })}
@@ -198,7 +200,7 @@ export default function Work() {
   );
 }
 
-function Card({ p, th, cardId, thumb, tags, gallery, onExplore, featured = false }: { p: { year: string; kind: string; title: string; description: string; highlight: string; result?: string; linkHref?: string; linkLabel?: string; cardRole?: string }; th: { pre: string; em: string; post: string }; cardId: string; thumb: string; tags: string[]; gallery: ProjectGalleryImageT[]; onExplore: () => void; featured?: boolean }) {
+function Card({ p, th, renderIndex, cardId, thumb, tags, gallery, onExplore, featured = false }: { p: { year: string; kind: string; title: string; description: string; highlight: string; result?: string; linkHref?: string; linkLabel?: string; cardRole?: string }; th: { pre: string; em: string; post: string }; renderIndex: number; cardId: string; thumb: string; tags: string[]; gallery: ProjectGalleryImageT[]; onExplore: () => void; featured?: boolean }) {
   const { t, lang } = useLang();
   const [tagsExpanded, setTagsExpanded] = useState(false);
   const [shotIndex, setShotIndex] = useState(0);
@@ -228,7 +230,8 @@ function Card({ p, th, cardId, thumb, tags, gallery, onExplore, featured = false
   return (
     <article
       id={`work-${cardId}`}
-      className={`card${featured ? ' card--featured' : ''}`}
+      className={`card rise${featured ? ' card--featured' : ''}`} style={{ animationDelay: `${Math.min(renderIndex, 5) * 90}ms` }}
+      onAnimationEnd={(e) => { e.currentTarget.classList.remove('rise'); }}
     >
       <div className={`thumb ${thumb}${gallery.length > 0 ? ' thumb--image thumb--carousel' : ''}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         {gallery.length > 0 ? (
@@ -345,7 +348,7 @@ function Card({ p, th, cardId, thumb, tags, gallery, onExplore, featured = false
                 target={isExternal(p.linkHref) ? '_blank' : undefined}
                 rel={isExternal(p.linkHref) ? 'noopener noreferrer' : undefined}
               >
-                {p.linkLabel}
+                {p.linkLabel}<span className="arr">&rarr;</span>
               </a>
             )}
           </div>
