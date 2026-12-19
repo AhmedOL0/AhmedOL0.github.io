@@ -28,7 +28,7 @@
       "role": "Full-Stack Developer Intern",
       "when": "Jun-Sep 2026",
       "location": "Agadir, on-site",
-      "summary": "OdemLab skincare commerce platform (team of four): backend order flow, storefront and back-office, shared design system, purchase funnel, OpenAPI-generated runtime types, Flyway migrations and PostgreSQL NOTIFY/LISTEN admin notifications."
+      "summary": "OdemLab skincare commerce platform (team of four): backend order flow, storefront and back-office, shared design system, purchase funnel, OpenAPI-generated TypeScript API types, Flyway migrations and PostgreSQL NOTIFY/LISTEN admin notifications."
     },
     {
       "org": "MOUSSA SOFT, Agadir",
@@ -61,7 +61,7 @@
     {
       "title": "OdemLab",
       "year": "2026",
-      "summary": "Skincare commerce platform (Zorium, team of four); backend and web: order flow, shared design system, purchase funnel and OpenAPI-generated runtime types",
+      "summary": "Skincare commerce platform (Zorium, team of four); backend and web: order flow, shared design system, purchase funnel and OpenAPI-generated TypeScript API types",
       "stack": ["Java 21", "Spring Boot", "Next.js", "React", "TypeScript", "PostgreSQL", "Redis", "Flyway", "OpenAPI", "Docker", "Google Cloud Run", "GitHub Actions"],
       "anchor": "#work-odemlab",
       "caseStudy": "https://ahmedol0.github.io/#case-odemlab",

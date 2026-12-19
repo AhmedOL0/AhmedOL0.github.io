@@ -93,7 +93,7 @@
 
       <section>
         <h2>Contrats</h2>
-        <p>Le backend publie un document OpenAPI. L’application web dérive maintenant ses types runtime des schémas générés : 52 DTO proviennent du document généré (PR #43, commit 3d4939f8), et le job CI <code>api-contract</code> échoue à la moindre dérive. Il est vert sur l’exécution 49671482093.</p>
+        <p>Le backend publie un document OpenAPI. L’application web dérive maintenant ses types d’API TypeScript des schémas générés : 52 DTO proviennent du document généré (PR #43, commit 3d4939f8), et le job CI <code>api-contract</code> échoue à la moindre dérive. Il est vert sur l’exécution 49671482093.</p>
         <p>Avant ce changement, l’application importait des types écrits à la main et la CI ne pouvait attraper que la dérive de l’artefact généré. Cet écart est fermé. La note compagnon garde les deux gaps d’ingénierie encore ouverts : les frontières ArchUnit et Redis.</p>
         <p><a href="/fr/work/odemlab/engineering-gaps/">Lire les gaps d’ingénierie</a></p>
       </section>

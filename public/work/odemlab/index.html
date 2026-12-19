@@ -91,7 +91,7 @@
 
       <section>
         <h2>Contracts</h2>
-        <p>The backend publishes an OpenAPI document. The web app now derives its runtime types from the generated schemas: 52 DTOs come from the generated document (PR #43, commit 3d4939f8), and the <code>api-contract</code> CI job fails on any drift. It is green on run 49671482093.</p>
+        <p>The backend publishes an OpenAPI document. The web app now derives its TypeScript API types from the generated schemas: 52 DTOs come from the generated document (PR #43, commit 3d4939f8), and the <code>api-contract</code> CI job fails on any drift. It is green on run 49671482093.</p>
         <p>Before that change the app imported hand-written types and CI could only catch drift in the generated artifact. That gap is closed. The companion note keeps the two engineering gaps that remain open: ArchUnit boundaries and Redis.</p>
         <p><a href="/work/odemlab/engineering-gaps/">Read the engineering gaps</a></p>
       </section>
