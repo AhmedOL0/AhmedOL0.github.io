@@ -150,3 +150,31 @@ Rules that keep the page human:
 - Prefer a hairline and a label over a colored callout, a card or a badge.
 - No entrance choreography on the content the reader came for; motion belongs to feedback (hover, open, submit).
 - If a number appears, name its source. If a word is emphasised, the sentence must work without the emphasis.
+
+### What the research says
+
+These are published AI-default tells, not one reviewer's taste:
+
+- Anthropic's own `frontend-design` guidance names the "template chrome" cluster: a tracked all-caps eyebrow above every heading, meta strings joined with middle dots (`A · B · C`), a mono face for small labels, and a `→` appended to link and button text. This page has all four.
+- Eyebrow guidance converges on a count. Use at most one per page, and only when it says what the heading cannot. mblode's rule flags more than two; Sleak's reference says the default is none. Seven sections carry one today.
+- Numbered markers belong to real sequences only. The section numbers and capability numbers are not a sequence a reader follows.
+- A single italic or colored word in a headline is listed as a default tell by Anthropic, Lookjar and nyrthoughts. The hero does it.
+- Colored left borders are "a Bootstrap alert in a suit" (SCALR) and part of the AI-detail cluster (NxtLevelCode). Eight exist.
+- Scroll-reveal fades hide content from fast scrollers, find-in-page and failed JavaScript, and can shift layout (Data Daily, freedesignmd, kruglov). Every section uses one.
+- The warm cream, serif, mono-label and accent combination is its own recognized cluster ("warm editorial", the "Claude look"). Lookjar's measured threshold: one habit is taste, three together read as generated. Cream is 4% of real homepages, a serif headline 13%, an italic word 2%. Swapping cream for another default just moves the trap. Keep the palette and remove the chrome around it.
+- Arrows on links earn their place only for "leaves the app" or next/previous. Visa and Hacktron say in-app navigation never shows the arrow; NN/g says use arrows sparingly because they are the weakest clickability cue.
+
+### How to eliminate each one
+
+- **Scroll reveals**: delete the `reveal`/`stagger` calls from `Section.tsx` (and the variants in `hooks.ts`). If an entrance is kept, content must be visible by default and only hidden after JavaScript confirms it can reveal it, trigger once, and never on the hero. Removing is the recommended option here.
+- **Eyebrows**: stop rendering `kicker` in `Section.tsx`. Keep the hero availability line, which carries a fact (date window, location).
+- **Numbers**: remove `num` from `Section` and `cap-num` from the capability cards. If a real sequence appears later, number that flow only.
+- **Italic headline word**: drop the `<em>` in `Hero.tsx` and set `titleEm` as plain text, or rewrite the sentence so no emphasis is needed.
+- **Middle dots**: keep `·` in true one-line metadata (dates, tags) and use a comma, colon or a new line in prose and card roles. Mark decorative separators `aria-hidden`.
+- **Arrows**: keep one on the primary hero CTA and on external links that leave the site; remove from in-page links and secondary buttons.
+- **Cards**: keep project cards (each project is a separate object). Render capability and job entries as rows separated by hairlines.
+- **Left borders**: keep one semantic use (contact status). Replace the rest with a hairline or a small mono label.
+- **Dots**: keep the availability dot. Remove list-marker dots.
+- **Shimmer**: remove the infinite `photo-shimmer` on the hero portrait.
+
+Sources: [Anthropic frontend-design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md), [mblode eyebrow rule](https://github.com/mblode/agent-skills/blob/main/skills/ui-design/rules/slop-eyebrow-overuse.md), [Sleak eyebrows](https://github.com/aaoa-dev/Sleak/blob/main/references/section-eyebrows.md), [Lookjar: 65 sites measured](https://lookjar.com/blog/website-looks-ai-generated), [SCALR: 20 signs](https://scalr.sg/blog/20-signs-a-website-was-made-by-ai/), [NxtLevelCode: removing AI slop](https://nxtlevelcode.com/blog/remove-ai-slop-website-design/), [Data Daily: scroll fade is a UX antipattern](https://datadaily.news/scroll-fade-ux-antipattern), [freedesignmd: scroll reveal](https://freedesignmd.com/lexicon/scroll-reveal), [kruglov: scroll-triggered reveals](https://kruglov.net/en/blog/scroll-reveal-animations), [Visa link usage](https://design.visa.com/components/link/usage), [Hacktron links and buttons](https://design.hacktron.ai/design-system/ui-patterns/links-and-buttons), [NN/g clickable elements](https://www.nngroup.com/articles/clickable-elements/).
