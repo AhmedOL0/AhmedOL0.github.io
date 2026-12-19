@@ -22,10 +22,10 @@ test.describe('SEO & Meta', () => {
     expect(html).toContain('/work/smart-campus/');
     expect(html).toContain('/work/smart-summarizer/');
     expect(html).toContain('/work/cane-counting/');
-    expect(html).toContain('247 integration tests');
+    expect(html).toContain('248 integration tests');
     expect(html).toContain('91.8% line coverage');
     expect(html).toContain('121 Playwright runs');
-    expect(html).toContain('70d5e50');
+    expect(html).toContain('368add3');
     expect(html, 'phone stays off the public page').not.toContain('645372099');
 
     const notFound = await request.get('/404.html');
@@ -58,7 +58,7 @@ test.describe('SEO & Meta', () => {
     expect(data.projects[1].releaseTagged).toBe('2026-11-29');
     expect(data.projects[1].releaseChecklist).toBe('unsigned');
     expect(data.projects[1].newerCandidate).toBe(false);
-    expect(data.projects[1].statusSource.main).toContain('70d5e50');
+    expect(data.projects[1].statusSource.main).toContain('368add3');
     expect(data.projects[1].statusSource.qaPassPr).toContain('pull/125');
     expect(data.projects[1].statusSource.errorContractPr).toContain('pull/126');
 
@@ -134,8 +134,8 @@ test.describe('SEO & Meta', () => {
     const pfHtml = await pf.text();
     expectStaticMeta(pfHtml, 'procureflow EN');
     expect(pfHtml).toContain('release gates');
-    expect(pfHtml).toContain('247 integration tests');
-    expect(pfHtml).toContain('123 unit and ArchUnit tests');
+    expect(pfHtml).toContain('248 integration tests');
+    expect(pfHtml).toContain('150 unit and ArchUnit tests');
     expect(pfHtml).toContain('91.77% line and 73.30% branch');
     expect(pfHtml).toContain('121 Playwright runs');
     expect(pfHtml).toContain('NO-GO');
@@ -168,7 +168,7 @@ test.describe('SEO & Meta', () => {
     const pfFrHtml = await pfFr.text();
     expectStaticMeta(pfFrHtml, 'procureflow FR');
     expect(pfFrHtml).toContain('gates de release');
-    expect(pfFrHtml).toContain('247 tests');
+    expect(pfFrHtml).toContain('248 tests');
     expect(pfFrHtml).toContain('91,77 % de lignes et 73,30 % de branches');
     expect(pfFrHtml).toContain('121 exécutions Playwright');
     expect(pfFrHtml).toContain('NO-GO');

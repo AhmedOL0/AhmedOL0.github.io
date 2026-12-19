@@ -148,8 +148,8 @@ test.describe('Case-study content', () => {
     await expect(dialog.locator('.pd-links a[href*="actions/runs/50063625940"]')).toHaveCount(1);
     await expect(dialog.locator('.pd-links a[href*="releases/tag/v0.1.0"]')).toHaveCount(1);
     await expect(dialog.locator('.pd-case')).toContainText('Solo full-stack');
-    await expect(dialog.locator('.pd-case')).toContainText('247 integration tests');
-    await expect(dialog.locator('.pd-case')).toContainText('123 unit/ArchUnit');
+    await expect(dialog.locator('.pd-case')).toContainText('248 integration tests');
+    await expect(dialog.locator('.pd-case')).toContainText('150 unit/ArchUnit');
     await expect(dialog.locator('.pd-case')).toContainText('91.8% line');
     await expect(dialog.locator('.pd-case')).toContainText('73.3% branch');
     await expect(dialog.locator('.pd-case')).toContainText('121 Playwright runs');
