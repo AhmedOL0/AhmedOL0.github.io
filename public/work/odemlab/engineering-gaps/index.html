@@ -30,7 +30,7 @@
   <meta name="twitter:description" content="OdemLab engineering gaps: the OpenAPI contract gap is closed (52 DTOs, CI drift check); ArchUnit still locks layers, not modules, and Redis is shared state.">
   <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"TechArticle","headline":"OdemLab engineering gaps","description":"OdemLab engineering gaps: the OpenAPI contract gap is closed (52 DTOs, CI drift check); ArchUnit still locks layers, not modules, and Redis is shared state.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-17","inLanguage":"en","mainEntityOfPage":"https://ahmedol0.github.io/work/odemlab/engineering-gaps/"}
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"OdemLab engineering gaps","description":"OdemLab engineering gaps: the OpenAPI contract gap is closed (52 DTOs, CI drift check); ArchUnit still locks layers, not modules, and Redis is shared state.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-19","inLanguage":"en","mainEntityOfPage":"https://ahmedol0.github.io/work/odemlab/engineering-gaps/"}
   </script>
   <link rel="stylesheet" href="/work/note.css">
 </head>
@@ -67,12 +67,14 @@
       <section>
         <h2>3. Redis was shared state, not a cache.</h2>
         <p>Redis held the JWT denylist, rate limits and the guest cart, with a Caffeine/in-memory fallback. That is shared state, not a cache. The fallback kept the app alive, but it is per-instance, so two instances can disagree during a Redis failure.</p>
-        <p><strong>What I'd do differently:</strong> document which data is authoritative, define the degradation mode per use case, and test the Redis-down path before the first production deploy. Calling it a cache hides the real dependency.</p>
+        <p>On a local backend branch (<code>feat/redis-graceful-degradation</code>) I did the part that does not need a production Redis: each use case now declares its degradation mode. Rate limits, login lockout and the catalog cache fail open behind a circuit breaker with metrics. JWT revocation, CMI replay salts and payment redirect tokens fail closed with an explicit 503 and Retry-After, instead of a 400, a 403 or an anonymous pass-through. The guest cart mirror answers 503 while the client-side cart and checkout stay independent. ADR-17 records the matrix and the ownership caveat, and new unit tests cover the breaker, the 503 mapping and each adapter's degraded path.</p>
+        <p>That does not close the gap. The branch is not merged and not deployed, the multi-replica Redis path still has no integration evidence, and the deployed backend still runs a single instance with Redis disabled. The authoritative-state question stays open until Redis leaves the critical path or is operated as real shared infrastructure.</p>
+        <p><strong>What I'd do differently:</strong> decide the degradation mode per use case before shipping the Redis path, not after. The matrix now exists in ADR-17; running the Redis-down path against a real Redis in integration is still pending, and it should happen before any multi-replica deploy. Calling it a cache hides the real dependency.</p>
       </section>
 
       <div class="callout">
         <h2>What this note is not</h2>
-        <p>It is not a postmortem, and it does not claim production metrics. It is a gap list from the implementation, updated after the contract fix.</p>
+        <p>It is not a postmortem, and it does not claim production metrics. It is a gap list from the implementation, updated after the contract fix and the Redis degradation branch.</p>
       </div>
 
       <section>
@@ -88,7 +90,7 @@
     </main>
 
     <footer>
-      <p>Ahmed Ouarrali · Java / Spring Boot · Morocco · Last updated 17 December 2026</p>
+      <p>Ahmed Ouarrali · Java / Spring Boot · Morocco · Last updated 19 December 2026</p>
     </footer>
   </div>
 </body>

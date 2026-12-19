@@ -32,7 +32,7 @@
   <meta name="twitter:description" content="Gaps OdemLab : l’écart OpenAPI est fermé (52 DTO, contrôle CI) ; ArchUnit verrouille les couches et pas les modules, Redis est de l’état partagé.">
   <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"TechArticle","headline":"Gaps d’ingénierie OdemLab","description":"Gaps OdemLab : l’écart OpenAPI est fermé (52 DTO, contrôle CI) ; ArchUnit verrouille les couches et pas les modules, Redis est de l’état partagé.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-17","inLanguage":"fr","mainEntityOfPage":"https://ahmedol0.github.io/fr/work/odemlab/engineering-gaps/"}
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"Gaps d’ingénierie OdemLab","description":"Gaps OdemLab : l’écart OpenAPI est fermé (52 DTO, contrôle CI) ; ArchUnit verrouille les couches et pas les modules, Redis est de l’état partagé.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-19","inLanguage":"fr","mainEntityOfPage":"https://ahmedol0.github.io/fr/work/odemlab/engineering-gaps/"}
   </script>
   <link rel="stylesheet" href="/work/note.css">
 </head>
@@ -69,12 +69,14 @@
       <section>
         <h2>3. Redis était de l’état partagé, pas un cache.</h2>
         <p>Redis portait la denylist JWT, les rate limits et le panier invité, avec un fallback Caffeine/mémoire. C’est de l’état partagé, pas un cache. Le fallback gardait l’app en vie, mais il est par instance, donc deux instances peuvent diverger pendant une panne Redis.</p>
-        <p><strong>Ce que je ferais autrement :</strong> documenter ce qui est authoritative, définir le mode de dégradation par usage, et tester le chemin Redis-down avant le premier déploiement en production. Appeler ça un cache cache la vraie dépendance.</p>
+        <p>Sur une branche backend locale (<code>feat/redis-graceful-degradation</code>), j’ai fait la partie qui ne demande pas un Redis de production : chaque usage déclare maintenant son mode de dégradation. Les rate limits, le verrouillage de connexion et le cache catalogue passent en fail-open derrière un disjoncteur avec métriques. La révocation JWT, les sels anti-rejeu CMI et les jetons de redirection de paiement passent en fail-closed avec un 503 explicite et Retry-After, au lieu d’un 400, d’un 403 ou d’un passage anonyme. Le miroir du panier invité répond 503 pendant que le panier côté client et le checkout restent indépendants. L’ADR-17 consigne la matrice et la réserve sur l’exploitation, et de nouveaux tests unitaires couvrent le disjoncteur, le mapping 503 et le chemin dégradé de chaque adaptateur.</p>
+        <p>Cela ne ferme pas l’écart. La branche n’est ni fusionnée ni déployée, le chemin Redis multi-réplica n’a toujours pas de preuve d’intégration, et le backend déployé tourne toujours en une seule instance avec Redis désactivé. La question de l’état authoritative reste ouverte tant que Redis n’est pas retiré du chemin critique ou exploité comme une vraie infrastructure partagée.</p>
+        <p><strong>Ce que je ferais autrement :</strong> décider le mode de dégradation par usage avant de livrer le chemin Redis, pas après. La matrice existe maintenant dans l’ADR-17 ; faire tourner le chemin Redis-down contre un vrai Redis en intégration reste à faire, et cela doit précéder tout déploiement multi-réplica. Appeler ça un cache cache la vraie dépendance.</p>
       </section>
 
       <div class="callout">
         <h2>Ce que cette note n’est pas</h2>
-        <p>Ce n’est pas un postmortem, et elle ne revendique pas de métriques de production. C’est une liste de gaps issue de l’implémentation, mise à jour après le correctif de contrat.</p>
+        <p>Ce n’est pas un postmortem, et elle ne revendique pas de métriques de production. C’est une liste de gaps issue de l’implémentation, mise à jour après le correctif de contrat et la branche de dégradation Redis.</p>
       </div>
 
       <section>
@@ -90,7 +92,7 @@
     </main>
 
     <footer>
-      <p>Ahmed Ouarrali · Java / Spring Boot · Maroc · Mis à jour le 17 décembre 2026</p>
+      <p>Ahmed Ouarrali · Java / Spring Boot · Maroc · Mis à jour le 19 décembre 2026</p>
     </footer>
   </div>
 </body>
