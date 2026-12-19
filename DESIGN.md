@@ -34,18 +34,18 @@ Rules:
 
 - `--sage` is a status color, not a decorative accent. Keep it green in both themes.
 - Do not add a one-off accent variable. The amber variants intentionally resolve to `--gold`; the palette is already small.
-- Contrast is measured after animations settle. Reveal transitions must not be used as evidence of final contrast.
+- Contrast is measured after animations settle. Hover transitions must not be used as evidence of final contrast.
 
 ## Typography
 
-- **Display:** Newsreader, 500, tight leading (`1.06` hero, `1.1` section headings). Italic is used for the emphasised phrase in the hero.
+- **Display:** Newsreader, 500, tight leading (`1.06` hero, `1.1` section headings). Italic is reserved for small asides, never for one word of a headline.
 - **Body and UI:** Inter, 400/500/600, body `1.65`, small metadata `1.6`.
 - **Metadata:** JetBrains Mono, uppercase, `0.56`-`0.72rem`, letter-spacing `0.04`-`0.14em`.
 - Reading prose in cards, dialogs and notes is **0.9rem / 14.4px** at `1.65`; captions and secondary metadata are `0.62`-`0.68rem`. Purely structural mono labels may be smaller.
 - Headings use `text-wrap: balance`; paragraphs and list items use `text-wrap: pretty`.
 - Long prose is justified from **720px** up with `hyphens: auto`, `text-align-last: left` and `text-justify: inter-word`. Below 720px it stays left-aligned: narrow justified columns create rivers and stretched gaps.
 - Long prose is capped at **68ch**. Static pages use a **760px** wrap so the text keeps a readable measure while meta blocks and screenshots can run wider.
-- Fonts are self-hosted and preloaded, including the italic Newsreader face used above the fold. `font-display: optional` is deliberate: the page must not wait on a font.
+- Fonts are self-hosted and preloaded, including the italic Newsreader face used for small asides. `font-display: optional` is deliberate: the page must not wait on a font.
 
 ## Spacing and layout
 
@@ -72,7 +72,7 @@ Rules:
 - **Dock:** fixed bottom, 42px controls on desktop, 32px at 320px wide. It is navigation, not a toolbar; it must not cover the hero contact strip.
 - **Top pills:** language, theme and CV. Live inside a `<header>` landmark.
 - **Project card:** one thumbnail carousel, role, description, optional delivered scope, engineering notes, tags, explore action. The featured card is the first flagship.
-- **What I do:** four capability cards in a two-column grid. The fifth card spans both columns with a two-column feature layout: capability copy and a visible engineering note on the left, and an OdemLab at-a-glance panel with client, year, team and stack on the right. It stacks below 900px, so private team work is named without implying a public repository.
+- **What I do:** four capability blocks in a two-column grid. The fifth block spans both columns with a two-column feature layout: capability copy and a visible engineering note on the left, and an OdemLab at-a-glance panel with client, year, team and stack on the right. It stacks below 900px, so private team work is named without implying a public repository.
 - **Project dialog:** native `<dialog>`, focus trap, Escape, scroll lock, focus return. Tab wraps inside the dialog and lightbox.
 - **Static case-study pages:** the meta grid spans a final odd item across both columns, so a five-item record never leaves an empty cell. Three screenshots use either a full-width lead image plus two halves, or a three-up portrait row; both collapse to one column below 640px.
 - **Error and 404 states:** the React fallback is a `<main>` with automatic heading focus; both it and the 404 use a flat card-matched panel with a 2px gold top border, no shadow, and 100svh centering on mobile.
@@ -155,12 +155,12 @@ Rules that keep the page human:
 
 These are published AI-default tells, not one reviewer's taste:
 
-- Anthropic's own `frontend-design` guidance names the "template chrome" cluster: a tracked all-caps eyebrow above every heading, meta strings joined with middle dots (`A · B · C`), a mono face for small labels, and a `→` appended to link and button text. This page has all four.
-- Eyebrow guidance converges on a count. Use at most one per page, and only when it says what the heading cannot. mblode's rule flags more than two; Sleak's reference says the default is none. Seven sections carry one today.
-- Numbered markers belong to real sequences only. The section numbers and capability numbers are not a sequence a reader follows.
-- A single italic or colored word in a headline is listed as a default tell by Anthropic, Lookjar and nyrthoughts. The hero does it.
-- Colored left borders are "a Bootstrap alert in a suit" (SCALR) and part of the AI-detail cluster (NxtLevelCode). Eight exist.
-- Scroll-reveal fades hide content from fast scrollers, find-in-page and failed JavaScript, and can shift layout (Data Daily, freedesignmd, kruglov). Every section uses one.
+- Anthropic's own `frontend-design` guidance names the "template chrome" cluster: a tracked all-caps eyebrow above every heading, meta strings joined with middle dots (`A · B · C`), a mono face for small labels, and a `→` appended to link and button text. This page had all four at audit time.
+- Eyebrow guidance converges on a count. Use at most one per page, and only when it says what the heading cannot. mblode's rule flags more than two; Sleak's reference says the default is none. Seven sections carried one.
+- Numbered markers belong to real sequences only. The section numbers and capability numbers were not a sequence a reader follows.
+- A single italic or colored word in a headline is listed as a default tell by Anthropic, Lookjar and nyrthoughts. The hero did it.
+- Colored left borders are "a Bootstrap alert in a suit" (SCALR) and part of the AI-detail cluster (NxtLevelCode). Eight existed.
+- Scroll-reveal fades hide content from fast scrollers, find-in-page and failed JavaScript, and can shift layout (Data Daily, freedesignmd, kruglov). Every section used one.
 - The warm cream, serif, mono-label and accent combination is its own recognized cluster ("warm editorial", the "Claude look"). Lookjar's measured threshold: one habit is taste, three together read as generated. Cream is 4% of real homepages, a serif headline 13%, an italic word 2%. Swapping cream for another default just moves the trap. Keep the palette and remove the chrome around it.
 - Arrows on links earn their place only for "leaves the app" or next/previous. Visa and Hacktron say in-app navigation never shows the arrow; NN/g says use arrows sparingly because they are the weakest clickability cue.
 
@@ -178,3 +178,12 @@ These are published AI-default tells, not one reviewer's taste:
 - **Shimmer**: remove the infinite `photo-shimmer` on the hero portrait.
 
 Sources: [Anthropic frontend-design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md), [mblode eyebrow rule](https://github.com/mblode/agent-skills/blob/main/skills/ui-design/rules/slop-eyebrow-overuse.md), [Sleak eyebrows](https://github.com/aaoa-dev/Sleak/blob/main/references/section-eyebrows.md), [Lookjar: 65 sites measured](https://lookjar.com/blog/website-looks-ai-generated), [SCALR: 20 signs](https://scalr.sg/blog/20-signs-a-website-was-made-by-ai/), [NxtLevelCode: removing AI slop](https://nxtlevelcode.com/blog/remove-ai-slop-website-design/), [Data Daily: scroll fade is a UX antipattern](https://datadaily.news/scroll-fade-ux-antipattern), [freedesignmd: scroll reveal](https://freedesignmd.com/lexicon/scroll-reveal), [kruglov: scroll-triggered reveals](https://kruglov.net/en/blog/scroll-reveal-animations), [Visa link usage](https://design.visa.com/components/link/usage), [Hacktron links and buttons](https://design.hacktron.ai/design-system/ui-patterns/links-and-buttons), [NN/g clickable elements](https://www.nngroup.com/articles/clickable-elements/).
+
+### Status after the December 2026 pass
+
+Applied on branch `feat/anti-slop-pass`:
+
+- Removed: the section kickers and numbers (including the OdemLab aside label), the capability numbers, the education and stack indices, the italic hero word, the scroll and stagger reveals, the `.rise` card stagger, the capability and job card containers, seven of the eight colored left borders (the contact status stays), the language and tech-list dots, the portrait shimmer, and every arrow except the hero CTA and the dialog/lightbox next-previous controls.
+- Kept on purpose: the warm palette with Newsreader, Inter and JetBrains Mono, the availability eyebrow and status dots, the contact left border, and the project cards.
+- The pass also exposed a real contrast bug the hidden sections had masked: the 8px capability spec text ran at 2.4 to 4.0:1. It now uses `--muted` and passes WCAG AA.
+- Verified: `npm run build`, `npm run lint`, and the full Chromium Playwright suite (155 tests, including axe in both themes and a guard that the removed chrome stays removed).

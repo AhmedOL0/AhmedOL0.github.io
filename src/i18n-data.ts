@@ -36,19 +36,19 @@ type Dict = {
   dir: 'ltr' | 'rtl';
   meta: { title: string; description: string; ogTitle: string; ogDescription: string; imageAlt: string };
   nav: { home: string; whatIDo: string; work: string; experience: string; behind: string; contact: string; skipToContent: string; langChanged: string };
-  hero: { badge: string; titleA: string; titleEm: string; titleB: string; lede: string; ledeShort: string; ctaWork: string; ctaContact: string; avail: string };
+  hero: { badge: string; title: string; lede: string; ledeShort: string; ctaWork: string; ctaContact: string; avail: string };
   plate: { roleLabel: string; role: string; focusLabel: string; focus: string };
   whatIDo: {
-    kicker: string; title: string; sub: string; showDetails: string; showLess: string; proofStack: string; capabilities: Capability[];
-    odemlabAside: { ariaLabel: string; kicker: string; title: string; atLabel: string; atValue: string; teamLabel: string; teamValue: string; stackLabel: string; stackValue: string; linkLabel: string; noteLabel: string };
+    title: string; sub: string; showDetails: string; showLess: string; proofStack: string; capabilities: Capability[];
+    odemlabAside: { ariaLabel: string; title: string; atLabel: string; atValue: string; teamLabel: string; teamValue: string; stackLabel: string; stackValue: string; linkLabel: string; noteLabel: string };
   };
-  work: { kicker: string; title: string; sub: string; featured: string; otherTitle: string; showLess: string; showFewer: string; showMoreTags: string; walkthroughNote: string; notesSummary: string; approachLabel: string; outcomeLabel: string; decisionsLabel: string; differentlyLabel: string; caseStudyFacts: string; roleLabel: string; architectureLabel: string; qualityLabel: string; explore: string; close: string; discuss: string; screensLabel: string; galleryNote: string; previousProject: string; nextProject: string; previousScreen: string; nextScreen: string; enlarge: string; imageUnavailable: string; retryImage: string; projects: ProjectT[] };
-  exp: { kicker: string; title: string; latest: string; jobs: JobT[] };
-  edu: { kicker: string; title: string; sub: string; entries: EduT[] };
-  behind: { kicker: string; title: string; sub: string; layerLabel: string; stackLabel: string; usedInLabel: string; categories: TechCategory[] };
-  aboutMe: { kicker: string; title: string; sub: string; role: string; body: string; currentlyLabel: string; currentlyBuilding: string; currentlyOpen: string; interests: string[]; langsTitle: string; langs: { l: string; lvl: string }[] };
+  work: { title: string; sub: string; featured: string; otherTitle: string; showLess: string; showFewer: string; showMoreTags: string; walkthroughNote: string; notesSummary: string; approachLabel: string; outcomeLabel: string; decisionsLabel: string; differentlyLabel: string; caseStudyFacts: string; roleLabel: string; architectureLabel: string; qualityLabel: string; explore: string; close: string; discuss: string; screensLabel: string; galleryNote: string; previousProject: string; nextProject: string; previousScreen: string; nextScreen: string; enlarge: string; imageUnavailable: string; retryImage: string; projects: ProjectT[] };
+  exp: { title: string; latest: string; jobs: JobT[] };
+  edu: { title: string; sub: string; entries: EduT[] };
+  behind: { title: string; sub: string; layerLabel: string; stackLabel: string; usedInLabel: string; categories: TechCategory[] };
+  aboutMe: { title: string; sub: string; role: string; body: string; currentlyLabel: string; currentlyBuilding: string; currentlyOpen: string; interests: string[]; langsTitle: string; langs: { l: string; lvl: string }[] };
   contact: {
-    kicker: string; title: string; sub: string; subEm: string; subEnd: string;
+    title: string; sub: string; subEm: string; subEnd: string;
     name: string; email: string; msg: string;
     send: string; sending: string; success: string; error: string;
     mailto: string;
@@ -85,7 +85,7 @@ const en: Dict = {
   },
   nav: { home: 'Home', whatIDo: 'What I Do', work: 'Work', experience: 'Experience', behind: 'Tech Stack', contact: 'Contact', skipToContent: 'Skip to content', langChanged: 'Language changed to English' },
   hero: {
-    badge: 'Open to a final-year engineering internship (PFE)', titleA: 'I build the backend and ', titleEm: 'the screen', titleB: ' that uses it.',
+    badge: 'Open to a final-year engineering internship (PFE)', title: 'I build the backend and the screen that uses it.',
     lede: 'I\'m Ahmed Ouarrali. Most of my work is Java and Spring Boot on the server, with Angular, React or Next.js on the client. I\'m looking for a final-year internship (PFE), Feb-Jun 2027. I like APIs that are written down, tests that catch real failures, and deploys I can undo.',
     ledeShort: 'I\'m Ahmed Ouarrali. Java and Spring Boot on the server, Angular or React on the client. Looking for a PFE, Feb-Jun 2027.',
     ctaWork: 'See the projects', ctaContact: 'Email me about a PFE',
@@ -96,7 +96,7 @@ const en: Dict = {
     focusLabel: 'FOCUS', focus: 'BACKEND SYSTEMS & FULL-STACK',
   },
   whatIDo: {
-    kicker: 'What I do', title: 'Backend work, and the screens that use it.',
+    title: 'Backend work, and the screens that use it.',
     sub: 'I build Spring Boot services and the Angular, React or Next.js screens that use them. Some of that work is private; the case studies show what I can share.',
     showDetails: 'Details', showLess: 'Less',
     proofStack: 'Stack',
@@ -109,7 +109,6 @@ const en: Dict = {
     ],
     odemlabAside: {
       ariaLabel: 'OdemLab at a glance',
-      kicker: 'Private team project',
       title: 'OdemLab',
       atLabel: 'At',
       atValue: 'Zorium, 2026',
@@ -122,7 +121,7 @@ const en: Dict = {
     },
   },
   work: {
-    kicker: 'Selected work', title: 'Projects I can walk you through.',
+    title: 'Projects I can walk you through.',
     sub: 'Three detailed case studies, plus four shorter project pages.',
     featured: 'Featured case study', otherTitle: 'More projects',
     showLess: 'show less', showFewer: 'Show fewer tags', showMoreTags: 'Show {count} more tags',
@@ -133,7 +132,7 @@ const en: Dict = {
     previousProject: 'Previous project', nextProject: 'Next project', previousScreen: 'Previous screen', nextScreen: 'Next screen', enlarge: 'Enlarge screen', imageUnavailable: 'Preview unavailable', retryImage: 'Retry image',
     projects: [
       { title: 'OdemLab: skincare commerce platform', year: '2026', kind: 'Team of 4 · Private repo', heading: 'OdemLab', lead: 'd',
-        cardRole: 'Backend modules · web · order flow',
+        cardRole: 'Backend modules, web, order flow',
         description: 'Team-of-four skincare commerce platform with AI diagnosis and a React Native storefront. I built the backend business modules, web storefront/back-office, order flow, shared design system and purchase funnel.',
         highlight: 'Orders are priced server-side, guarded by a state machine and idempotency: clients cannot change an amount and duplicate orders are blocked. Frontend runtime types are generated from OpenAPI schemas (52 DTOs) and CI fails on any drift.',
         result: 'Flyway migrations replay from an empty database, with a duplicate-version test. Admin notifications send email immediately through PostgreSQL NOTIFY/LISTEN and stay in sync across browser tabs.',
@@ -143,11 +142,11 @@ const en: Dict = {
         links: [{ label: 'Engineering gaps', href: '/work/odemlab/engineering-gaps/' }],
         linkHref: '/work/odemlab/', linkLabel: 'Architecture note' },
       { title: 'ProcureFlow: B2B procurement platform', year: '2026', kind: 'Full-stack \u00b7 Spring Boot & Angular', heading: 'ProcureFlow', lead: 'F',
-        cardRole: 'Requests · approvals · budgets · AI copilot',
+        cardRole: 'Requests, approvals, budgets, AI copilot',
         description: 'A multi-tenant B2B procurement platform: requests, approvals, suppliers, orders, invoices and budgets. Requests move through a stepped approval workflow with bounded delegation, and budget is reserved atomically on approval.',
         highlight: 'Multi-tenant isolation: cross-tenant access answers 404, never 403. Amounts are recomputed server-side with idempotency keys, and frontend types are generated from the API contract.',
         result: 'JWT refresh-token rotation, a bilingual FR/EN interface, and an AI copilot behind a provider port. The copilot is disabled by default; there is no live provider proof yet.',
-        role: 'Solo full-stack \u00b7 52 days \u00b7 378 non-Dependabot commits. Multi-tenant procurement workflows, approvals, budgets, data isolation and the AI copilot.',
+        role: 'Solo full-stack, 52 days, 382 non-Dependabot commits. Multi-tenant procurement workflows, approvals, budgets, data isolation and the AI copilot.',
         architecture: 'Spring Boot 4.1.3 modular monolith on Java 25 LTS, Angular 21 SPA, PostgreSQL/MongoDB, Flyway, short-lived JWT with rotation, Docker.',
         quality: '247 integration tests + 123 unit/ArchUnit; 91.8% line / 73.3% branch (CI JaCoCo artifact); PIT 99% (100 of 101 mutants killed); 85 Vitest; 121 Playwright runs. Tenant isolation, atomic budget reservation, automated module-boundary checks.',
         decisions: [
@@ -169,13 +168,13 @@ const en: Dict = {
         ],
         linkLabel: 'Read the case study', linkHref: '/work/procureflow/' },
       { title: 'MediCare: clinic management platform', year: '2025', kind: 'Internship · Full-stack', heading: 'MediCare', lead: 'Care',
-        cardRole: 'Booking · schedules · patient records',
+        cardRole: 'Booking, schedules, patient records',
         description: 'A clinic management platform with specialty search, online booking, schedules and patient records. Three role spaces: patient, doctor and admin.',
         highlight: 'Separate spaces for patients, doctors and admins, with slot checks that prevent double bookings at write time.',
         result: 'Specialty search, online booking and patient records in one workflow.',
         linkHref: '/work/medicare/', linkLabel: 'Read the case study' },
       { title: 'FitTrack: training platform', year: '2025', kind: 'Team of 2 · Full-stack', heading: 'FitTrack', lead: 'i',
-        cardRole: 'Programmes · health profile · admin',
+        cardRole: 'Programmes, health profile, admin',
         description: 'A personal fitness web app for training programmes, sessions and performance logs, with a health profile (BMI, daily energy), exercise library and admin area.',
         highlight: 'Programme and session flows, health metrics and a full admin area for the exercise library.',
         result: 'Admin area plus a personal health profile with BMI and daily energy.',
@@ -183,7 +182,7 @@ const en: Dict = {
         architecture: 'Spring Boot, Next.js/React, MySQL, Docker.',
         linkHref: '/work/fittrack/', linkLabel: 'Read the case study' },
       { title: 'Smart Campus Companion', year: '2026', kind: 'Team of 4 · Flutter', heading: 'Campus', lead: 'a',
-        cardRole: 'QR rooms · AR view · bookings',
+        cardRole: 'QR rooms, AR view, bookings',
         description: 'A Flutter campus app: scan QR codes on room doors to open a room sheet with capacity and equipment, plus an AR view. Timetable, bookings, moderated announcements and incident reports across three roles.',
         highlight: 'QR-to-room sheet with an AR view; timetable, bookings, moderated announcements and incident reports across three roles.',
         result: 'Three role spaces; QR room sheets and an AR view.',
@@ -191,13 +190,13 @@ const en: Dict = {
         architecture: 'Flutter, Firebase/Firestore, Riverpod, ARCore/ARKit.',
         linkHref: '/work/smart-campus/', linkLabel: 'Read the case study' },
       { title: 'SmartSummarizer', year: '2025', kind: 'Team of 4 · NLP', heading: 'Summarizer', lead: 'u',
-        cardRole: 'Summaries · quizzes · mind maps',
+        cardRole: 'Summaries, quizzes, mind maps',
         description: 'A team project that turns course PDFs into study tools: summaries, audio, quizzes and mind maps using CamemBERT and Groq.',
         highlight: 'PDFs become summaries and quizzes through CamemBERT extraction and Groq generation.',
         result: 'Team-built NLP study tool with summaries, quiz and mind-map outputs.',
         linkHref: '/work/smart-summarizer/', linkLabel: 'Read the case study' },
       { title: 'Cane counting system', year: '2024 · DUT thesis', kind: 'Embedded · Final-year project', heading: 'IoT', lead: 'T',
-        cardRole: 'Laser sensing · firmware · dashboard',
+        cardRole: 'Laser sensing, firmware, dashboard',
         description: 'An ESP8266 counting system using a laser sensor to count canes on a production line, with an OLED display and Wi-Fi dashboard.',
         highlight: 'Laser sensing with on-device counting and a Wi-Fi dashboard.',
         result: 'Production-line prototype with OLED display and a PHP/MySQL dashboard.',
@@ -205,7 +204,7 @@ const en: Dict = {
     ],
   },
   exp: {
-    kicker: 'Track record', title: 'The roles I\'ve held.', latest: 'Latest role',
+    title: 'The roles I\'ve held.', latest: 'Latest role',
     jobs: [
       { when: 'JUN 2026 – SEP 2026 · AGADIR, ON-SITE', title: 'End-of-year internship (PFA): Full-Stack Developer', org: 'Zorium, Technoparc Agadir', where: 'OdemLab platform · team of four',
         tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Redis', 'Next.js', 'React', 'TypeScript', 'Docker', 'Google Cloud Run', 'GitHub Actions'],
@@ -222,14 +221,14 @@ const en: Dict = {
     ],
   },
   edu: {
-    kicker: 'Education', title: 'The two programs behind the work.', sub: 'What I studied, and what it changed.',
+    title: 'The two programs behind the work.', sub: 'What I studied, and what it changed.',
     entries: [
       { years: '2024 – Present', title: 'Engineering Cycle, Software Engineering', school: 'ENSIASD · Ibn Zohr University, Taroudant', desc: 'Artificial intelligence, data science, software architecture.' },
       { years: '2022 – 2024 · With honors', title: 'DUT, Embedded Computer Engineering', school: 'EST Oujda, École Supérieure de Technologie', desc: 'Embedded systems, IoT, firmware: ESP32/ESP8266, Arduino, Raspberry Pi. Thesis: laser-based cane counting system.' },
     ],
   },
   behind: {
-    kicker: 'Tech stack', title: 'The tools I reach for.',
+    title: 'The tools I reach for.',
     sub: 'The ones I use most. The CV has the longer list.',
     layerLabel: 'Layer', stackLabel: 'Stack', usedInLabel: 'Used in',
     categories: [
@@ -248,17 +247,17 @@ const en: Dict = {
     ],
   },
   aboutMe: {
-    kicker: 'About me', title: 'How I got here.',
+    title: 'How I got here.',
     sub: 'The short version.',
     role: 'Engineering student \u00b7 Full-stack developer',
     body: 'I started with embedded systems: sensors, firmware, a cane-counting device for my DUT thesis. That is where I learned that a product is only as good as the parts you cannot see. I moved to backend for the same reason: orders, permissions, migrations and failure states are where the real decisions live. I still care about the interface, but I start with the system behind it.',
-    currentlyLabel: 'Currently', currentlyBuilding: 'carrying post-tag hardening and the QA-craft pass on Java 25 LTS / Spring Boot 4.1.3 in', currentlyOpen: 'Open for a PFE internship · February-June 2027.',
-    interests: ['Martial arts · gym training', 'Public GitHub projects'],
+    currentlyLabel: 'Currently', currentlyBuilding: 'carrying post-tag hardening on Java 25 LTS / Spring Boot 4.1.3 in', currentlyOpen: 'Open for a PFE internship, February-June 2027.',
+    interests: ['Martial arts and gym training', 'Public GitHub projects'],
     langsTitle: 'Languages',
     langs: [{ l: 'Arabic', lvl: 'native' }, { l: 'French', lvl: 'professional' }, { l: 'English', lvl: 'professional' }],
   },
   contact: {
-    kicker: 'Contact', title: 'Let\'s talk about your PFE.',
+    title: 'Let\'s talk about your PFE.',
     sub: 'Looking for a ', subEm: 'PFE internship', subEnd: ', backend or full-stack, Morocco or Europe, on-site or remote. I usually reply within a day.',
     name: 'Your name', email: 'Email address',
     msg: 'Project details', send: 'Send message', sending: 'Sending…',
@@ -271,7 +270,7 @@ const en: Dict = {
     direct: 'Direct email', loc: 'Morocco', linkedin: 'LinkedIn', github: 'GitHub',
     briefStatus: 'OPEN FOR PFE · 2027', briefRolesLabel: 'Roles', briefRoles: 'Backend · Full-stack', briefLocationLabel: 'Location', briefLocation: 'Morocco · UTC+1 · open to Europe · on-site or remote', briefReplyLabel: 'Reply',
     copy: 'Copy', copied: 'Copied', copyEmail: 'Copy email address',
-    privacy: 'Contact form via Web3Forms · GoatCounter page views and performance/error events · no cookies or advertising trackers.',
+    privacy: 'Contact form via Web3Forms. GoatCounter records page views and performance/error events. No cookies or advertising trackers.',
   },
   footer: { top: 'Top', elsewhere: 'Elsewhere', explore: 'Explore', built: 'Built in Morocco \u00b7 Last updated December 2026 \u00b7 GoatCounter page views + performance/error events \u00b7 no cookies or ad trackers' },
   dock: { home: 'Home', whatIDo: 'What I Do', work: 'Work', contact: 'Contact', lang: 'Language', nav: 'Quick navigation', footerNav: 'Footer navigation', toggleLight: 'Switch to light mode', toggleDark: 'Switch to dark mode', resume: 'Résumé', cvFullStack: 'Full-Stack CV', cvQA: 'QA Automation CV', linkedin: 'LinkedIn', github: 'GitHub', email: 'Email', backToTop: 'Back to top' },
@@ -294,7 +293,7 @@ const fr: Dict = {
   },
   nav: { home: 'Accueil', whatIDo: 'Ce que je fais', work: 'Projets', experience: 'Parcours', behind: 'Technologies', contact: 'Contact', skipToContent: 'Aller au contenu', langChanged: 'Langue changée en français' },
   hero: {
-    badge: 'Recherche stage de fin d\u2019\u00e9tudes (PFE)', titleA: 'Je construis le backend et ', titleEm: 'l\u2019\u00e9cran', titleB: ' qui l\u2019utilise.',
+    badge: 'Recherche stage de fin d\u2019\u00e9tudes (PFE)', title: 'Je construis le backend et l\u2019\u00e9cran qui l\u2019utilise.',
     lede: 'Je suis Ahmed Ouarrali. Je travaille surtout en Java et Spring Boot c\u00f4t\u00e9 serveur, avec Angular, React ou Next.js c\u00f4t\u00e9 client. Je cherche un stage de fin d\u2019\u00e9tudes (PFE), f\u00e9vrier-juin 2027. J\u2019aime les API \u00e9crites noir sur blanc, les tests qui d\u00e9tectent de vraies erreurs et les d\u00e9ploiements que je peux annuler.',
     ledeShort: 'Je suis Ahmed Ouarrali. Java et Spring Boot c\u00f4t\u00e9 serveur, Angular ou React c\u00f4t\u00e9 client. Stage PFE, f\u00e9vrier-juin 2027.',
     ctaWork: 'Voir les projets', ctaContact: 'M\u2019\u00e9crire pour un PFE',
@@ -305,7 +304,7 @@ const fr: Dict = {
     focusLabel: 'FOCUS', focus: 'SYST\u00c8MES BACKEND & FULL-STACK',
   },
   whatIDo: {
-    kicker: 'Ce que je fais', title: 'Le backend, et les \u00e9crans qui l\u2019utilisent.',
+    title: 'Le backend, et les \u00e9crans qui l\u2019utilisent.',
     sub: 'Je construis des services Spring Boot et les \u00e9crans Angular, React ou Next.js qui les utilisent. Une partie de ce travail est priv\u00e9e ; les \u00e9tudes de cas montrent ce que je peux partager.',
     showDetails: 'D\u00e9tails', showLess: 'Moins',
     proofStack: 'Stack',
@@ -318,7 +317,6 @@ const fr: Dict = {
     ],
     odemlabAside: {
       ariaLabel: 'OdemLab en bref',
-      kicker: 'Projet d\u2019\u00e9quipe priv\u00e9',
       title: 'OdemLab',
       atLabel: 'Chez',
       atValue: 'Zorium, 2026',
@@ -331,7 +329,7 @@ const fr: Dict = {
     },
   },
   work: {
-    kicker: 'Projets', title: 'Des projets que je peux vous expliquer.',
+    title: 'Des projets que je peux vous expliquer.',
     sub: 'Trois \u00e9tudes de cas d\u00e9taill\u00e9es, et quatre projets pr\u00e9sent\u00e9s plus bri\u00e8vement.',
     featured: '\u00c9tude de cas \u00e0 la une', otherTitle: 'Autres projets',
     showLess: 'voir moins', showFewer: 'Afficher moins', showMoreTags: 'Afficher {count} autres tags',
@@ -342,7 +340,7 @@ const fr: Dict = {
     previousProject: 'Projet pr\u00e9c\u00e9dent', nextProject: 'Projet suivant', previousScreen: '\u00c9cran pr\u00e9c\u00e9dent', nextScreen: '\u00c9cran suivant', enlarge: 'Agrandir l\u2019\u00e9cran', imageUnavailable: 'Aper\u00e7u indisponible', retryImage: 'R\u00e9essayer l\u2019image',
     projects: [
       { title: 'OdemLab : plateforme e-commerce soins', year: '2026', kind: '\u00c9quipe de 4 \u00b7 D\u00e9p\u00f4t priv\u00e9', heading: 'OdemLab', lead: 'd',
-        cardRole: 'Modules m\u00e9tier \u00b7 web \u00b7 commandes',
+        cardRole: 'Modules m\u00e9tier, web, commandes',
         description: 'Plateforme de soins de la peau d\u00e9velopp\u00e9e en \u00e9quipe de quatre, avec diagnostic IA et boutique React Native. J\u2019ai construit les modules m\u00e9tier backend, la vitrine web/back-office, le tunnel de commande, le syst\u00e8me de design partag\u00e9 et le tunnel d\u2019achat.',
         highlight: 'Les commandes sont tarif\u00e9es c\u00f4t\u00e9 serveur, prot\u00e9g\u00e9es par une machine \u00e0 \u00e9tats et l\u2019idempotence : un client ne peut pas modifier un montant et une commande ne peut pas \u00eatre cr\u00e9\u00e9e deux fois. Les types runtime du frontend sont g\u00e9n\u00e9r\u00e9s depuis les sch\u00e9mas OpenAPI (52 DTO) et la CI \u00e9choue \u00e0 la moindre d\u00e9rive.',
         result: 'Les migrations Flyway se rejouent depuis une base vide, avec un test de version dupliqu\u00e9e. Les notifications admin envoient les e-mails imm\u00e9diatement via PostgreSQL NOTIFY/LISTEN et restent synchronis\u00e9es entre les onglets.',
@@ -352,11 +350,11 @@ const fr: Dict = {
         links: [{ label: 'Gaps d\u2019ing\u00e9nierie', href: '/work/odemlab/engineering-gaps/' }],
         linkHref: '/work/odemlab/', linkLabel: 'Note d\u2019architecture' },
       { title: 'ProcureFlow : approvisionnement B2B', year: '2026', kind: 'Full-stack \u00b7 Spring Boot & Angular', heading: 'ProcureFlow', lead: 'F',
-        cardRole: 'Demandes \u00b7 approbations \u00b7 budgets \u00b7 copilote IA',
+        cardRole: 'Demandes, approbations, budgets, copilote IA',
         description: 'Plateforme d\u2019achats B2B multi-tenant : demandes, approbations, fournisseurs, commandes, factures et budgets. Les demandes suivent un circuit d\u2019approbation \u00e0 paliers avec d\u00e9l\u00e9gation born\u00e9e, et le budget est r\u00e9serv\u00e9 atomiquement \u00e0 l\u2019approbation.',
         highlight: 'Isolement multi-tenant : les acc\u00e8s inter-tenant r\u00e9pondent 404, jamais 403. Les montants sont recalcul\u00e9s c\u00f4t\u00e9 serveur avec des cl\u00e9s d\u2019idempotence, et les types du frontend sont g\u00e9n\u00e9r\u00e9s depuis le contrat d\u2019API.',
         result: 'Rotation des jetons JWT, interface bilingue FR/EN et copilote IA derri\u00e8re une interface de fournisseur. Le copilote est d\u00e9sactiv\u00e9 par d\u00e9faut ; il n\u2019y a pas encore de validation avec un fournisseur r\u00e9el.',
-        role: 'Solo full-stack \u00b7 52 jours \u00b7 378 commits hors Dependabot. Workflows d\u2019approvisionnement multi-tenant, approbations, budgets, isolation des donn\u00e9es et copilote IA.',
+        role: 'Solo full-stack, 52 jours, 382 commits hors Dependabot. Workflows d\u2019approvisionnement multi-tenant, approbations, budgets, isolation des donn\u00e9es et copilote IA.',
         architecture: 'Monolithe modulaire Spring Boot 4.1.3 sur Java 25 LTS, SPA Angular 21, PostgreSQL/MongoDB, Flyway, JWT courts avec rotation, Docker.',
         quality: '247 tests d\u2019int\u00e9gration + 123 tests unitaires/ArchUnit ; 91,8 % de lignes / 73,3 % de branches (artefact CI JaCoCo) ; PIT 99 % (100 mutants tu\u00e9s sur 101) ; 85 Vitest ; 121 ex\u00e9cutions Playwright. Isolation des tenants, r\u00e9servation budg\u00e9taire atomique, fronti\u00e8res de modules v\u00e9rifi\u00e9es automatiquement.',
         decisions: [
@@ -378,13 +376,13 @@ const fr: Dict = {
         ],
         linkLabel: 'Lire l\u2019\u00e9tude de cas', linkHref: '/work/procureflow/' },
       { title: 'MediCare : plateforme de gestion de cabinet', year: '2025', kind: 'Stage \u00b7 Full-stack', heading: 'MediCare', lead: 'Care',
-        cardRole: 'R\u00e9servation \u00b7 plannings \u00b7 dossiers patients',
+        cardRole: 'R\u00e9servation, plannings, dossiers patients',
         description: 'Plateforme de gestion de cabinet m\u00e9dical avec recherche par sp\u00e9cialit\u00e9, r\u00e9servation en ligne, plannings et dossiers patients. Trois espaces : patient, m\u00e9decin et administrateur.',
         highlight: 'Espaces s\u00e9par\u00e9s pour patients, m\u00e9decins et administrateurs, avec contr\u00f4le des cr\u00e9neaux qui emp\u00eache les doubles r\u00e9servations \u00e0 l\u2019\u00e9criture.',
         result: 'Recherche par sp\u00e9cialit\u00e9, r\u00e9servation en ligne et dossiers patients dans un seul parcours.',
         linkHref: '/fr/work/medicare/', linkLabel: 'Lire l\u2019\u00e9tude de cas' },
       { title: 'FitTrack : suivi sportif', year: '2025', kind: '\u00c9quipe de 2 \u00b7 Full-stack', heading: 'FitTrack', lead: 'i',
-        cardRole: 'Programmes \u00b7 profil sant\u00e9 \u00b7 admin',
+        cardRole: 'Programmes, profil sant\u00e9, admin',
         description: 'Application web de fitness personnel pour les programmes, s\u00e9ances et performances, avec profil sant\u00e9 (IMC, d\u00e9pense \u00e9nerg\u00e9tique), biblioth\u00e8que d\u2019exercices et espace admin.',
         highlight: 'Parcours programmes/s\u00e9ances, indicateurs sant\u00e9 et espace admin pour la biblioth\u00e8que d\u2019exercices.',
         result: 'Espace admin et profil sant\u00e9 avec IMC et d\u00e9pense \u00e9nerg\u00e9tique.',
@@ -392,7 +390,7 @@ const fr: Dict = {
         architecture: 'Spring Boot, Next.js/React, MySQL, Docker.',
         linkHref: '/fr/work/fittrack/', linkLabel: 'Lire l\u2019\u00e9tude de cas' },
       { title: 'Smart Campus Companion', year: '2026', kind: '\u00c9quipe de 4 \u00b7 Flutter', heading: 'Campus', lead: 'a',
-        cardRole: 'Salles QR \u00b7 vue RA \u00b7 r\u00e9servations',
+        cardRole: 'Salles QR, vue RA, r\u00e9servations',
         description: 'Application Flutter de campus : scan des QR codes sur les portes pour ouvrir une fiche salle (capacit\u00e9, \u00e9quipements) avec vue RA. Emploi du temps, r\u00e9servations, annonces mod\u00e9r\u00e9es et signalements sur trois r\u00f4les.',
         highlight: 'Fiche salle par QR code avec vue RA ; emploi du temps, r\u00e9servations, annonces mod\u00e9r\u00e9es et signalements sur trois r\u00f4les.',
         result: 'Trois espaces ; fiches salle par QR code et vue RA.',
@@ -400,13 +398,13 @@ const fr: Dict = {
         architecture: 'Flutter, Firebase/Firestore, Riverpod, ARCore/ARKit.',
         linkHref: '/fr/work/smart-campus/', linkLabel: 'Lire l\u2019\u00e9tude de cas' },
       { title: 'SmartSummarizer', year: '2025', kind: '\u00c9quipe de 4 \u00b7 NLP', heading: 'R\u00e9sumeur', lead: 'u',
-        cardRole: 'R\u00e9sum\u00e9s \u00b7 quiz \u00b7 cartes mentales',
+        cardRole: 'R\u00e9sum\u00e9s, quiz, cartes mentales',
         description: 'Projet d\u2019\u00e9quipe qui transforme les PDF de cours en outils d\u2019\u00e9tude : r\u00e9sum\u00e9s, audio, quiz et cartes mentales avec CamemBERT et Groq.',
         highlight: 'Les PDF deviennent des r\u00e9sum\u00e9s et des quiz via l\u2019extraction CamemBERT et la g\u00e9n\u00e9ration Groq.',
         result: 'Outil d\u2019\u00e9tude NLP construit en \u00e9quipe, avec r\u00e9sum\u00e9s, quiz et cartes mentales.',
         linkHref: '/fr/work/smart-summarizer/', linkLabel: 'Lire l\u2019\u00e9tude de cas' },
       { title: 'Syst\u00e8me de comptage de cannes', year: '2024 \u00b7 PFE DUT', kind: 'Embarqu\u00e9 \u00b7 Projet de fin d\u2019\u00e9tudes', heading: 'IoT', lead: 'T',
-        cardRole: 'Capteur laser \u00b7 firmware \u00b7 dashboard',
+        cardRole: 'Capteur laser, firmware, dashboard',
         description: 'Syst\u00e8me de comptage bas\u00e9 sur ESP8266 utilisant un capteur laser pour compter les cannes sur une ligne de production, avec affichage OLED et tableau de bord Wi-Fi.',
         highlight: 'D\u00e9tection laser embarqu\u00e9e avec comptage local et tableau de bord Wi-Fi.',
         result: 'Prototype de ligne de production avec affichage OLED et tableau de bord PHP/MySQL.',
@@ -414,7 +412,7 @@ const fr: Dict = {
     ],
   },
   exp: {
-    kicker: 'Parcours', title: 'Les postes que j\u2019ai occup\u00e9s.', latest: 'Poste le plus r\u00e9cent',
+    title: 'Les postes que j\u2019ai occup\u00e9s.', latest: 'Poste le plus r\u00e9cent',
     jobs: [
       { when: 'JUIN 2026 \u2013 SEPT. 2026 \u00b7 AGADIR, SUR SITE', title: 'Stage de fin d\u2019ann\u00e9e (PFA) : D\u00e9veloppeur Full-Stack', org: 'Zorium, Technoparc Agadir', where: 'Plateforme OdemLab \u00b7 \u00e9quipe de quatre',
         tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Redis', 'Next.js', 'React', 'TypeScript', 'Docker', 'Google Cloud Run', 'GitHub Actions'],
@@ -431,14 +429,14 @@ const fr: Dict = {
     ],
   },
   edu: {
-    kicker: 'Formation', title: 'Les deux programmes derri\u00e8re ce travail.', sub: 'Ce que j\u2019ai \u00e9tudi\u00e9, et ce que \u00e7a a chang\u00e9.',
+    title: 'Les deux programmes derri\u00e8re ce travail.', sub: 'Ce que j\u2019ai \u00e9tudi\u00e9, et ce que \u00e7a a chang\u00e9.',
     entries: [
       { years: '2024 \u2013 Pr\u00e9sent', title: 'Cycle ing\u00e9nieur, G\u00e9nie logiciel', school: 'ENSIASD \u00b7 Universit\u00e9 Ibn Zohr, Taroudant', desc: 'Intelligence artificielle, science des donn\u00e9es, architecture logicielle.' },
       { years: '2022 \u2013 2024 \u00b7 Mention bien', title: 'DUT, G\u00e9nie informatique embarqu\u00e9', school: 'EST Oujda, \u00c9cole Sup\u00e9rieure de Technologie', desc: 'Syst\u00e8mes embarqu\u00e9s, IoT, firmware : ESP32/ESP8266, Arduino, Raspberry Pi. Projet de fin d\u2019\u00e9tudes : syst\u00e8me de comptage de cannes par laser.' },
     ],
   },
   behind: {
-    kicker: 'Technologies', title: 'Les outils que j\u2019utilise.',
+    title: 'Les outils que j\u2019utilise.',
     sub: 'Ceux que j\u2019utilise le plus. Le CV a la liste compl\u00e8te.',
     layerLabel: 'Couche', stackLabel: 'Stack', usedInLabel: 'Utilis\u00e9 dans',
     categories: [
@@ -457,17 +455,17 @@ const fr: Dict = {
     ],
   },
   aboutMe: {
-    kicker: 'Profil', title: 'Comment j\u2019en suis arriv\u00e9 l\u00e0.',
+    title: 'Comment j\u2019en suis arriv\u00e9 l\u00e0.',
     sub: 'La version courte.',
     role: '\u00c9l\u00e8ve-ing\u00e9nieur \u00b7 D\u00e9veloppeur full-stack',
     body: 'J\u2019ai commenc\u00e9 par l\u2019embarqu\u00e9 : capteurs, firmware, un syst\u00e8me de comptage de cannes pour mon projet de DUT. C\u2019est l\u00e0 que j\u2019ai compris qu\u2019un produit vaut ce que valent ses parties invisibles. Je suis pass\u00e9 au backend pour la m\u00eame raison : commandes, permissions, migrations et \u00e9tats d\u2019\u00e9chec sont l\u00e0 o\u00f9 se prennent les vraies d\u00e9cisions. L\u2019interface compte toujours, mais je commence par le syst\u00e8me derri\u00e8re.',
-    currentlyLabel: 'En ce moment', currentlyBuilding: 'je poursuis le durcissement post-tag et la passe QA sur Java 25 LTS / Spring Boot 4.1.3 dans', currentlyOpen: 'Ouvert \u00e0 un stage PFE \u00b7 f\u00e9vrier-juin 2027.',
-    interests: ['Arts martiaux \u00b7 entra\u00eenement en salle', 'D\u00e9p\u00f4ts publics sur GitHub'],
+    currentlyLabel: 'En ce moment', currentlyBuilding: 'je poursuis le durcissement post-tag sur Java 25 LTS / Spring Boot 4.1.3 dans', currentlyOpen: 'Ouvert \u00e0 un stage PFE, f\u00e9vrier-juin 2027.',
+    interests: ['Arts martiaux et entra\u00eenement en salle', 'D\u00e9p\u00f4ts publics sur GitHub'],
     langsTitle: 'Langues',
     langs: [{ l: 'Arabe', lvl: 'maternelle' }, { l: 'Fran\u00e7ais', lvl: 'professionnel' }, { l: 'Anglais', lvl: 'professionnel' }],
   },
   contact: {
-    kicker: 'Contact', title: 'Parlons de votre PFE.',
+    title: 'Parlons de votre PFE.',
     sub: 'Je cherche un ', subEm: 'stage PFE', subEnd: ', backend ou full-stack, Maroc ou Europe, sur site ou \u00e0 distance. Je r\u00e9ponds g\u00e9n\u00e9ralement en moins de 24 heures.',
     name: 'Votre nom', email: 'Adresse e-mail',
     msg: 'D\u00e9tails du projet', send: 'Envoyer', sending: 'Envoi…',
@@ -480,7 +478,7 @@ const fr: Dict = {
     direct: 'E-mail direct', loc: 'Maroc', linkedin: 'LinkedIn', github: 'GitHub',
     briefStatus: 'OUVERT PFE \u00b7 2027', briefRolesLabel: 'R\u00f4les', briefRoles: 'Backend \u00b7 Full-stack', briefLocationLabel: 'Localisation', briefLocation: 'Maroc \u00b7 UTC+1 \u00b7 ouvert \u00e0 l\u2019Europe \u00b7 sur site ou \u00e0 distance', briefReplyLabel: 'R\u00e9ponse',
     copy: 'Copier', copied: 'Copi\u00e9', copyEmail: 'Copier l\u2019adresse e-mail',
-    privacy: 'Formulaire via Web3Forms \u00b7 pages vues et \u00e9v\u00e9nements de performance/erreur GoatCounter \u00b7 pas de cookies ni de traceurs publicitaires.',
+    privacy: 'Formulaire via Web3Forms. GoatCounter enregistre les pages vues et les \u00e9v\u00e9nements de performance/erreur. Pas de cookies ni de traceurs publicitaires.',
   },
   footer: { top: 'Haut', elsewhere: 'Ailleurs', explore: 'Explorer', built: 'Construit au Maroc \u00b7 Mis \u00e0 jour en d\u00e9cembre 2026 \u00b7 pages vues + \u00e9v\u00e9nements performance/erreur GoatCounter \u00b7 pas de cookies ni de traceurs publicitaires' },
   dock: { home: 'Accueil', whatIDo: 'Ce que je fais', work: 'Projets', contact: 'Contact', lang: 'Langue', nav: 'Navigation rapide', footerNav: 'Navigation du pied de page', toggleLight: 'Passer en mode clair', toggleDark: 'Passer en mode sombre', resume: 'CV', cvFullStack: 'CV Full-Stack', cvQA: 'CV QA Automatisation', linkedin: 'LinkedIn', github: 'GitHub', email: 'E-mail', backToTop: 'Retour en haut' },

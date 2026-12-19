@@ -227,7 +227,7 @@ export default function ProjectDialog({ project, gallery, tags, position, total,
               </ul>
               {project.differentlyHref && (
                 <a className="pd-differently-link" href={project.differentlyHref} target="_blank" rel="noopener noreferrer">
-                  {t.work.caseStudyFacts}<span aria-hidden="true">&rarr;</span>
+                  {t.work.caseStudyFacts}
                 </a>
               )}
             </div>
@@ -241,7 +241,7 @@ export default function ProjectDialog({ project, gallery, tags, position, total,
             <div className="pd-links">
               {project.links.map((link) => (
                 <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
-                  {link.label}<span aria-hidden="true">&rarr;</span>
+                  {link.label}
                 </a>
               ))}
             </div>
@@ -270,11 +270,11 @@ export default function ProjectDialog({ project, gallery, tags, position, total,
                 target={linkExternal ? '_blank' : undefined}
                 rel={linkExternal ? 'noopener noreferrer' : undefined}
               >
-                {project.linkLabel}<span className="arr">&rarr;</span>
+                {project.linkLabel}
               </a>
             )}
             <button type="button" className="btn btn-gold btn-sm" onClick={() => onDiscuss(project.title)}>
-              {t.work.discuss}<span className="arr">&rarr;</span>
+              {t.work.discuss}
             </button>
           </div>
         </div>
