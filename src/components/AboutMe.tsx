@@ -5,7 +5,7 @@ import { useLang } from '../i18n-data';
 export default function AboutMe() {
   const { t } = useLang();
   return (
-    <Section id="about" num="06" kicker={t.aboutMe.kicker} title={t.aboutMe.title} sub={t.aboutMe.sub} variant="left">
+    <Section id="about" title={t.aboutMe.title} sub={t.aboutMe.sub}>
       <div className="about-layout mt-5 sm:mt-6">
         <div className="about-main">
           <div className="about-top">
@@ -19,8 +19,7 @@ export default function AboutMe() {
             <span className="about-current-dot" aria-hidden="true" />
             <span className="about-current-label">{t.aboutMe.currentlyLabel}</span>
             <p className="about-current-text">
-              {t.aboutMe.currentlyBuilding} <a href="#work-procure">ProcureFlow</a>
-              <span aria-hidden="true"> · </span>{t.aboutMe.currentlyOpen}
+              {t.aboutMe.currentlyBuilding} <a href="#work-procure">ProcureFlow</a>. {t.aboutMe.currentlyOpen}
             </p>
           </div>
           <p className="about-body text-[.92rem] sm:text-[1rem] leading-relaxed" style={{ color: 'var(--muted)' }}>
@@ -37,7 +36,6 @@ export default function AboutMe() {
           <div className="langs flex flex-col gap-3">
             {t.aboutMe.langs.map((l) => (
               <span key={l.l} className="lang-chip">
-                <span className="lang-dot" aria-hidden="true" />
                 <b>{l.l}</b>
                 <span className="lang-lvl">{l.lvl}</span>
               </span>

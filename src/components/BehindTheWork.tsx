@@ -16,28 +16,24 @@ function techKey(name: string): string {
 
 function TechIcon({ name }: { name: string }) {
   const d = techIcons[techKey(name)];
-  if (!d) return <span className="tech-item-dot" aria-hidden="true" />;
+  if (!d) return null;
   return <svg className="tech-item-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d={d}/></svg>;
 }
-
-const CAT_ACCENTS = ['amber', 'sage', 'gold', 'rust', 'sage', 'amber'];
 
 export default function BehindTheWork() {
   const { t } = useLang();
   return (
-    <Section id="behind" num="05" kicker={t.behind.kicker} title={t.behind.title} sub={t.behind.sub} variant="left">
+    <Section id="behind" title={t.behind.title} sub={t.behind.sub}>
       <div className="stack-map mt-6 sm:mt-8">
         <div className="stack-map-head" aria-hidden="true">
           <span>{t.behind.layerLabel}</span>
           <span>{t.behind.stackLabel}</span>
           <span>{t.behind.usedInLabel}</span>
         </div>
-        {t.behind.categories.map((cat, i) => (
-          <div className={`stack-layer stack-layer--${CAT_ACCENTS[i] || 'gold'}`} key={cat.name}>
+        {t.behind.categories.map((cat) => (
+          <div className="stack-layer" key={cat.name}>
             <div className="stack-layer-id">
-              <span className="stack-index">{String(i + 1).padStart(2, '0')}</span>
               <h3 className="stack-name">{cat.name}</h3>
-              <span className="stack-count" aria-hidden="true">{String(cat.items.length).padStart(2, '0')}</span>
             </div>
             <div className="tech-items stack-items">
               {cat.items.map((item) => (

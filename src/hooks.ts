@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export function useTheme() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -18,52 +18,6 @@ export function useTheme() {
     });
   }, [theme]);
   return { theme, toggle: () => setTheme((t) => (t === 'light' ? 'dark' : 'light')) };
-}
-
-export function useReveal<T extends HTMLElement>() {
-  const ref = useRef<T | null>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    el.classList.add('reveal');
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add('in');
-          io.unobserve(e.target);
-        }
-      }),
-      { threshold: 0.05, rootMargin: '0px 0px -40px 0px' },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return ref;
-}
-
-export function useStaggerReveal<T extends HTMLElement>(selector = ':scope > *') {
-  const ref = useRef<T | null>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const children = Array.from(el.querySelectorAll(selector)) as HTMLElement[];
-    children.forEach((child, i) => {
-      child.classList.add('stagger-item');
-      child.style.transitionDelay = `${i * 80}ms`;
-    });
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add('stagger-in');
-          io.unobserve(e.target);
-        }
-      }),
-      { threshold: 0.05, rootMargin: '0px 0px -40px 0px' },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [selector]);
-  return ref;
 }
 
 export function useProgress() {
