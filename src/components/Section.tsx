@@ -8,7 +8,7 @@ export default function Section({
   return (
     <section id={id} className="section-block">
       <div className="sec-rule" aria-hidden="true" />
-      <h2 className="font-serif-d text-[clamp(2.1rem,4vw,3rem)] font-medium leading-[1.1] max-w-[24ch]">{title}</h2>
+      <h2 className="font-serif-d text-[clamp(2.25rem,4.6vw,3.3rem)] font-medium leading-[1.08] tracking-[-0.015em] max-w-[24ch]">{title}</h2>
       {sub && <p className="sub">{sub}</p>}
       <div>{children}</div>
     </section>

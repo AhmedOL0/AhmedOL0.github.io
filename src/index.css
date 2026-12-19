@@ -206,9 +206,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 /* Hero pieces: dossier cover page */
 .lede{color:var(--muted)}
 
-/* Section headers: hairline then Newsreader title */
-.sec-rule{height:1px;background:var(--line);margin-bottom:18px}
-.sub{color:var(--muted);margin-top:12px;max-width:68ch}
+/* Section headers: short gold rule, then the Newsreader title */
+.sec-rule{width:56px;height:2px;background:var(--gold-deep);margin-bottom:24px}
+.sub{color:var(--muted);margin-top:16px;max-width:62ch}
 .section-block h2{font-weight:500;letter-spacing:-.01em;margin:0}
 
 /* Filters: dossier index tabs */
@@ -637,10 +637,9 @@ input:-webkit-autofill,textarea:-webkit-autofill{-webkit-text-fill-color:var(--i
   .lede-full{display:none}
   .lede-short{display:block}
 }
-.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;padding:6px 12px;border-radius:var(--r);background:transparent;border:1px solid var(--line)}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;padding:0;border:0;background:transparent}
 .hero-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--sage)}
-.hero-title{font-weight:500;letter-spacing:-.015em}
-.hero-title{font-family:var(--serif);font-weight:500;line-height:1.06;letter-spacing:-.015em;margin:0;font-size:clamp(2.4rem,5.5vw,3.8rem);color:var(--ink)}
+.hero-title{font-family:var(--serif);font-weight:500;line-height:1.04;letter-spacing:-.018em;margin:0;font-size:clamp(2.6rem,6vw,4.2rem);color:var(--ink)}
 
 /* Identity plate: dossier record plate */
 .plate{display:grid;grid-template-columns:auto 1fr;gap:16px 20px;align-items:center;border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:18px 20px;margin-top:28px;max-width:560px}

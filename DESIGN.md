@@ -185,5 +185,6 @@ Applied on branch `feat/anti-slop-pass`:
 
 - Removed: the section kickers and numbers (including the OdemLab aside label), the capability numbers, the education and stack indices, the italic hero word, the scroll and stagger reveals, the `.rise` card stagger, the capability and job card containers, seven of the eight colored left borders (the contact status stays), the language and tech-list dots, the portrait shimmer, and every arrow except the hero CTA and the dialog/lightbox next-previous controls.
 - Kept on purpose: the warm palette with Newsreader, Inter and JetBrains Mono, the availability eyebrow and status dots, the contact left border, and the project cards.
+- Character restored through type, not chrome: a 56px gold section rule, a larger hero and H2 scale, more space under headings, and the hero availability line as plain mono text instead of a bordered pill.
 - The pass also exposed a real contrast bug the hidden sections had masked: the 8px capability spec text ran at 2.4 to 4.0:1. It now uses `--muted` and passes WCAG AA.
 - Verified: `npm run build`, `npm run lint`, and the full Chromium Playwright suite (155 tests, including axe in both themes and a guard that the removed chrome stays removed).
