@@ -116,3 +116,37 @@ When a release fact changes, update all of them and run the raw-HTML SEO test. T
 
 - GitHub Pages serves static files and cannot set response headers. The homepage uses a meta CSP; the static notes carry a meta CSP too. Do not describe `http-equiv` as equivalent to a server header.
 - GoatCounter is loaded after first paint. It records page views and event counts; the site does not send custom `meta` values because the current script ignores them.
+
+## Anti-slop audit (December 2026)
+
+Checked against `src/`, `public/` and `src/index.css`. "Found" means it exists today. Every finding gets a replacement, not just a ban.
+
+| Pattern | Found | Where | Replacement |
+|---|---|---|---|
+| Arrows on every button | Yes | 13 `&rarr;` spans: Hero, Work, WhatIDo, ProjectDialog, ProjectLightbox, Contact | Keep one arrow on the primary hero CTA and on dialog next/previous. Drop the rest: a link with hover feedback does not need an arrow. |
+| Little dots between words | Yes | 47 `·` separators in `i18n-data.ts`, plus a few labels in components | Keep `·` only in true one-line metadata (dates, tags). Use commas or separate lines in prose and card roles. |
+| Overusing eyebrows | Yes | A `kicker` above all seven sections, plus the hero eyebrow, the dialog kicker and the aside kicker | Keep the hero availability eyebrow. Drop the per-section kickers: the H2 already says it. |
+| Beam or cream backgrounds | No beam. The cream tone is the light theme | `--bg` light `#F7F4ED` | Keep: it is paper, not a gradient beam. |
+| One italic word in the headline | Yes | `titleEm` in the hero H1 (`<em class="hero-title-em">`) | Set the headline in one voice, or rewrite the sentence. Italic stays for small asides, not one word of an H1. |
+| Sparkle icons | No | - | Keep it that way: no decorative glyphs. |
+| Everything in a card | Partly | 7 project cards, 5 capability cards, 4 job cards, plus contact/about panels | Cards stay for projects (they are the work). Flatten capability and job cards into editorial rows with a hairline. |
+| The word "quiet" | No | - | - |
+| Numbered sections | Yes | `sec-num` 01-07 on every section, `cap-num` 01-05 on capability cards | Drop both. The numbers imply an order the page does not have. |
+| Pulsing green dots | No pulse | Seven static sage/gold dots (`.hero-eyebrow-dot`, `.about-current-dot`, `.contact-brief-dot`, `.direct-loc-dot`, `.lang-dot`, `.tech-item-dot`, `.job-marker-dot`) | Keep one status dot (availability). Remove the list-marker dots: a bullet or a label is enough. |
+| Blurry glows behind the hero | No | The only blur is the project-thumbnail backdrop and the infinite `photo-shimmer` on the portrait | Keep the thumbnail blur (image treatment). Remove the shimmer animation on the portrait. |
+| Instrument Serif | No | Display face is Newsreader | - |
+| Colored left borders | Yes | 8 `border-left` accents: `.result`, `.engineering-highlight`, `.pd-differently`, `.edu-row`, `.contact-brief`, `.stack-layer`, `.about-current`, `.about-langs` | Keep at most one semantic use (the contact status). The rest get a plain hairline or a mono label. |
+| Three icon cards in a row | Not exactly | The capability grid is 5 cards in 2 columns, each with a mono spec "icon" and a number | Replace with a short editorial list, or 2 cards. |
+| Pills above the headline | No | The top-right pills are language/theme/CV controls inside the header, not decoration above the H1 | Keep them where they are. |
+| The word "real" | Yes, 2x | "real failures", "real decisions" in hero/about prose | Not slop. Keep, or use "genuine"/"actual" if it starts to repeat. |
+| Made-up stats | No | Every number is sourced (test counts, DTOs, dates) | Rule: no number without a source in the same sentence or a linked note. |
+| Two-word sentences | No | Shortest subs are "The short version." / "La version courte." | Keep full sentences: no fragment headlines. |
+| Sections fading on scroll | Yes | `.reveal`, `.reveal-left/right/scale`, `.stagger-item` driven by IntersectionObserver on every Section | Remove the per-section entrance. Content is either there or not. Keep the reduced-motion rules. |
+| Dithering | No | - | - |
+
+Rules that keep the page human:
+
+- Decoration must carry meaning: one status dot, one accent per block.
+- Prefer a hairline and a label over a colored callout, a card or a badge.
+- No entrance choreography on the content the reader came for; motion belongs to feedback (hover, open, submit).
+- If a number appears, name its source. If a word is emphasised, the sentence must work without the emphasis.
