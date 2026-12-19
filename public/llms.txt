@@ -30,7 +30,7 @@
 
 ## Who I am
 
-- Name: Ahmed Ouarrali; based in Morocco (UTC+1), open to Morocco and Europe.
+- Name: Ahmed Ouarrali; based in Morocco, open to Morocco and Europe.
 - Role: Java / Spring Boot full-stack engineer; final-year engineering internship (PFE) candidate, February-June 2027.
 - Focus: backend systems and full-stack delivery, from domain modules and API contracts to tested deployment.
 - Education: ENSIASD, Ibn Zohr University, Taroudant (engineering cycle 2024-2027); DUT in embedded computer engineering, EST Oujda (2022-2024).
