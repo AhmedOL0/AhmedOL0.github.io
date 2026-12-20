@@ -3,29 +3,23 @@ import Section from './Section';
 import ProjectDialog from './ProjectDialog';
 import { useImageStatus } from '../hooks';
 import { useLang } from '../i18n-data';
-import { PROJECT_GALLERIES, PROJECT_IDS, PROJECT_TAGS, PROJECT_THUMBS, thumbTitle, type ProjectGalleryImageT } from '../i18n-data';
-
-const FLAGSHIP_INDICES = [0, 1, 4];
-const OTHER_INDICES = [2, 3, 5, 6];
+import { PROJECT_CONFIG, PROJECT_GALLERIES, PROJECT_IDS, PROJECT_TAGS, PROJECT_THUMBS, thumbTitle, type ProjectGalleryImageT, type ProjectId } from '../i18n-data';
 
 const isExternal = (href: string) => /^https?:\/\//.test(href);
 
-const cardIds = ['odemlab', 'procure', 'medical', 'fittrack', 'campus', 'summarizer', 'iot'];
-const caseSlugs = ['odemlab', 'procureflow', 'medical', 'fittrack', 'smart-campus', 'smart-summarizer', 'iot'];
-
 // Readable line icons: one per project, drawn in the thumb's dossier language.
 // Decorative only (aria-hidden at render site).
-const MOTIFS: Record<string, ReactNode> = {
+const MOTIFS: Record<ProjectId, ReactNode> = {
   odemlab: (<g><path d="M42 36h36l-3 44H45z" /><path d="M52 36v-6a8 8 0 0 1 16 0v6" /><path d="M94 20l1.8 4.6 4.6 1.8-4.6 1.8-1.8 4.6-1.8-4.6-4.6-1.8 4.6-1.8z" /></g>),
   procure: (<g><rect x="34" y="14" width="42" height="62" rx="4" /><path d="M48 10h14v8H48z" /><path d="M44 36h22 M44 46h22 M44 56h12" /><circle cx="88" cy="62" r="11" /><path d="M83 62l4 4 7-8" /></g>),
-  medical: (<g><rect x="32" y="24" width="56" height="56" rx="5" /><path d="M46 17v11 M74 17v11 M32 39h56" /><path d="M50 58l9 9 19-21" /></g>),
-  fittrack: (<g><path d="M10 44h100" /><rect x="20" y="32" width="9" height="24" /><rect x="33" y="37" width="7" height="14" /><rect x="80" y="37" width="7" height="14" /><rect x="91" y="32" width="9" height="24" /></g>),
+  med: (<g><rect x="32" y="24" width="56" height="56" rx="5" /><path d="M46 17v11 M74 17v11 M32 39h56" /><path d="M50 58l9 9 19-21" /></g>),
+  fit: (<g><path d="M10 44h100" /><rect x="20" y="32" width="9" height="24" /><rect x="33" y="37" width="7" height="14" /><rect x="80" y="37" width="7" height="14" /><rect x="91" y="32" width="9" height="24" /></g>),
   campus: (<g><rect x="10" y="12" width="26" height="26" /><rect x="18" y="20" width="10" height="10" /><rect x="84" y="12" width="26" height="26" /><rect x="92" y="20" width="10" height="10" /><rect x="10" y="52" width="26" height="26" /><rect x="18" y="60" width="10" height="10" /><rect x="86" y="52" width="12" height="12" /><rect x="86" y="68" width="12" height="12" /><rect x="102" y="52" width="8" height="8" /></g>),
-  summarizer: (<g><path d="M38 6h32l18 18v58H38z" /><path d="M70 6v18h18" /><path d="M48 50h30 M48 60h20" /><circle cx="88" cy="58" r="4" /><path d="M74 54l8-2" /></g>),
+  sum: (<g><path d="M38 6h32l18 18v58H38z" /><path d="M70 6v18h18" /><path d="M48 50h30 M48 60h20" /><circle cx="88" cy="58" r="4" /><path d="M74 54l8-2" /></g>),
   iot: (<g><rect x="42" y="26" width="36" height="36" rx="5" /><rect x="52" y="36" width="16" height="16" /><path d="M34 34h8 M34 44h8 M34 54h8 M78 34h8 M78 44h8 M78 54h8 M50 26v-8 M60 26v-8 M70 26v-8 M50 62v8 M60 62v8 M70 62v8" /></g>),
 };
 
-function ThumbMotif({ id }: { id: string }) {
+function ThumbMotif({ id }: { id: ProjectId }) {
   return (
     <svg className="thumb-motif" viewBox="0 0 120 88" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
       {MOTIFS[id]}
@@ -35,24 +29,28 @@ function ThumbMotif({ id }: { id: string }) {
 
 export default function Work() {
   const { t } = useLang();
-  const [openProject, setOpenProject] = useState<number | null>(null);
+  const [openProject, setOpenProject] = useState<ProjectId | null>(null);
   const fromPageRef = useRef(false);
-  const galleryOrder = t.work.projects.map((_, i) => i).filter((i) => PROJECT_GALLERIES[PROJECT_IDS[i]].length > 0);
+  const featuredIds = PROJECT_IDS.filter((id) => PROJECT_CONFIG[id].featured);
+  const otherIds = PROJECT_IDS.filter((id) => !PROJECT_CONFIG[id].featured);
+  const galleryOrder = PROJECT_IDS.filter((id) => PROJECT_GALLERIES[id].length > 0);
   const openPosition = openProject === null ? -1 : galleryOrder.indexOf(openProject);
+  // Copy stays in one ordered array per locale, aligned with PROJECT_IDS.
+  const copyFor = (id: ProjectId) => t.work.projects[PROJECT_IDS.indexOf(id)];
 
-  const openCaseStudy = (index: number) => {
-    const slug = caseSlugs[index];
+  const openCaseStudy = (id: ProjectId) => {
+    const slug = PROJECT_CONFIG[id].caseSlug;
     fromPageRef.current = true;
     if (window.location.hash !== `#case-${slug}`) {
       window.history.pushState({ caseStudy: slug, fromPage: true }, '', `#case-${slug}`);
     }
-    setOpenProject(index);
+    setOpenProject(id);
   };
 
   const moveProject = (delta: number) => {
     if (openPosition < 0) return;
     const next = galleryOrder[(openPosition + delta + galleryOrder.length) % galleryOrder.length];
-    window.history.replaceState({ caseStudy: caseSlugs[next], fromPage: fromPageRef.current }, '', `#case-${caseSlugs[next]}`);
+    window.history.replaceState({ caseStudy: PROJECT_CONFIG[next].caseSlug, fromPage: fromPageRef.current }, '', `#case-${PROJECT_CONFIG[next].caseSlug}`);
     setOpenProject(next);
   };
 
@@ -86,9 +84,9 @@ export default function Work() {
   useEffect(() => {
     const syncFromHash = () => {
       const match = window.location.hash.match(/^#case-([a-z0-9-]+)$/i);
-      const index = match ? caseSlugs.indexOf(match[1]) : -1;
-      if (index >= 0) {
-        setOpenProject(index);
+      const id = match ? PROJECT_IDS.find((pid) => PROJECT_CONFIG[pid].caseSlug === match[1]) : undefined;
+      if (id) {
+        setOpenProject(id);
       } else {
         setOpenProject(null);
         fromPageRef.current = false;
@@ -135,20 +133,20 @@ export default function Work() {
   return (
     <Section id="work" title={t.work.title} sub={t.work.sub}>
       <div id="work-grid" className="work-grid work-grid--editorial grid grid-cols-1 gap-4 sm:gap-[22px]">
-        {FLAGSHIP_INDICES.map((i) => {
-          const p = t.work.projects[i];
+        {featuredIds.map((id) => {
+          const p = copyFor(id);
           const th = thumbTitle(p);
           return (
             <Card
-              key={cardIds[i]}
+              key={id}
               p={p}
               th={th}
-              cardId={cardIds[i]}
-              thumb={PROJECT_THUMBS[PROJECT_IDS[i]]}
-              tags={PROJECT_TAGS[PROJECT_IDS[i]]}
-              gallery={PROJECT_GALLERIES[PROJECT_IDS[i]]}
-              onExplore={() => openCaseStudy(i)}
-              featured={i === 0}
+              projectId={id}
+              thumb={PROJECT_THUMBS[id]}
+              tags={PROJECT_TAGS[id]}
+              gallery={PROJECT_GALLERIES[id]}
+              onExplore={() => openCaseStudy(id)}
+              featured={id === featuredIds[0]}
             />
           );
         })}
@@ -156,18 +154,18 @@ export default function Work() {
       <details className="work-other">
         <summary>
           <span>{t.work.otherTitle}</span>
-          <span className="work-other-count">{String(OTHER_INDICES.length).padStart(2, '0')}</span>
+          <span className="work-other-count">{String(otherIds.length).padStart(2, '0')}</span>
         </summary>
         <div className="work-other-list">
-          {OTHER_INDICES.map((i) => {
-            const p = t.work.projects[i];
+          {otherIds.map((id) => {
+            const p = copyFor(id);
             return (
               <button
-                key={cardIds[i]}
-                id={`work-${cardIds[i]}`}
+                key={id}
+                id={`work-${PROJECT_CONFIG[id].anchor}`}
                 type="button"
                 className="work-other-row"
-                onClick={() => openCaseStudy(i)}
+                onClick={() => openCaseStudy(id)}
                 aria-haspopup="dialog"
               >
                 <span className="work-other-year">{p.year}</span>
@@ -183,9 +181,9 @@ export default function Work() {
       <p className="note work-footnote">{t.work.walkthroughNote}</p>
       {openProject !== null && (
         <ProjectDialog
-          project={t.work.projects[openProject]}
-          gallery={PROJECT_GALLERIES[PROJECT_IDS[openProject]]}
-          tags={PROJECT_TAGS[PROJECT_IDS[openProject]]}
+          project={copyFor(openProject)}
+          gallery={PROJECT_GALLERIES[openProject]}
+          tags={PROJECT_TAGS[openProject]}
           position={openPosition}
           total={galleryOrder.length}
           onPrev={() => moveProject(-1)}
@@ -198,7 +196,7 @@ export default function Work() {
   );
 }
 
-function Card({ p, th, cardId, thumb, tags, gallery, onExplore, featured = false }: { p: { year: string; kind: string; title: string; description: string; highlight: string; result?: string; linkHref?: string; linkLabel?: string; cardRole?: string }; th: { pre: string; em: string; post: string }; cardId: string; thumb: string; tags: string[]; gallery: ProjectGalleryImageT[]; onExplore: () => void; featured?: boolean }) {
+function Card({ p, th, projectId, thumb, tags, gallery, onExplore, featured = false }: { p: { year: string; kind: string; title: string; description: string; highlight: string; result?: string; linkHref?: string; linkLabel?: string; cardRole?: string }; th: { pre: string; em: string; post: string }; projectId: ProjectId; thumb: string; tags: string[]; gallery: ProjectGalleryImageT[]; onExplore: () => void; featured?: boolean }) {
   const { t, lang } = useLang();
   const [tagsExpanded, setTagsExpanded] = useState(false);
   const [shotIndex, setShotIndex] = useState(0);
@@ -227,7 +225,7 @@ function Card({ p, th, cardId, thumb, tags, gallery, onExplore, featured = false
 
   return (
     <article
-      id={`work-${cardId}`}
+      id={`work-${PROJECT_CONFIG[projectId].anchor}`}
       className={`card${featured ? ' card--featured' : ''}`}
     >
       <div className={`thumb ${thumb}${gallery.length > 0 ? ' thumb--image thumb--carousel' : ''}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
@@ -289,7 +287,7 @@ function Card({ p, th, cardId, thumb, tags, gallery, onExplore, featured = false
           </>
         ) : (
           <>
-            <ThumbMotif id={cardId} />
+            <ThumbMotif id={projectId} />
             <b>{th.pre}<i>{th.em}</i>{th.post}</b>
           </>
         )}

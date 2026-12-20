@@ -495,7 +495,26 @@ const fr: Dict = {
 export const DICTS: Record<Lang, Dict> = { en, fr };
 
 export const PROJECT_IDS = ['odemlab', 'procure', 'med', 'fit', 'campus', 'sum', 'iot'] as const;
-type ProjectId = typeof PROJECT_IDS[number];
+export type ProjectId = typeof PROJECT_IDS[number];
+
+// One registry per project: identity, public DOM anchor, case-study slug and
+// whether it is a flagship. Everything else (tags, thumbs, galleries, copy)
+// is keyed by the same id, so inserting a project never shifts another one.
+export type ProjectConfig = {
+  id: ProjectId;
+  anchor: string;
+  caseSlug: string;
+  featured: boolean;
+};
+export const PROJECT_CONFIG: Record<ProjectId, ProjectConfig> = {
+  odemlab: { id: 'odemlab', anchor: 'odemlab', caseSlug: 'odemlab', featured: true },
+  procure: { id: 'procure', anchor: 'procure', caseSlug: 'procureflow', featured: true },
+  med: { id: 'med', anchor: 'medical', caseSlug: 'medical', featured: false },
+  fit: { id: 'fit', anchor: 'fittrack', caseSlug: 'fittrack', featured: false },
+  campus: { id: 'campus', anchor: 'campus', caseSlug: 'smart-campus', featured: true },
+  sum: { id: 'sum', anchor: 'summarizer', caseSlug: 'smart-summarizer', featured: false },
+  iot: { id: 'iot', anchor: 'iot', caseSlug: 'iot', featured: false },
+};
 
 export const PROJECT_TAGS: Record<ProjectId, string[]> = {
   odemlab: tags.odemlab,
