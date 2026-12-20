@@ -96,8 +96,8 @@ const en: Dict = {
     focusLabel: 'FOCUS', focus: 'BACKEND SYSTEMS & FULL-STACK',
   },
   whatIDo: {
-    title: 'Backend work, and the screens that use it.',
-    sub: 'I build Spring Boot services and the Angular, React or Next.js screens that use them. Some of that work is private; the case studies show what I can share.',
+    title: 'What I do',
+    sub: 'Backend work, and the screens that use it. I build Spring Boot services and the Angular, React or Next.js screens that use them. Some of that work is private; the case studies show what I can share.',
     showDetails: 'Details', showLess: 'Less',
     proofStack: 'Stack',
     capabilities: [
@@ -305,8 +305,8 @@ const fr: Dict = {
     focusLabel: 'FOCUS', focus: 'SYST\u00c8MES BACKEND & FULL-STACK',
   },
   whatIDo: {
-    title: 'Le backend, et les \u00e9crans qui l\u2019utilisent.',
-    sub: 'Je construis des services Spring Boot et les \u00e9crans Angular, React ou Next.js qui les utilisent. Une partie de ce travail est priv\u00e9e ; les \u00e9tudes de cas montrent ce que je peux partager.',
+    title: 'Ce que je fais',
+    sub: 'Le backend, et les \u00e9crans qui l\u2019utilisent. Je construis des services Spring Boot et les \u00e9crans Angular, React ou Next.js qui les utilisent. Une partie de ce travail est priv\u00e9e ; les \u00e9tudes de cas montrent ce que je peux partager.',
     showDetails: 'D\u00e9tails', showLess: 'Moins',
     proofStack: 'Stack',
     capabilities: [

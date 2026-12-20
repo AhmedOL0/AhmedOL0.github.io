@@ -986,11 +986,11 @@ main{overflow-x:clip}
 .cap-spec{display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--mono);font-size:.52rem;font-weight:500;line-height:1.1;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .cap-spec span{display:block}
 .cap-card:hover .cap-icon{transform:translateY(-2px);border-color:var(--cap-accent)}
-.cap-card:not(.cap-card--wide) .cap-card-head{margin-bottom:0;align-self:start;padding-top:3px}
-.cap-card:not(.cap-card--wide) .cap-icon{width:auto;height:auto;border:0;justify-content:flex-start}
-.cap-card:not(.cap-card--wide) .cap-spec{align-items:flex-start;gap:4px;font-size:.62rem;font-weight:600;letter-spacing:.1em;color:var(--muted)}
+.cap-card:not(.cap-card--wide) .cap-card-head{margin-bottom:0;align-self:start;padding-top:3px;border-right:1px solid var(--line-soft);padding-right:20px}
+.cap-card:not(.cap-card--wide) .cap-icon{width:auto;height:auto;border:0;justify-content:flex-end}
+.cap-card:not(.cap-card--wide) .cap-spec{align-items:flex-end;text-align:right;gap:4px;font-size:.62rem;font-weight:600;letter-spacing:.1em;color:var(--muted)}
 .cap-card:not(.cap-card--wide):hover .cap-icon{transform:none}
-.cap-title{margin:0 0 8px;font-size:1.12rem;color:var(--ink);font-weight:600}
+.cap-title{margin:0 0 6px;font-size:1.32rem;line-height:1.25;color:var(--ink);font-weight:500;letter-spacing:-.01em}
 .cap-desc{margin:0;color:var(--muted);font-size:.9rem;line-height:1.65}
 .cap-toggle{display:inline-flex;align-items:center;gap:5px;margin-top:14px;padding:6px 14px;border:1px solid var(--line-soft);border-radius:var(--r);background:transparent;color:var(--faint);font-size:.76rem;cursor:pointer;transition:border-color .2s,color .2s;font-family:var(--mono);letter-spacing:.04em}
 .cap-toggle:hover{border-color:var(--gold);color:var(--gold)}
@@ -1008,7 +1008,7 @@ main{overflow-x:clip}
 .cap-details{margin:0;overflow:hidden;color:var(--muted);font-size:.85rem;line-height:1.65;border-top:1px solid var(--line-soft);padding-top:0;transition:padding-top .3s var(--ease-snap)}
 .cap-details-wrap.open .cap-details{padding-top:14px}
 
-@media (max-width:640px){.cap-card:not(.cap-card--wide){grid-template-columns:1fr;gap:8px;padding:22px 0}.cap-card--wide{padding:26px 20px}}
+@media (max-width:640px){.cap-card:not(.cap-card--wide){grid-template-columns:1fr;gap:8px;padding:22px 0}.cap-card--wide{padding:26px 20px}.cap-card:not(.cap-card--wide) .cap-card-head{border-right:0;padding-right:0}.cap-card:not(.cap-card--wide) .cap-icon{justify-content:flex-start}.cap-card:not(.cap-card--wide) .cap-spec{align-items:flex-start;text-align:left}}
 
 /* Behind the Work: ledger grid */
 .tech-items{display:flex;flex-wrap:wrap;gap:6px}
