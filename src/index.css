@@ -640,7 +640,9 @@ input:-webkit-autofill,textarea:-webkit-autofill{-webkit-text-fill-color:var(--i
   .lede-full{display:none}
   .lede-short{display:block}
 }
-.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;padding:6px 12px;border-radius:var(--r);background:transparent;border:1px solid var(--line)}
+/* Availability line: plain mono text with a still sage dot. The fact
+   (window, place, work mode) earns the line; no capsule border. */
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;background:transparent}
 .hero-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--sage)}
 .hero-title{font-family:var(--serif);font-weight:500;line-height:1.06;letter-spacing:-.015em;margin:0;font-size:clamp(2.4rem,5.5vw,3.8rem);color:var(--ink)}
 
@@ -894,7 +896,7 @@ main{overflow-x:clip}
    the dock - compact type and buttons, tighter top offset. */
 @media(max-height:430px){
   .hero-block{padding-top:16px}
-  .hero-eyebrow{margin-bottom:8px;padding:4px 10px;font-size:.68rem}
+  .hero-eyebrow{margin-bottom:8px;font-size:.68rem}
   .hero-title{font-size:clamp(1.4rem,2.2vw,1.7rem)}
   .hero-lede{font-size:.78rem;line-height:1.45}
   .btn{padding:8px 14px;min-height:36px;font-size:.78rem}
