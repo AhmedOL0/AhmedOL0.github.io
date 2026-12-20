@@ -68,7 +68,7 @@ test.describe('Navigation & Interaction', () => {
     await page.evaluate(() => localStorage.setItem('ao-lang', 'fr'));
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    await expect(page.locator('h1')).toContainText('I build the backend');
+    await expect(page.locator('h1')).toContainText('I build Java backends');
   });
 
   test('work shows three main case studies and a collapsed more-projects list', async ({ page }) => {
