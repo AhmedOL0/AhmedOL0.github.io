@@ -133,7 +133,7 @@ export default function Work() {
   }, []);
 
   return (
-    <Section id="work" num="02" kicker={t.work.kicker} title={t.work.title} sub={t.work.sub} variant="default">
+    <Section id="work" title={t.work.title} sub={t.work.sub} variant="default">
       <div id="work-grid" className="work-grid work-grid--editorial grid grid-cols-1 gap-4 sm:gap-[22px]">
         {FLAGSHIP_INDICES.map((i, renderIndex) => {
           const p = t.work.projects[i];

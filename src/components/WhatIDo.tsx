@@ -39,17 +39,17 @@ const CARDS = [
 export default function WhatIDo() {
   const { t } = useLang();
   return (
-    <Section id="what-i-do" num="01" kicker={t.whatIDo.kicker} title={t.whatIDo.title} sub={t.whatIDo.sub} variant="left">
+    <Section id="what-i-do" title={t.whatIDo.title} sub={t.whatIDo.sub} variant="left">
       <div className="cap-grid mt-6 sm:mt-8">
         {t.whatIDo.capabilities.map((cap, i) => (
-          <CapabilityCard key={cap.title} cap={cap} card={CARDS[i]} num={i + 1} />
+          <CapabilityCard key={cap.title} cap={cap} card={CARDS[i]} />
         ))}
       </div>
     </Section>
   );
 }
 
-function CapabilityCard({ cap, card, num }: { cap: { title: string; desc: string; details: string }; card: typeof CARDS[number]; num: number }) {
+function CapabilityCard({ cap, card }: { cap: { title: string; desc: string; details: string }; card: typeof CARDS[number] }) {
   const { t } = useLang();
   const [open, setOpen] = useState(false);
   const detailsId = useId();
@@ -67,7 +67,6 @@ function CapabilityCard({ cap, card, num }: { cap: { title: string; desc: string
             {card.spec.map((line) => <span key={line}>{line}</span>)}
           </span>
         </div>
-        <span className="cap-num" aria-hidden="true">{String(num).padStart(2, '0')}</span>
       </div>
       <div className="cap-card-body">
         <div className="cap-card-main">

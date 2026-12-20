@@ -206,12 +206,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 /* Hero pieces: dossier cover page */
 .lede{color:var(--muted)}
 
-/* Section headers (dossier): mono index + hairline, serif-italic label, Newsreader title */
-.kicker{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--gold);margin:14px 0 6px}
-.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:0;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.sec-num{font-family:var(--mono);font-size:.68rem;color:var(--faint);letter-spacing:.18em}
+/* Section headers (dossier): hairline rule above the Newsreader title.
+   The rule replaces the removed number row and label line, so sections
+   still separate without chrome. */
 .sub{color:var(--muted);margin-top:12px;max-width:68ch}
-.section-block h2{font-weight:500;letter-spacing:-.01em;margin:0}
+.section-block h2{font-weight:500;letter-spacing:-.01em;margin:0;border-top:1px solid var(--line);padding-top:22px}
 
 /* Filters: dossier index tabs */
 /* Cards: tags, results, notes */
@@ -417,7 +416,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   .card .thumb b{font-size:2rem;left:12px;bottom:8px}
   .card .body{padding:14px !important}
   .sub{max-width:100%}
-  .sec-head{gap:10px}
   .hero-block{padding-top:44px;padding-bottom:100px;padding-left:16px;padding-right:16px}
   .direct div{margin-bottom:12px}
   .contact-box .direct{margin-top:24px}
@@ -443,7 +441,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .edu-row--amber{--edu-accent:var(--gold)}
 .edu-row--sage{--edu-accent:var(--sage)}
 .edu-row-year{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.edu-row-index{font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;color:var(--faint)}
 .edu-icon{width:36px;height:36px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;color:var(--gold);border:1px solid var(--line);flex-shrink:0}
 .edu-level{font-family:var(--mono);font-size:.48rem;font-weight:600;letter-spacing:.04em;white-space:nowrap}
 .edu-years{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);padding:4px 10px;border-radius:var(--r);display:inline-block}
@@ -582,7 +579,7 @@ a.direct-link:hover{text-decoration:underline;text-underline-offset:3px}
 :root[data-theme="dark"] .skip-link{color:var(--on-gold)}
 .skip-link:focus{top:0}
 
-.sec-head,.kicker,h2,.sub{position:relative;z-index:1}
+h2,.sub{position:relative;z-index:1}
 .section-block h2{max-width:100%}
 
 /* Button arrows */
@@ -1002,7 +999,6 @@ main{overflow-x:clip}
 .cap-card:hover{border-color:var(--gold-deep)}
 .cap-card:hover::before{opacity:1}
 .cap-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.cap-num{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;color:var(--faint)}
 .cap-icon{width:56px;height:56px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;border:1px solid var(--line);color:var(--cap-accent);flex-shrink:0;transition:transform .25s var(--ease-snap),border-color .25s}
 .cap-spec{display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--mono);font-size:.52rem;font-weight:500;line-height:1.1;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .cap-spec span{display:block}
@@ -1040,7 +1036,6 @@ main{overflow-x:clip}
 .stack-layer--gold{--stack-accent:var(--gold)}
 .stack-layer--rust{--stack-accent:var(--rust)}
 .stack-layer-id{display:flex;align-items:flex-start;gap:9px;min-width:0}
-.stack-index{font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;color:var(--faint);padding-top:3px}
 .stack-name{margin:0;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);line-height:1.4}
 .stack-count{margin-left:auto;font-family:var(--mono);font-size:.55rem;letter-spacing:.08em;color:var(--faint);border:1px solid var(--line-soft);border-radius:var(--r);padding:2px 6px;flex:none}
 .stack-items{gap:6px;align-content:flex-start}

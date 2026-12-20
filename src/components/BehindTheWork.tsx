@@ -25,7 +25,7 @@ const CAT_ACCENTS = ['amber', 'sage', 'gold', 'rust', 'sage', 'amber'];
 export default function BehindTheWork() {
   const { t } = useLang();
   return (
-    <Section id="behind" num="05" kicker={t.behind.kicker} title={t.behind.title} sub={t.behind.sub} variant="left">
+    <Section id="behind" title={t.behind.title} sub={t.behind.sub} variant="left">
       <div className="stack-map mt-6 sm:mt-8">
         <div className="stack-map-head" aria-hidden="true">
           <span>{t.behind.layerLabel}</span>
@@ -35,7 +35,6 @@ export default function BehindTheWork() {
         {t.behind.categories.map((cat, i) => (
           <div className={`stack-layer stack-layer--${CAT_ACCENTS[i] || 'gold'}`} key={cat.name}>
             <div className="stack-layer-id">
-              <span className="stack-index">{String(i + 1).padStart(2, '0')}</span>
               <h3 className="stack-name">{cat.name}</h3>
               <span className="stack-count" aria-hidden="true">{String(cat.items.length).padStart(2, '0')}</span>
             </div>

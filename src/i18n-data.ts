@@ -39,16 +39,16 @@ type Dict = {
   hero: { badge: string; title: string; lede: string; ledeShort: string; ctaWork: string; ctaContact: string; avail: string };
   plate: { roleLabel: string; role: string; focusLabel: string; focus: string };
   whatIDo: {
-    kicker: string; title: string; sub: string; showDetails: string; showLess: string; proofStack: string; capabilities: Capability[];
+    title: string; sub: string; showDetails: string; showLess: string; proofStack: string; capabilities: Capability[];
     odemlabAside: { ariaLabel: string; kicker: string; title: string; atLabel: string; atValue: string; teamLabel: string; teamValue: string; stackLabel: string; stackValue: string; linkLabel: string; noteLabel: string };
   };
-  work: { kicker: string; title: string; sub: string; featured: string; otherTitle: string; showLess: string; showFewer: string; showMoreTags: string; walkthroughNote: string; notesSummary: string; approachLabel: string; outcomeLabel: string; decisionsLabel: string; differentlyLabel: string; caseStudyFacts: string; roleLabel: string; architectureLabel: string; qualityLabel: string; explore: string; close: string; discuss: string; screensLabel: string; galleryNote: string; previousProject: string; nextProject: string; previousScreen: string; nextScreen: string; enlarge: string; imageUnavailable: string; retryImage: string; projects: ProjectT[] };
-  exp: { kicker: string; title: string; latest: string; jobs: JobT[] };
-  edu: { kicker: string; title: string; sub: string; entries: EduT[] };
-  behind: { kicker: string; title: string; sub: string; layerLabel: string; stackLabel: string; usedInLabel: string; categories: TechCategory[] };
-  aboutMe: { kicker: string; title: string; sub: string; role: string; body: string; currentlyLabel: string; currentlyBuilding: string; currentlyOpen: string; interests: string[]; langsTitle: string; langs: { l: string; lvl: string }[] };
+  work: { title: string; sub: string; featured: string; otherTitle: string; showLess: string; showFewer: string; showMoreTags: string; walkthroughNote: string; notesSummary: string; approachLabel: string; outcomeLabel: string; decisionsLabel: string; differentlyLabel: string; caseStudyFacts: string; roleLabel: string; architectureLabel: string; qualityLabel: string; explore: string; close: string; discuss: string; screensLabel: string; galleryNote: string; previousProject: string; nextProject: string; previousScreen: string; nextScreen: string; enlarge: string; imageUnavailable: string; retryImage: string; projects: ProjectT[] };
+  exp: { title: string; latest: string; jobs: JobT[] };
+  edu: { title: string; sub: string; entries: EduT[] };
+  behind: { title: string; sub: string; layerLabel: string; stackLabel: string; usedInLabel: string; categories: TechCategory[] };
+  aboutMe: { title: string; sub: string; role: string; body: string; currentlyLabel: string; currentlyBuilding: string; currentlyOpen: string; interests: string[]; langsTitle: string; langs: { l: string; lvl: string }[] };
   contact: {
-    kicker: string; title: string; sub: string; subEm: string; subEnd: string;
+    title: string; sub: string; subEm: string; subEnd: string;
     name: string; email: string; msg: string;
     send: string; sending: string; success: string; error: string;
     mailto: string;
@@ -96,7 +96,7 @@ const en: Dict = {
     focusLabel: 'FOCUS', focus: 'BACKEND SYSTEMS & FULL-STACK',
   },
   whatIDo: {
-    kicker: 'What I do', title: 'Backend work, and the screens that use it.',
+    title: 'Backend work, and the screens that use it.',
     sub: 'I build Spring Boot services and the Angular, React or Next.js screens that use them. Some of that work is private; the case studies show what I can share.',
     showDetails: 'Details', showLess: 'Less',
     proofStack: 'Stack',
@@ -122,7 +122,7 @@ const en: Dict = {
     },
   },
   work: {
-    kicker: 'Selected work', title: 'Projects I can walk you through.',
+    title: 'Projects I can walk you through.',
     sub: 'Three detailed case studies, plus four shorter project pages.',
     featured: 'Featured case study', otherTitle: 'More projects',
     showLess: 'show less', showFewer: 'Show fewer tags', showMoreTags: 'Show {count} more tags',
@@ -205,7 +205,7 @@ const en: Dict = {
     ],
   },
   exp: {
-    kicker: 'Track record', title: 'The roles I\'ve held.', latest: 'Latest role',
+    title: 'The roles I\'ve held.', latest: 'Latest role',
     jobs: [
       { when: 'JUN 2026 – SEP 2026 · AGADIR, ON-SITE', title: 'End-of-year internship (PFA): Full-Stack Developer', org: 'Zorium, Technoparc Agadir', where: 'OdemLab platform · team of four',
         tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Redis', 'Next.js', 'React', 'TypeScript', 'Docker', 'Google Cloud Run', 'GitHub Actions'],
@@ -222,14 +222,14 @@ const en: Dict = {
     ],
   },
   edu: {
-    kicker: 'Education', title: 'The two programs behind the work.', sub: 'What I studied, and what it changed.',
+    title: 'The two programs behind the work.', sub: 'What I studied, and what it changed.',
     entries: [
       { years: '2024 – Present', title: 'Engineering Cycle, Software Engineering', school: 'ENSIASD · Ibn Zohr University, Taroudant', desc: 'Artificial intelligence, data science, software architecture.' },
       { years: '2022 – 2024 · With honors', title: 'DUT, Embedded Computer Engineering', school: 'EST Oujda, École Supérieure de Technologie', desc: 'Embedded systems, IoT, firmware: ESP32/ESP8266, Arduino, Raspberry Pi. Thesis: laser-based cane counting system.' },
     ],
   },
   behind: {
-    kicker: 'Tech stack', title: 'The tools I reach for.',
+    title: 'The tools I reach for.',
     sub: 'The ones I use most. The CV has the longer list.',
     layerLabel: 'Layer', stackLabel: 'Stack', usedInLabel: 'Used in',
     categories: [
@@ -248,7 +248,7 @@ const en: Dict = {
     ],
   },
   aboutMe: {
-    kicker: 'About me', title: 'How I got here.',
+    title: 'How I got here.',
     sub: 'The short version.',
     role: 'Engineering student \u00b7 Full-stack developer',
     body: 'I started with embedded systems: sensors, firmware, a cane-counting device for my DUT thesis. That is where I learned that a product is only as good as the parts you cannot see. I moved to backend for the same reason: orders, permissions, migrations and failure states are where the real decisions live. I still care about the interface, but I start with the system behind it.',
@@ -258,7 +258,7 @@ const en: Dict = {
     langs: [{ l: 'Arabic', lvl: 'native' }, { l: 'French', lvl: 'professional' }, { l: 'English', lvl: 'professional' }],
   },
   contact: {
-    kicker: 'Contact', title: 'Let\'s talk about your PFE.',
+    title: 'Let\'s talk about your PFE.',
     sub: 'Looking for a ', subEm: 'PFE internship', subEnd: ', backend or full-stack, Morocco or Europe, on-site or remote. I usually reply within a day.',
     name: 'Your name', email: 'Email address',
     msg: 'Project details', send: 'Send message', sending: 'Sending…',
@@ -305,7 +305,7 @@ const fr: Dict = {
     focusLabel: 'FOCUS', focus: 'SYST\u00c8MES BACKEND & FULL-STACK',
   },
   whatIDo: {
-    kicker: 'Ce que je fais', title: 'Le backend, et les \u00e9crans qui l\u2019utilisent.',
+    title: 'Le backend, et les \u00e9crans qui l\u2019utilisent.',
     sub: 'Je construis des services Spring Boot et les \u00e9crans Angular, React ou Next.js qui les utilisent. Une partie de ce travail est priv\u00e9e ; les \u00e9tudes de cas montrent ce que je peux partager.',
     showDetails: 'D\u00e9tails', showLess: 'Moins',
     proofStack: 'Stack',
@@ -331,7 +331,7 @@ const fr: Dict = {
     },
   },
   work: {
-    kicker: 'Projets', title: 'Des projets que je peux vous expliquer.',
+    title: 'Des projets que je peux vous expliquer.',
     sub: 'Trois \u00e9tudes de cas d\u00e9taill\u00e9es, et quatre projets pr\u00e9sent\u00e9s plus bri\u00e8vement.',
     featured: '\u00c9tude de cas \u00e0 la une', otherTitle: 'Autres projets',
     showLess: 'voir moins', showFewer: 'Afficher moins', showMoreTags: 'Afficher {count} autres tags',
@@ -414,7 +414,7 @@ const fr: Dict = {
     ],
   },
   exp: {
-    kicker: 'Parcours', title: 'Les postes que j\u2019ai occup\u00e9s.', latest: 'Poste le plus r\u00e9cent',
+    title: 'Les postes que j\u2019ai occup\u00e9s.', latest: 'Poste le plus r\u00e9cent',
     jobs: [
       { when: 'JUIN 2026 \u2013 SEPT. 2026 \u00b7 AGADIR, SUR SITE', title: 'Stage de fin d\u2019ann\u00e9e (PFA) : D\u00e9veloppeur Full-Stack', org: 'Zorium, Technoparc Agadir', where: 'Plateforme OdemLab \u00b7 \u00e9quipe de quatre',
         tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Redis', 'Next.js', 'React', 'TypeScript', 'Docker', 'Google Cloud Run', 'GitHub Actions'],
@@ -431,14 +431,14 @@ const fr: Dict = {
     ],
   },
   edu: {
-    kicker: 'Formation', title: 'Les deux programmes derri\u00e8re ce travail.', sub: 'Ce que j\u2019ai \u00e9tudi\u00e9, et ce que \u00e7a a chang\u00e9.',
+    title: 'Les deux programmes derri\u00e8re ce travail.', sub: 'Ce que j\u2019ai \u00e9tudi\u00e9, et ce que \u00e7a a chang\u00e9.',
     entries: [
       { years: '2024 \u2013 Pr\u00e9sent', title: 'Cycle ing\u00e9nieur, G\u00e9nie logiciel', school: 'ENSIASD \u00b7 Universit\u00e9 Ibn Zohr, Taroudant', desc: 'Intelligence artificielle, science des donn\u00e9es, architecture logicielle.' },
       { years: '2022 \u2013 2024 \u00b7 Mention bien', title: 'DUT, G\u00e9nie informatique embarqu\u00e9', school: 'EST Oujda, \u00c9cole Sup\u00e9rieure de Technologie', desc: 'Syst\u00e8mes embarqu\u00e9s, IoT, firmware : ESP32/ESP8266, Arduino, Raspberry Pi. Projet de fin d\u2019\u00e9tudes : syst\u00e8me de comptage de cannes par laser.' },
     ],
   },
   behind: {
-    kicker: 'Technologies', title: 'Les outils que j\u2019utilise.',
+    title: 'Les outils que j\u2019utilise.',
     sub: 'Ceux que j\u2019utilise le plus. Le CV a la liste compl\u00e8te.',
     layerLabel: 'Couche', stackLabel: 'Stack', usedInLabel: 'Utilis\u00e9 dans',
     categories: [
@@ -457,7 +457,7 @@ const fr: Dict = {
     ],
   },
   aboutMe: {
-    kicker: 'Profil', title: 'Comment j\u2019en suis arriv\u00e9 l\u00e0.',
+    title: 'Comment j\u2019en suis arriv\u00e9 l\u00e0.',
     sub: 'La version courte.',
     role: '\u00c9l\u00e8ve-ing\u00e9nieur \u00b7 D\u00e9veloppeur full-stack',
     body: 'J\u2019ai commenc\u00e9 par l\u2019embarqu\u00e9 : capteurs, firmware, un syst\u00e8me de comptage de cannes pour mon projet de DUT. C\u2019est l\u00e0 que j\u2019ai compris qu\u2019un produit vaut ce que valent ses parties invisibles. Je suis pass\u00e9 au backend pour la m\u00eame raison : commandes, permissions, migrations et \u00e9tats d\u2019\u00e9chec sont l\u00e0 o\u00f9 se prennent les vraies d\u00e9cisions. L\u2019interface compte toujours, mais je commence par le syst\u00e8me derri\u00e8re.',
@@ -467,7 +467,7 @@ const fr: Dict = {
     langs: [{ l: 'Arabe', lvl: 'maternelle' }, { l: 'Fran\u00e7ais', lvl: 'professionnel' }, { l: 'Anglais', lvl: 'professionnel' }],
   },
   contact: {
-    kicker: 'Contact', title: 'Parlons de votre PFE.',
+    title: 'Parlons de votre PFE.',
     sub: 'Je cherche un ', subEm: 'stage PFE', subEnd: ', backend ou full-stack, Maroc ou Europe, sur site ou \u00e0 distance. Je r\u00e9ponds g\u00e9n\u00e9ralement en moins de 24 heures.',
     name: 'Votre nom', email: 'Adresse e-mail',
     msg: 'D\u00e9tails du projet', send: 'Envoyer', sending: 'Envoi…',
