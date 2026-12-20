@@ -42,7 +42,7 @@ function Timeline({ items }: { items: JobT[] }) {
                 <div className="when font-mono-d">{j.when}</div>
                 {i === 0 && <span className="job-latest">{t.exp.latest}</span>}
               </div>
-              <h3>{j.title} <span>· {j.org}</span></h3>
+              <h3>{j.title}<span>, {j.org}</span></h3>
               {j.where && <div className="where">{j.where}</div>}
               {j.tags.length > 0 && (
                 <div className="tags job-tags">

@@ -88,7 +88,7 @@ export function TopPills({ theme, onToggle }: { theme: string; onToggle: () => v
       <header ref={wrapRef} inert={hidden || undefined} className={`top-right fixed right-5 top-5 z-50 flex max-w-[calc(100vw-2.5rem)] flex-wrap items-center justify-end gap-2 md:right-8${hidden ? ' top-pills-hidden' : ''}`}>
         <div className="langsw" role="group" aria-label={t.dock.lang}>
           {LANGS.map((l) => (
-            <button key={l.code} className={lang === l.code ? 'active' : ''} onClick={() => { setLang(l.code); setAnnounce(true); }} aria-pressed={lang === l.code} aria-label={`${l.label} · ${l.aria}`}
+            <button key={l.code} className={lang === l.code ? 'active' : ''} onClick={() => { setLang(l.code); setAnnounce(true); }} aria-pressed={lang === l.code} aria-label={`${l.label}, ${l.aria}`}
               data-tip={l.aria}>
               {l.label}
             </button>
