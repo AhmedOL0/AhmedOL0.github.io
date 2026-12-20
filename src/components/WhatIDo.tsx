@@ -1,55 +1,62 @@
 import { useId, useState } from 'react';
 import Section from './Section';
-import { useLang } from '../i18n-data';
+import { useLang, type CapabilityId } from '../i18n-data';
 
-const CARDS = [
-  {
+// Visual configuration keyed by capability ID, never by array position:
+// reordering or adding a translated capability can't attach the wrong spec.
+const CARDS: Record<CapabilityId, {
+  spec: string[];
+  accent: string;
+  proof: 'procure' | 'stack' | 'odemlab';
+  wide?: boolean;
+}> = {
+  'backend-ui': {
     /* schema to screen, on one rail */
     spec: ['DB', 'API', 'UI'],
     accent: 'amber',
-    proof: 'procure' as const,
+    proof: 'procure',
   },
-  {
+  workflows: {
     /* the procurement money path */
     spec: ['REQ', 'APR', 'BUD'],
     accent: 'gold',
-    proof: 'procure' as const,
+    proof: 'procure',
   },
-  {
+  testing: {
     /* the invariants the tests protect */
     spec: ['LOCK', '409', 'TEST'],
     accent: 'sage',
-    proof: 'procure' as const,
+    proof: 'procure',
   },
-  {
+  localization: {
     /* one source, two locales */
     spec: ['EN', 'FR', 'HREFLANG'],
     accent: 'rust',
-    proof: 'stack' as const,
+    proof: 'stack',
   },
-  {
+  odemlab: {
     /* private team product: Spring Boot order flow + Next.js storefront */
     spec: ['JAVA', 'NEXT', 'FLY'],
     accent: 'gold',
-    proof: 'odemlab' as const,
+    proof: 'odemlab',
     wide: true,
   },
-];
+};
 
 export default function WhatIDo() {
   const { t } = useLang();
   return (
     <Section id="what-i-do" title={t.whatIDo.title} sub={t.whatIDo.sub}>
       <div className="cap-grid mt-6 sm:mt-8">
-        {t.whatIDo.capabilities.map((cap, i) => (
-          <CapabilityCard key={cap.title} cap={cap} card={CARDS[i]} />
+        {t.whatIDo.capabilities.map((cap) => (
+          <CapabilityCard key={cap.id} cap={cap} card={CARDS[cap.id]} />
         ))}
       </div>
     </Section>
   );
 }
 
-function CapabilityCard({ cap, card }: { cap: { title: string; desc: string; details: string }; card: typeof CARDS[number] }) {
+function CapabilityCard({ cap, card }: { cap: { id: CapabilityId; title: string; desc: string; details: string }; card: (typeof CARDS)[CapabilityId] }) {
   const { t } = useLang();
   const [open, setOpen] = useState(false);
   const detailsId = useId();
