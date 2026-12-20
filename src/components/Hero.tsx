@@ -35,7 +35,7 @@ export default function Hero() {
             <a className="btn btn-gold" href="#work" data-magnetic>
               {t.hero.ctaWork}<span className="arr">&rarr;</span>
             </a>
-            <a className="btn btn-ghost" href="#contact" data-magnetic>
+            <a className="hero-text-link" href="#contact">
               {t.hero.ctaContact}
             </a>
           </div>

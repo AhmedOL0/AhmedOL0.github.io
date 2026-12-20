@@ -24,7 +24,7 @@ for (const width of WIDTHS) {
     });
 
     test('hero h1 + CTAs fully on-screen width', async ({ page }) => {
-      for (const sel of ['h1', '.hero-actions .btn']) {
+      for (const sel of ['h1', '.hero-actions .btn, .hero-actions .hero-text-link']) {
         const els = page.locator(sel);
         for (let i = 0; i < await els.count(); i++) {
           const box = await els.nth(i).boundingBox();
@@ -36,7 +36,7 @@ for (const width of WIDTHS) {
     });
 
     test('hero CTAs are tappable (not covered by dock)', async ({ page }) => {
-      const ctas = page.locator('.hero-actions .btn');
+      const ctas = page.locator('.hero-actions .btn, .hero-actions .hero-text-link');
       for (let i = 0; i < await ctas.count(); i++) {
         const el = ctas.nth(i);
         const hit = await el.evaluate((node) => {
@@ -213,7 +213,7 @@ test.describe('Mobile landscape 844×390', () => {
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.locator('.hero-contact')).toBeHidden();
     await expect(page.locator('.plate')).toBeHidden();
-    const ctas = page.locator('.hero-actions .btn');
+    const ctas = page.locator('.hero-actions .btn, .hero-actions .hero-text-link');
     for (let i = 0; i < await ctas.count(); i++) {
       const hit = await ctas.nth(i).evaluate((node) => {
         const r = node.getBoundingClientRect();

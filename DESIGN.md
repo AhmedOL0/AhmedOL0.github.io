@@ -70,6 +70,7 @@ Rules:
 
 ## Components
 
+- **Hero:** one-voice Newsreader H1, at a larger measure only on tall desktop viewports (`min-height:821px`); the short-laptop rule still wins below that so the dock keeps its clearance. Availability line is plain mono text with a still sage dot. Role/focus sit in a ledger strip (hairlines top and bottom, seal at the left), not a card. One filled primary CTA; the secondary action is a quiet text link (`.hero-text-link`, 44px). Portrait is a square archive-plate crop (`--r` corners) inside the square double frame, no glow or blur.
 - **Dock:** fixed bottom, 42px controls on desktop, 32px at 320px wide. It is navigation, not a toolbar; it must not cover the hero contact strip.
 - **Top pills:** language, theme and CV. Live inside a `<header>` landmark.
 - **Project card:** one thumbnail carousel, role, description, optional delivered scope, engineering notes, tags, explore action. The featured card is the first flagship.
