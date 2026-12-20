@@ -153,7 +153,7 @@ function Site() {
       <ProgressBar />
       <div className="grain" aria-hidden="true" />
       <TopPills theme={theme} onToggle={toggle} />
-      <Dock active={active} theme={theme} onToggle={toggle} />
+      <Dock active={active} />
       <main id="main" tabIndex={-1} className="relative z-[1]">
         <Hero />
         <Suspense fallback={<BelowFoldFallback />}>

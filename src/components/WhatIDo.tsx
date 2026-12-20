@@ -74,11 +74,13 @@ function CapabilityCard({ cap, card }: { cap: { title: string; desc: string; det
           <p className="cap-desc">{cap.desc}</p>
           {!wide && (
             <>
-              <button className="cap-toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={detailsId}>
+              <button type="button" className="cap-toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={detailsId}>
                 <span className="cap-toggle-text">{open ? t.whatIDo.showLess : t.whatIDo.showDetails}</span>
                 <svg className={`cap-chevron${open ? ' open' : ''}`} aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 4.5l3 3 3-3"/></svg>
               </button>
-              <div id={detailsId} className={`cap-details-wrap${open ? ' open' : ''}`} role="region" aria-label={cap.title}>
+              {/* inert while collapsed: the animated 0fr row is still in the
+                  accessibility tree and tab order otherwise */}
+              <div id={detailsId} className={`cap-details-wrap${open ? ' open' : ''}`} role="region" aria-label={cap.title} inert={!open}>
                 <p className="cap-details">{cap.details}</p>
               </div>
               <a className="cap-proof" href={proof.href}>

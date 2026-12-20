@@ -23,9 +23,14 @@ function Timeline({ items }: { items: JobT[] }) {
     update();
     document.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
+    // Height changes without a window resize (language switch, late font,
+    // expanded content) must re-measure too, or the fill goes stale.
+    const ro = wrapRef.current ? new ResizeObserver(onScroll) : null;
+    if (wrapRef.current && ro) ro.observe(wrapRef.current);
     return () => {
       document.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
+      ro?.disconnect();
       cancelAnimationFrame(raf);
     };
   }, []);
@@ -33,7 +38,7 @@ function Timeline({ items }: { items: JobT[] }) {
     <div className="timeline-wrap mt-9">
       <ol className="timeline" ref={wrapRef}>
         {items.map((j, i) => (
-          <li className="job" key={j.title}>
+          <li className="job" key={`${j.org}-${j.when}`}>
             <div className="job-marker" aria-hidden="true">
               <span className="job-marker-dot" />
             </div>
@@ -74,14 +79,12 @@ export default function Experience() {
   );
 }
 
-const EDU_LEVELS = ['BAC+5', 'BAC+2'] as const;
-
 export function Education() {
   const { t } = useLang();
   return (
     <Section id="education" title={t.edu.title} sub={t.edu.sub}>
       <div className="edu-ledger mt-8">
-        {t.edu.entries.map((e, i) => (
+        {t.edu.entries.map((e) => (
           <article className="edu-row" key={e.title}>
             <div className="edu-row-year">
               <span className="edu-years font-mono-d">{e.years}</span>
@@ -89,7 +92,7 @@ export function Education() {
             <div className="edu-row-main">
               <div className="edu-row-title">
                 <span className="edu-icon" aria-hidden="true">
-                  <span className="edu-level">{EDU_LEVELS[i]}</span>
+                  <span className="edu-level">{e.level}</span>
                 </span>
                 <h3 className="font-serif-d">{e.title}</h3>
               </div>
