@@ -36,7 +36,7 @@ type Dict = {
   dir: 'ltr' | 'rtl';
   meta: { title: string; description: string; ogTitle: string; ogDescription: string; imageAlt: string };
   nav: { home: string; whatIDo: string; work: string; experience: string; behind: string; contact: string; skipToContent: string; langChanged: string };
-  hero: { badge: string; title: string; lede: string; ledeShort: string; ctaWork: string; ctaContact: string; avail: string };
+  hero: { badge: string; title: string; lede: string; ledeShort: string; ctaWork: string; ctaContact: string; avail: string; alt: string };
   plate: { roleLabel: string; role: string; focusLabel: string; focus: string };
   whatIDo: {
     title: string; sub: string; showDetails: string; showLess: string; proofStack: string; capabilities: Capability[];
@@ -85,19 +85,19 @@ const en: Dict = {
   },
   nav: { home: 'Home', whatIDo: 'What I Do', work: 'Work', experience: 'Experience', behind: 'Tech Stack', contact: 'Contact', skipToContent: 'Skip to content', langChanged: 'Language changed to English' },
   hero: {
-    badge: 'Open to a final-year engineering internship (PFE)', title: 'I build the backend and the screen that uses it.',
-    lede: 'I\'m Ahmed Ouarrali. Most of my work is Java and Spring Boot on the server, with Angular, React or Next.js on the client. I\'m looking for a final-year internship (PFE), Feb-Jun 2027. I like APIs that are written down, tests that catch real failures, and deploys I can undo.',
-    ledeShort: 'I\'m Ahmed Ouarrali. Java and Spring Boot on the server, Angular or React on the client. Looking for a PFE, Feb-Jun 2027.',
-    ctaWork: 'See the projects', ctaContact: 'Email me about a PFE',
-    avail: 'PFE 2027 \u00b7 Morocco or Europe \u00b7 on-site or remote',
+    badge: 'Open to a final-year engineering internship (PFE)', title: 'I build Java backends and the screens that use them.',
+    lede: 'I\'m Ahmed Ouarrali. I work mainly with Java and Spring Boot, building APIs, permissions and transactional workflows, and I develop the Angular, React or Next.js screens that use them, with attention to tenant isolation and failure-path tests. I\'m looking for a final-year internship (PFE), Feb-Jun 2027.',
+    ledeShort: 'I\'m Ahmed Ouarrali. Java and Spring Boot backends, Angular and React frontends. Looking for a PFE, Feb-Jun 2027.',
+    ctaWork: 'See the projects', ctaContact: 'Discuss a PFE',
+    avail: 'PFE 2027 \u00b7 Morocco or Europe \u00b7 on-site or remote', alt: 'Portrait of Ahmed Ouarrali',
   },
   plate: {
-    roleLabel: 'ROLE', role: 'PFE CANDIDATE',
-    focusLabel: 'FOCUS', focus: 'BACKEND SYSTEMS & FULL-STACK',
+    roleLabel: 'BUILD', role: 'ProcureFlow v0.1.0 RC',
+    focusLabel: 'FOCUS', focus: 'Tenant isolation, transactions, failure-path tests',
   },
   whatIDo: {
-    title: 'Backend work, and the screens that use it.',
-    sub: 'I build Spring Boot services and the Angular, React or Next.js screens that use them. Some of that work is private; the case studies show what I can share.',
+    title: 'What I do',
+    sub: 'Backend work, and the screens that use it. I build Spring Boot services and the Angular, React or Next.js screens that use them. Some of that work is private; the case studies show what I can share.',
     showDetails: 'Details', showLess: 'Less',
     proofStack: 'Stack',
     capabilities: [
@@ -294,19 +294,19 @@ const fr: Dict = {
   },
   nav: { home: 'Accueil', whatIDo: 'Ce que je fais', work: 'Projets', experience: 'Parcours', behind: 'Technologies', contact: 'Contact', skipToContent: 'Aller au contenu', langChanged: 'Langue changée en français' },
   hero: {
-    badge: 'Recherche stage de fin d\u2019\u00e9tudes (PFE)', title: 'Je construis le backend et l\u2019\u00e9cran qui l\u2019utilise.',
-    lede: 'Je suis Ahmed Ouarrali. Je travaille surtout en Java et Spring Boot c\u00f4t\u00e9 serveur, avec Angular, React ou Next.js c\u00f4t\u00e9 client. Je cherche un stage de fin d\u2019\u00e9tudes (PFE), f\u00e9vrier-juin 2027. J\u2019aime les API \u00e9crites noir sur blanc, les tests qui d\u00e9tectent de vraies erreurs et les d\u00e9ploiements que je peux annuler.',
-    ledeShort: 'Je suis Ahmed Ouarrali. Java et Spring Boot c\u00f4t\u00e9 serveur, Angular ou React c\u00f4t\u00e9 client. Stage PFE, f\u00e9vrier-juin 2027.',
-    ctaWork: 'Voir les projets', ctaContact: 'M\u2019\u00e9crire pour un PFE',
-    avail: 'PFE 2027 \u00b7 Maroc ou Europe \u00b7 sur site ou \u00e0 distance',
+    badge: 'Recherche stage de fin d\u2019\u00e9tudes (PFE)', title: 'Je construis des backends Java et les \u00e9crans qui les utilisent.',
+    lede: 'Je suis Ahmed Ouarrali. Je travaille surtout avec Java et Spring Boot, sur les API, les permissions et les workflows transactionnels, et je d\u00e9veloppe les \u00e9crans Angular, React ou Next.js qui les utilisent, avec une attention particuli\u00e8re \u00e0 l\u2019isolation des tenants et aux tests des cas d\u2019\u00e9chec. Je cherche un stage de fin d\u2019\u00e9tudes (PFE), f\u00e9vrier-juin 2027.',
+    ledeShort: 'Je suis Ahmed Ouarrali. Backends Java et Spring Boot, frontends Angular et React. Stage PFE, f\u00e9vrier-juin 2027.',
+    ctaWork: 'Voir les projets', ctaContact: 'Parler de votre PFE',
+    avail: 'PFE 2027 \u00b7 Maroc ou Europe \u00b7 sur site ou \u00e0 distance', alt: 'Portrait d\u2019Ahmed Ouarrali',
   },
   plate: {
-    roleLabel: 'R\u00d4LE', role: 'CANDIDAT PFE',
-    focusLabel: 'FOCUS', focus: 'SYST\u00c8MES BACKEND & FULL-STACK',
+    roleLabel: 'PROJET', role: 'ProcureFlow v0.1.0 RC',
+    focusLabel: 'FOCUS', focus: 'Isolation des tenants, transactions, cas d\u2019\u00e9chec',
   },
   whatIDo: {
-    title: 'Le backend, et les \u00e9crans qui l\u2019utilisent.',
-    sub: 'Je construis des services Spring Boot et les \u00e9crans Angular, React ou Next.js qui les utilisent. Une partie de ce travail est priv\u00e9e ; les \u00e9tudes de cas montrent ce que je peux partager.',
+    title: 'Ce que je fais',
+    sub: 'Le backend, et les \u00e9crans qui l\u2019utilisent. Je construis des services Spring Boot et les \u00e9crans Angular, React ou Next.js qui les utilisent. Une partie de ce travail est priv\u00e9e ; les \u00e9tudes de cas montrent ce que je peux partager.',
     showDetails: 'D\u00e9tails', showLess: 'Moins',
     proofStack: 'Stack',
     capabilities: [
