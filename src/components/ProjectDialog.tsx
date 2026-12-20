@@ -270,11 +270,11 @@ export default function ProjectDialog({ project, gallery, tags, position, total,
                 target={linkExternal ? '_blank' : undefined}
                 rel={linkExternal ? 'noopener noreferrer' : undefined}
               >
-                {project.linkLabel}<span className="arr">&rarr;</span>
+                {project.linkLabel}
               </a>
             )}
             <button type="button" className="btn btn-gold btn-sm" onClick={() => onDiscuss(project.title)}>
-              {t.work.discuss}<span className="arr">&rarr;</span>
+              {t.work.discuss}
             </button>
           </div>
         </div>

@@ -82,7 +82,7 @@ function CapabilityCard({ cap, card }: { cap: { title: string; desc: string; det
                 <p className="cap-details">{cap.details}</p>
               </div>
               <a className="cap-proof" href={proof.href}>
-                {proof.label}<span aria-hidden="true">&rarr;</span>
+                {proof.label}
               </a>
             </>
           )}
@@ -103,7 +103,7 @@ function CapabilityCard({ cap, card }: { cap: { title: string; desc: string; det
               <div><dt>{t.whatIDo.odemlabAside.stackLabel}</dt><dd>{t.whatIDo.odemlabAside.stackValue}</dd></div>
             </dl>
             <a className="cap-aside-link" href={proof.href}>
-              {t.whatIDo.odemlabAside.linkLabel}<span aria-hidden="true">&rarr;</span>
+              {t.whatIDo.odemlabAside.linkLabel}
             </a>
           </aside>
         )}

@@ -254,15 +254,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .work-other[open] summary::after{content:"-"}
 .work-other-count{color:var(--faint)}
 .work-other-list{display:flex;flex-direction:column;border-top:1px solid var(--line-soft)}
-.work-other-row{display:grid;grid-template-columns:70px minmax(0,1fr) 24px;gap:16px;align-items:center;width:100%;min-height:64px;padding:12px 4px;border:0;border-bottom:1px solid var(--line-soft);background:transparent;color:var(--ink);text-align:left;cursor:pointer;scroll-margin-top:calc(96px + env(safe-area-inset-top,0px))}
+.work-other-row{display:grid;grid-template-columns:70px minmax(0,1fr);gap:16px;align-items:center;width:100%;min-height:64px;padding:12px 4px;border:0;border-bottom:1px solid var(--line-soft);background:transparent;color:var(--ink);text-align:left;cursor:pointer;scroll-margin-top:calc(96px + env(safe-area-inset-top,0px))}
 .work-other-row:hover{color:var(--gold)}
 .work-other-row:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .work-other-year{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--faint)}
 .work-other-main{display:flex;flex-direction:column;gap:2px;min-width:0}
 .work-other-title{font-family:var(--serif);font-size:1.05rem;line-height:1.3;color:var(--ink)}
 .work-other-kind{font-size:.82rem;color:var(--muted)}
-.work-other-arrow{font-size:1rem;color:var(--gold);justify-self:end}
-@media(max-width:640px){.work-other-row{grid-template-columns:56px minmax(0,1fr) 20px;gap:10px;min-height:60px}}
+@media(max-width:640px){.work-other-row{grid-template-columns:56px minmax(0,1fr);gap:10px;min-height:60px}}
 .work-footnote{margin-top:20px;max-width:70ch}
 .card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-top:4px}
 .explore-project{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:transparent;font-family:var(--mono);font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);cursor:pointer;transition:color .2s}

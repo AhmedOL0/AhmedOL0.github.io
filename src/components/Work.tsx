@@ -176,7 +176,6 @@ export default function Work() {
                   <span className="work-other-title">{p.title}</span>
                   <span className="work-other-kind">{p.kind}</span>
                 </span>
-                <span className="work-other-arrow" aria-hidden="true">&rarr;</span>
               </button>
             );
           })}
@@ -348,7 +347,7 @@ function Card({ p, th, renderIndex, cardId, thumb, tags, gallery, onExplore, fea
                 target={isExternal(p.linkHref) ? '_blank' : undefined}
                 rel={isExternal(p.linkHref) ? 'noopener noreferrer' : undefined}
               >
-                {p.linkLabel}<span className="arr">&rarr;</span>
+                {p.linkLabel}
               </a>
             )}
           </div>
