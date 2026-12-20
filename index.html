@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <script>
       /* Pre-paint theme + language: mirrors the React initializers so first-time
-         light-mode / FR / AR visitors never see a flash of the wrong theme. */
+         light-mode and FR visitors never see a flash of the wrong theme. The
+         site is English/French and left-to-right only. */
       try{(function(){var d=document.documentElement;var t=null;try{t=localStorage.getItem('ao-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark'}d.setAttribute('data-theme',t);var p=location.pathname;var l=(p==='/fr'||p.indexOf('/fr/')===0)?'fr':'en';d.setAttribute('lang',l);d.setAttribute('dir','ltr')})()}catch(e){}
     </script>
     <title>Ahmed Ouarrali | Java / Spring Boot Full-Stack Engineer</title>
@@ -38,16 +39,17 @@
     <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png" />
     <meta name="twitter:image:alt" content="Ahmed Ouarrali, Full-Stack Software Engineer portfolio preview" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; connect-src 'self' https://api.web3forms.com https://ahmedouarrali.goatcounter.com ws://localhost:* wss://localhost:*;" />
-    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
-    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()" />
-    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- Permissions-Policy and X-Content-Type-Options cannot be set from meta
+         elements; GitHub Pages serves no custom headers, so they are absent
+         rather than faked. See DESIGN.md hosting constraints. -->
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#161310" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#F7F4ED" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preload" as="image" href="/assets/photo-480.webp" imagesrcset="/assets/photo-240.webp 240w, /assets/photo-480.webp 480w" imagesizes="(max-width: 959px) 40vw, 300px" fetchpriority="high" type="image/webp" />
+    <link rel="preload" as="image" href="/assets/photo-480.webp" imagesrcset="/assets/photo-240.webp 240w, /assets/photo-480.webp 480w" imagesizes="(max-width: 640px) 42vw, (max-width: 959px) 240px, 300px" fetchpriority="high" type="image/webp" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/newsreader-latin.woff2" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/newsreader-latin-italic.woff2" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/inter-latin.woff2" />
@@ -58,7 +60,7 @@
          first paint by src/analytics.ts so it never competes with LCP. -->
     <script type="application/ld+json">
     {"@context":"https://schema.org","@graph":[
-      {"@type":"ProfilePage","dateModified":"2026-12-17","mainEntity":{"@id":"https://ahmedol0.github.io/#person"}},
+      {"@type":"ProfilePage","dateModified":"2026-12-20","mainEntity":{"@id":"https://ahmedol0.github.io/#person"}},
       {"@type":"WebSite","@id":"https://ahmedol0.github.io/#site","url":"https://ahmedol0.github.io/","name":"Ahmed Ouarrali · Portfolio","inLanguage":["en","fr"],"author":{"@id":"https://ahmedol0.github.io/#person"}},
       {"@type":"Person","@id":"https://ahmedol0.github.io/#person","name":"Ahmed Ouarrali",
        "description":"Java / Spring Boot full-stack engineer and software engineering student at ENSIASD.",

@@ -119,6 +119,7 @@ When a release fact changes, update all of them and run the raw-HTML SEO test. T
 ## Hosting constraints
 
 - GitHub Pages serves static files and cannot set response headers. The homepage uses a meta CSP; the static notes carry a meta CSP too. Do not describe `http-equiv` as equivalent to a server header.
+- Referrer policy is declared with `<meta name="referrer">`, the only supported form. `Permissions-Policy` and `X-Content-Type-Options` cannot be set from meta elements, so they are absent rather than declared ineffectively; only a real header (CDN or proxy in front of Pages) can add them.
 - GoatCounter is loaded after first paint. It records page views and event counts; the site does not send custom `meta` values because the current script ignores them.
 
 ## Anti-slop audit (re-checked 20 December 2026)
