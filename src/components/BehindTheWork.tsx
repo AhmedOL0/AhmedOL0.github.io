@@ -20,8 +20,6 @@ function TechIcon({ name }: { name: string }) {
   return <svg className="tech-item-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d={d}/></svg>;
 }
 
-const CAT_ACCENTS = ['amber', 'sage', 'gold', 'rust', 'sage', 'amber'];
-
 export default function BehindTheWork() {
   const { t } = useLang();
   return (
@@ -32,8 +30,8 @@ export default function BehindTheWork() {
           <span>{t.behind.stackLabel}</span>
           <span>{t.behind.usedInLabel}</span>
         </div>
-        {t.behind.categories.map((cat, i) => (
-          <div className={`stack-layer stack-layer--${CAT_ACCENTS[i] || 'gold'}`} key={cat.name}>
+        {t.behind.categories.map((cat) => (
+          <div className="stack-layer" key={cat.name}>
             <div className="stack-layer-id">
               <h3 className="stack-name">{cat.name}</h3>
               <span className="stack-count" aria-hidden="true">{String(cat.items.length).padStart(2, '0')}</span>

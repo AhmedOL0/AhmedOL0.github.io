@@ -78,12 +78,11 @@ const EDU_LEVELS = ['BAC+5', 'BAC+2'] as const;
 
 export function Education() {
   const { t } = useLang();
-  const accents = ['amber', 'sage'] as const;
   return (
     <Section id="education" title={t.edu.title} sub={t.edu.sub} variant="scale">
       <div className="edu-ledger mt-8">
         {t.edu.entries.map((e, i) => (
-          <article className={`edu-row edu-row--${accents[i]}`} key={e.title}>
+          <article className="edu-row" key={e.title}>
             <div className="edu-row-year">
               <span className="edu-years font-mono-d">{e.years}</span>
             </div>
