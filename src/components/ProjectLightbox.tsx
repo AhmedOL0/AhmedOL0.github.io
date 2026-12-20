@@ -72,6 +72,7 @@ export default function ProjectLightbox({ shot, position, total, onPrev, onNext,
           }
           return;
         }
+        if (total < 2) return;
         if (event.key === 'ArrowLeft') {
           event.preventDefault();
           onPrev();
@@ -88,12 +89,16 @@ export default function ProjectLightbox({ shot, position, total, onPrev, onNext,
             <span className="pl-count" aria-hidden="true">
               {String(position + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
             </span>
-            <button type="button" className="pd-nav" onClick={onPrev} aria-label={t.work.previousScreen}>
-              <span aria-hidden="true">&larr;</span>
-            </button>
-            <button type="button" className="pd-nav" onClick={onNext} aria-label={t.work.nextScreen}>
-              <span aria-hidden="true">&rarr;</span>
-            </button>
+            {total > 1 && (
+              <>
+                <button type="button" className="pd-nav" onClick={onPrev} aria-label={t.work.previousScreen}>
+                  <span aria-hidden="true">&larr;</span>
+                </button>
+                <button type="button" className="pd-nav" onClick={onNext} aria-label={t.work.nextScreen}>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </>
+            )}
             <button ref={closeRef} type="button" className="pd-close" onClick={close} aria-label={t.work.close}>
               <span aria-hidden="true">&times;</span>
             </button>

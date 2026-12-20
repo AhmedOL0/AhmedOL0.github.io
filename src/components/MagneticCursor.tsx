@@ -30,10 +30,17 @@ export default function MagneticCursor({ children }: { children: ReactNode }) {
     // Refreshed on scroll/resize + every 1200ms, which is plenty for a cursor effect.
     let rects = new Map<HTMLElement, { cx: number; cy: number; radius: number }>();
     const moved = new Map<HTMLElement, number>();
+    // The cursor borrows the transform property, so it must give back exactly
+    // what it found: an element may carry its own inline transform.
+    const originals = new Map<HTMLElement, string>();
 
+    const release = (el: HTMLElement) => {
+      el.style.transform = originals.get(el) ?? '';
+      originals.delete(el);
+      moved.delete(el);
+    };
     const releaseMoved = () => {
-      for (const el of moved.keys()) el.style.transform = '';
-      moved.clear();
+      for (const el of moved.keys()) release(el);
     };
 
     const cache = () => {
@@ -104,6 +111,7 @@ export default function MagneticCursor({ children }: { children: ReactNode }) {
         // Gentle element pull toward the pointer
         const ex = (mx - magnetCx) * EL_PULL;
         const ey = (my - magnetCy) * EL_PULL;
+        if (!originals.has(magnet)) originals.set(magnet, magnet.style.transform);
         magnet.style.transform = `translate(${ex.toFixed(1)}px,${ey.toFixed(1)}px)`;
         moved.set(magnet, performance.now());
       }
@@ -111,8 +119,7 @@ export default function MagneticCursor({ children }: { children: ReactNode }) {
       const now = performance.now();
       for (const [el, t] of moved) {
         if ((el !== magnet && now - t > 60) || !el.isConnected) {
-          el.style.transform = '';
-          moved.delete(el);
+          release(el);
         }
       }
 

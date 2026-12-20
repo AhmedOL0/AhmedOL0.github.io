@@ -42,8 +42,10 @@ export function TopPills({ theme, onToggle }: { theme: string; onToggle: () => v
       raf = requestAnimationFrame(() => {
         raf = 0;
         const y = window.scrollY;
+        // Never hide controls that currently own keyboard focus.
+        const focusInside = wrapRef.current?.contains(document.activeElement) ?? false;
         setHidden((prev) => {
-          if (y > 100 && y > last + 4) return true;
+          if (!focusInside && y > 100 && y > last + 4) return true;
           if (y < last - 4) return false;
           return prev;
         });
@@ -60,16 +62,40 @@ export function TopPills({ theme, onToggle }: { theme: string; onToggle: () => v
   useEffect(() => {
     const el = wrapRef.current;
     if (!el) return;
-    const over = (e: MouseEvent) => {
-      const t = (e.target as HTMLElement).closest('[data-tip]') as HTMLElement;
-      if (!t) return setTp(null);
+    // Clamp the tooltip inside the viewport so edge triggers do not overflow.
+    const show = (t: HTMLElement) => {
       const r = t.getBoundingClientRect();
-      setTp({ text: t.dataset.tip!, x: r.left + r.width / 2, y: r.bottom + 8 });
+      const half = 110; // maxWidth 220 / 2
+      const x = Math.min(Math.max(r.left + r.width / 2, half + 8), window.innerWidth - half - 8);
+      setTp({ text: t.dataset.tip!, x, y: r.bottom + 8 });
     };
-    const out = () => setTp(null);
+    const over = (e: PointerEvent) => {
+      const t = (e.target as HTMLElement).closest('[data-tip]') as HTMLElement | null;
+      if (!t) return setTp(null);
+      // pointerout fires when crossing into a child: ignore those moves
+      if (e.relatedTarget instanceof Node && t.contains(e.relatedTarget)) return;
+      show(t);
+    };
+    const out = (e: PointerEvent) => {
+      const t = (e.target as HTMLElement).closest('[data-tip]') as HTMLElement | null;
+      if (t && e.relatedTarget instanceof Node && t.contains(e.relatedTarget)) return;
+      setTp(null);
+    };
+    const focusIn = (e: FocusEvent) => {
+      const t = (e.target as HTMLElement).closest('[data-tip]') as HTMLElement | null;
+      if (t) show(t);
+    };
+    const focusOut = () => setTp(null);
     el.addEventListener('pointerover', over, { passive: true });
     el.addEventListener('pointerout', out, { passive: true });
-    return () => { el.removeEventListener('pointerover', over); el.removeEventListener('pointerout', out); };
+    el.addEventListener('focusin', focusIn);
+    el.addEventListener('focusout', focusOut);
+    return () => {
+      el.removeEventListener('pointerover', over);
+      el.removeEventListener('pointerout', out);
+      el.removeEventListener('focusin', focusIn);
+      el.removeEventListener('focusout', focusOut);
+    };
   }, []);
 
   useEffect(() => {
@@ -127,9 +153,8 @@ export function TopPills({ theme, onToggle }: { theme: string; onToggle: () => v
   );
 }
 
-export default function Dock({ active, theme, onToggle }: { active: string; theme: string; onToggle: () => void }) {
+export default function Dock({ active }: { active: string }) {
   const { t } = useLang();
-  const toggleLabel = theme === 'dark' ? t.dock.toggleLight : t.dock.toggleDark;
   const [hidden, setHidden] = useState(false);
   const dockRef = useRef<HTMLDivElement>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
@@ -140,8 +165,10 @@ export default function Dock({ active, theme, onToggle }: { active: string; them
       raf = requestAnimationFrame(() => {
         raf = 0;
         const y = window.scrollY;
+        // Never hide controls that currently own keyboard focus.
+        const focusInside = dockRef.current?.contains(document.activeElement) ?? false;
         setHidden((prev) => {
-          if (y > 500 && y > last + 4) return true;
+          if (!focusInside && y > 500 && y > last + 4) return true;
           if (y < last - 4) return false;
           return prev;
         });
@@ -202,15 +229,11 @@ export default function Dock({ active, theme, onToggle }: { active: string; them
       {items.map((it) => (
         <a key={it.id} href={it.href} aria-label={it.label}
           data-tip={it.label} data-magnetic
-          aria-current={isActive(it.id) ? 'page' : undefined}
+          aria-current={isActive(it.id) ? 'location' : undefined}
           className={`dock-item tip${isActive(it.id) ? ' active' : ''}`}>
           {it.icon}
         </a>
       ))}
-      <span className="dock-sep" />
-      <button onClick={onToggle} aria-label={toggleLabel} data-tip={toggleLabel} data-magnetic className="tip">
-        <Icon d={theme === 'dark' ? P.sun : P.moon} />
-      </button>
       <span className="dock-sep" />
       <a className="dock-social tip" href="https://www.linkedin.com/in/ahmed-ouarrali" target="_blank" rel="noopener noreferrer" aria-label={t.dock.linkedin} data-tip={t.dock.linkedin}>
         <Icon d={P.linkedin} />

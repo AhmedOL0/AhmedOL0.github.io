@@ -27,7 +27,7 @@ export function thumbTitle(p: ProjectT): { pre: string; em: string; post: string
 }
 
 export type JobT = { when: string; title: string; org: string; where?: string; points: string[]; tags: string[] };
-type EduT = { years: string; title: string; school: string; desc: string };
+type EduT = { years: string; title: string; school: string; desc: string; level: string };
 
 type Capability = { title: string; desc: string; details: string };
 type TechCategory = { name: string; items: string[]; usedIn: { label: string; href: string }[] };
@@ -224,8 +224,8 @@ const en: Dict = {
   edu: {
     title: 'Education', sub: 'The two programs behind the work. What I studied, and what it changed.',
     entries: [
-      { years: '2024 – Present', title: 'Engineering Cycle, Software Engineering', school: 'ENSIASD, Ibn Zohr University, Taroudant', desc: 'Artificial intelligence, data science, software architecture.' },
-      { years: '2022 – 2024 · With honors', title: 'DUT, Embedded Computer Engineering', school: 'EST Oujda, École Supérieure de Technologie', desc: 'Embedded systems, IoT, firmware: ESP32/ESP8266, Arduino, Raspberry Pi. Thesis: laser-based cane counting system.' },
+      { years: '2024 – Present', title: 'Engineering Cycle, Software Engineering', school: 'ENSIASD, Ibn Zohr University, Taroudant', desc: 'Artificial intelligence, data science, software architecture.', level: 'BAC+5' },
+      { years: '2022 – 2024 · With honors', title: 'DUT, Embedded Computer Engineering', school: 'EST Oujda, École Supérieure de Technologie', desc: 'Embedded systems, IoT, firmware: ESP32/ESP8266, Arduino, Raspberry Pi. Thesis: laser-based cane counting system.', level: 'BAC+2' },
     ],
   },
   behind: {
@@ -433,8 +433,8 @@ const fr: Dict = {
   edu: {
     title: 'Formation', sub: 'Les deux programmes derri\u00e8re ce travail. Ce que j\u2019ai \u00e9tudi\u00e9, et ce que \u00e7a a chang\u00e9.',
     entries: [
-      { years: '2024 \u2013 Pr\u00e9sent', title: 'Cycle ing\u00e9nieur, G\u00e9nie logiciel', school: 'ENSIASD, Universit\u00e9 Ibn Zohr, Taroudant', desc: 'Intelligence artificielle, science des donn\u00e9es, architecture logicielle.' },
-      { years: '2022 \u2013 2024 \u00b7 Mention bien', title: 'DUT, G\u00e9nie informatique embarqu\u00e9', school: 'EST Oujda, \u00c9cole Sup\u00e9rieure de Technologie', desc: 'Syst\u00e8mes embarqu\u00e9s, IoT, firmware : ESP32/ESP8266, Arduino, Raspberry Pi. Projet de fin d\u2019\u00e9tudes : syst\u00e8me de comptage de cannes par laser.' },
+      { years: '2024 \u2013 Pr\u00e9sent', title: 'Cycle ing\u00e9nieur, G\u00e9nie logiciel', school: 'ENSIASD, Universit\u00e9 Ibn Zohr, Taroudant', desc: 'Intelligence artificielle, science des donn\u00e9es, architecture logicielle.', level: 'BAC+5' },
+      { years: '2022 \u2013 2024 \u00b7 Mention bien', title: 'DUT, G\u00e9nie informatique embarqu\u00e9', school: 'EST Oujda, \u00c9cole Sup\u00e9rieure de Technologie', desc: 'Syst\u00e8mes embarqu\u00e9s, IoT, firmware : ESP32/ESP8266, Arduino, Raspberry Pi. Projet de fin d\u2019\u00e9tudes : syst\u00e8me de comptage de cannes par laser.', level: 'BAC+2' },
     ],
   },
   behind: {
