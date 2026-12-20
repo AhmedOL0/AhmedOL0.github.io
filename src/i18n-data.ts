@@ -36,7 +36,7 @@ type Dict = {
   dir: 'ltr' | 'rtl';
   meta: { title: string; description: string; ogTitle: string; ogDescription: string; imageAlt: string };
   nav: { home: string; whatIDo: string; work: string; experience: string; behind: string; contact: string; skipToContent: string; langChanged: string };
-  hero: { badge: string; titleA: string; titleEm: string; titleB: string; lede: string; ledeShort: string; ctaWork: string; ctaContact: string; avail: string };
+  hero: { badge: string; title: string; lede: string; ledeShort: string; ctaWork: string; ctaContact: string; avail: string };
   plate: { roleLabel: string; role: string; focusLabel: string; focus: string };
   whatIDo: {
     kicker: string; title: string; sub: string; showDetails: string; showLess: string; proofStack: string; capabilities: Capability[];
@@ -85,7 +85,7 @@ const en: Dict = {
   },
   nav: { home: 'Home', whatIDo: 'What I Do', work: 'Work', experience: 'Experience', behind: 'Tech Stack', contact: 'Contact', skipToContent: 'Skip to content', langChanged: 'Language changed to English' },
   hero: {
-    badge: 'Open to a final-year engineering internship (PFE)', titleA: 'I build the backend and ', titleEm: 'the screen', titleB: ' that uses it.',
+    badge: 'Open to a final-year engineering internship (PFE)', title: 'I build the backend and the screen that uses it.',
     lede: 'I\'m Ahmed Ouarrali. Most of my work is Java and Spring Boot on the server, with Angular, React or Next.js on the client. I\'m looking for a final-year internship (PFE), Feb-Jun 2027. I like APIs that are written down, tests that catch real failures, and deploys I can undo.',
     ledeShort: 'I\'m Ahmed Ouarrali. Java and Spring Boot on the server, Angular or React on the client. Looking for a PFE, Feb-Jun 2027.',
     ctaWork: 'See the projects', ctaContact: 'Email me about a PFE',
@@ -294,7 +294,7 @@ const fr: Dict = {
   },
   nav: { home: 'Accueil', whatIDo: 'Ce que je fais', work: 'Projets', experience: 'Parcours', behind: 'Technologies', contact: 'Contact', skipToContent: 'Aller au contenu', langChanged: 'Langue changée en français' },
   hero: {
-    badge: 'Recherche stage de fin d\u2019\u00e9tudes (PFE)', titleA: 'Je construis le backend et ', titleEm: 'l\u2019\u00e9cran', titleB: ' qui l\u2019utilise.',
+    badge: 'Recherche stage de fin d\u2019\u00e9tudes (PFE)', title: 'Je construis le backend et l\u2019\u00e9cran qui l\u2019utilise.',
     lede: 'Je suis Ahmed Ouarrali. Je travaille surtout en Java et Spring Boot c\u00f4t\u00e9 serveur, avec Angular, React ou Next.js c\u00f4t\u00e9 client. Je cherche un stage de fin d\u2019\u00e9tudes (PFE), f\u00e9vrier-juin 2027. J\u2019aime les API \u00e9crites noir sur blanc, les tests qui d\u00e9tectent de vraies erreurs et les d\u00e9ploiements que je peux annuler.',
     ledeShort: 'Je suis Ahmed Ouarrali. Java et Spring Boot c\u00f4t\u00e9 serveur, Angular ou React c\u00f4t\u00e9 client. Stage PFE, f\u00e9vrier-juin 2027.',
     ctaWork: 'Voir les projets', ctaContact: 'M\u2019\u00e9crire pour un PFE',

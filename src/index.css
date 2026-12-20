@@ -649,7 +649,6 @@ input:-webkit-autofill,textarea:-webkit-autofill{-webkit-text-fill-color:var(--i
 }
 .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;padding:6px 12px;border-radius:var(--r);background:transparent;border:1px solid var(--line)}
 .hero-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--sage)}
-.hero-title-em{font-style:italic;color:var(--gold)}
 .hero-title{font-family:var(--serif);font-weight:500;line-height:1.06;letter-spacing:-.015em;margin:0;font-size:clamp(2.4rem,5.5vw,3.8rem);color:var(--ink)}
 
 /* Identity plate: dossier record plate */
