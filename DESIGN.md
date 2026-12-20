@@ -39,7 +39,7 @@ Rules:
 
 ## Typography
 
-- **Display:** Newsreader, 500, tight leading (`1.06` hero, `1.1` section headings). Italic is used for the emphasised phrase in the hero.
+- **Display:** Newsreader, 500, tight leading (`1.06` hero, `1.1` section headings). The hero headline is set in one voice; no single word is italicised or recoloured.
 - **Body and UI:** Inter, 400/500/600, body `1.65`, small metadata `1.6`.
 - **Metadata:** JetBrains Mono, uppercase, `0.56`-`0.72rem`, letter-spacing `0.04`-`0.14em`.
 - Reading prose in cards, dialogs and notes is **0.9rem / 14.4px** at `1.65`; captions and secondary metadata are `0.62`-`0.68rem`. Purely structural mono labels may be smaller.
@@ -64,7 +64,7 @@ Rules:
 ## Motion
 
 - Tokens: `--ease-snap` and `--ease-drift`.
-- Durations: 0.2–0.6s for UI; reveal and entrance motion stays under 0.6s.
+- Durations: 0.2–0.6s for UI. Content is visible by default: no scroll-reveal entrances on sections or cards. Motion answers an action (hover, open, submit) or reports position (timeline fill).
 - `@media (prefers-reduced-motion: reduce)` must reset transforms, not just remove animations. The dock’s resting transform is `translateX(-50%)`, and it must remain on screen.
 - No autoplaying media. The ProcureFlow demo is click-to-play with native controls when JavaScript is unavailable.
 
@@ -73,7 +73,7 @@ Rules:
 - **Dock:** fixed bottom, 42px controls on desktop, 32px at 320px wide. It is navigation, not a toolbar; it must not cover the hero contact strip.
 - **Top pills:** language, theme and CV. Live inside a `<header>` landmark.
 - **Project card:** one thumbnail carousel, role, description, optional delivered scope, engineering notes, tags, explore action. The featured card is the first flagship.
-- **What I do:** four capability cards in a two-column grid. The fifth card spans both columns with a two-column feature layout: capability copy and a visible engineering note on the left, and an OdemLab at-a-glance panel with client, year, team and stack on the right. It stacks below 900px, so private team work is named without implying a public repository.
+- **What I do:** four capability rows separated by hairlines (mono spec ledger column, title, description, details toggle, proof link, no box). The fifth entry is the wide OdemLab card, kept boxed as the one loud block, with a two-column feature layout: capability copy and a visible engineering note on the left, and an OdemLab at-a-glance panel with client, year, team and stack on the right. It stacks below 900px, so private team work is named without implying a public repository.
 - **Project dialog:** native `<dialog>`, focus trap, Escape, scroll lock, focus return. Tab wraps inside the dialog and lightbox.
 - **Static case-study pages:** the meta grid spans a final odd item across both columns, so a five-item record never leaves an empty cell. Three screenshots use either a full-width lead image plus two halves, or a three-up portrait row; both collapse to one column below 640px.
 - **Error and 404 states:** the React fallback is a `<main>` with automatic heading focus; both it and the 404 use a flat card-matched panel with a 2px gold top border, no shadow, and 100svh centering on mobile.
@@ -121,6 +121,10 @@ When a release fact changes, update all of them and run the raw-HTML SEO test. T
 ## Anti-slop audit (re-checked 20 December 2026)
 
 Checked against current `main` (`5fabccf`): `src/`, `index.html`, `scripts/fr-fallback.html`, `public/work/` and `src/index.css`. This re-check replaces the December audit removed by the PR #82 revert; counts below are today's. "Found" means it exists on `main` now. The earlier full removal (`fc191c8`, PR #82) was reverted because everything was stripped at once and the page felt plain. Only two fixes survived: the `.cap-spec` contrast fix and the portrait shimmer removal (PR #83).
+
+### Implementation status
+
+Implemented in eight phases matching the elimination list below. Phases 1 to 5 (headline voice `900343c`, kickers and numbers `c9ce1db`, middle dots `436cfab`, arrows `b04243e`, left borders `be4d61d`) landed directly on `main` before the PR-only rule; phases 6 (scroll fades), 7 (capability and job flattening) and 8 (hero capsule) landed on `feat/anti-slop-phases` through a PR. The findings table describes the pre-implementation state at `5fabccf`; "Keep" verdicts remain in force.
 
 ### The cluster matters more than any single item
 
