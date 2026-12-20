@@ -133,9 +133,9 @@ export default function Work() {
   }, []);
 
   return (
-    <Section id="work" title={t.work.title} sub={t.work.sub} variant="default">
+    <Section id="work" title={t.work.title} sub={t.work.sub}>
       <div id="work-grid" className="work-grid work-grid--editorial grid grid-cols-1 gap-4 sm:gap-[22px]">
-        {FLAGSHIP_INDICES.map((i, renderIndex) => {
+        {FLAGSHIP_INDICES.map((i) => {
           const p = t.work.projects[i];
           const th = thumbTitle(p);
           return (
@@ -143,7 +143,6 @@ export default function Work() {
               key={cardIds[i]}
               p={p}
               th={th}
-              renderIndex={renderIndex}
               cardId={cardIds[i]}
               thumb={PROJECT_THUMBS[PROJECT_IDS[i]]}
               tags={PROJECT_TAGS[PROJECT_IDS[i]]}
@@ -199,7 +198,7 @@ export default function Work() {
   );
 }
 
-function Card({ p, th, renderIndex, cardId, thumb, tags, gallery, onExplore, featured = false }: { p: { year: string; kind: string; title: string; description: string; highlight: string; result?: string; linkHref?: string; linkLabel?: string; cardRole?: string }; th: { pre: string; em: string; post: string }; renderIndex: number; cardId: string; thumb: string; tags: string[]; gallery: ProjectGalleryImageT[]; onExplore: () => void; featured?: boolean }) {
+function Card({ p, th, cardId, thumb, tags, gallery, onExplore, featured = false }: { p: { year: string; kind: string; title: string; description: string; highlight: string; result?: string; linkHref?: string; linkLabel?: string; cardRole?: string }; th: { pre: string; em: string; post: string }; cardId: string; thumb: string; tags: string[]; gallery: ProjectGalleryImageT[]; onExplore: () => void; featured?: boolean }) {
   const { t, lang } = useLang();
   const [tagsExpanded, setTagsExpanded] = useState(false);
   const [shotIndex, setShotIndex] = useState(0);
@@ -229,8 +228,7 @@ function Card({ p, th, renderIndex, cardId, thumb, tags, gallery, onExplore, fea
   return (
     <article
       id={`work-${cardId}`}
-      className={`card rise${featured ? ' card--featured' : ''}`} style={{ animationDelay: `${Math.min(renderIndex, 5) * 90}ms` }}
-      onAnimationEnd={(e) => { e.currentTarget.classList.remove('rise'); }}
+      className={`card${featured ? ' card--featured' : ''}`}
     >
       <div className={`thumb ${thumb}${gallery.length > 0 ? ' thumb--image thumb--carousel' : ''}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         {gallery.length > 0 ? (

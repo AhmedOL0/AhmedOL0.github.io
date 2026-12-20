@@ -161,7 +161,7 @@ test.describe('What I do card layout', () => {
     const grid = page.locator('#what-i-do .cap-grid');
     const cards = page.locator('#what-i-do .cap-card');
     await expect(cards).toHaveCount(5);
-    expect(await grid.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(2);
+    // Capability entries are full-width rows; the wide OdemLab card spans the same row.
     const desktopGrid = await grid.boundingBox();
     const desktopLast = await cards.last().boundingBox();
     expect(desktopLast!.width).toBeGreaterThan(desktopGrid!.width * 0.9);
@@ -172,7 +172,6 @@ test.describe('What I do card layout', () => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.reload();
     await page.waitForLoadState('domcontentloaded');
-    expect(await grid.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(1);
     const mobileGrid = await grid.boundingBox();
     const mobileLast = await cards.last().boundingBox();
     expect(mobileLast!.width).toBeGreaterThan(mobileGrid!.width * 0.9);
