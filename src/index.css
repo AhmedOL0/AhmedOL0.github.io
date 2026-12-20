@@ -197,11 +197,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   transform-origin:top;transform:scaleY(0)}
 [dir="rtl"] .timeline-fill{left:auto;right:11px}
 .job{position:relative;display:grid;grid-template-columns:24px 1fr;gap:16px;padding:0}
-.job-marker{display:flex;flex-direction:column;align-items:center;position:relative;z-index:2;padding-top:24px}
+.job-marker{display:flex;flex-direction:column;align-items:center;position:relative;z-index:2;padding-top:8px}
 .job-marker-dot{width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid var(--bg);transition:border-color .25s}
 .job:hover .job-marker-dot{border-color:var(--gold-deep)}
-.job-card{border:1px solid var(--line-soft);border-radius:var(--r);padding:24px 26px;background:var(--card);transition:border-color .25s;position:relative}
-.job:hover .job-card{border-color:var(--gold-deep)}
+/* Job rows on the timeline rail: no box, hairline closes each row */
+.job-card{padding:0 0 20px;border-bottom:1px solid var(--line-soft);position:relative}
+.job:last-child .job-card{border-bottom:0;padding-bottom:0}
 
 /* Hero pieces: dossier cover page */
 .lede{color:var(--muted)}
@@ -944,8 +945,7 @@ main{overflow-x:clip}
 }
 
 /* ── What I Do: capability folios ── */
-.cap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.cap-card--wide{grid-column:1/-1}
+.cap-grid{display:block}
 .cap-card-body,.cap-card-main{min-width:0}
 .cap-aside-kicker{margin:0 0 8px;font-family:var(--mono);font-size:.6rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .cap-aside-title{margin:0 0 18px;font-family:var(--serif);font-size:1.55rem;font-weight:500;line-height:1.1;color:var(--ink)}
@@ -970,7 +970,10 @@ main{overflow-x:clip}
 @media(max-width:899px){
   .cap-card--wide .cap-aside{margin-top:24px;padding-top:24px;border-top:1px solid var(--line-soft)}
 }
-.cap-card{--cap-accent:var(--gold-deep);border:1px solid var(--line-soft);border-radius:var(--r);padding:36px 32px;background:var(--card);transition:border-color .25s;position:relative;overflow:hidden}
+/* Capability rows: spec ledger column + content, hairline between rows.
+   The wide OdemLab card below keeps its box as the one loud block. */
+.cap-card{--cap-accent:var(--gold-deep);position:relative;border-bottom:1px solid var(--line-soft);padding:26px 0;display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px 28px;transition:border-color .25s}
+.cap-card--wide{display:block;border:1px solid var(--line-soft);border-radius:var(--r);background:var(--card);padding:36px 32px;margin-top:24px}
 .cap-card--amber{--cap-accent:var(--gold)}
 .cap-card--gold{--cap-accent:var(--gold)}
 .cap-card--sage{--cap-accent:var(--sage)}
@@ -981,6 +984,10 @@ main{overflow-x:clip}
 .cap-spec{display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--mono);font-size:.52rem;font-weight:500;line-height:1.1;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .cap-spec span{display:block}
 .cap-card:hover .cap-icon{transform:translateY(-2px);border-color:var(--cap-accent)}
+.cap-card:not(.cap-card--wide) .cap-card-head{margin-bottom:0;align-self:start;padding-top:3px}
+.cap-card:not(.cap-card--wide) .cap-icon{width:auto;height:auto;border:0;justify-content:flex-start}
+.cap-card:not(.cap-card--wide) .cap-spec{align-items:flex-start;gap:4px;font-size:.62rem;font-weight:600;letter-spacing:.1em;color:var(--cap-accent)}
+.cap-card:not(.cap-card--wide):hover .cap-icon{transform:none}
 .cap-title{margin:0 0 8px;font-size:1.12rem;color:var(--ink);font-weight:600}
 .cap-desc{margin:0;color:var(--muted);font-size:.9rem;line-height:1.65}
 .cap-toggle{display:inline-flex;align-items:center;gap:5px;margin-top:14px;padding:6px 14px;border:1px solid var(--line-soft);border-radius:var(--r);background:transparent;color:var(--faint);font-size:.76rem;cursor:pointer;transition:border-color .2s,color .2s;font-family:var(--mono);letter-spacing:.04em}
@@ -999,7 +1006,7 @@ main{overflow-x:clip}
 .cap-details{margin:0;overflow:hidden;color:var(--muted);font-size:.85rem;line-height:1.65;border-top:1px solid var(--line-soft);padding-top:0;transition:padding-top .3s var(--ease-snap)}
 .cap-details-wrap.open .cap-details{padding-top:14px}
 
-@media (max-width:640px){.cap-grid{grid-template-columns:1fr}}
+@media (max-width:640px){.cap-card:not(.cap-card--wide){grid-template-columns:1fr;gap:8px;padding:22px 0}.cap-card--wide{padding:26px 20px}}
 
 /* Behind the Work: ledger grid */
 .tech-items{display:flex;flex-wrap:wrap;gap:6px}
