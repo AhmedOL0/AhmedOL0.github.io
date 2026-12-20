@@ -70,7 +70,7 @@ function CapabilityCard({ cap, card }: { cap: { title: string; desc: string; det
       </div>
       <div className="cap-card-body">
         <div className="cap-card-main">
-          <h3 className="cap-title">{cap.title}</h3>
+          <h3 className="cap-title font-serif-d">{cap.title}</h3>
           <p className="cap-desc">{cap.desc}</p>
           {!wide && (
             <>
