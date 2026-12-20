@@ -439,8 +439,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .edu-ledger{display:flex;flex-direction:column;border-top:1px solid var(--line)}
 .edu-row{display:grid;grid-template-columns:190px minmax(0,1fr) 270px;gap:28px;padding:24px 0;border-bottom:1px solid var(--line-soft)}
 .edu-row-year{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.edu-icon{width:36px;height:36px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;color:var(--gold);border:1px solid var(--line);flex-shrink:0}
-.edu-level{font-family:var(--mono);font-size:.48rem;font-weight:600;letter-spacing:.04em;white-space:nowrap}
+/* Level as plain mono text, not a boxed pseudo-icon */
+.edu-icon{display:flex;align-items:center;justify-content:flex-start;color:var(--gold-deep);flex-shrink:0;padding-top:4px}
+.edu-level{font-family:var(--mono);font-size:.62rem;font-weight:600;letter-spacing:.08em;white-space:nowrap}
 .edu-years{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);padding:4px 10px;border-radius:var(--r);display:inline-block}
 .edu-row-main{min-width:0}
 .edu-row-title{display:flex;align-items:flex-start;gap:12px}

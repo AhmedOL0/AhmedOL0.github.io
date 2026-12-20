@@ -68,7 +68,7 @@ function Timeline({ items }: { items: JobT[] }) {
 export default function Experience() {
   const { t } = useLang();
   return (
-    <Section id="experience" title={t.exp.title}>
+    <Section id="experience" title={t.exp.title} sub={t.exp.sub}>
       <Timeline items={t.exp.jobs} />
     </Section>
   );

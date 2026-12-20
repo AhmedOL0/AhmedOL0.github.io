@@ -70,6 +70,7 @@ Rules:
 
 ## Components
 
+- **Section headings:** H2s name the topic (Selected work, Experience, Education, Core stack, About me, What I do); the statement sentence leads each sub instead of replacing the title, so mid-page landings and heading lists still say where they are. Contact keeps its invitation sentence as its H2, which already names the action.
 - **Dock:** fixed bottom, 42px controls on desktop, 32px at 320px wide. It is navigation, not a toolbar; it must not cover the hero contact strip.
 - **Top pills:** language, theme and CV. Live inside a `<header>` landmark.
 - **Project card:** one thumbnail carousel, role, description, optional delivered scope, engineering notes, tags, explore action. The featured card is the first flagship.

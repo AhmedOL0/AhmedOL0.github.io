@@ -43,7 +43,7 @@ type Dict = {
     odemlabAside: { ariaLabel: string; kicker: string; title: string; atLabel: string; atValue: string; teamLabel: string; teamValue: string; stackLabel: string; stackValue: string; linkLabel: string; noteLabel: string };
   };
   work: { title: string; sub: string; featured: string; otherTitle: string; showLess: string; showFewer: string; showMoreTags: string; walkthroughNote: string; notesSummary: string; approachLabel: string; outcomeLabel: string; decisionsLabel: string; differentlyLabel: string; caseStudyFacts: string; roleLabel: string; architectureLabel: string; qualityLabel: string; explore: string; close: string; discuss: string; screensLabel: string; galleryNote: string; previousProject: string; nextProject: string; previousScreen: string; nextScreen: string; enlarge: string; imageUnavailable: string; retryImage: string; projects: ProjectT[] };
-  exp: { title: string; latest: string; jobs: JobT[] };
+  exp: { title: string; sub: string; latest: string; jobs: JobT[] };
   edu: { title: string; sub: string; entries: EduT[] };
   behind: { title: string; sub: string; layerLabel: string; stackLabel: string; usedInLabel: string; categories: TechCategory[] };
   aboutMe: { title: string; sub: string; role: string; body: string; currentlyLabel: string; currentlyBuilding: string; currentlyOpen: string; interests: string[]; langsTitle: string; langs: { l: string; lvl: string }[] };
@@ -122,8 +122,8 @@ const en: Dict = {
     },
   },
   work: {
-    title: 'Projects I can walk you through.',
-    sub: 'Three detailed case studies, plus four shorter project pages.',
+    title: 'Selected work',
+    sub: 'Projects I can walk you through. Three detailed case studies, plus four shorter project pages.',
     featured: 'Featured case study', otherTitle: 'More projects',
     showLess: 'show less', showFewer: 'Show fewer tags', showMoreTags: 'Show {count} more tags',
     walkthroughNote: 'Some of this work is private. I\'m happy to walk through the code, the screens or the trade-offs on a call.',
@@ -205,7 +205,7 @@ const en: Dict = {
     ],
   },
   exp: {
-    title: 'The roles I\'ve held.', latest: 'Latest role',
+    title: 'Experience', sub: 'The roles I\'ve held, from QA automation to full-stack development.', latest: 'Latest role',
     jobs: [
       { when: 'JUN 2026 – SEP 2026 · AGADIR, ON-SITE', title: 'End-of-year internship (PFA): Full-Stack Developer', org: 'Zorium, Technoparc Agadir', where: 'OdemLab platform, team of four',
         tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Redis', 'Next.js', 'React', 'TypeScript', 'Docker', 'Google Cloud Run', 'GitHub Actions'],
@@ -222,15 +222,15 @@ const en: Dict = {
     ],
   },
   edu: {
-    title: 'The two programs behind the work.', sub: 'What I studied, and what it changed.',
+    title: 'Education', sub: 'The two programs behind the work. What I studied, and what it changed.',
     entries: [
       { years: '2024 – Present', title: 'Engineering Cycle, Software Engineering', school: 'ENSIASD, Ibn Zohr University, Taroudant', desc: 'Artificial intelligence, data science, software architecture.' },
       { years: '2022 – 2024 · With honors', title: 'DUT, Embedded Computer Engineering', school: 'EST Oujda, École Supérieure de Technologie', desc: 'Embedded systems, IoT, firmware: ESP32/ESP8266, Arduino, Raspberry Pi. Thesis: laser-based cane counting system.' },
     ],
   },
   behind: {
-    title: 'The tools I reach for.',
-    sub: 'The ones I use most. The CV has the longer list.',
+    title: 'Core stack',
+    sub: 'The tools I reach for. Those I use most; the CV has the longer list.',
     layerLabel: 'Layer', stackLabel: 'Stack', usedInLabel: 'Used in',
     categories: [
       { name: 'Backend', items: ['Java', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'Flyway', 'OpenAPI'], usedIn: [
@@ -248,8 +248,8 @@ const en: Dict = {
     ],
   },
   aboutMe: {
-    title: 'How I got here.',
-    sub: 'The short version.',
+    title: 'About me',
+    sub: 'How I got here, in short.',
     role: 'Engineering student, full-stack developer',
     body: 'I started with embedded systems: sensors, firmware, a cane-counting device for my DUT thesis. That is where I learned that a product is only as good as the parts you cannot see. I moved to backend for the same reason: orders, permissions, migrations and failure states are where the real decisions live. I still care about the interface, but I start with the system behind it.',
     currentlyLabel: 'Currently', currentlyBuilding: 'carrying post-tag hardening and the QA-craft pass on Java 25 LTS / Spring Boot 4.1.3 in', currentlyOpen: 'Open for a PFE internship, February-June 2027.',
@@ -331,8 +331,8 @@ const fr: Dict = {
     },
   },
   work: {
-    title: 'Des projets que je peux vous expliquer.',
-    sub: 'Trois \u00e9tudes de cas d\u00e9taill\u00e9es, et quatre projets pr\u00e9sent\u00e9s plus bri\u00e8vement.',
+    title: 'Projets s\u00e9lectionn\u00e9s',
+    sub: 'Des projets que je peux vous expliquer. Trois \u00e9tudes de cas d\u00e9taill\u00e9es, et quatre projets pr\u00e9sent\u00e9s plus bri\u00e8vement.',
     featured: '\u00c9tude de cas \u00e0 la une', otherTitle: 'Autres projets',
     showLess: 'voir moins', showFewer: 'Afficher moins', showMoreTags: 'Afficher {count} autres tags',
     walkthroughNote: 'Une partie de ce travail est priv\u00e9e. Je peux vous montrer le code, les \u00e9crans ou les choix techniques lors d\u2019un appel.',
@@ -414,7 +414,7 @@ const fr: Dict = {
     ],
   },
   exp: {
-    title: 'Les postes que j\u2019ai occup\u00e9s.', latest: 'Poste le plus r\u00e9cent',
+    title: 'Exp\u00e9rience', sub: 'Les postes que j\u2019ai occup\u00e9s, de l\u2019automatisation QA au d\u00e9veloppement full-stack.', latest: 'Poste le plus r\u00e9cent',
     jobs: [
       { when: 'JUIN 2026 \u2013 SEPT. 2026 \u00b7 AGADIR, SUR SITE', title: 'Stage de fin d\u2019ann\u00e9e (PFA) : D\u00e9veloppeur Full-Stack', org: 'Zorium, Technoparc Agadir', where: 'Plateforme OdemLab, \u00e9quipe de quatre',
         tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Redis', 'Next.js', 'React', 'TypeScript', 'Docker', 'Google Cloud Run', 'GitHub Actions'],
@@ -431,15 +431,15 @@ const fr: Dict = {
     ],
   },
   edu: {
-    title: 'Les deux programmes derri\u00e8re ce travail.', sub: 'Ce que j\u2019ai \u00e9tudi\u00e9, et ce que \u00e7a a chang\u00e9.',
+    title: 'Formation', sub: 'Les deux programmes derri\u00e8re ce travail. Ce que j\u2019ai \u00e9tudi\u00e9, et ce que \u00e7a a chang\u00e9.',
     entries: [
       { years: '2024 \u2013 Pr\u00e9sent', title: 'Cycle ing\u00e9nieur, G\u00e9nie logiciel', school: 'ENSIASD, Universit\u00e9 Ibn Zohr, Taroudant', desc: 'Intelligence artificielle, science des donn\u00e9es, architecture logicielle.' },
       { years: '2022 \u2013 2024 \u00b7 Mention bien', title: 'DUT, G\u00e9nie informatique embarqu\u00e9', school: 'EST Oujda, \u00c9cole Sup\u00e9rieure de Technologie', desc: 'Syst\u00e8mes embarqu\u00e9s, IoT, firmware : ESP32/ESP8266, Arduino, Raspberry Pi. Projet de fin d\u2019\u00e9tudes : syst\u00e8me de comptage de cannes par laser.' },
     ],
   },
   behind: {
-    title: 'Les outils que j\u2019utilise.',
-    sub: 'Ceux que j\u2019utilise le plus. Le CV a la liste compl\u00e8te.',
+    title: 'Stack principale',
+    sub: 'Les outils que j\u2019utilise. Ceux que j\u2019utilise le plus ; le CV a la liste compl\u00e8te.',
     layerLabel: 'Couche', stackLabel: 'Stack', usedInLabel: 'Utilis\u00e9 dans',
     categories: [
       { name: 'Backend', items: ['Java', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'Flyway', 'OpenAPI'], usedIn: [
@@ -457,8 +457,8 @@ const fr: Dict = {
     ],
   },
   aboutMe: {
-    title: 'Comment j\u2019en suis arriv\u00e9 l\u00e0.',
-    sub: 'La version courte.',
+    title: 'Profil',
+    sub: 'Comment j\u2019en suis arriv\u00e9 l\u00e0, en bref.',
     role: '\u00c9l\u00e8ve-ing\u00e9nieur, d\u00e9veloppeur full-stack',
     body: 'J\u2019ai commenc\u00e9 par l\u2019embarqu\u00e9 : capteurs, firmware, un syst\u00e8me de comptage de cannes pour mon projet de DUT. C\u2019est l\u00e0 que j\u2019ai compris qu\u2019un produit vaut ce que valent ses parties invisibles. Je suis pass\u00e9 au backend pour la m\u00eame raison : commandes, permissions, migrations et \u00e9tats d\u2019\u00e9chec sont l\u00e0 o\u00f9 se prennent les vraies d\u00e9cisions. L\u2019interface compte toujours, mais je commence par le syst\u00e8me derri\u00e8re.',
     currentlyLabel: 'En ce moment', currentlyBuilding: 'je poursuis le durcissement post-tag et la passe QA sur Java 25 LTS / Spring Boot 4.1.3 dans', currentlyOpen: 'Ouvert \u00e0 un stage PFE, f\u00e9vrier-juin 2027.',
