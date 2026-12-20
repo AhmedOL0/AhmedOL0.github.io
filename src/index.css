@@ -988,7 +988,7 @@ main{overflow-x:clip}
 .cap-card:hover .cap-icon{transform:translateY(-2px);border-color:var(--cap-accent)}
 .cap-card:not(.cap-card--wide) .cap-card-head{margin-bottom:0;align-self:start;padding-top:3px}
 .cap-card:not(.cap-card--wide) .cap-icon{width:auto;height:auto;border:0;justify-content:flex-start}
-.cap-card:not(.cap-card--wide) .cap-spec{align-items:flex-start;gap:4px;font-size:.62rem;font-weight:600;letter-spacing:.1em;color:var(--cap-accent)}
+.cap-card:not(.cap-card--wide) .cap-spec{align-items:flex-start;gap:4px;font-size:.62rem;font-weight:600;letter-spacing:.1em;color:var(--muted)}
 .cap-card:not(.cap-card--wide):hover .cap-icon{transform:none}
 .cap-title{margin:0 0 8px;font-size:1.12rem;color:var(--ink);font-weight:600}
 .cap-desc{margin:0;color:var(--muted);font-size:.9rem;line-height:1.65}
