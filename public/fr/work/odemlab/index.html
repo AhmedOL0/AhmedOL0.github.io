@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="robots" content="index, follow">
   <title>Note d’architecture OdemLab · Ahmed Ouarrali</title>
-  <meta name="description" content="Étude de cas OdemLab : flux de commande, types générés depuis OpenAPI vérifiés en CI, design system partagé, opérations annulables et e-mails NOTIFY/LISTEN.">
+  <meta name="description" content="Étude de cas OdemLab : flux de commande, types OpenAPI vérifiés en CI, design system partagé, opérations annulables et notifications e-mail NOTIFY/LISTEN.">
   <meta name="author" content="Ahmed Ouarrali">
   <link rel="canonical" href="https://ahmedol0.github.io/fr/work/odemlab/">
   <link rel="alternate" hreflang="en" href="https://ahmedol0.github.io/work/odemlab/">
@@ -19,7 +19,7 @@
   <link rel="alternate" hreflang="x-default" href="https://ahmedol0.github.io/work/odemlab/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Note d’architecture OdemLab · Ahmed Ouarrali">
-  <meta property="og:description" content="Étude de cas OdemLab : flux de commande, types générés depuis OpenAPI vérifiés en CI, design system partagé, opérations annulables et e-mails NOTIFY/LISTEN.">
+  <meta property="og:description" content="Étude de cas OdemLab : flux de commande, types OpenAPI vérifiés en CI, design system partagé, opérations annulables et notifications e-mail NOTIFY/LISTEN.">
   <meta property="og:url" content="https://ahmedol0.github.io/fr/work/odemlab/">
   <meta property="og:image" content="https://ahmedol0.github.io/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -29,10 +29,10 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Note d’architecture OdemLab · Ahmed Ouarrali">
-  <meta name="twitter:description" content="Étude de cas OdemLab : flux de commande, types générés depuis OpenAPI vérifiés en CI, design system partagé, opérations annulables et e-mails NOTIFY/LISTEN.">
+  <meta name="twitter:description" content="Étude de cas OdemLab : flux de commande, types OpenAPI vérifiés en CI, design system partagé, opérations annulables et notifications e-mail NOTIFY/LISTEN.">
   <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"TechArticle","headline":"Note d’architecture OdemLab","description":"Étude de cas OdemLab : flux de commande, types générés depuis OpenAPI vérifiés en CI, design system partagé, opérations annulables et e-mails NOTIFY/LISTEN.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-01","dateModified":"2026-12-17","inLanguage":"fr","mainEntityOfPage":"https://ahmedol0.github.io/fr/work/odemlab/"}
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"Note d’architecture OdemLab","description":"Étude de cas OdemLab : flux de commande, types OpenAPI vérifiés en CI, design system partagé, opérations annulables et notifications e-mail NOTIFY/LISTEN.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-01","dateModified":"2026-12-21","inLanguage":"fr","mainEntityOfPage":"https://ahmedol0.github.io/fr/work/odemlab/"}
   </script>
   <link rel="stylesheet" href="/work/note.css">
 </head>
@@ -116,7 +116,7 @@
 
       <section>
         <h2>Notifications admin</h2>
-        <p>Les notifications admin aux clients utilisent une livraison groupée et un état de lecture par destinataire. Les e-mails partent immédiatement via PostgreSQL NOTIFY/LISTEN : la migration <code>V99__pg_notify_email_outbox.sql</code> alimente l’outbox et <code>PgNotifyEmailListener.java</code> traite la notification. L’état de lecture reste aussi synchronisé entre les onglets sans rechargement, donc deux onglets ouverts ne se contredisent pas sur ce qui a été lu.</p>
+        <p>Les notifications admin aux clients utilisent une livraison groupée et un état de lecture par destinataire. Les e-mails partent immédiatement lorsque les signaux PostgreSQL NOTIFY/LISTEN réveillent le listener de notification : la migration <code>V99__pg_notify_email_outbox.sql</code> alimente l’outbox et <code>PgNotifyEmailListener.java</code> gère la livraison. L’état de lecture reste aussi synchronisé entre les onglets sans rechargement, donc deux onglets ouverts ne se contredisent pas sur ce qui a été lu.</p>
       </section>
 
       <section>
@@ -141,7 +141,7 @@
         <ul>
           <li><strong>Totaux serveur :</strong> un peu plus de travail backend, mais le client n’est jamais responsable de l’argent.</li>
           <li><strong>États explicites :</strong> plus de code qu’une colonne de statut, mais les transitions invalides échouent à un seul endroit.</li>
-          <li><strong>Contrat en CI :</strong> un check de pipeline en plus, mais l’application importe désormais les types dérivés des schémas générés et la CI échoue en cas de dérive ; le check couvre donc le contrat runtime.</li>
+          <li><strong>Contrat en CI :</strong> un check de pipeline en plus, mais l’application importe désormais les types dérivés des schémas générés et la CI échoue en cas de dérive ; les types d’API TypeScript générés restent donc alignés sur le contrat OpenAPI.</li>
           <li><strong>Opérations longues :</strong> des requêtes annulables et un statut « lent » explicite ajoutent de la gestion d’état, mais une personne qui attend peut annuler au lieu de deviner.</li>
           <li><strong>Replay des migrations :</strong> plus lent que tester sur une base chaude, mais ça attrape les erreurs qui comptent.</li>
         </ul>

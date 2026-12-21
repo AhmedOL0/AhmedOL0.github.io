@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="robots" content="index, follow">
   <title>OdemLab architecture note · Ahmed Ouarrali</title>
-  <meta name="description" content="OdemLab case study: order flow, OpenAPI-generated types checked in CI, shared design system, cancellable operations and NOTIFY/LISTEN emails.">
+  <meta name="description" content="OdemLab case study: order flow, OpenAPI-generated types checked in CI, shared design system, cancellable operations and NOTIFY/LISTEN email delivery.">
   <meta name="author" content="Ahmed Ouarrali">
   <link rel="canonical" href="https://ahmedol0.github.io/work/odemlab/">
   <link rel="alternate" hreflang="en" href="https://ahmedol0.github.io/work/odemlab/">
@@ -19,7 +19,7 @@
   <link rel="alternate" hreflang="x-default" href="https://ahmedol0.github.io/work/odemlab/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="OdemLab architecture note · Ahmed Ouarrali">
-  <meta property="og:description" content="OdemLab case study: order flow, OpenAPI-generated types checked in CI, shared design system, cancellable operations and NOTIFY/LISTEN emails.">
+  <meta property="og:description" content="OdemLab case study: order flow, OpenAPI-generated types checked in CI, shared design system, cancellable operations and NOTIFY/LISTEN email delivery.">
   <meta property="og:url" content="https://ahmedol0.github.io/work/odemlab/">
   <meta property="og:image" content="https://ahmedol0.github.io/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -27,10 +27,10 @@
   <meta property="og:image:alt" content="Ahmed Ouarrali, Full-Stack Software Engineer portfolio preview">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="OdemLab architecture note · Ahmed Ouarrali">
-  <meta name="twitter:description" content="OdemLab case study: order flow, OpenAPI-generated types checked in CI, shared design system, cancellable operations and NOTIFY/LISTEN emails.">
+  <meta name="twitter:description" content="OdemLab case study: order flow, OpenAPI-generated types checked in CI, shared design system, cancellable operations and NOTIFY/LISTEN email delivery.">
   <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"TechArticle","headline":"OdemLab architecture note","description":"OdemLab case study: order flow, OpenAPI-generated types checked in CI, shared design system, cancellable operations and NOTIFY/LISTEN emails.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-01","dateModified":"2026-12-17","inLanguage":"en","mainEntityOfPage":"https://ahmedol0.github.io/work/odemlab/"}
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"OdemLab architecture note","description":"OdemLab case study: order flow, OpenAPI-generated types checked in CI, shared design system, cancellable operations and NOTIFY/LISTEN email delivery.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-01","dateModified":"2026-12-21","inLanguage":"en","mainEntityOfPage":"https://ahmedol0.github.io/work/odemlab/"}
   </script>
   <link rel="stylesheet" href="/work/note.css">
 </head>
@@ -114,7 +114,7 @@
 
       <section>
         <h2>Admin notifications</h2>
-        <p>Admin-to-customer notifications use batched delivery and per-recipient read state. Emails are sent immediately through PostgreSQL NOTIFY/LISTEN: migration <code>V99__pg_notify_email_outbox.sql</code> feeds the outbox and <code>PgNotifyEmailListener.java</code> handles the notification. The read state also stays in sync across browser tabs without a reload, so two open tabs do not disagree about what has been read.</p>
+        <p>Admin-to-customer notifications use batched delivery and per-recipient read state. Emails are sent immediately when PostgreSQL NOTIFY/LISTEN signals wake the notification listener: migration <code>V99__pg_notify_email_outbox.sql</code> feeds the outbox and <code>PgNotifyEmailListener.java</code> handles delivery. The read state also stays in sync across browser tabs without a reload, so two open tabs do not disagree about what has been read.</p>
       </section>
 
       <section>
@@ -139,7 +139,7 @@
         <ul>
           <li><strong>Server-side totals:</strong> a little more backend work, but the client is never trusted with money.</li>
           <li><strong>Explicit states:</strong> more code than a status column, but invalid transitions fail in one place.</li>
-          <li><strong>Contract CI:</strong> an extra pipeline check, but the app now imports types derived from the generated schemas and CI fails on drift, so the check covers the runtime contract.</li>
+          <li><strong>Contract CI:</strong> an extra pipeline check, but the app now imports types derived from the generated schemas and CI fails on drift, so the generated TypeScript API types stay aligned with the OpenAPI contract.</li>
           <li><strong>Long operations:</strong> cancellable requests and an explicit slow status add state handling, but a person waiting can cancel instead of guessing.</li>
           <li><strong>Migration replay:</strong> slower than testing on a warm database, but it catches the failures that matter.</li>
         </ul>

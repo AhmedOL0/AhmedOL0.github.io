@@ -30,7 +30,7 @@
   <meta name="twitter:description" content="ProcureFlow case study: solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 248 integration and 150 unit tests, QA NO-GO.">
   <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"TechArticle","headline":"ProcureFlow case study","description":"ProcureFlow case study: solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 248 integration and 150 unit tests, QA NO-GO.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-19","inLanguage":"en","mainEntityOfPage":"https://ahmedol0.github.io/work/procureflow/"}
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"ProcureFlow case study","description":"ProcureFlow case study: solo, 52 days, multi-tenant B2B procurement, tenant isolation, money invariants, 248 integration and 150 unit tests, QA NO-GO.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-21","inLanguage":"en","mainEntityOfPage":"https://ahmedol0.github.io/work/procureflow/"}
   </script>
   <link rel="stylesheet" href="/work/note.css">
 </head>
@@ -92,7 +92,7 @@
       <section>
         <h2>Choices I made</h2>
         <ul>
-          <li><strong>Tenant isolation:</strong> cross-tenant access returns 404, never 403. A 403 confirms the row exists.</li>
+          <li><strong>Tenant isolation:</strong> cross-tenant requests return 404, never 403, so the response does not reveal whether the requested resource exists.</li>
           <li><strong>Budget reservation:</strong> the budget is reserved inside the approval transaction, with a 409 on overspend.</li>
           <li><strong>Contract CI:</strong> OpenAPI types are generated and checked in CI; drift fails the build.</li>
           <li><strong>Server-side totals:</strong> spend analytics come from server aggregates. A single currency leads with one primary row; mixed currencies stay in a per-currency table.</li>
@@ -101,7 +101,7 @@
 
       <section>
         <h2>Quality</h2>
-        <p>The suite now has 248 integration tests plus 150 unit and ArchUnit tests, for 604 automated tests in total including 85 Vitest tests and 121 Playwright runs; the 19 December counts were re-run locally. Eighteen two-thread race tests across 12 IT classes pin one-winner approval verdicts, a single budget hold and refresh-token reuse, among other money invariants. The 17 December full verify at 70d5e50 reported 247 integration and 123 unit tests, and its JaCoCo CI artifact reports 91.77% line and 73.30% branch coverage, rounded here to 91.8% line and 73.3% branch; the floors are 0.70 line and 0.40 branch. That CI run also had zero retries and dedicated reflow checks. A targeted PIT mutation run killed 100 of 101 mutants (99%); the survivor is an equivalent <code>MoneyParse</code> mutant. Over the 30 days to 16 December 2026, 613 CI runs across 546 workflow and commit groups showed no flake (0.0%).</p>
+        <p>The suite now has 248 integration tests plus 150 unit and ArchUnit tests, 85 Vitest tests and 121 Playwright runs across chromium, firefox and mobile-chromium, 604 automated test executions in total; the 19 December backend counts were re-run locally. Eighteen two-thread race tests across 12 IT classes pin one-winner approval verdicts, a single budget hold and refresh-token reuse, among other money invariants. The 17 December full verify at 70d5e50 reported 247 integration and 123 unit tests, and its JaCoCo CI artifact reports 91.77% line and 73.30% branch coverage, rounded here to 91.8% line and 73.3% branch; the floors are 0.70 line and 0.40 branch. That CI run also had zero retries and dedicated reflow checks. A targeted PIT mutation run killed 100 of 101 mutants (99%); the survivor is an equivalent <code>MoneyParse</code> mutant. Over the 30 days to 16 December 2026, 613 CI runs across 546 workflow and commit groups showed no flake: 0 of 546 groups failed then passed on the same commit (0.0%).</p>
         <p>Security: Trivy reports 0 high/critical vulnerabilities, and <code>npm audit --omit=dev</code> reports 0 production vulnerabilities. One local k6 run (5 VUs, 2 min) measured p95 20.5 ms with 0/2322 failures; it is a floor ruler, not a scale claim, and there is no fresh performance evidence on the candidate.</p>
       </section>
 
