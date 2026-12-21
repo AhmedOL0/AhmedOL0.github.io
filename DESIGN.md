@@ -90,7 +90,7 @@ Rules:
 - `PROJECT_IDS` — stable order: `odemlab`, `procure`, `med`, `fit`, `campus`, `sum`, `iot`.
 - `PROJECT_CONFIG` — one registry entry per ID: `{ id, anchor, caseSlug, featured }`. `anchor` is the public DOM id suffix (`#work-medical`, `#work-fittrack`, `#work-summarizer` predate the short IDs and stay stable); `caseSlug` is the dialog URL (`#case-procureflow` for `procure`). Flagship and other lists are derived from `featured`, never hand-maintained.
 - `PROJECT_TAGS`, `PROJECT_THUMBS`, `PROJECT_GALLERIES` — records keyed by those IDs, not positional arrays.
-- Copy lives in `t.work.projects`, in the same order as `PROJECT_IDS`. If you reorder the copy, update `PROJECT_IDS` and the metadata assertions; Smart Campus is the canary in `e2e/navigation.spec.ts`.
+- Copy lives in `t.work.projects`, a `Record<ProjectId, ProjectT>` keyed by the same IDs. Reordering `PROJECT_IDS` changes display order only; copy stays attached to its project. Smart Campus is the canary in `e2e/navigation.spec.ts` for card metadata.
 
 The card receives its thumb, tags and gallery from the ID. Do not reintroduce `PROJECT_TAGS[i]` indexing or parallel index arrays (`FLAGSHIP_INDICES`, `cardIds`, `caseSlugs`): add a field to `PROJECT_CONFIG` instead.
 
