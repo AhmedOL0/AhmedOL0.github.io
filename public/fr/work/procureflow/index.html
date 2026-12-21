@@ -32,7 +32,7 @@
   <meta name="twitter:description" content="Étude de cas ProcureFlow : solo, 52 jours, achats B2B multi-tenant, isolation des tenants, 248 tests d’intégration, 150 tests unitaires, QA NO-GO.">
   <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"TechArticle","headline":"Étude de cas ProcureFlow","description":"Étude de cas ProcureFlow : solo, 52 jours, achats B2B multi-tenant, isolation des tenants, 248 tests d’intégration, 150 tests unitaires, QA NO-GO.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-19","inLanguage":"fr","mainEntityOfPage":"https://ahmedol0.github.io/fr/work/procureflow/"}
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"Étude de cas ProcureFlow","description":"Étude de cas ProcureFlow : solo, 52 jours, achats B2B multi-tenant, isolation des tenants, 248 tests d’intégration, 150 tests unitaires, QA NO-GO.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-21","inLanguage":"fr","mainEntityOfPage":"https://ahmedol0.github.io/fr/work/procureflow/"}
   </script>
   <link rel="stylesheet" href="/work/note.css">
 </head>
@@ -94,7 +94,7 @@
       <section>
         <h2>Mes choix</h2>
         <ul>
-          <li><strong>Isolation des tenants :</strong> un accès inter-tenant renvoie 404, jamais 403. Un 403 confirmerait que la ligne existe.</li>
+          <li><strong>Isolation des tenants :</strong> les requêtes inter-tenant renvoient 404, jamais 403, afin que la réponse ne révèle pas si la ressource demandée existe.</li>
           <li><strong>Réservation budgétaire :</strong> le budget est réservé dans la transaction d’approbation, avec un 409 en cas de dépassement.</li>
           <li><strong>Contrat en CI :</strong> les types OpenAPI sont générés et vérifiés en CI ; une dérive casse le build.</li>
           <li><strong>Totaux côté serveur :</strong> l’analytique des dépenses vient d’agrégats serveur. Une devise unique mène avec une ligne principale ; les devises mixtes restent dans un tableau par devise.</li>
@@ -103,7 +103,7 @@
 
       <section>
         <h2>Qualité</h2>
-        <p>La suite compte maintenant 248 tests d’intégration plus 150 tests unitaires et ArchUnit, pour 604 tests automatisés au total, dont 85 tests Vitest et 121 exécutions Playwright ; les compteurs du 19 décembre ont été ré-exécutés localement. Dix-huit tests de concurrence à deux threads répartis dans 12 classes d’intégration verrouillent un seul verdict d’approbation gagnant, une seule réservation budgétaire et la réutilisation des jetons de refresh, parmi d’autres invariants financiers. La vérification complète du 17 décembre à 70d5e50 rapportait 247 tests d’intégration et 123 tests unitaires, et son artefact CI JaCoCo rapporte 91,77 % de lignes et 73,30 % de branches, arrondis ici à 91,8 % de lignes et 73,3 % de branches ; les seuils sont 0,70 ligne et 0,40 branche. Cette exécution CI n’avait aucun retry et comprenait des contrôles dédiés au reflow. Une exécution ciblée PIT a tué 100 mutants sur 101 (99 %) ; le survivant est un mutant équivalent <code>MoneyParse</code>. Sur les 30 jours jusqu’au 16 décembre 2026, 613 exécutions CI réparties en 546 groupes workflow et commit n’ont montré aucun flake (0,0 %).</p>
+        <p>La suite compte maintenant 248 tests d’intégration plus 150 tests unitaires et ArchUnit, 85 tests Vitest et 121 exécutions Playwright sur chromium, firefox et mobile-chromium, soit 604 exécutions de tests automatisés au total ; les compteurs backend du 19 décembre ont été ré-exécutés localement. Dix-huit tests de concurrence à deux threads répartis dans 12 classes d’intégration verrouillent un seul verdict d’approbation gagnant, une seule réservation budgétaire et la réutilisation des jetons de refresh, parmi d’autres invariants financiers. La vérification complète du 17 décembre à 70d5e50 rapportait 247 tests d’intégration et 123 tests unitaires, et son artefact CI JaCoCo rapporte 91,77 % de lignes et 73,30 % de branches, arrondis ici à 91,8 % de lignes et 73,3 % de branches ; les seuils sont 0,70 ligne et 0,40 branche. Cette exécution CI n’avait aucun retry et comprenait des contrôles dédiés au reflow. Une exécution ciblée PIT a tué 100 mutants sur 101 (99 %) ; le survivant est un mutant équivalent <code>MoneyParse</code>. Sur les 30 jours jusqu’au 16 décembre 2026, 613 exécutions CI réparties en 546 groupes workflow et commit n’ont montré aucun flake : aucun des 546 groupes n’a échoué puis réussi sur le même commit (0,0 %).</p>
         <p>Sécurité : Trivy rapporte 0 vulnérabilité high/critical, et <code>npm audit --omit=dev</code> rapporte 0 vulnérabilité de production. Une exécution k6 locale (5 VUs, 2 min) mesure un p95 de 20,5 ms avec 0/2322 échecs ; c’est un plancher, pas une preuve de montée en charge, et il n’y a pas de mesure de performance à jour sur le candidat.</p>
       </section>
 
