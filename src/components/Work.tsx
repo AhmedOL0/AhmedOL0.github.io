@@ -35,8 +35,7 @@ export default function Work() {
   const otherIds = PROJECT_IDS.filter((id) => !PROJECT_CONFIG[id].featured);
   const galleryOrder = PROJECT_IDS.filter((id) => PROJECT_GALLERIES[id].length > 0);
   const openPosition = openProject === null ? -1 : galleryOrder.indexOf(openProject);
-  // Copy stays in one ordered array per locale, aligned with PROJECT_IDS.
-  const copyFor = (id: ProjectId) => t.work.projects[PROJECT_IDS.indexOf(id)];
+  const copyFor = (id: ProjectId) => t.work.projects[id];
 
   const openCaseStudy = (id: ProjectId) => {
     const slug = PROJECT_CONFIG[id].caseSlug;
