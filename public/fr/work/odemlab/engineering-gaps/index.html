@@ -32,7 +32,7 @@
   <meta name="twitter:description" content="Gaps OdemLab : l’écart OpenAPI est fermé (52 DTO, contrôle CI) ; ArchUnit verrouille les couches et pas les modules, Redis est de l’état partagé.">
   <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"TechArticle","headline":"Gaps d’ingénierie OdemLab","description":"Gaps OdemLab : l’écart OpenAPI est fermé (52 DTO, contrôle CI) ; ArchUnit verrouille les couches et pas les modules, Redis est de l’état partagé.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-19","inLanguage":"fr","mainEntityOfPage":"https://ahmedol0.github.io/fr/work/odemlab/engineering-gaps/"}
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"Gaps d’ingénierie OdemLab","description":"Gaps OdemLab : l’écart OpenAPI est fermé (52 DTO, contrôle CI) ; ArchUnit verrouille les couches et pas les modules, Redis est de l’état partagé.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-21","inLanguage":"fr","mainEntityOfPage":"https://ahmedol0.github.io/fr/work/odemlab/engineering-gaps/"}
   </script>
   <link rel="stylesheet" href="/work/note.css">
 </head>
@@ -57,7 +57,7 @@
       <section>
         <h2>1. L’écart de contrat est fermé.</h2>
         <p>Le backend exposait <code>/v3/api-docs</code> et le frontend générait des types avec <code>openapi-typescript</code>, mais l’application importait des types écrits à la main. La CI ne pouvait attraper que la dérive de l’artefact généré. La PR #43 (<code>3d4939f8</code>) a changé cela : les types d’API TypeScript dérivent maintenant des schémas générés, 52 DTO au total, et le job CI <code>api-contract</code> échoue à la moindre dérive. Le job est vert sur l’exécution 49671482093.</p>
-        <p>Un artefact généré qui n’est pas importé ne prouve rien sur le contrat runtime. Le contrôle couvre maintenant les types réellement utilisés par l’application.</p>
+        <p>Un artefact généré qui n’est pas importé ne prouve rien sur le contrat contre lequel l’application compile. Le contrôle couvre maintenant les types réellement utilisés par l’application.</p>
       </section>
 
       <section>
