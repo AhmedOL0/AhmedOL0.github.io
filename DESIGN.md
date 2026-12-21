@@ -124,7 +124,7 @@ When a release fact changes, update all of them and run the raw-HTML SEO test. T
 
 ## Anti-slop audit (re-checked 20 December 2026)
 
-Checked against current `main` (`5fabccf`): `src/`, `index.html`, `scripts/fr-fallback.html`, `public/work/` and `src/index.css`. This re-check replaces the December audit removed by the PR #82 revert; counts below are today's. "Found" means it exists on `main` now. The earlier full removal (`fc191c8`, PR #82) was reverted because everything was stripped at once and the page felt plain. Only two fixes survived: the `.cap-spec` contrast fix and the portrait shimmer removal (PR #83).
+Audit baseline: `5fabccf` (20 December 2026), the commit the findings below describe. Checked paths: `src/`, `index.html`, `scripts/fr-fallback.html`, `public/work/` and `src/index.css`. This re-check replaces the December audit removed by the PR #82 revert; counts below are from that baseline. "Found" means it existed at `5fabccf`. The earlier full removal (`fc191c8`, PR #82) was reverted because everything was stripped at once and the page felt plain. Only two fixes survived: the `.cap-spec` contrast fix and the portrait shimmer removal (PR #83).
 
 ### Implementation status
 
