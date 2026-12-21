@@ -30,7 +30,7 @@
   <meta name="twitter:description" content="OdemLab engineering gaps: the OpenAPI contract gap is closed (52 DTOs, CI drift check); ArchUnit still locks layers, not modules, and Redis is shared state.">
   <meta name="twitter:image" content="https://ahmedol0.github.io/og-image.png">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"TechArticle","headline":"OdemLab engineering gaps","description":"OdemLab engineering gaps: the OpenAPI contract gap is closed (52 DTOs, CI drift check); ArchUnit still locks layers, not modules, and Redis is shared state.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-19","inLanguage":"en","mainEntityOfPage":"https://ahmedol0.github.io/work/odemlab/engineering-gaps/"}
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"OdemLab engineering gaps","description":"OdemLab engineering gaps: the OpenAPI contract gap is closed (52 DTOs, CI drift check); ArchUnit still locks layers, not modules, and Redis is shared state.","author":{"@type":"Person","name":"Ahmed Ouarrali","url":"https://ahmedol0.github.io/"},"datePublished":"2026-12-02","dateModified":"2026-12-21","inLanguage":"en","mainEntityOfPage":"https://ahmedol0.github.io/work/odemlab/engineering-gaps/"}
   </script>
   <link rel="stylesheet" href="/work/note.css">
 </head>
@@ -55,7 +55,7 @@
       <section>
         <h2>1. The contract gap is closed.</h2>
         <p>The backend exposed <code>/v3/api-docs</code>, and the frontend generated types with <code>openapi-typescript</code>, but the app used to import hand-written types. CI could only catch drift in the generated artifact. PR #43 (<code>3d4939f8</code>) changed that: the TypeScript API types now derive from the generated schemas, 52 DTOs in total, and the <code>api-contract</code> CI job fails on any drift. The job is green on run 49671482093.</p>
-        <p>A generated artifact that is not imported proves nothing about the runtime contract. The check now covers the types the app actually uses.</p>
+        <p>A generated artifact that is not imported proves nothing about the contract the app actually compiles against. The check now covers the types the app uses.</p>
       </section>
 
       <section>
