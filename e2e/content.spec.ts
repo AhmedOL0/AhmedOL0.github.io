@@ -270,7 +270,8 @@ test.describe('Case-study content', () => {
     expect(about, 'interests are factual').toContain('Martial arts');
     expect(about, 'unsupported chess chip removed').not.toContain('Chess');
     expect(about, 'unsupported system-design chip removed').not.toContain('System design');
-    expect(about, 'status is precise').toContain('post-tag hardening');
+    expect(about, 'status is precise').toContain('v0.1.0 release candidate');
+    expect(about, 'post-tag focus is named').toContain('error contracts');
     expect(about, 'stack modernization is named').toContain('Java 25');
   });
 
