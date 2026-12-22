@@ -4,6 +4,7 @@ import ProjectDialog from './ProjectDialog';
 import { useImageStatus } from '../hooks';
 import { useLang } from '../i18n-data';
 import { PROJECT_CONFIG, PROJECT_GALLERIES, PROJECT_IDS, PROJECT_TAGS, PROJECT_THUMBS, thumbTitle, type ProjectGalleryImageT, type ProjectId } from '../i18n-data';
+import { SITE_ORIGIN } from '../lib/site';
 
 const isExternal = (href: string) => /^https?:\/\//.test(href);
 
@@ -102,29 +103,37 @@ export default function Work() {
 
   useEffect(() => {
     const opened = new Set<HTMLDetailsElement>();
-    const openNotes = () => {
-      document.querySelectorAll<HTMLDetailsElement>('#work details.case-notes').forEach((el) => {
+    const eager = new Set<HTMLImageElement>();
+    const preparePrint = () => {
+      document.querySelectorAll<HTMLDetailsElement>('#work details').forEach((el) => {
         if (!el.open) {
           el.open = true;
           opened.add(el);
         }
       });
+      // Lazy thumbnails can stay blank in print if they were never scrolled to.
+      document.querySelectorAll<HTMLImageElement>('#work img[loading="lazy"]').forEach((img) => {
+        img.loading = 'eager';
+        eager.add(img);
+      });
     };
-    const restoreNotes = () => {
+    const restoreAfterPrint = () => {
       opened.forEach((el) => { el.open = false; });
       opened.clear();
+      eager.forEach((img) => { img.loading = 'lazy'; });
+      eager.clear();
     };
     const printMedia = window.matchMedia('print');
     const onPrintChange = () => {
-      if (printMedia.matches) openNotes();
-      else restoreNotes();
+      if (printMedia.matches) preparePrint();
+      else restoreAfterPrint();
     };
-    window.addEventListener('beforeprint', openNotes);
-    window.addEventListener('afterprint', restoreNotes);
+    window.addEventListener('beforeprint', preparePrint);
+    window.addEventListener('afterprint', restoreAfterPrint);
     printMedia.addEventListener('change', onPrintChange);
     return () => {
-      window.removeEventListener('beforeprint', openNotes);
-      window.removeEventListener('afterprint', restoreNotes);
+      window.removeEventListener('beforeprint', preparePrint);
+      window.removeEventListener('afterprint', restoreAfterPrint);
       printMedia.removeEventListener('change', onPrintChange);
     };
   }, []);
@@ -171,6 +180,7 @@ export default function Work() {
                 <span className="work-other-main">
                   <span className="work-other-title">{p.title}</span>
                   <span className="work-other-kind">{p.kind}</span>
+                  {p.linkHref && <span className="work-other-path">{SITE_ORIGIN}{p.linkHref}</span>}
                 </span>
               </button>
             );
@@ -198,9 +208,40 @@ export default function Work() {
 function Card({ p, th, projectId, thumb, tags, gallery, onExplore, featured = false }: { p: { year: string; kind: string; title: string; description: string; highlight: string; result?: string; linkHref?: string; linkLabel?: string; cardRole?: string }; th: { pre: string; em: string; post: string }; projectId: ProjectId; thumb: string; tags: string[]; gallery: ProjectGalleryImageT[]; onExplore: () => void; featured?: boolean }) {
   const { t, lang } = useLang();
   const [tagsExpanded, setTagsExpanded] = useState(false);
+  const tagsExpandedRef = useRef(tagsExpanded);
+  useEffect(() => { tagsExpandedRef.current = tagsExpanded; }, [tagsExpanded]);
   const [shotIndex, setShotIndex] = useState(0);
   const image = useImageStatus(gallery[shotIndex]?.src ?? '');
   const touchRef = useRef<{ x: number; y: number } | null>(null);
+  useEffect(() => {
+    if (tags.length <= 6) return;
+    const printMedia = window.matchMedia('print');
+    let saved = false;
+    let expandedByPrint = false;
+    const expand = () => {
+      if (expandedByPrint) return;
+      saved = tagsExpandedRef.current;
+      expandedByPrint = true;
+      setTagsExpanded(true);
+    };
+    const restore = () => {
+      if (!expandedByPrint) return;
+      expandedByPrint = false;
+      setTagsExpanded(saved);
+    };
+    const onPrintChange = () => {
+      if (printMedia.matches) expand();
+      else restore();
+    };
+    window.addEventListener('beforeprint', expand);
+    window.addEventListener('afterprint', restore);
+    printMedia.addEventListener('change', onPrintChange);
+    return () => {
+      window.removeEventListener('beforeprint', expand);
+      window.removeEventListener('afterprint', restore);
+      printMedia.removeEventListener('change', onPrintChange);
+    };
+  }, [tags.length]);
   const changeShot = (delta: number) => {
     if (gallery.length < 2) return;
     setShotIndex((prev) => (prev + delta + gallery.length) % gallery.length);
@@ -347,6 +388,7 @@ function Card({ p, th, projectId, thumb, tags, gallery, onExplore, featured = fa
             )}
           </div>
         )}
+        <p className="card-print-url">{SITE_ORIGIN}{lang === 'fr' ? '/fr' : ''}/work/{PROJECT_CONFIG[projectId].caseSlug}/</p>
       </div>
     </article>
   );

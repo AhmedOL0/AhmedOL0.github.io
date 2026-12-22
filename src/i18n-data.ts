@@ -61,6 +61,7 @@ type Dict = {
     copy: string; copied: string; copyEmail: string; privacy: string;
   };
   footer: { top: string; elsewhere: string; explore: string; built: string };
+  print: { label: string; name: string; siteLabel: string };
   dock: { home: string; whatIDo: string; work: string; contact: string; lang: string; nav: string; footerNav: string; toggleLight: string; toggleDark: string; resume: string; cvFullStack: string; cvQA: string; linkedin: string; github: string; email: string; backToTop: string };
   error: { label: string; title: string; sub: string; refresh: string; home: string; still: string };
 };
@@ -275,6 +276,7 @@ const en: Dict = {
     privacy: 'Contact form via Web3Forms, GoatCounter page views and performance/error events, no cookies or advertising trackers.',
   },
   footer: { top: 'Top', elsewhere: 'Elsewhere', explore: 'Explore', built: 'Built in Morocco, last updated December 2026, GoatCounter page views + performance/error events, no cookies or ad trackers' },
+  print: { label: 'Portfolio dossier', name: 'Ahmed Ouarrali', siteLabel: 'Site' },
   dock: { home: 'Home', whatIDo: 'What I Do', work: 'Work', contact: 'Contact', lang: 'Language', nav: 'Quick navigation', footerNav: 'Footer navigation', toggleLight: 'Switch to light mode', toggleDark: 'Switch to dark mode', resume: 'Résumé', cvFullStack: 'Full-Stack CV', cvQA: 'QA Automation CV', linkedin: 'LinkedIn', github: 'GitHub', email: 'Email', backToTop: 'Back to top' },
   error: {
     label: 'Error', title: 'This page hit a problem.',
@@ -484,6 +486,7 @@ const fr: Dict = {
     privacy: 'Formulaire via Web3Forms, pages vues et \u00e9v\u00e9nements de performance/erreur GoatCounter, pas de cookies ni de traceurs publicitaires.',
   },
   footer: { top: 'Haut', elsewhere: 'Ailleurs', explore: 'Explorer', built: 'Construit au Maroc, mis \u00e0 jour en d\u00e9cembre 2026, pages vues + \u00e9v\u00e9nements performance/erreur GoatCounter, pas de cookies ni de traceurs publicitaires' },
+  print: { label: 'Dossier de portfolio', name: 'Ahmed Ouarrali', siteLabel: 'Site' },
   dock: { home: 'Accueil', whatIDo: 'Ce que je fais', work: 'Projets', contact: 'Contact', lang: 'Langue', nav: 'Navigation rapide', footerNav: 'Navigation du pied de page', toggleLight: 'Passer en mode clair', toggleDark: 'Passer en mode sombre', resume: 'CV', cvFullStack: 'CV Full-Stack', cvQA: 'CV QA Automatisation', linkedin: 'LinkedIn', github: 'GitHub', email: 'E-mail', backToTop: 'Retour en haut' },
   error: {
     label: 'Erreur', title: 'Cette page a rencontr\u00e9 un probl\u00e8me.',
