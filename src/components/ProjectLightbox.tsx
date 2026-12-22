@@ -1,6 +1,7 @@
 import { useEffect, useRef, type TouchEvent } from 'react';
 import { createPortal } from 'react-dom';
 import TopLayerCursor from './TopLayerCursor';
+import UiIcon from './UiIcon';
 import { useAnimatedDialogClose, useImageStatus } from '../hooks';
 import { useLang, type ProjectGalleryImageT } from '../i18n-data';
 
@@ -97,15 +98,15 @@ export default function ProjectLightbox({ shot, position, total, onPrev, onNext,
             {total > 1 && (
               <>
                 <button type="button" className="pd-nav" onClick={onPrev} aria-label={t.work.previousScreen}>
-                  <span aria-hidden="true">&larr;</span>
+                  <UiIcon name="prev" />
                 </button>
                 <button type="button" className="pd-nav" onClick={onNext} aria-label={t.work.nextScreen}>
-                  <span aria-hidden="true">&rarr;</span>
+                  <UiIcon name="next" />
                 </button>
               </>
             )}
             <button ref={closeRef} type="button" className="pd-close" onClick={requestClose} aria-label={t.work.close}>
-              <span aria-hidden="true">&times;</span>
+              <UiIcon name="close" />
             </button>
           </div>
         </div>
