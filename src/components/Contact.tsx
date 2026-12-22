@@ -258,7 +258,7 @@ export default function Contact() {
           <div className="direct-item">
             <span className="direct-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
             <span className="direct-text"><strong>{t.contact.direct}</strong><a className="direct-link" href="mailto:ahmedouarrali12@gmail.com">ahmedouarrali12@gmail.com</a></span>
-            <button type="button" className="copy-btn" onClick={() => copy('ahmedouarrali12@gmail.com', 'email')} aria-label={t.contact.copyEmail}>{copied === 'email' ? t.contact.copied : t.contact.copy}</button>
+            <button type="button" className={`copy-btn${copied === 'email' ? ' is-confirmed' : ''}`} onClick={() => copy('ahmedouarrali12@gmail.com', 'email')} aria-label={t.contact.copyEmail}>{copied === 'email' ? t.contact.copied : t.contact.copy}</button>
           </div>
           <span className="sr-only" aria-live="polite">{copied ? t.contact.copied : ''}</span>
           <a href="https://www.linkedin.com/in/ahmed-ouarrali" target="_blank" rel="noopener noreferrer" className="direct-item">

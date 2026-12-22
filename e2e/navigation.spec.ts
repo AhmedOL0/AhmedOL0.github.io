@@ -46,6 +46,25 @@ test.describe('Navigation & Interaction', () => {
 
     const newTheme = await html.getAttribute('data-theme');
     expect(newTheme).not.toBe(initialTheme);
+    await expect(page.locator('.theme-icon-sun')).toHaveCSS('transition-property', 'none');
+  });
+
+  test('theme icon crossfades its sun and moon layers with blur', async ({ page }) => {
+    await page.addInitScript(() => { try { localStorage.setItem('ao-theme', 'dark'); } catch { /* ignore */ } });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+
+    const sun = page.locator('.theme-icon-sun');
+    const moon = page.locator('.theme-icon-moon');
+    await expect(sun).toHaveCSS('opacity', '1');
+    await expect(moon).toHaveCSS('opacity', '0');
+    await expect(moon).toHaveCSS('filter', 'blur(3px)');
+    expect(await sun.evaluate((el) => getComputedStyle(el).transitionProperty)).toContain('opacity');
+
+    await page.locator('.iconbtn-glass').click();
+    await page.waitForTimeout(400);
+    await expect(sun).toHaveCSS('opacity', '0');
+    await expect(moon).toHaveCSS('opacity', '1');
   });
 
   test('language switcher changes content', async ({ page }) => {
