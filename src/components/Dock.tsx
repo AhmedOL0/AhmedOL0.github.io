@@ -122,7 +122,10 @@ export function TopPills({ theme, onToggle }: { theme: string; onToggle: () => v
         </div>
         <button onClick={onToggle} aria-label={toggleLabel} data-tip={toggleLabel}
           className="iconbtn iconbtn-glass" style={{ border: '1px solid var(--line)', color: 'var(--muted)' }}>
-          <Icon d={theme === 'dark' ? P.sun : P.moon} />
+          <span className="theme-icon" aria-hidden="true">
+            <span className="theme-icon-sun"><Icon d={P.sun} /></span>
+            <span className="theme-icon-moon"><Icon d={P.moon} /></span>
+          </span>
         </button>
         <details ref={cvRef} className="cv-menu top-pill">
           <summary className="cv-menu-summary">{t.dock.resume}</summary>

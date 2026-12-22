@@ -268,6 +268,9 @@ test.describe('Case-study content', () => {
     await expect(btn).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(btn).toContainText('Copied');
+    await expect(btn).toHaveClass(/is-confirmed/);
+    const pulse = await btn.evaluate((el) => getComputedStyle(el, '::after').animationName);
+    expect(pulse).toBe('confirm-pulse');
     const privacy = (await page.locator('.contact-privacy').textContent()) ?? '';
     expect(privacy).toContain('GoatCounter');
     expect(privacy).toContain('performance/error');
