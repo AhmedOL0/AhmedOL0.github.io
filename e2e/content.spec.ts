@@ -130,6 +130,19 @@ test.describe('Case-study content', () => {
     await expect(dialog).toBeHidden();
   });
 
+  test('project dialog plays its exit state before closing', async ({ page }) => {
+    await page.goto('/#case-procureflow');
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    const closing = await dialog.evaluate((el) => {
+      const button = el.querySelector<HTMLButtonElement>('.pd-close');
+      button?.click();
+      return el.classList.contains('is-closing');
+    });
+    expect(closing).toBe(true);
+    await expect(dialog).toBeHidden();
+  });
+
   test('case study mode navigates projects and enlarges screens', async ({ page }) => {
     const explore = page.locator('#work .card').first().locator('.explore-project');
     await explore.scrollIntoViewIfNeeded();

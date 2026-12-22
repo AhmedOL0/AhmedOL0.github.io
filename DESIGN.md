@@ -65,7 +65,8 @@ Rules:
 
 - Tokens: `--ease-snap` and `--ease-drift`.
 - Durations: 0.2–0.6s for UI. Content is visible by default: no scroll-reveal entrances on sections or cards. Motion answers an action (hover, open, submit) or reports position (timeline fill).
-- `@media (prefers-reduced-motion: reduce)` must reset transforms, not just remove animations. The dock’s resting transform is `translateX(-50%)`, and it must remain on screen.
+- State changes have both ends: the project dialog and lightbox animate in (0.22–0.28s) and out (0.16s) while the backdrop fades, and the theme switch crossfades the whole palette through a same-document View Transition (0.22s). If an engine delays the transition's update callback, a 120ms fallback applies the theme and skips the crossfade so the switch never lags. A 160ms closing class keeps the dialog mounted for the exit before `close()` runs; CSS-only exit is not used because Firefox and WebKit do not support `overlay` transitions on `<dialog>`.
+- `@media (prefers-reduced-motion: reduce)` must reset transforms, not just remove animations. The dock’s resting transform is `translateX(-50%)`, and it must remain on screen. It also removes the dialog/backdrop animations and skips the View Transition, so the theme switches and dialogs close immediately.
 - No autoplaying media. The ProcureFlow demo is click-to-play with native controls when JavaScript is unavailable.
 
 ## Components
@@ -76,7 +77,7 @@ Rules:
 - **Top pills:** language, theme and CV. Live inside a `<header>` landmark.
 - **Project card:** one thumbnail carousel, role, description, optional delivered scope, engineering notes, tags, explore action. The featured card is the first flagship.
 - **What I do:** the section H2 names the topic ("What I do", matching the dock); the statement sentence ("Backend work, and the screens that use it.") leads the sub instead of replacing the title. Four capability rows separated by hairlines (mono spec ledger column right-aligned against a hairline divider, serif title, description, details toggle, proof link, no box). The fifth entry is the wide OdemLab card, kept boxed as the one loud block, with a two-column feature layout: capability copy and a visible engineering note on the left, and an OdemLab at-a-glance panel with client, year, team and stack on the right. It stacks below 900px, so private team work is named without implying a public repository.
-- **Project dialog:** native `<dialog>`, focus trap, Escape, scroll lock, focus return. Tab wraps inside the dialog and lightbox.
+- **Project dialog:** native `<dialog>`, focus trap, Escape, scroll lock, focus return. Tab wraps inside the dialog and lightbox. Opening animates the panel in (0.28s) with a backdrop fade; closing adds `.is-closing` for a 0.16s panel/backdrop exit before `close()` runs, and reduced motion closes immediately. The lightbox shares the same entrance and exit.
 - **Static case-study pages:** the meta grid spans a final odd item across both columns, so a five-item record never leaves an empty cell. Three screenshots use either a full-width lead image plus two halves, or a three-up portrait row; both collapse to one column below 640px.
 - **Error and 404 states:** the React fallback is a `<main>` with automatic heading focus; both it and the 404 use a flat card-matched panel with a 2px gold top border, no shadow, and 100svh centering on mobile.
 - **Image states:** loading is a silent skeleton with no layout shift and reduced-motion-safe animation. Failures show a short label and a 44px retry, never an empty frame.

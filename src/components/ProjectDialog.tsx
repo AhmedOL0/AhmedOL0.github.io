@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import ProjectLightbox from './ProjectLightbox';
 import TopLayerCursor from './TopLayerCursor';
-import { useImageStatus } from '../hooks';
+import { useAnimatedDialogClose, useImageStatus } from '../hooks';
 import { useLang, type ProjectGalleryImageT, type ProjectT } from '../i18n-data';
 
 type ProjectDialogProps = {
@@ -96,7 +96,7 @@ export default function ProjectDialog({ project, gallery, tags, position, total,
     scrollRef.current?.scrollTo({ top: 0 });
   }, [project.title]);
 
-  const close = () => dialogRef.current?.close();
+  const requestClose = useAnimatedDialogClose(dialogRef);
 
   return createPortal(
     <dialog
@@ -105,15 +105,18 @@ export default function ProjectDialog({ project, gallery, tags, position, total,
       aria-labelledby="project-dialog-title"
       onClose={onClose}
       onClick={(event) => {
-        if (event.target === event.currentTarget) close();
+        if (event.target === event.currentTarget) requestClose();
       }}
       onCancel={(event) => {
+        event.preventDefault();
         if (activeShotIndex !== null) {
-          event.preventDefault();
           setActiveShotIndex(null);
+        } else {
+          requestClose();
         }
       }}
       onKeyDown={(event) => {
+        if (event.currentTarget.classList.contains('is-closing')) return;
         if (event.key === 'Tab' && activeShotIndex === null) {
           const dialog = dialogRef.current;
           if (!dialog) return;
@@ -161,7 +164,7 @@ export default function ProjectDialog({ project, gallery, tags, position, total,
                 </button>
               </>
             )}
-            <button ref={closeRef} type="button" className="pd-close" onClick={close} aria-label={t.work.close}>
+            <button ref={closeRef} type="button" className="pd-close" onClick={requestClose} aria-label={t.work.close}>
               <span aria-hidden="true">&times;</span>
             </button>
           </div>

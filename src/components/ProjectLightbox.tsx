@@ -1,7 +1,7 @@
 import { useEffect, useRef, type TouchEvent } from 'react';
 import { createPortal } from 'react-dom';
 import TopLayerCursor from './TopLayerCursor';
-import { useImageStatus } from '../hooks';
+import { useAnimatedDialogClose, useImageStatus } from '../hooks';
 import { useLang, type ProjectGalleryImageT } from '../i18n-data';
 
 type ProjectLightboxProps = {
@@ -43,7 +43,7 @@ export default function ProjectLightbox({ shot, position, total, onPrev, onNext,
     return () => returnFocus?.focus({ preventScroll: true });
   }, []);
 
-  const close = () => dialogRef.current?.close();
+  const requestClose = useAnimatedDialogClose(dialogRef);
 
   return createPortal(
     <dialog
@@ -52,9 +52,14 @@ export default function ProjectLightbox({ shot, position, total, onPrev, onNext,
       aria-labelledby="project-lightbox-caption"
       onClose={onClose}
       onClick={(event) => {
-        if (event.target === event.currentTarget) close();
+        if (event.target === event.currentTarget) requestClose();
+      }}
+      onCancel={(event) => {
+        event.preventDefault();
+        requestClose();
       }}
       onKeyDown={(event) => {
+        if (event.currentTarget.classList.contains('is-closing')) return;
         if (event.key === 'Tab') {
           const dialog = dialogRef.current;
           if (!dialog) return;
@@ -99,7 +104,7 @@ export default function ProjectLightbox({ shot, position, total, onPrev, onNext,
                 </button>
               </>
             )}
-            <button ref={closeRef} type="button" className="pd-close" onClick={close} aria-label={t.work.close}>
+            <button ref={closeRef} type="button" className="pd-close" onClick={requestClose} aria-label={t.work.close}>
               <span aria-hidden="true">&times;</span>
             </button>
           </div>
