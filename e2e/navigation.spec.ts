@@ -36,6 +36,18 @@ test.describe('Navigation & Interaction', () => {
     expect(newTheme).not.toBe(initialTheme);
   });
 
+  test('theme toggle switches immediately under reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const html = page.locator('html');
+    const initialTheme = await html.getAttribute('data-theme');
+
+    const toggleBtn = page.locator('button[aria-label*="light"], button[aria-label*="dark"]').first();
+    await toggleBtn.click();
+
+    const newTheme = await html.getAttribute('data-theme');
+    expect(newTheme).not.toBe(initialTheme);
+  });
+
   test('language switcher changes content', async ({ page }) => {
     const initialTitle = await page.locator('h1').innerText();
     await expect(page.locator('.lede-full')).toContainText('final-year internship (PFE), Feb-Jun 2027');
