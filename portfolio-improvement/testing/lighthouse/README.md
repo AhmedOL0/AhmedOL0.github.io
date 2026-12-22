@@ -1,13 +1,13 @@
 # Lighthouse local runs
 
-Date: **2026-12-06**  
+Date: **2026-12-22**  
 Build: `npm run build`  
-Server: `npx vite preview --port 4175 --strictPort`  
-Chrome: Playwright Chromium 1248, headless  
+Server: `npx vite preview --port 4173`  
+Chrome: Playwright Chromium, headless (`CHROME_PATH` set to the bundled chrome.exe)  
 Command:
 
 ```sh
-npx lighthouse http://localhost:4175/ \
+npx lighthouse http://localhost:4173/ \
   --only-categories=performance,accessibility,best-practices,seo \
   --output=json --output-path=portfolio-improvement/testing/lighthouse/home-mobile.json \
   --chrome-flags="--headless=new --no-sandbox --disable-gpu" --quiet
@@ -24,7 +24,6 @@ Reports: `home-mobile.json`, `fr-mobile.json`, `home-desktop.json`.
 Notes:
 
 - Mobile uses Lighthouse's simulated Slow 4G + 4x CPU profile. Desktop uses `--preset=desktop`.
-- Home mobile was run three times on the final build (91, 94, 94); the committed `home-mobile.json` is the 94 median. Host load moves the mobile score by a few points.
+- Home mobile ran three times (90, 94, 94) and FR mobile three times (92, 94, 94); the committed reports are the 94 median runs. Host load moves the mobile score by a few points.
 - This is a local `vite preview` run, not GitHub Pages. TTFB and CDN behaviour differ in production.
-- The first FR mobile run scored 96 best practices because `/fr/` requested a relative `site.webmanifest` and received the 404 HTML page. The favicon, apple-touch-icon and manifest links in `index.html` are now absolute (`/favicon-32.png`, `/apple-touch-icon.png`, `/site.webmanifest`), and the FR run was repeated at 100.
-- The reports are generated artifacts; re-run them after any change to the shell, fonts, analytics or hero.
+- The 2026-12-06 figures (94 mobile EN/FR, 100 desktop) reproduce on the current build after the print dossier, screenshot viewer and motion changes. The reports are generated artifacts; re-run them after any change to the shell, fonts, analytics or hero.
