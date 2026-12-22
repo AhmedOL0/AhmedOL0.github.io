@@ -287,7 +287,7 @@ test.describe('Case-study content', () => {
     expect(about, 'unsupported chess chip removed').not.toContain('Chess');
     expect(about, 'unsupported system-design chip removed').not.toContain('System design');
     expect(about, 'status is precise').toContain('v0.1.0 release candidate');
-    expect(about, 'post-tag focus is named').toContain('error contracts');
+    expect(about, 'post-tag focus is named').toContain('API error handling');
     expect(about, 'stack modernization is named').toContain('Java 25');
   });
 

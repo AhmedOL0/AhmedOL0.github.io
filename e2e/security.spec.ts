@@ -31,6 +31,13 @@ test.describe('Security Headers & Best Practices', () => {
     expect(inlineScripts, 'Inline scripts: pre-paint theme/lang init + JSON-LD').toBeLessThanOrEqual(2);
   });
 
+  test('production CSP drops localhost WebSocket allowances', async ({ page }) => {
+    await page.goto('/');
+    const csp = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');
+    expect(csp).toContain("connect-src 'self' https://api.web3forms.com https://ahmedouarrali.goatcounter.com;");
+    expect(csp).not.toMatch(/wss?:\/\/localhost/);
+  });
+
   test('fonts load from trusted origins only', async ({ page }) => {
     const fontRequests: string[] = [];
     page.on('response', response => {
