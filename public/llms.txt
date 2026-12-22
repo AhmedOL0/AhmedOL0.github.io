@@ -73,6 +73,7 @@
 
 - The site has a crawlable static summary without JavaScript. It includes availability, experience, education, selected work, CV links and contact channels.
 - All seven projects have standalone EN/FR case-study pages. Case studies also open from hash URLs such as `#case-odemlab` and remain shareable in a browser. The language toggle changes the URL (`/` or `/fr/`).
+- Static case-study pages and the main page share the paper grain and a print dossier layout with expanded disclosures and localized case-study URLs; screenshots on the notes open in a native dialog viewer.
 - The site uses cookie-less GoatCounter analytics for page views and basic performance/error event counts; the contact form posts to Web3Forms; no cookies or advertising trackers.
 
 ## Contact

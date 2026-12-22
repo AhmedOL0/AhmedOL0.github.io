@@ -16,7 +16,7 @@
   <a href="https://github.com/AhmedOL0/AhmedOL0.github.io/actions/workflows/deploy.yml"><img src="https://github.com/AhmedOL0/AhmedOL0.github.io/actions/workflows/deploy.yml/badge.svg" alt="Deploy status"></a>
   <img src="https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white" alt="React 19">
   <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript strict">
-  <img src="https://img.shields.io/badge/Playwright-616_checks-2EAD33?style=flat-square&logo=playwright&logoColor=white" alt="616 Playwright checks">
+  <img src="https://img.shields.io/badge/Playwright-684_checks-2EAD33?style=flat-square&logo=playwright&logoColor=white" alt="684 Playwright checks">
 </p>
 
 <p align="center">
@@ -32,15 +32,15 @@ I'm Ahmed, a full-stack engineer focused on Java and Spring Boot. I build and te
 
 This repository is the source of my portfolio. It is not just a landing page: it is a set of engineering case studies, with role, architecture, testing evidence and trade-offs where the project supports them.
 
-> `EN / FR` · `dark / light` · `3 detailed case studies` · `4 other projects` · `616 Playwright checks` · `4 browser profiles` · `cookie-less analytics`
+> `EN / FR` · `dark / light` · `3 detailed case studies` · `4 other projects` · `684 Playwright checks` · `4 browser profiles` · `cookie-less analytics`
 
 ## What makes it different
 
-- **Case studies with evidence**: projects open a case study with the details that are available; the three main cases add role, architecture and screenshots, with testing evidence where available. ProcureFlow also has a custom-framed 59-second local demo. Case studies are shareable through hashes; all seven projects have standalone EN/FR pages.
+- **Case studies with evidence**: projects open a case study with the details that are available; the three main cases add role, architecture and screenshots, with testing evidence where available. ProcureFlow also has a custom-framed 59-second local demo. Case studies are shareable through hashes; all seven projects have standalone EN/FR pages. The standalone notes share the main page's paper grain, open screenshots in a native dialog viewer with keyboard and swipe navigation, and print as an A4 dossier with expanded disclosures and localized case-study URLs.
 - **Claims trace to the final CVs**: no invented metrics or demos. OdemLab's mobile app and AI diagnosis are explicitly labelled as teammates' work; my contribution was backend and web.
 - **Crawlable without JavaScript**: a semantic static summary lives in `#root` with the name, projects, contact and CV links. A raw-HTML test protects it; React then replaces it with the interactive app.
 - **Bilingual and accessible by construction**: one typed EN/FR copy source, synchronized `lang` and title, a French copy-leak test, skip link, focus states, reduced motion, 44 px primary controls (compact dock icons at 320 px) and layouts from 320px to desktop.
-- **The test suite is part of the product**: 616 checks across Chromium, Firefox, WebKit and mobile Chrome cover content, accessibility (including axe-core serious/critical scans in light and dark), keyboard navigation, responsive layout, SEO, security headers, print and mobile journeys. CI runs the Chromium smoke; the four-profile suite runs locally before shipping.
+- **The test suite is part of the product**: 684 checks across Chromium, Firefox, WebKit and mobile Chrome cover content, accessibility (including axe-core serious/critical scans in light and dark), keyboard navigation, responsive layout, SEO, security headers, print dossier, case-study screenshot viewer and mobile journeys. CI runs the Chromium suite; the four-profile suite runs locally before shipping (2 Chromium-only PDF checks skip on Firefox and WebKit).
 - **No UI component library**: only React, React DOM and web-vitals at runtime. Tailwind CSS v4 compiles the utilities; the editorial layer is hand-written in `src/index.css`.
 
 ## Case studies
@@ -61,7 +61,7 @@ ProcureFlow's v0.1.0 is the tagged, unsigned release candidate (29 November 2026
 | --- | --- | --- |
 | Build | `tsc -b` and Vite production build | Pass |
 | Lint | oxlint | Clean |
-| E2E | Playwright across 4 profiles locally; Chromium in CI | 616 checks local |
+| E2E | Playwright across 4 profiles locally; Chromium in CI | 684 checks local (682 passed, 2 Chromium-only PDF checks skipped on Firefox/WebKit) |
 | Axe | Serious/critical WCAG violations, light + dark + CV menu | 0 |
 | Lighthouse | Local run, desktop preset (2026-12-06) | 100/100/100/100 |
 | Lighthouse | Local run, mobile simulated, EN (2026-12-06) | 94/100/100/100 |
@@ -103,6 +103,8 @@ npx playwright test --workers=4
 - **Static fallback inside `#root`, not SSR**: GitHub Pages gives static hosting; the fallback serves crawlers and no-JS visitors with availability, experience, education, the primary CV path and selected work, while a raw-HTML test prevents regressions. React removes it only when the app mounts.
 - **Failure states are designed, not default**: image-level skeletons and retry fallbacks, an AO portrait fallback, a four-card section skeleton on slow chunks, and an error boundary with reload and home actions.
 - **Human signals over demo effects**: a personal About written as a path, an editorial colophon, serif metadata and no on-site test-count chorus; the magnetic cursor stays as the desktop signature interaction, and the ProcureFlow demo uses a custom frame and controls with a native no-JS fallback.
+- **Print is a first-class surface**: the main page and static notes share one paper dossier layout: white stock, dark ink, A4 margins, a print-only masthead, expanded disclosures, localized canonical case-study URLs and hidden screen chrome. Print tests cover both themes and French URLs, and Chromium exports a bounded A4 PDF (6 pages).
+- **Motion answers actions, not arrival**: no scroll-reveal entrances. Dialogs and the screenshot lightbox animate out as well as in, the theme switch crossfades the palette through a same-document View Transition, confirmations pulse once and the theme icon blur-crossfades. Reduced motion resets transforms and skips animations, including the theme switch.
 - **Subtract before decorating**: no hero counters, no capability metric wall, one primary CV path, and a footer that states what analytics actually does.
 - **Quality is a layer, not a footnote**: the stack has a dedicated Quality row (Playwright, JUnit 5, Testcontainers, ArchUnit, axe-core), and the OdemLab note names what the tests did not cover.
 - **The architecture note has a companion gaps note**: `/work/odemlab/engineering-gaps/` records the closed contract gap (TypeScript API types generated from OpenAPI schemas, 52 DTOs, CI drift check), the ArchUnit layer/module blind spot, and Redis as shared state.
@@ -124,11 +126,11 @@ src/
   components/     hero, work and case-study dialogs, experience, contact, dock
   i18n-data.ts    EN/FR copy for every section
   i18n.tsx        language provider and switcher
-  hooks.ts        reveal/active-section observers, progress, back-to-top, theme
+  hooks.ts        theme View Transition, dialog exit, progress, active section, hash scroll, image state
   analytics.ts    GoatCounter events and web-vitals (idle-loaded)
   index.css       tokens, layout and the editorial styling layer
-e2e/              Playwright specs (content, a11y, responsive, SEO, security, print)
-public/           fonts, portraits, four CVs, portfolio.json, llms.txt, manifest
+e2e/              Playwright specs (accessibility, content, mobile, navigation, notes, performance, print, responsive, security, SEO)
+public/           fonts, portraits, four CVs, static case-study pages and viewer script, portfolio.json, llms.txt, manifest
 DESIGN.md         token, typography, motion and component contract
 scripts/          OG image and README banner generators
 index.html        metadata, preloads and the crawlable static summary
