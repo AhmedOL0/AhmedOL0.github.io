@@ -1,6 +1,7 @@
 import { Component, lazy, Suspense, useEffect, useRef, type ReactNode } from 'react';
 import Dock, { TopPills } from './components/Dock';
 import Hero from './components/Hero';
+import PrintMasthead from './components/PrintMasthead';
 import MagneticCursor from './components/MagneticCursor';
 import { LangProvider } from './i18n';
 import { useLang } from './i18n-data';
@@ -155,6 +156,7 @@ function Site() {
       <TopPills theme={theme} onToggle={toggle} />
       <Dock active={active} />
       <main id="main" tabIndex={-1} className="relative z-[1]">
+        <PrintMasthead />
         <Hero />
         <Suspense fallback={<BelowFoldFallback />}>
           <WhatIDo />

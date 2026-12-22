@@ -107,6 +107,18 @@ One fact often appears in several places:
 
 When a release fact changes, update all of them and run the raw-HTML SEO test. The ProcureFlow status is the current example: v0.1.0 is the tagged, unsigned release candidate (29 November 2026), main runs Java 25 LTS and Spring Boot 4.1.3 with post-tag hardening, and no newer candidate or tag exists.
 
+## Print dossier
+
+The main page and the static case studies share one paper language: white stock, dark ink, a gold-brown accent (`#5A4020`), hairlines instead of fills, and no screen chrome.
+
+- `@page` sets A4 with 14mm side margins and a 16mm bottom margin. `src/index.css` keeps the print block at the end of the file so it overrides the responsive screen rules above it.
+- Print remaps the dark and light tokens to the same light paper palette, so a dark-theme visit prints readable ink. Screen-only layers are removed: folio grid, frame, grain, progress, dock, top pills, skip link, custom cursors, dialogs, lightboxes, carousel controls, form, copy buttons and footer.
+- A print-only masthead (`PrintMasthead.tsx`) replaces the floating header with the name, role, availability and contact channels. The hero becomes a compact cover with the full lede and portrait; it is hidden on screen and revealed only in print.
+- All disclosures open for paper. The print handler opens every `#work details` (case notes and other work) and the capability details render expanded with the toggles hidden. Tag overflow is expanded per card and restored when the print media query ends. Images switch to eager loading during print so lazy screenshots do not print blank.
+- Project cards become two-column ledger rows with the screenshot at left and text at right; the canonical case-study URL is printed under each card and under each other-work row. The URL follows the active locale (`/fr/work/...`).
+- Timeline rails, icons, mobile stacking and grid gaps are flattened into simple ruled rows. Break rules keep headings with their following content, avoid splitting cards and rows, and leave A4 pagination bounded (6 pages in the current EN Chromium check).
+- The static notes keep their existing print remap in `public/work/note.css`; the main-page rules mirror that palette and typography.
+
 ## Accessibility contract
 
 - Skip link, one `<main>`, labelled navigation landmarks, sequential headings.
