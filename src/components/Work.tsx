@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode, type TouchEvent } from 'react';
 import Section from './Section';
 import ProjectDialog from './ProjectDialog';
+import UiIcon from './UiIcon';
 import { useImageStatus } from '../hooks';
 import { useLang } from '../i18n-data';
 import { PROJECT_CONFIG, PROJECT_GALLERIES, PROJECT_IDS, PROJECT_TAGS, PROJECT_THUMBS, thumbTitle, type ProjectGalleryImageT, type ProjectId } from '../i18n-data';
@@ -299,10 +300,10 @@ function Card({ p, th, projectId, thumb, tags, gallery, onExplore, featured = fa
             {gallery.length > 1 && (
               <>
                 <button type="button" className="thumb-nav thumb-nav--prev" onClick={() => changeShot(-1)} aria-label={t.work.previousScreen}>
-                  <span aria-hidden="true">&larr;</span>
+                  <UiIcon name="prev" />
                 </button>
                 <button type="button" className="thumb-nav thumb-nav--next" onClick={() => changeShot(1)} aria-label={t.work.nextScreen}>
-                  <span aria-hidden="true">&rarr;</span>
+                  <UiIcon name="next" />
                 </button>
                 <div className="thumb-dots" role="group" aria-label={t.work.screensLabel}>
                   {gallery.map((shot, index) => (

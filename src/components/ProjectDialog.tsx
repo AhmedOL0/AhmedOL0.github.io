@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import ProjectLightbox from './ProjectLightbox';
 import TopLayerCursor from './TopLayerCursor';
+import UiIcon from './UiIcon';
 import { useAnimatedDialogClose, useImageStatus } from '../hooks';
 import { useLang, type ProjectGalleryImageT, type ProjectT } from '../i18n-data';
 
@@ -152,20 +153,20 @@ export default function ProjectDialog({ project, gallery, tags, position, total,
           </div>
           <div className="pd-head-actions">
             {position >= 0 && (
-              <>
+              <div className="pd-navgroup">
                 <span className="pd-count" aria-hidden="true">
                   {String(position + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
                 </span>
                 <button type="button" className="pd-nav" onClick={onPrev} aria-label={t.work.previousProject}>
-                  <span aria-hidden="true">&larr;</span>
+                  <UiIcon name="prev" />
                 </button>
                 <button type="button" className="pd-nav" onClick={onNext} aria-label={t.work.nextProject}>
-                  <span aria-hidden="true">&rarr;</span>
+                  <UiIcon name="next" />
                 </button>
-              </>
+              </div>
             )}
             <button ref={closeRef} type="button" className="pd-close" onClick={requestClose} aria-label={t.work.close}>
-              <span aria-hidden="true">&times;</span>
+              <UiIcon name="close" />
             </button>
           </div>
         </div>

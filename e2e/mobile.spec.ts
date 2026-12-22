@@ -54,6 +54,20 @@ for (const width of WIDTHS) {
 test.describe('Mobile scroll fluidity', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
+  test('case-study dialog header keeps the count and 44px icon controls', async ({ page }) => {
+    await page.goto('/#case-smart-campus');
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('.pd-count')).toBeVisible();
+    await expect(dialog.locator('.pd-count')).toHaveText(/04 \/ 04/);
+    for (const name of ['Previous project', 'Next project', 'Close']) {
+      const button = dialog.getByRole('button', { name });
+      await expect.poll(async () => (await button.boundingBox())?.width ?? 0, { message: `${name} width` }).toBeGreaterThanOrEqual(44);
+      await expect.poll(async () => (await button.boundingBox())?.height ?? 0, { message: `${name} height` }).toBeGreaterThanOrEqual(44);
+      await expect(button.locator('svg')).toHaveCount(1);
+    }
+  });
+
   test('full scroll journey stays under jank budget', async ({ page }) => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
