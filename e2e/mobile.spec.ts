@@ -163,6 +163,59 @@ test.describe('Mobile hero cover', () => {
     await expect(page.locator('.plate')).toBeHidden();
   });
 
+  test('portrait phone hero aligns eyebrow, CTAs and contact under the headline', async ({ page }) => {
+    const edges = () => page.evaluate(() => {
+      const left = (sel: string) => {
+        const el = document.querySelector(sel);
+        if (!el) return null;
+        if (getComputedStyle(el).display === 'none') return null;
+        return el.getBoundingClientRect().left;
+      };
+      return {
+        title: left('.hero-title'),
+        eyebrow: left('.hero-eyebrow'),
+        action: left('.hero-actions .btn'),
+        contact: left('.hero-contact a'),
+      };
+    });
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(300);
+
+    for (const vp of [{ width: 320, height: 844 }, { width: 390, height: 844 }, { width: 430, height: 844 }]) {
+      await page.setViewportSize(vp);
+      await page.waitForTimeout(60);
+      const e = await edges();
+      expect(e.title, 'headline present').not.toBeNull();
+      for (const key of ['eyebrow', 'action', 'contact'] as const) {
+        expect(e[key], `${key} visible at ${vp.width}px`).not.toBeNull();
+        expect(
+          Math.abs(e[key]! - e.title!),
+          `${key} shares the headline left edge at ${vp.width}px (${e[key]} vs ${e.title})`,
+        ).toBeLessThanOrEqual(1);
+      }
+      const column = await page.locator('.hero-inner').boundingBox();
+      const visual = await page.locator('.hero-visual').boundingBox();
+      const leftGap = visual!.x - column!.x;
+      const rightGap = column!.x + column!.width - (visual!.x + visual!.width);
+      expect(Math.abs(leftGap - rightGap), `portrait stays centered at ${vp.width}px`).toBeLessThanOrEqual(2);
+    }
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/fr/');
+    await page.waitForLoadState('networkidle');
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(300);
+    const fr = await edges();
+    for (const key of ['eyebrow', 'action', 'contact'] as const) {
+      expect(Math.abs(fr[key]! - fr.title!), `FR ${key} shares the headline left edge`).toBeLessThanOrEqual(1);
+    }
+  });
+
   test('mobile hero avoids the dock band across phone sizes', async ({ page }) => {
     for (const vp of [
       { width: 320, height: 844 },
