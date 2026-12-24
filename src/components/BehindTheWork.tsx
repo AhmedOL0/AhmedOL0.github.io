@@ -23,7 +23,7 @@ function TechIcon({ name }: { name: string }) {
 export default function BehindTheWork() {
   const { t } = useLang();
   return (
-    <Section id="behind" title={t.behind.title} sub={t.behind.sub}>
+    <Section id="behind" title={t.behind.title} sub={t.behind.sub} variant="aside">
       <div className="stack-map mt-6 sm:mt-8">
         <div className="stack-map-head" aria-hidden="true">
           <span>{t.behind.layerLabel}</span>

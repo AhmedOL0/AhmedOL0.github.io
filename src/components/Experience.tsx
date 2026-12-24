@@ -73,7 +73,7 @@ function Timeline({ items }: { items: JobT[] }) {
 export default function Experience() {
   const { t } = useLang();
   return (
-    <Section id="experience" title={t.exp.title} sub={t.exp.sub}>
+    <Section id="experience" title={t.exp.title} sub={t.exp.sub} variant="inline">
       <Timeline items={t.exp.jobs} />
     </Section>
   );
@@ -82,7 +82,7 @@ export default function Experience() {
 export function Education() {
   const { t } = useLang();
   return (
-    <Section id="education" title={t.edu.title} sub={t.edu.sub}>
+    <Section id="education" title={t.edu.title} sub={t.edu.sub} variant="stack">
       <div className="edu-ledger mt-8">
         {t.edu.entries.map((e) => (
           <article className="edu-row" key={e.title}>

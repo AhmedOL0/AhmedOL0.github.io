@@ -179,6 +179,133 @@ test.describe('What I do card layout', () => {
     const mobileAside = await page.locator('#what-i-do .cap-card--wide .cap-aside').boundingBox();
     expect(mobileAside!.y).toBeGreaterThan(mobileMain!.y + mobileMain!.height - 1);
   });
+
+  test('capability rows share a ledger rail, cap prose, and expand details in place', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await page.waitForLoadState('domcontentloaded');
+    await page.locator('#what-i-do .cap-card').first().waitFor({ state: 'attached' });
+
+    const desktop = await page.evaluate(() => {
+      document.querySelectorAll<HTMLElement>('.section-block').forEach((section) => {
+        section.style.contentVisibility = 'visible';
+      });
+      const scope = document.querySelector('#what-i-do') as HTMLElement;
+      const rows = Array.from(scope.querySelectorAll<HTMLElement>('.cap-card:not(.cap-card--wide)')).map((row) => {
+        const head = row.querySelector<HTMLElement>('.cap-card-head')!;
+        const spec = row.querySelector<HTMLElement>('.cap-spec')!;
+        const title = row.querySelector<HTMLElement>('.cap-title')!;
+        const desc = row.querySelector<HTMLElement>('.cap-desc')!;
+        const main = row.querySelector<HTMLElement>('.cap-card-main')!;
+        const proof = row.querySelector<HTMLElement>('.cap-proof')!.getBoundingClientRect();
+        const toggle = row.querySelector<HTMLElement>('.cap-toggle')!.getBoundingClientRect();
+        const headStyle = getComputedStyle(head);
+        const headRect = head.getBoundingClientRect();
+        const specRect = spec.getBoundingClientRect();
+        return {
+          railGap: (headRect.right - specRect.right) - (parseFloat(headStyle.paddingRight) + parseFloat(headStyle.borderRightWidth)),
+          railCoverage: headRect.height / row.getBoundingClientRect().height,
+          specRight: specRect.right,
+          titleLeft: title.getBoundingClientRect().left,
+          descWidth: desc.getBoundingClientRect().width,
+          mainWidth: main.getBoundingClientRect().width,
+          proofHeight: proof.height,
+          toggleHeight: toggle.height,
+          actionRowDelta: Math.abs((proof.top + proof.height / 2) - (toggle.top + toggle.height / 2)),
+          actionGap: toggle.left - proof.right,
+        };
+      });
+      const wide = scope.querySelector<HTMLElement>('.cap-card--wide')!;
+      const wideTitle = wide.querySelector<HTMLElement>('.cap-title')!;
+      const asideTitle = wide.querySelector<HTMLElement>('.cap-aside-title')!;
+      return {
+        specDirection: getComputedStyle(scope.querySelector<HTMLElement>('.cap-card:not(.cap-card--wide) .cap-spec')!).flexDirection,
+        rows,
+        wide: {
+          tileRight: wide.querySelector<HTMLElement>('.cap-icon')!.getBoundingClientRect().right,
+          titleLeft: wideTitle.getBoundingClientRect().left,
+          titleSize: parseFloat(getComputedStyle(wideTitle).fontSize),
+          asideTitleSize: parseFloat(getComputedStyle(asideTitle).fontSize),
+        },
+      };
+    });
+
+    expect(desktop.specDirection).toBe('column');
+    expect(desktop.rows).toHaveLength(4);
+    for (const row of desktop.rows) {
+      expect(row.railGap, 'spec sits against the rail hairline').toBeGreaterThanOrEqual(-1.5);
+      expect(row.railGap, 'spec sits against the rail hairline').toBeLessThanOrEqual(2);
+      expect(row.railCoverage, 'rail hairline spans the row').toBeGreaterThan(0.65);
+      expect(row.descWidth, 'description keeps a readable measure').toBeLessThan(row.mainWidth * 0.78);
+      expect(Math.round(row.proofHeight)).toBeGreaterThanOrEqual(44);
+      expect(Math.round(row.toggleHeight)).toBeGreaterThanOrEqual(44);
+      expect(row.actionRowDelta, 'proof link and details toggle share one line').toBeLessThan(2.5);
+      expect(row.actionGap).toBeGreaterThan(8);
+    }
+    expect(Math.abs(desktop.wide.tileRight - desktop.rows[0].specRight), 'wide card tile aligns with row specs').toBeLessThanOrEqual(2.5);
+    expect(Math.abs(desktop.wide.titleLeft - desktop.rows[0].titleLeft), 'wide card title aligns with row titles').toBeLessThanOrEqual(2.5);
+    expect(desktop.wide.titleSize, 'wide card title leads the panel title').toBeGreaterThan(desktop.wide.asideTitleSize);
+
+    // Opening details expands below the action line without moving the toggle.
+    const firstRow = page.locator('#what-i-do .cap-card:not(.cap-card--wide)').first();
+    const toggle = firstRow.locator('.cap-toggle');
+    const disclosure = firstRow.locator('.cap-details-wrap');
+    await expect(disclosure).toHaveAttribute('inert', '');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    const toggleBefore = await toggle.boundingBox();
+    const scrollBefore = await page.evaluate(() => window.scrollY);
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(disclosure).not.toHaveAttribute('inert', '');
+    await expect.poll(async () => (await disclosure.boundingBox())?.height ?? 0).toBeGreaterThan(20);
+    const toggleAfter = await toggle.boundingBox();
+    const scrollAfter = await page.evaluate(() => window.scrollY);
+    expect(Math.abs((toggleAfter!.y + scrollAfter) - (toggleBefore!.y + scrollBefore)), 'toggle stays put when details open').toBeLessThanOrEqual(1);
+
+    // Mobile: rail terms run inline, prose uses the full width, controls stay on one row.
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.reload();
+      await page.waitForLoadState('domcontentloaded');
+      await page.locator('#what-i-do .cap-card').first().waitFor({ state: 'attached' });
+      const mobile = await page.evaluate(() => {
+        document.querySelectorAll<HTMLElement>('.section-block').forEach((section) => {
+          section.style.contentVisibility = 'visible';
+        });
+        const rows = Array.from(document.querySelectorAll<HTMLElement>('#what-i-do .cap-card:not(.cap-card--wide)')).map((row) => {
+          const head = row.querySelector<HTMLElement>('.cap-card-head')!;
+          const spec = row.querySelector<HTMLElement>('.cap-spec')!;
+          const title = row.querySelector<HTMLElement>('.cap-title')!;
+          const proof = row.querySelector<HTMLElement>('.cap-proof')!.getBoundingClientRect();
+          const toggle = row.querySelector<HTMLElement>('.cap-toggle')!.getBoundingClientRect();
+          return {
+            direction: getComputedStyle(spec).flexDirection,
+            specHeight: spec.getBoundingClientRect().height,
+            specLeft: spec.getBoundingClientRect().left,
+            titleLeft: title.getBoundingClientRect().left,
+            borderRight: getComputedStyle(head).borderRightStyle,
+            proofHeight: proof.height,
+            toggleHeight: toggle.height,
+            actionRowDelta: Math.abs((proof.top + proof.height / 2) - (toggle.top + toggle.height / 2)),
+          };
+        });
+        return {
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          rows,
+        };
+      });
+      expect(mobile.overflow, `no horizontal overflow at ${width}px`).toBeLessThanOrEqual(0);
+      for (const row of mobile.rows) {
+        expect(row.direction, `inline spec at ${width}px`).toBe('row');
+        expect(row.specHeight, `single-line spec at ${width}px`).toBeLessThanOrEqual(16);
+        expect(Math.abs(row.specLeft - row.titleLeft), `left edge shared at ${width}px`).toBeLessThanOrEqual(1.5);
+        expect(row.borderRight, `rail hairline collapses at ${width}px`).toBe('none');
+        expect(Math.round(row.proofHeight)).toBeGreaterThanOrEqual(44);
+        expect(Math.round(row.toggleHeight)).toBeGreaterThanOrEqual(44);
+        expect(row.actionRowDelta, `controls share a line at ${width}px`).toBeLessThan(2.5);
+      }
+    }
+  });
 });
 
 test.describe('Short laptop hero', () => {
@@ -207,6 +334,84 @@ test.describe('Short laptop hero', () => {
           && box.y + box.height > dock.y;
         expect(overlaps, `contact channel ${i} sits under the centered dock at ${vp.width}×${vp.height}`).toBe(false);
       }
+    }
+  });
+});
+
+test.describe('Section headers', () => {
+  test('vary per section, stay left-aligned, and stack cleanly on mobile', async ({ page }) => {
+    await page.setViewportSize({ width: 1265, height: 900 });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+
+    const measure = () => page.evaluate(() => {
+      document.querySelectorAll<HTMLElement>('.section-block').forEach((section) => {
+        section.style.contentVisibility = 'visible';
+      });
+      const heads = Array.from(document.querySelectorAll<HTMLElement>('.section-head'));
+      const rows = heads.map((head) => {
+        const section = head.closest('section') as HTMLElement;
+        const h2 = head.querySelector('h2') as HTMLElement;
+        const sub = head.querySelector('.sub') as HTMLElement;
+        const hr = h2.getBoundingClientRect();
+        const sr = sub.getBoundingClientRect();
+        const headRect = head.getBoundingClientRect();
+        const subStyle = getComputedStyle(sub);
+        const next = head.nextElementSibling?.firstElementChild as HTMLElement | null;
+        return {
+          id: section.id,
+          variant: Array.from(head.classList).find((c) => c.startsWith('section-head--')) ?? '',
+          display: getComputedStyle(head).display,
+          fontFamily: subStyle.fontFamily,
+          fontStyle: subStyle.fontStyle,
+          textAlign: subStyle.textAlign,
+          h2Left: hr.left, h2Right: hr.right, h2Bottom: hr.bottom,
+          subLeft: sr.left, subTop: sr.top, subRight: sr.right,
+          headRight: headRect.right,
+          gap: next ? next.getBoundingClientRect().top - headRect.bottom : 0,
+          viewport: document.documentElement.clientWidth,
+        };
+      });
+      return Object.fromEntries(rows.map((row) => [row.id, row]));
+    });
+
+    const desktop = await measure();
+    expect(desktop.work.variant).toBe('section-head--split');
+    expect(desktop['what-i-do'].variant).toBe('section-head--lead');
+    expect(desktop.experience.variant).toBe('section-head--inline');
+    expect(desktop.education.variant).toBe('section-head--stack');
+    expect(desktop.behind.variant).toBe('section-head--aside');
+    expect(desktop.contact.variant).toBe('section-head--statement');
+
+    expect(desktop.work.fontStyle).toBe('italic');
+    expect(desktop['what-i-do'].fontFamily, 'lead deck uses Newsreader, not the body sans').toContain('Newsreader');
+    expect(desktop['what-i-do'].fontStyle).toBe('normal');
+    expect(desktop.behind.fontFamily, 'aside deck uses Newsreader').toContain('Newsreader');
+    expect(desktop.behind.fontStyle).toBe('italic');
+    expect(desktop.contact.fontFamily).toContain('Inter');
+    expect(desktop.contact.fontStyle).toBe('normal');
+    expect(desktop.work.gap, 'work grid clears the header').toBeGreaterThanOrEqual(30);
+
+    for (const head of Object.values(desktop)) {
+      expect(head.textAlign, `${head.id} deck is left-aligned`).toBe('left');
+      expect(head.subRight, `${head.id} deck stays inside the header`).toBeLessThanOrEqual(head.headRight + 1);
+      if (['split', 'lead', 'aside'].some((v) => head.variant.includes(v))) {
+        expect(head.subLeft, `${head.id} deck sits beside the title`).toBeGreaterThan(head.h2Right - 1);
+        expect(Math.abs(head.subRight - head.headRight), `${head.id} deck is flush right`).toBeLessThanOrEqual(1);
+      } else if (head.variant.includes('inline')) {
+        expect(head.display, `${head.id} deck shares the title row`).toBe('flex');
+      } else {
+        expect(head.subTop, `${head.id} deck stacks under the title`).toBeGreaterThanOrEqual(head.h2Bottom + 8);
+      }
+    }
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    const mobile = await measure();
+    for (const head of Object.values(mobile)) {
+      expect(head.textAlign, `${head.id} mobile deck is left-aligned`).toBe('left');
+      expect(head.subTop, `${head.id} mobile deck stacks under the title`).toBeGreaterThanOrEqual(head.h2Bottom + 6);
+      expect(head.subLeft, `${head.id} mobile deck aligns with the title`).toBeCloseTo(head.h2Left, 0);
+      expect(head.subRight, `${head.id} mobile deck fits the viewport`).toBeLessThanOrEqual(head.viewport);
     }
   });
 });

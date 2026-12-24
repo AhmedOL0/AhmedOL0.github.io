@@ -5,7 +5,7 @@ import { useLang } from '../i18n-data';
 export default function AboutMe() {
   const { t } = useLang();
   return (
-    <Section id="about" title={t.aboutMe.title} sub={t.aboutMe.sub}>
+    <Section id="about" title={t.aboutMe.title} sub={t.aboutMe.sub} variant="inline">
       <div className="about-layout mt-5 sm:mt-6">
         <div className="about-main">
           <div className="about-top">

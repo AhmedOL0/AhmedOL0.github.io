@@ -99,7 +99,7 @@ const en: Dict = {
   },
   whatIDo: {
     title: 'What I do',
-    sub: 'Backend work, and the screens that use it. I build Spring Boot services and the Angular, React or Next.js screens that use them. Some of that work is private; the case studies show what I can share.',
+    sub: 'Backend work, and the screens that use it. I build Spring Boot services and the Angular, React or Next.js interfaces that call them. Some of that work is private; the case studies show what I can share.',
     showDetails: 'Details', showLess: 'Less',
     proofStack: 'Stack',
     capabilities: [
@@ -309,7 +309,7 @@ const fr: Dict = {
   },
   whatIDo: {
     title: 'Ce que je fais',
-    sub: 'Le backend, et les \u00e9crans qui l\u2019utilisent. Je construis des services Spring Boot et les \u00e9crans Angular, React ou Next.js qui les utilisent. Une partie de ce travail est priv\u00e9e ; les \u00e9tudes de cas montrent ce que je peux partager.',
+    sub: 'Le backend, et les \u00e9crans qui l\u2019utilisent. Je construis des services Spring Boot et les interfaces Angular, React ou Next.js qui les appellent. Une partie de ce travail est priv\u00e9e ; les \u00e9tudes de cas montrent ce que je peux partager.',
     showDetails: 'D\u00e9tails', showLess: 'Moins',
     proofStack: 'Stack',
     capabilities: [
