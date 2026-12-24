@@ -16,7 +16,7 @@
   <a href="https://github.com/AhmedOL0/AhmedOL0.github.io/actions/workflows/deploy.yml"><img src="https://github.com/AhmedOL0/AhmedOL0.github.io/actions/workflows/deploy.yml/badge.svg" alt="Deploy status"></a>
   <img src="https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white" alt="React 19">
   <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript strict">
-  <img src="https://img.shields.io/badge/Playwright-700_checks-2EAD33?style=flat-square&logo=playwright&logoColor=white" alt="700 Playwright checks">
+  <img src="https://img.shields.io/badge/Playwright-720_checks-2EAD33?style=flat-square&logo=playwright&logoColor=white" alt="720 Playwright checks">
 </p>
 
 <p align="center">
@@ -32,7 +32,7 @@ I'm Ahmed, a full-stack engineer focused on Java and Spring Boot. I build and te
 
 This repository is the source of my portfolio. It is not just a landing page: it is a set of engineering case studies, with role, architecture, testing evidence and trade-offs where the project supports them.
 
-> `EN / FR` · `dark / light` · `3 detailed case studies` · `4 other projects` · `700 Playwright checks` · `4 browser profiles` · `cookie-less analytics`
+> `EN / FR` · `dark / light` · `3 detailed case studies` · `4 other projects` · `720 Playwright checks` · `4 browser profiles` · `cookie-less analytics`
 
 ## What makes it different
 
@@ -40,7 +40,7 @@ This repository is the source of my portfolio. It is not just a landing page: it
 - **Claims trace to the final CVs**: no invented metrics or demos. OdemLab's mobile app and AI diagnosis are explicitly labelled as teammates' work; my contribution was backend and web.
 - **Crawlable without JavaScript**: a semantic static summary lives in `#root` with the name, projects, contact and CV links. A raw-HTML test protects it; React then replaces it with the interactive app.
 - **Bilingual and accessible by construction**: one typed EN/FR copy source, synchronized `lang` and title, a French copy-leak test, skip link, focus states, reduced motion, 44 px primary controls (compact dock icons at 320 px) and layouts from 320px to desktop.
-- **The test suite is part of the product**: 700 checks across Chromium, Firefox, WebKit and mobile Chrome cover content, accessibility (including axe-core serious/critical scans in light and dark), keyboard navigation, responsive layout, SEO, security headers, print dossier, case-study screenshot viewer and mobile journeys. CI runs the Chromium suite; the four-profile suite runs locally before shipping (2 Chromium-only PDF checks skip on Firefox and WebKit).
+- **The test suite is part of the product**: 720 checks across Chromium, Firefox, WebKit and mobile Chrome cover content, accessibility (including axe-core serious/critical scans in light and dark), keyboard navigation, responsive layout, SEO, security headers, print dossier, case-study screenshot viewer and mobile journeys. CI runs the Chromium suite; the four-profile suite runs locally before shipping (2 Chromium-only PDF checks skip on Firefox and WebKit).
 - **No UI component library**: only React, React DOM and web-vitals at runtime. Tailwind CSS v4 compiles the utilities; the editorial layer is hand-written in `src/index.css`.
 
 ## Case studies
@@ -61,7 +61,7 @@ ProcureFlow's v0.1.0 is the tagged, unsigned release candidate (29 November 2026
 | --- | --- | --- |
 | Build | `tsc -b` and Vite production build | Pass |
 | Lint | oxlint | Clean |
-| E2E | Playwright across 4 profiles locally; Chromium in CI | 700 checks local (698 passed, 2 Chromium-only PDF checks skipped on Firefox/WebKit) |
+| E2E | Playwright across 4 profiles locally; Chromium in CI | 720 checks local (718 passed, 2 Chromium-only PDF checks skipped on Firefox/WebKit) |
 | Axe | Serious/critical WCAG violations, light + dark + CV menu | 0 |
 | Lighthouse | Local run, desktop preset (2026-12-06) | 100/100/100/100 |
 | Lighthouse | Local run, mobile simulated, EN (2026-12-06) | 94/100/100/100 |
