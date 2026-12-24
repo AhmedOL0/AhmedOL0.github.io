@@ -167,10 +167,16 @@ export default function Contact() {
   const sending = status === 'sending';
 
   return (
-    <Section id="contact" title={t.contact.title} sub="">
-      <p className="sub">
-        {t.contact.sub}<strong style={{ color: 'var(--ink)' }}>{t.contact.subEm}</strong>{t.contact.subEnd}
-      </p>
+    <Section
+      id="contact"
+      title={t.contact.title}
+      variant="statement"
+      sub={
+        <>
+          {t.contact.sub}<strong style={{ color: 'var(--ink)' }}>{t.contact.subEm}</strong>{t.contact.subEnd}
+        </>
+      }
+    >
       <div className="contact-brief">
         <div className="contact-brief-head">
           <span className="contact-brief-dot" aria-hidden="true" />
