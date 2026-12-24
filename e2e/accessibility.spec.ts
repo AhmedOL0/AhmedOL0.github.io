@@ -56,6 +56,9 @@ test.describe('Accessibility (WCAG 2.2)', () => {
   });
 
   test('navigation is labelled and has no serious axe violations', async ({ page }) => {
+    // Two homepage themes plus twelve static pages: a full axe pass takes ~28s
+    // in Firefox, too close to the default 30s budget under parallel load.
+    test.slow();
     const nav = page.locator('[role="navigation"]');
     await expect(nav).toHaveAttribute('aria-label');
 

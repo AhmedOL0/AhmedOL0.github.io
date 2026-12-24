@@ -338,6 +338,102 @@ test.describe('Short laptop hero', () => {
   });
 });
 
+test.describe('Hero dock clearance', () => {
+  const VIEWPORTS = [
+    { width: 960, height: 680 },
+    { width: 1024, height: 768 },
+    { width: 1280, height: 680 },
+    { width: 1280, height: 720 },
+    { width: 1366, height: 768 },
+    { width: 1440, height: 900 },
+    { width: 1536, height: 864 },
+    { width: 1600, height: 900 },
+    { width: 768, height: 840 },
+    { width: 768, height: 900 },
+    { width: 768, height: 1024 },
+    { width: 820, height: 900 },
+    { width: 900, height: 900 },
+  ];
+
+  for (const lang of [
+    { path: '/', label: 'EN' },
+    { path: '/fr/', label: 'FR' },
+  ]) {
+    test(`visible cover content clears the fixed dock on desktop and tablet (${lang.label})`, async ({ page }) => {
+      await page.setViewportSize(VIEWPORTS[0]);
+      await page.goto(lang.path);
+      await page.waitForLoadState('networkidle');
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(700); // dock entrance settles
+
+      for (const vp of VIEWPORTS) {
+        await page.setViewportSize(vp);
+        await page.waitForTimeout(80);
+        const overlaps = await page.evaluate(() => {
+          const dock = document.querySelector('.dock');
+          if (!dock) return ['dock missing'];
+          const d = dock.getBoundingClientRect();
+          if (d.width === 0 || d.height === 0) return ['dock not visible'];
+          const selectors = '.hero-actions > *, .hero-contact, .hero-contact a, .hero-eyebrow, .hero-title, .hero-lede:not(.lede-short), .plate, .hero-visual, .hero-orbit';
+          const bad: string[] = [];
+          const seen = new Set<string>();
+          for (const el of Array.from(document.querySelectorAll(selectors))) {
+            const cs = getComputedStyle(el);
+            if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+            const r = el.getBoundingClientRect();
+            if (r.width === 0 || r.height === 0) continue;
+            const ox = Math.min(r.right, d.right) - Math.max(r.left, d.left);
+            const oy = Math.min(r.bottom, d.bottom) - Math.max(r.top, d.top);
+            if (ox > 0.5 && oy > 0.5) {
+              const name = (typeof el.className === 'string' && el.className.split(' ')[0]) || el.tagName;
+              const key = `${name}@${Math.round(r.left)},${Math.round(r.top)}-${Math.round(r.right)},${Math.round(r.bottom)}`;
+              if (!seen.has(key)) {
+                seen.add(key);
+                bad.push(`${name} overlaps dock by ${Math.round(ox)}×${Math.round(oy)}px at ${Math.round(r.left)},${Math.round(r.top)}`);
+              }
+            }
+          }
+          return bad;
+        });
+        expect(overlaps, `${lang.label} ${vp.width}×${vp.height}: ${overlaps.join(' | ')}`).toEqual([]);
+      }
+    });
+  }
+
+  test('tablet stacked cover shows a meaningful portrait that clears the dock', async ({ page }) => {
+    for (const path of ['/', '/fr/']) {
+      await page.setViewportSize({ width: 768, height: 900 });
+      await page.goto(path);
+      await page.waitForLoadState('networkidle');
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(700);
+      for (const vp of [{ width: 768, height: 900 }, { width: 768, height: 1024 }]) {
+        await page.setViewportSize(vp);
+        await page.waitForTimeout(80);
+        const m = await page.evaluate(() => {
+          const visual = document.querySelector('.hero-visual') as HTMLElement;
+          const orbit = document.querySelector('.hero-orbit') as HTMLElement;
+          const dock = document.querySelector('.dock') as HTMLElement;
+          const vr = visual.getBoundingClientRect();
+          const ord = orbit.getBoundingClientRect();
+          const dr = dock.getBoundingClientRect();
+          return {
+            display: getComputedStyle(visual).display,
+            height: vr.height,
+            orbitBottom: ord.bottom,
+            orbitWidth: ord.width,
+            dockTop: dr.top,
+          };
+        });
+        expect(m.display, `${path} ${vp.width}×${vp.height} keeps the portrait`).not.toBe('none');
+        expect(m.height, `${path} ${vp.width}×${vp.height} portrait frame is meaningful`).toBeGreaterThanOrEqual(160);
+        expect(m.orbitWidth, 'orbit frame fits inside the portrait box').toBeLessThanOrEqual(m.height + 1);
+        expect(m.orbitBottom, `${path} ${vp.width}×${vp.height} portrait clears the dock`).toBeLessThanOrEqual(m.dockTop - 8);
+      }
+    }
+  });
+});
+
 test.describe('Section headers', () => {
   test('vary per section, stay left-aligned, and stack cleanly on mobile', async ({ page }) => {
     await page.setViewportSize({ width: 1265, height: 900 });
@@ -412,6 +508,67 @@ test.describe('Section headers', () => {
       expect(head.subTop, `${head.id} mobile deck stacks under the title`).toBeGreaterThanOrEqual(head.h2Bottom + 6);
       expect(head.subLeft, `${head.id} mobile deck aligns with the title`).toBeCloseTo(head.h2Left, 0);
       expect(head.subRight, `${head.id} mobile deck fits the viewport`).toBeLessThanOrEqual(head.viewport);
+    }
+  });
+});
+
+test.describe('Ledger rows and stack columns', () => {
+  test('stack headers share column edges and stacked rows align with the section heading', async ({ page }) => {
+    await page.setViewportSize({ width: 1265, height: 900 });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('.stack-layer').first(), 'stack ledger mounted').toBeAttached();
+    await expect(page.locator('.edu-row').first(), 'education ledger mounted').toBeAttached();
+
+    const measure = () => page.evaluate(() => {
+      document.querySelectorAll<HTMLElement>('.section-block').forEach((s) => {
+        s.style.contentVisibility = 'visible';
+      });
+      const left = (el: Element | null) => (el ? Math.round(el.getBoundingClientRect().left * 10) / 10 : null);
+      const layer = document.querySelector('.stack-layer');
+      const eduRow = document.querySelector('.edu-row');
+      return {
+        behindHeadLeft: left(document.querySelector('#behind .section-head h2')),
+        mapHeadLeft: left(document.querySelector('.stack-map-head')),
+        headCells: Array.from(document.querySelectorAll('.stack-map-head > *')).map(left),
+        layerLeft: left(layer),
+        layerKids: layer ? Array.from(layer.children).map(left) : [],
+        eduHeadLeft: left(document.querySelector('#education .section-head h2')),
+        eduRowLeft: left(eduRow),
+        eduYearLeft: left(document.querySelector('.edu-row-year')),
+        eduMainLeft: left(document.querySelector('.edu-row-main')),
+      };
+    });
+
+    const desktop = await measure();
+    expect(desktop.headCells.length, 'three stack ledger columns').toBe(3);
+    for (let i = 0; i < 3; i++) {
+      expect(
+        Math.abs(desktop.headCells[i]! - desktop.layerKids[i]!),
+        `stack header column ${i} aligns with its layer column (${desktop.headCells[i]} vs ${desktop.layerKids[i]})`,
+      ).toBeLessThanOrEqual(1);
+    }
+    expect(Math.abs(desktop.mapHeadLeft! - desktop.layerLeft!), 'stack header row shares the layer row edge').toBeLessThanOrEqual(1);
+    expect(Math.abs(desktop.mapHeadLeft! - desktop.behindHeadLeft!), 'stack ledger aligns with its section heading').toBeLessThanOrEqual(1);
+    expect(Math.abs(desktop.eduRowLeft! - desktop.eduHeadLeft!), 'education ledger aligns with its section heading').toBeLessThanOrEqual(1);
+
+    await page.setViewportSize({ width: 1024, height: 900 });
+    const laptop = await measure();
+    expect(Math.abs(laptop.eduRowLeft! - laptop.eduHeadLeft!), 'education row aligns with its heading at 1024px').toBeLessThanOrEqual(1);
+    expect(Math.abs(laptop.eduYearLeft! - laptop.eduRowLeft!), 'education year cell sits on the row edge at 1024px').toBeLessThanOrEqual(1);
+
+    for (const vp of [{ width: 768, height: 1024 }, { width: 390, height: 844 }]) {
+      await page.setViewportSize(vp);
+      const m = await measure();
+      const label = `${vp.width}×${vp.height}`;
+      expect(Math.abs(m.eduRowLeft! - m.eduHeadLeft!), `education row aligns with its heading at ${label}`).toBeLessThanOrEqual(1);
+      expect(Math.abs(m.eduYearLeft! - m.eduHeadLeft!), `education year aligns with its heading at ${label}`).toBeLessThanOrEqual(1);
+      expect(Math.abs(m.eduMainLeft! - m.eduHeadLeft!), `education copy aligns with its heading at ${label}`).toBeLessThanOrEqual(1);
+      expect(Math.abs(m.layerLeft! - m.behindHeadLeft!), `stack layer aligns with its heading at ${label}`).toBeLessThanOrEqual(1);
+      for (const childLeft of m.layerKids) {
+        expect(Math.abs(childLeft! - m.behindHeadLeft!), `stack layer content aligns with its heading at ${label}`).toBeLessThanOrEqual(1);
+      }
     }
   });
 });
