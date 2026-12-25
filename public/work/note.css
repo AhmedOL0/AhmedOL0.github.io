@@ -61,8 +61,12 @@ p{margin:0 0 12px;color:var(--muted);text-wrap:pretty;max-width:68ch}
 p:last-child{margin-bottom:0}
 strong{color:var(--ink);font-weight:600}
 code{font-family:'JetBrains Mono',monospace;font-size:.86em;color:var(--gold);background:var(--card);border:1px solid var(--line-soft);padding:1px 4px;border-radius:2px}
-.stack{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0;padding:0;list-style:none}
-.stack li{margin:0;padding:4px 9px;border:1px solid var(--line);border-radius:3px;font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.04em;color:var(--muted)}
+.stack-table{width:100%;border-collapse:collapse;margin:14px 0 0;text-align:left}
+.stack-table thead th{padding:0 14px 6px 0;font-family:'JetBrains Mono',monospace;font-size:.58rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.stack-table tbody th,.stack-table tbody td{padding:9px 0;border-top:1px solid var(--line-soft);vertical-align:top}
+.stack-table tbody th{width:30%;padding-right:14px;font-family:'JetBrains Mono',monospace;font-size:.66rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.stack-table tbody td{color:var(--muted);font-size:.88rem;line-height:1.55}
+.stack-table tbody tr:last-child th,.stack-table tbody tr:last-child td{padding-bottom:0}
 .callout{margin:26px 0 0;padding:18px 20px;border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--card)}
 .callout h2{font-size:1.2rem}
 .callout p{font-size:.92rem}
@@ -158,6 +162,9 @@ footer p{margin:0;color:var(--faint)}
   .meta{grid-template-columns:1fr}
   h1{max-width:none}
   .screens{grid-template-columns:1fr}
+  .stack-table thead th{font-size:.54rem}
+  .stack-table tbody th{width:34%;font-size:.6rem;padding-right:10px}
+  .stack-table tbody td{font-size:.82rem}
   .shot-dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0}
   .shot-panel{height:100%;max-height:100%;border:0;border-radius:0}
   .shot-frame{padding:8px}
@@ -191,6 +198,10 @@ a:active,.links a:active,.demo-ctrl:active,.demo-play:active{opacity:.78}
   a[href^="http"]::after{content:" (" attr(href) ")";font-size:8pt;color:#555;word-break:break-all}
   .meta{grid-template-columns:1fr 1fr;border-color:#ccc;background:#ccc}
   .meta div{background:#fff}
+  .stack-table{break-inside:avoid}
+  .stack-table thead th,.stack-table tbody th,.stack-table tbody td{border-color:#ccc;color:#111}
+  .stack-table tbody th{font-size:7pt}
+  .stack-table tbody td{font-size:8.2pt;line-height:1.45}
   .callout{background:#f7f7f7;border-color:#ccc}
   .screens{grid-template-columns:1fr 1fr;gap:8px}
   .screens figure{break-inside:avoid;border-color:#ccc}

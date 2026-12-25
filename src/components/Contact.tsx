@@ -1,6 +1,7 @@
 import { useState, useCallback, useRef, useEffect, type FormEvent } from 'react';
 import Section from './Section';
 import { useLang } from '../i18n-data';
+import { mailtoHref } from '../lib/site';
 
 function Spinner() {
   return (
@@ -165,6 +166,7 @@ export default function Contact() {
   };
 
   const sending = status === 'sending';
+  const directMailto = mailtoHref(t.contact.emailSubject);
 
   return (
     <Section
@@ -183,6 +185,7 @@ export default function Contact() {
           <span>{t.contact.briefStatus}</span>
         </div>
         <dl className="contact-brief-rows">
+          <div><dt>{t.contact.briefPeriodLabel}</dt><dd>{t.contact.briefPeriod}</dd></div>
           <div><dt>{t.contact.briefRolesLabel}</dt><dd>{t.contact.briefRoles}</dd></div>
           <div><dt>{t.contact.briefLocationLabel}</dt><dd>{t.contact.briefLocation}</dd></div>
           <div><dt>{t.contact.briefReplyLabel}</dt><dd>{t.contact.respondTime}</dd></div>
@@ -240,7 +243,7 @@ export default function Contact() {
                   style={{ strokeDasharray: 40, strokeDashoffset: 40, animation: 'check-mark .3s ease .45s forwards' }} />
               </svg>
               <p className="form-success-text">{t.contact.mailto}</p>
-              <p className="form-success-sub"><a href="mailto:ahmedouarrali12@gmail.com">ahmedouarrali12@gmail.com</a></p>
+              <p className="form-success-sub"><a href={directMailto}>ahmedouarrali12@gmail.com</a></p>
             </div>
           )}
           {status === 'error' && (
@@ -252,7 +255,7 @@ export default function Contact() {
                   style={{ strokeDasharray: 40, strokeDashoffset: 40, animation: 'check-mark .3s ease .45s forwards' }} />
               </svg>
               <p className="form-error-text">{t.contact.error}</p>
-              <p className="form-error-sub"><a href="mailto:ahmedouarrali12@gmail.com">ahmedouarrali12@gmail.com</a></p>
+              <p className="form-error-sub"><a href={directMailto}>ahmedouarrali12@gmail.com</a></p>
               <button type="button" onClick={retry}
                 className="btn btn-ghost btn-sm" style={{ marginTop: 12 }}>
                 {t.contact.retry ?? 'Try again'}
@@ -263,7 +266,7 @@ export default function Contact() {
         <div className="direct text-[.95rem]">
           <div className="direct-item">
             <span className="direct-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
-            <span className="direct-text"><strong>{t.contact.direct}</strong><a className="direct-link" href="mailto:ahmedouarrali12@gmail.com">ahmedouarrali12@gmail.com</a></span>
+            <span className="direct-text"><strong>{t.contact.direct}</strong><a className="direct-link" href={directMailto}>ahmedouarrali12@gmail.com</a></span>
             <button type="button" className={`copy-btn${copied === 'email' ? ' is-confirmed' : ''}`} onClick={() => copy('ahmedouarrali12@gmail.com', 'email')} aria-label={t.contact.copyEmail}>{copied === 'email' ? t.contact.copied : t.contact.copy}</button>
           </div>
           <span className="sr-only" aria-live="polite">{copied ? t.contact.copied : ''}</span>

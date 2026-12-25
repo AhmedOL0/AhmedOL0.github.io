@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import SealMark from './SealMark';
 import { useLang } from '../i18n-data';
+import { mailtoHref } from '../lib/site';
 
 export default function Hero() {
   const { t } = useLang();
@@ -39,7 +40,7 @@ export default function Hero() {
             </a>
           </div>
           <div className="hero-contact">
-            <a href="mailto:ahmedouarrali12@gmail.com">ahmedouarrali12@gmail.com</a>
+            <a href={mailtoHref(t.contact.emailSubject)}>ahmedouarrali12@gmail.com</a>
           </div>
         </div>
         <figure className="hero-visual">

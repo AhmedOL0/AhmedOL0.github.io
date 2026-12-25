@@ -49,7 +49,6 @@
         <div><dt>Rôle</dt><dd>Membre de l’équipe NLP</dd></div>
         <div><dt>Contexte</dt><dd>Outil d’étude, équipe de quatre</dd></div>
         <div><dt>Période</dt><dd>2025</dd></div>
-        <div><dt>Stack</dt><dd>Python, Flask, PyTorch, CamemBERT, spaCy, Groq</dd></div>
         <div><dt>Dépôt</dt><dd>Non public, démonstration sur demande</dd></div>
       </dl>
       <p class="lang-switch"><a href="https://ahmedol0.github.io/work/smart-summarizer/" hreflang="en" lang="en">Read in English</a></p>
@@ -59,6 +58,11 @@
       <section>
         <h2>Contexte</h2>
         <p>Un PDF est une mauvaise surface d’étude : il est long, difficile à parcourir et ne se transforme pas en exercices. Le projet demandait si la même source pouvait produire plusieurs formats d’étude sans que l’étudiant reconstruise le matériel à la main.</p>
+      </section>
+
+      <section>
+        <h2>Problème</h2>
+        <p>Le pipeline devait transformer un PDF de cours en résumés, audio, quiz et cartes mentales, en gardant l’extraction CamemBERT séparée de la génération Groq et en exposant le résultat via une surface Flask/Python.</p>
       </section>
 
       <section>
@@ -82,6 +86,20 @@
 
 
       <section>
+        <h2>Stack technologique</h2>
+        <table class="stack-table">
+          <thead>
+            <tr><th scope="col">Domaine</th><th scope="col">Outils et méthodes</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Pipeline</th><td>Python, Flask, ingestion des PDF vers résumés, audio, quiz et cartes mentales</td></tr>
+            <tr><th scope="row">Extraction</th><td>PyTorch, CamemBERT, spaCy</td></tr>
+            <tr><th scope="row">Génération</th><td>Groq, séparé de l’étape d’extraction</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
         <h2>Limites</h2>
         <ul>
           <li>Équipe de quatre. La page décrit le projet, pas la propriété individuelle.</li>
@@ -100,7 +118,7 @@
         <div class="links">
           <a class="primary" href="/fr/">Portfolio</a>
           <a href="/assets/CV_Ahmed_Ouarrali_FR.pdf">CV · FR</a>
-          <a href="mailto:ahmedouarrali12@gmail.com">E-mail</a>
+          <a href="mailto:ahmedouarrali12@gmail.com?subject=Demande%20de%20stage%20PFE%202027">E-mail</a>
         </div>
       </section>
     </main>

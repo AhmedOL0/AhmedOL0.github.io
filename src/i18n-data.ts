@@ -8,7 +8,8 @@ export const LANGS: { code: Lang; label: string; aria: string }[] = [
 
 export type ProjectT = {
   title: string; year: string; kind: string; heading: string; lead: string;
-  description: string; highlight: string; result?: string; linkLabel?: string; linkHref?: string;
+  description: string; problem: string; highlight: string; result?: string; linkLabel?: string; linkHref?: string;
+  stack: { area: string; tools: string }[];
   cardRole?: string; role?: string; architecture?: string; quality?: string; decisions?: string[]; differently?: string[]; differentlyHref?: string; links?: { label: string; href: string }[];
 };
 
@@ -43,7 +44,7 @@ type Dict = {
     title: string; sub: string; showDetails: string; showLess: string; proofStack: string; capabilities: Capability[];
     odemlabAside: { ariaLabel: string; kicker: string; title: string; atLabel: string; atValue: string; teamLabel: string; teamValue: string; stackLabel: string; stackValue: string; linkLabel: string; noteLabel: string };
   };
-  work: { title: string; sub: string; featured: string; otherTitle: string; showLess: string; showFewer: string; showMoreTags: string; walkthroughNote: string; notesSummary: string; approachLabel: string; outcomeLabel: string; decisionsLabel: string; differentlyLabel: string; caseStudyFacts: string; roleLabel: string; architectureLabel: string; qualityLabel: string; explore: string; close: string; discuss: string; screensLabel: string; galleryNote: string; previousProject: string; nextProject: string; previousScreen: string; nextScreen: string; enlarge: string; imageUnavailable: string; retryImage: string; projects: Record<ProjectId, ProjectT> };
+  work: { title: string; sub: string; featured: string; otherTitle: string; showLess: string; showFewer: string; showMoreTags: string; walkthroughNote: string; notesSummary: string; problemLabel: string; approachLabel: string; outcomeLabel: string; decisionsLabel: string; differentlyLabel: string; stackLabel: string; stackAreaLabel: string; stackToolsLabel: string; caseStudyFacts: string; roleLabel: string; architectureLabel: string; qualityLabel: string; explore: string; close: string; discuss: string; screensLabel: string; galleryNote: string; previousProject: string; nextProject: string; previousScreen: string; nextScreen: string; enlarge: string; imageUnavailable: string; retryImage: string; projects: Record<ProjectId, ProjectT> };
   exp: { title: string; sub: string; latest: string; jobs: JobT[] };
   edu: { title: string; sub: string; entries: EduT[] };
   behind: { title: string; sub: string; layerLabel: string; stackLabel: string; usedInLabel: string; categories: TechCategory[] };
@@ -56,8 +57,8 @@ type Dict = {
     errors: { required: string; email: string };
     projectIntro: string; projectSubject: string;
     respondTime: string; retry: string;
-    direct: string; linkedin: string; github: string; loc: string;
-    briefStatus: string; briefRolesLabel: string; briefRoles: string; briefLocationLabel: string; briefLocation: string; briefReplyLabel: string;
+    direct: string; emailSubject: string; linkedin: string; github: string; loc: string;
+    briefStatus: string; briefPeriodLabel: string; briefPeriod: string; briefRolesLabel: string; briefRoles: string; briefLocationLabel: string; briefLocation: string; briefReplyLabel: string;
     copy: string; copied: string; copyEmail: string; privacy: string;
   };
   footer: { top: string; elsewhere: string; explore: string; built: string };
@@ -129,7 +130,8 @@ const en: Dict = {
     featured: 'Featured case study', otherTitle: 'More projects',
     showLess: 'show less', showFewer: 'Show fewer tags', showMoreTags: 'Show {count} more tags',
     walkthroughNote: 'Some of this work is private. I\'m happy to walk through the code, the screens or the trade-offs on a call.',
-    notesSummary: 'Technical notes', approachLabel: 'Approach', outcomeLabel: 'What shipped', decisionsLabel: 'Choices', differentlyLabel: 'What I\'d do differently', caseStudyFacts: 'Facts and sources',
+    notesSummary: 'Technical notes', problemLabel: 'Problem', approachLabel: 'Approach', outcomeLabel: 'What shipped', decisionsLabel: 'Choices', differentlyLabel: 'What I\'d do differently',
+    stackLabel: 'Technology stack', stackAreaLabel: 'Area', stackToolsLabel: 'Tools and methods', caseStudyFacts: 'Facts and sources',
     roleLabel: 'My role', architectureLabel: 'Architecture', qualityLabel: 'Quality and tests',
     explore: 'Open the case study', close: 'Close', discuss: 'Talk about this project', screensLabel: 'Screens', galleryNote: 'Captured between October and December 2026. Some UI details may have changed since.',
     previousProject: 'Previous project', nextProject: 'Next project', previousScreen: 'Previous screen', nextScreen: 'Next screen', enlarge: 'Enlarge screen', imageUnavailable: 'Preview unavailable', retryImage: 'Retry image',
@@ -137,8 +139,14 @@ const en: Dict = {
       odemlab: { title: 'OdemLab: skincare commerce platform', year: '2026', kind: 'Team of 4, private repo', heading: 'OdemLab', lead: 'd',
         cardRole: 'Backend modules, web and order flow',
         description: 'Team-of-four skincare commerce platform with AI diagnosis and a React Native storefront. I built the backend business modules, web storefront/back-office, order flow, shared design system and purchase funnel.',
+        problem: 'A skincare storefront needed an order flow that priced every order on the server, blocked duplicate submissions and let long operations such as checkout, import and the mobile scan be cancelled. Admin notifications also had to deliver email immediately and stay in sync across browser tabs.',
         highlight: 'Orders are priced server-side, guarded by a state machine and idempotency: clients cannot change an amount and duplicate orders are blocked. Frontend TypeScript API types are generated from OpenAPI schemas (52 DTOs) and CI fails on any drift.',
         result: 'Flyway migrations replay from an empty database, with a duplicate-version test. Admin notifications deliver email immediately when PostgreSQL NOTIFY/LISTEN signals wake the listener, and stay in sync across browser tabs.',
+        stack: [
+          { area: 'Backend', tools: 'Java 21, Spring Boot modular monolith, PostgreSQL, Redis, Flyway, PostgreSQL NOTIFY/LISTEN' },
+          { area: 'Web and contract', tools: 'Next.js, React, TypeScript API types generated from OpenAPI schemas (52 DTOs), shared design system' },
+          { area: 'Delivery and tests', tools: 'Docker, Google Cloud Run, GitHub Actions, Testcontainers, Playwright, nightly seeded back-office audits' },
+        ],
         role: 'Backend and web. I built the business modules and order flow, plus the web storefront/back-office, shared design system and purchase funnel. The AI diagnosis and React Native app were teammates\u2019 work.',
         architecture: 'Spring Boot modular monolith, Next.js/React web, PostgreSQL/Redis, TypeScript API types generated from OpenAPI schemas and checked in CI, Flyway, Google Cloud Run.',
         quality: 'Server-side pricing, order state machine and idempotency; order services split under characterization tests (each 800 lines or fewer); TypeScript API types generated from OpenAPI schemas (52 DTOs) with a CI drift check; Flyway replay and duplicate-version protection; seeded back-office audits with no blocking violation.',
@@ -147,8 +155,15 @@ const en: Dict = {
       procure: { title: 'ProcureFlow: B2B procurement platform', year: '2026', kind: 'Full-stack, Spring Boot and Angular', heading: 'ProcureFlow', lead: 'F',
         cardRole: 'Requests, approvals, budgets and AI copilot',
         description: 'A multi-tenant B2B procurement platform: requests, approvals, suppliers, orders, invoices and budgets. Requests move through a stepped approval workflow with bounded delegation, and budget is reserved atomically on approval.',
+        problem: 'A multi-tenant B2B procurement platform had to move requests through stepped approvals with bounded delegation and reserve budget at the moment of approval, without exposing another tenant\'s data. Amounts, budget holds and mixed-currency totals had to stay correct under concurrent requests.',
         highlight: 'Multi-tenant isolation: cross-tenant access answers 404, never 403. Amounts are recomputed server-side with idempotency keys, and frontend types are generated from the API contract.',
         result: 'JWT refresh-token rotation, a bilingual FR/EN interface, and an AI copilot behind a provider port. The copilot is disabled by default; there is no live provider proof yet.',
+        stack: [
+          { area: 'Backend', tools: 'Java 25 LTS, Spring Boot 4.1.3 modular monolith, PostgreSQL, MongoDB, Flyway, pessimistic locks, idempotency keys, JWT with refresh-token rotation' },
+          { area: 'Frontend and contract', tools: 'Angular 21, TypeScript types generated from OpenAPI and checked in CI, bilingual FR/EN interface' },
+          { area: 'Quality and delivery', tools: 'Docker, JUnit 5 integration tests, ArchUnit, two-thread race tests, PIT mutation testing, Vitest, Playwright' },
+          { area: 'AI copilot', tools: 'Provider port behind a toggle, disabled by default; no live provider proof yet' },
+        ],
         role: 'Solo full-stack, 52 days, 382 non-Dependabot commits. Multi-tenant procurement workflows, approvals, budgets, data isolation and the AI copilot.',
         architecture: 'Spring Boot 4.1.3 modular monolith on Java 25 LTS, Angular 21 SPA, PostgreSQL/MongoDB, Flyway, short-lived JWT with rotation, Docker.',
         quality: '248 integration tests + 150 unit/ArchUnit (re-run locally 19 Dec 2026; the 17 Dec full verify at 70d5e50 reported 247/123); 91.8% line / 73.3% branch (CI JaCoCo artifact); PIT 99% (100 of 101 mutants killed); 85 Vitest; 121 Playwright runs; 18 two-thread race tests across 12 IT classes. Tenant isolation, atomic budget reservation, automated module-boundary checks.',
@@ -173,36 +188,68 @@ const en: Dict = {
       med: { title: 'MediCare: clinic management platform', year: '2025', kind: 'Internship, full-stack', heading: 'MediCare', lead: 'Care',
         cardRole: 'Booking, schedules, patient records',
         description: 'A clinic management platform with specialty search, online booking, schedules and patient records. Three role spaces: patient, doctor and admin.',
+        problem: 'A clinic needed one workflow for specialty search, online booking, doctor schedules and patient records, split across patient, doctor and admin spaces. A slot could look free while two requests were in flight, so the booking path had to check availability at write time.',
         highlight: 'Separate spaces for patients, doctors and admins, with slot checks that prevent double bookings at write time.',
         result: 'Specialty search, online booking and patient records in one workflow.',
+        stack: [
+          { area: 'Backend', tools: 'PHP, Laravel, MySQL' },
+          { area: 'Interface', tools: 'JavaScript, Bootstrap, three role-specific spaces for patients, doctors and administrators' },
+          { area: 'Booking rules', tools: 'One appointment model read by three views, server-side slot check that rejects double bookings at write time' },
+        ],
         linkHref: '/work/medicare/', linkLabel: 'Read the case study' },
       fit: { title: 'FitTrack: training platform', year: '2025', kind: 'Team of 2, full-stack', heading: 'FitTrack', lead: 'i',
         cardRole: 'Programmes, health profile, admin',
         description: 'A personal fitness web app for training programmes, sessions and performance logs, with a health profile (BMI, daily energy), exercise library and admin area.',
+        problem: 'Personal fitness tools often split planning, logging and health data across screens that do not share a model. FitTrack had to keep the programme, the session and the performance log on one path, with a health profile and an exercise library an admin could maintain.',
         highlight: 'Programme and session flows, health metrics and a full admin area for the exercise library.',
         result: 'Admin area plus a personal health profile with BMI and daily energy.',
         role: 'Full-stack. Programmes, sessions, performance logs, health profile, exercise library and admin area.',
         architecture: 'Spring Boot, Next.js/React, MySQL, Docker.',
+        stack: [
+          { area: 'Backend', tools: 'Spring Boot' },
+          { area: 'Frontend', tools: 'Next.js, React, TypeScript, Tailwind CSS' },
+          { area: 'Data and delivery', tools: 'MySQL, Docker' },
+          { area: 'Product model', tools: 'Programme, session and performance-log chain; BMI and daily energy next to the training data; admin-maintained exercise library' },
+        ],
         linkHref: '/work/fittrack/', linkLabel: 'Read the case study' },
       campus: { title: 'Smart Campus Companion', year: '2026', kind: 'Team of 4, Flutter', heading: 'Campus', lead: 'a',
         cardRole: 'QR rooms, AR view, bookings',
         description: 'A Flutter campus app: scan QR codes on room doors to open a room sheet with capacity and equipment, plus an AR view. Timetable, bookings, moderated announcements and incident reports across three roles.',
+        problem: 'Campus information is usually spread across timetables, PDFs, signs and group chats. The project asked what changes if the room itself is the entry point: scan the QR code on the door, see capacity and equipment, then book, report or read announcements, with moderation in the flow.',
         highlight: 'QR-to-room sheet with an AR view; timetable, bookings, moderated announcements and incident reports across three roles.',
         result: 'Three role spaces; QR room sheets and an AR view.',
         role: 'Mobile. QR room sheets, AR view, timetable, bookings, moderated announcements and incident reports across three roles.',
         architecture: 'Flutter, Firebase/Firestore, Riverpod, ARCore/ARKit.',
+        stack: [
+          { area: 'Mobile', tools: 'Flutter, Dart, Riverpod' },
+          { area: 'Data and services', tools: 'Firebase, Firestore' },
+          { area: 'Room entry', tools: 'QR scanner on room doors, AR view, ARCore/ARKit' },
+          { area: 'Moderation', tools: 'Moderated announcements, incident reports, three-role access' },
+        ],
         linkHref: '/work/smart-campus/', linkLabel: 'Read the case study' },
       sum: { title: 'SmartSummarizer', year: '2025', kind: 'Team of 4, NLP', heading: 'Summarizer', lead: 'u',
         cardRole: 'Summaries, quizzes, mind maps',
         description: 'A team project that turns course PDFs into study tools: summaries, audio, quizzes and mind maps using CamemBERT and Groq.',
+        problem: 'A course PDF is a poor study surface: long, hard to scan and unable to turn itself into practice. The project asked whether one source could produce several study formats (summaries, audio, quizzes and mind maps) without the student rebuilding the material by hand.',
         highlight: 'PDFs become summaries and quizzes through CamemBERT extraction and Groq generation.',
         result: 'Team-built NLP study tool with summaries, quiz and mind-map outputs.',
+        stack: [
+          { area: 'Pipeline', tools: 'Python, Flask, PDF ingestion into summaries, audio, quizzes and mind maps' },
+          { area: 'Extraction', tools: 'PyTorch, CamemBERT, spaCy' },
+          { area: 'Generation', tools: 'Groq, kept as a separate stage from extraction' },
+        ],
         linkHref: '/work/smart-summarizer/', linkLabel: 'Read the case study' },
       iot: { title: 'Cane counting system', year: '2024 · DUT thesis', kind: 'Embedded, final-year project', heading: 'IoT', lead: 'T',
         cardRole: 'Laser sensing, firmware, dashboard',
         description: 'An ESP8266 counting system using a laser sensor to count canes on a production line, with an OLED display and Wi-Fi dashboard.',
+        problem: 'Manual counting on a production line is repetitive and easy to lose. The brief asked for a small local device that could count canes as they pass, show the count where the operator stands, and publish it to a dashboard over Wi-Fi while keeping the local counter as the source of truth.',
         highlight: 'Laser sensing with on-device counting and a Wi-Fi dashboard.',
         result: 'Production-line prototype with OLED display and a PHP/MySQL dashboard.',
+        stack: [
+          { area: 'Sensing and firmware', tools: 'ESP8266, VL53L0X laser sensor, on-device counting' },
+          { area: 'Line display', tools: 'OLED display readout at the line' },
+          { area: 'Dashboard', tools: 'Wi-Fi link, PHP, MySQL; dashboard as a readout' },
+        ],
         linkHref: '/work/cane-counting/', linkLabel: 'Read the case study' },
     },
   },
@@ -270,8 +317,8 @@ const en: Dict = {
     projectIntro: 'I\u2019d like to discuss {project}.', projectSubject: 'Portfolio contact: {project}',
     respondTime: 'Typically respond within 24 hours',
     retry: 'Try again',
-    direct: 'Direct email', loc: 'Morocco', linkedin: 'LinkedIn', github: 'GitHub',
-    briefStatus: 'OPEN FOR PFE · 2027', briefRolesLabel: 'Roles', briefRoles: 'Backend · Full-stack', briefLocationLabel: 'Location', briefLocation: 'Morocco · open to Europe · on-site or remote', briefReplyLabel: 'Reply',
+    direct: 'Direct email', emailSubject: 'PFE 2027 internship enquiry', loc: 'Morocco', linkedin: 'LinkedIn', github: 'GitHub',
+    briefStatus: 'OPEN FOR PFE · 2027', briefPeriodLabel: 'Period', briefPeriod: 'Feb-Jun 2027', briefRolesLabel: 'Roles', briefRoles: 'Backend · Full-stack', briefLocationLabel: 'Location', briefLocation: 'Morocco · open to Europe · on-site or remote', briefReplyLabel: 'Reply',
     copy: 'Copy', copied: 'Copied', copyEmail: 'Copy email address',
     privacy: 'Contact form via Web3Forms, GoatCounter page views and performance/error events, no cookies or advertising trackers.',
   },
@@ -339,7 +386,8 @@ const fr: Dict = {
     featured: '\u00c9tude de cas \u00e0 la une', otherTitle: 'Autres projets',
     showLess: 'voir moins', showFewer: 'Afficher moins', showMoreTags: 'Afficher {count} autres tags',
     walkthroughNote: 'Une partie de ce travail est priv\u00e9e. Je peux vous montrer le code, les \u00e9crans ou les choix techniques lors d\u2019un appel.',
-    notesSummary: 'Notes techniques', approachLabel: 'Approche', outcomeLabel: 'Ce qui a \u00e9t\u00e9 livr\u00e9', decisionsLabel: 'Mes choix', differentlyLabel: 'Ce que je ferais autrement', caseStudyFacts: 'Faits et sources',
+    notesSummary: 'Notes techniques', problemLabel: 'Probl\u00e8me', approachLabel: 'Approche', outcomeLabel: 'Ce qui a \u00e9t\u00e9 livr\u00e9', decisionsLabel: 'Mes choix', differentlyLabel: 'Ce que je ferais autrement',
+    stackLabel: 'Stack technologique', stackAreaLabel: 'Domaine', stackToolsLabel: 'Outils et m\u00e9thodes', caseStudyFacts: 'Faits et sources',
     roleLabel: 'Mon r\u00f4le', architectureLabel: 'Architecture', qualityLabel: 'Qualit\u00e9 et tests',
     explore: 'Ouvrir l\u2019\u00e9tude de cas', close: 'Fermer', discuss: 'Parler de ce projet', screensLabel: '\u00c9crans', galleryNote: 'Captures entre octobre et d\u00e9cembre 2026. Certains d\u00e9tails de l\u2019interface ont pu changer depuis.',
     previousProject: 'Projet pr\u00e9c\u00e9dent', nextProject: 'Projet suivant', previousScreen: '\u00c9cran pr\u00e9c\u00e9dent', nextScreen: '\u00c9cran suivant', enlarge: 'Agrandir l\u2019\u00e9cran', imageUnavailable: 'Aper\u00e7u indisponible', retryImage: 'R\u00e9essayer l\u2019image',
@@ -347,8 +395,14 @@ const fr: Dict = {
       odemlab: { title: 'OdemLab : plateforme e-commerce soins', year: '2026', kind: '\u00c9quipe de 4, d\u00e9p\u00f4t priv\u00e9', heading: 'OdemLab', lead: 'd',
         cardRole: 'Modules m\u00e9tier, web et commandes',
         description: 'Plateforme de soins de la peau d\u00e9velopp\u00e9e en \u00e9quipe de quatre, avec diagnostic IA et boutique React Native. J\u2019ai construit les modules m\u00e9tier backend, la vitrine web/back-office, le tunnel de commande, le syst\u00e8me de design partag\u00e9 et le tunnel d\u2019achat.',
+        problem: 'Une boutique de soins de la peau avait besoin d’un tunnel de commande qui tarifie chaque commande côté serveur, bloque les soumissions en double et permet d’annuler les opérations longues comme le paiement, l’import et le scan mobile. Les notifications admin devaient aussi livrer les e-mails immédiatement et rester synchronisées entre les onglets.',
         highlight: 'Les commandes sont tarif\u00e9es c\u00f4t\u00e9 serveur, prot\u00e9g\u00e9es par une machine \u00e0 \u00e9tats et l\u2019idempotence : un client ne peut pas modifier un montant et une commande ne peut pas \u00eatre cr\u00e9\u00e9e deux fois. Les types d\u2019API TypeScript du frontend sont g\u00e9n\u00e9r\u00e9s depuis les sch\u00e9mas OpenAPI (52 DTO) et la CI \u00e9choue \u00e0 la moindre d\u00e9rive.',
         result: 'Les migrations Flyway se rejouent depuis une base vide, avec un test de version dupliqu\u00e9e. Les notifications admin d\u00e9clenchent la livraison des e-mails d\u00e8s que les signaux PostgreSQL NOTIFY/LISTEN r\u00e9veillent le listener, et restent synchronis\u00e9es entre les onglets.',
+        stack: [
+          { area: 'Backend', tools: 'Java 21, monolithe modulaire Spring Boot, PostgreSQL, Redis, Flyway, PostgreSQL NOTIFY/LISTEN' },
+          { area: 'Web et contrat', tools: 'Next.js, React, types d’API TypeScript générés depuis les schémas OpenAPI (52 DTO), système de design partagé' },
+          { area: 'Livraison et tests', tools: 'Docker, Google Cloud Run, GitHub Actions, Testcontainers, Playwright, audits back-office seedés nocturnes' },
+        ],
         role: 'Backend et web. J\u2019ai construit les modules m\u00e9tier et le tunnel de commande, ainsi que la vitrine web/back-office, le syst\u00e8me de design partag\u00e9 et le tunnel d\u2019achat. Le diagnostic IA et l\u2019application React Native sont le travail de mes co\u00e9quipiers.',
         architecture: 'Monolithe modulaire Spring Boot, web Next.js/React, PostgreSQL/Redis, types d\u2019API TypeScript g\u00e9n\u00e9r\u00e9s depuis les sch\u00e9mas OpenAPI et v\u00e9rifi\u00e9s en CI, Flyway, Google Cloud Run.',
         quality: 'Tarification serveur, machine \u00e0 \u00e9tats et idempotence des commandes ; services de commande d\u00e9coup\u00e9s sous tests de caract\u00e9risation (800 lignes ou moins chacun) ; types d\u2019API TypeScript g\u00e9n\u00e9r\u00e9s depuis les sch\u00e9mas OpenAPI (52 DTO) avec contr\u00f4le CI anti-d\u00e9rive ; migrations Flyway rejouables avec protection anti-version dupliqu\u00e9e ; audits back-office seed\u00e9s sans violation bloquante.',
@@ -357,8 +411,15 @@ const fr: Dict = {
       procure: { title: 'ProcureFlow : approvisionnement B2B', year: '2026', kind: 'Full-stack, Spring Boot et Angular', heading: 'ProcureFlow', lead: 'F',
         cardRole: 'Demandes, approbations, budgets et copilote IA',
         description: 'Plateforme d\u2019achats B2B multi-tenant : demandes, approbations, fournisseurs, commandes, factures et budgets. Les demandes suivent un circuit d\u2019approbation \u00e0 paliers avec d\u00e9l\u00e9gation born\u00e9e, et le budget est r\u00e9serv\u00e9 atomiquement \u00e0 l\u2019approbation.',
+        problem: 'Une plateforme d’achats B2B multi-tenant devait faire suivre les demandes dans un circuit d’approbation à paliers avec délégation bornée et réserver le budget au moment de l’approbation, sans exposer les données d’un autre tenant. Les montants, les réservations budgétaires et les totaux multi-devises devaient rester justes sous des requêtes concurrentes.',
         highlight: 'Isolement multi-tenant : les acc\u00e8s inter-tenant r\u00e9pondent 404, jamais 403. Les montants sont recalcul\u00e9s c\u00f4t\u00e9 serveur avec des cl\u00e9s d\u2019idempotence, et les types du frontend sont g\u00e9n\u00e9r\u00e9s depuis le contrat d\u2019API.',
         result: 'Rotation des jetons JWT, interface bilingue FR/EN et copilote IA derri\u00e8re une interface de fournisseur. Le copilote est d\u00e9sactiv\u00e9 par d\u00e9faut ; il n\u2019y a pas encore de validation avec un fournisseur r\u00e9el.',
+        stack: [
+          { area: 'Backend', tools: 'Java 25 LTS, monolithe modulaire Spring Boot 4.1.3, PostgreSQL, MongoDB, Flyway, verrous pessimistes, clés d’idempotence, JWT avec rotation des jetons' },
+          { area: 'Frontend et contrat', tools: 'Angular 21, types TypeScript générés depuis OpenAPI et vérifiés en CI, interface bilingue FR/EN' },
+          { area: 'Qualité et livraison', tools: 'Docker, tests d’intégration JUnit 5, ArchUnit, tests de course à deux threads, tests de mutation PIT, Vitest, Playwright' },
+          { area: 'Copilote IA', tools: 'Interface de fournisseur derrière un interrupteur, désactivé par défaut ; pas encore de validation avec un fournisseur réel' },
+        ],
         role: 'Solo full-stack, 52 jours, 382 commits hors Dependabot. Workflows d\u2019approvisionnement multi-tenant, approbations, budgets, isolation des donn\u00e9es et copilote IA.',
         architecture: 'Monolithe modulaire Spring Boot 4.1.3 sur Java 25 LTS, SPA Angular 21, PostgreSQL/MongoDB, Flyway, JWT courts avec rotation, Docker.',
         quality: '248 tests d\u2019int\u00e9gration + 150 tests unitaires/ArchUnit (r\u00e9-ex\u00e9cut\u00e9s localement le 19 d\u00e9cembre 2026 ; la v\u00e9rification compl\u00e8te du 17 d\u00e9cembre \u00e0 70d5e50 rapportait 247/123) ; 91,8 % de lignes / 73,3 % de branches (artefact CI JaCoCo) ; PIT 99 % (100 mutants tu\u00e9s sur 101) ; 85 Vitest ; 121 ex\u00e9cutions Playwright ; 18 tests de concurrence \u00e0 deux threads dans 12 classes d\u2019int\u00e9gration. Isolation des tenants, r\u00e9servation budg\u00e9taire atomique, fronti\u00e8res de modules v\u00e9rifi\u00e9es automatiquement.',
@@ -383,36 +444,68 @@ const fr: Dict = {
       med: { title: 'MediCare : plateforme de gestion de cabinet', year: '2025', kind: 'Stage, full-stack', heading: 'MediCare', lead: 'Care',
         cardRole: 'R\u00e9servation, plannings et dossiers patients',
         description: 'Plateforme de gestion de cabinet m\u00e9dical avec recherche par sp\u00e9cialit\u00e9, r\u00e9servation en ligne, plannings et dossiers patients. Trois espaces : patient, m\u00e9decin et administrateur.',
+        problem: 'Un cabinet avait besoin d’un seul parcours pour la recherche par spécialité, la réservation en ligne, les plannings médecins et les dossiers patients, partagé entre espaces patient, médecin et administrateur. Un créneau pouvait sembler libre alors que deux demandes étaient en cours, le chemin de réservation devait donc vérifier la disponibilité à l’écriture.',
         highlight: 'Espaces s\u00e9par\u00e9s pour patients, m\u00e9decins et administrateurs, avec contr\u00f4le des cr\u00e9neaux qui emp\u00eache les doubles r\u00e9servations \u00e0 l\u2019\u00e9criture.',
         result: 'Recherche par sp\u00e9cialit\u00e9, r\u00e9servation en ligne et dossiers patients dans un seul parcours.',
+        stack: [
+          { area: 'Backend', tools: 'PHP, Laravel, MySQL' },
+          { area: 'Interface', tools: 'JavaScript, Bootstrap, trois espaces distincts pour patients, médecins et administrateurs' },
+          { area: 'Règles de réservation', tools: 'Un modèle de rendez-vous lu par trois vues, contrôle serveur des créneaux qui refuse les doubles réservations à l’écriture' },
+        ],
         linkHref: '/fr/work/medicare/', linkLabel: 'Lire l\u2019\u00e9tude de cas' },
       fit: { title: 'FitTrack : suivi sportif', year: '2025', kind: '\u00c9quipe de 2, full-stack', heading: 'FitTrack', lead: 'i',
         cardRole: 'Programmes, profil sant\u00e9, admin',
         description: 'Application web de fitness personnel pour les programmes, s\u00e9ances et performances, avec profil sant\u00e9 (IMC, d\u00e9pense \u00e9nerg\u00e9tique), biblioth\u00e8que d\u2019exercices et espace admin.',
+        problem: 'Les outils de fitness personnel séparent souvent la planification, le suivi et les données santé sur des écrans qui ne partagent pas de modèle. FitTrack devait garder le programme, la séance et le journal de performance sur un seul chemin, avec un profil santé et une bibliothèque d’exercices qu’un admin pouvait maintenir.',
         highlight: 'Parcours programmes/s\u00e9ances, indicateurs sant\u00e9 et espace admin pour la biblioth\u00e8que d\u2019exercices.',
         result: 'Espace admin et profil sant\u00e9 avec IMC et d\u00e9pense \u00e9nerg\u00e9tique.',
+        stack: [
+          { area: 'Backend', tools: 'Spring Boot' },
+          { area: 'Frontend', tools: 'Next.js, React, TypeScript, Tailwind CSS' },
+          { area: 'Données et livraison', tools: 'MySQL, Docker' },
+          { area: 'Modèle produit', tools: 'Chaîne programme, séance et journal de performance ; IMC et dépense énergétique à côté des données d’entraînement ; bibliothèque d’exercices maintenue par l’admin' },
+        ],
         role: 'Full-stack. Programmes, s\u00e9ances, performances, profil sant\u00e9, biblioth\u00e8que d\u2019exercices et espace admin.',
         architecture: 'Spring Boot, Next.js/React, MySQL, Docker.',
         linkHref: '/fr/work/fittrack/', linkLabel: 'Lire l\u2019\u00e9tude de cas' },
       campus: { title: 'Smart Campus Companion', year: '2026', kind: '\u00c9quipe de 4, Flutter', heading: 'Campus', lead: 'a',
         cardRole: 'Salles QR, vue RA, r\u00e9servations',
         description: 'Application Flutter de campus : scan des QR codes sur les portes pour ouvrir une fiche salle (capacit\u00e9, \u00e9quipements) avec vue RA. Emploi du temps, r\u00e9servations, annonces mod\u00e9r\u00e9es et signalements sur trois r\u00f4les.',
+        problem: 'Les informations de campus sont généralement dispersées entre emplois du temps, PDF, panneaux et groupes de discussion. Le projet demandait ce qui change si la salle elle-même devient le point d’entrée : scanner le QR code sur la porte, voir capacité et équipements, puis réserver, signaler ou lire les annonces, avec la modération dans le parcours.',
         highlight: 'Fiche salle par QR code avec vue RA ; emploi du temps, r\u00e9servations, annonces mod\u00e9r\u00e9es et signalements sur trois r\u00f4les.',
         result: 'Trois espaces ; fiches salle par QR code et vue RA.',
+        stack: [
+          { area: 'Mobile', tools: 'Flutter, Dart, Riverpod' },
+          { area: 'Données et services', tools: 'Firebase, Firestore' },
+          { area: 'Entrée par la salle', tools: 'Scanner QR sur les portes, vue RA, ARCore/ARKit' },
+          { area: 'Modération', tools: 'Annonces modérées, signalements, accès à trois rôles' },
+        ],
         role: 'Mobile. Fiches salle par QR code, vue RA, emploi du temps, r\u00e9servations, annonces mod\u00e9r\u00e9es et signalements sur trois r\u00f4les.',
         architecture: 'Flutter, Firebase/Firestore, Riverpod, ARCore/ARKit.',
         linkHref: '/fr/work/smart-campus/', linkLabel: 'Lire l\u2019\u00e9tude de cas' },
       sum: { title: 'SmartSummarizer', year: '2025', kind: '\u00c9quipe de 4, NLP', heading: 'R\u00e9sumeur', lead: 'u',
         cardRole: 'R\u00e9sum\u00e9s, quiz et cartes mentales',
         description: 'Projet d\u2019\u00e9quipe qui transforme les PDF de cours en outils d\u2019\u00e9tude : r\u00e9sum\u00e9s, audio, quiz et cartes mentales avec CamemBERT et Groq.',
+        problem: 'Un PDF de cours est une mauvaise surface d’étude : long, difficile à parcourir et incapable de se transformer en exercice. Le projet demandait si une même source pouvait produire plusieurs formats d’étude (résumés, audio, quiz et cartes mentales) sans que l’étudiant reconstruise le matériau à la main.',
         highlight: 'Les PDF deviennent des r\u00e9sum\u00e9s et des quiz via l\u2019extraction CamemBERT et la g\u00e9n\u00e9ration Groq.',
         result: 'Outil d\u2019\u00e9tude NLP construit en \u00e9quipe, avec r\u00e9sum\u00e9s, quiz et cartes mentales.',
+        stack: [
+          { area: 'Pipeline', tools: 'Python, Flask, ingestion des PDF vers résumés, audio, quiz et cartes mentales' },
+          { area: 'Extraction', tools: 'PyTorch, CamemBERT, spaCy' },
+          { area: 'Génération', tools: 'Groq, séparé de l’étape d’extraction' },
+        ],
         linkHref: '/fr/work/smart-summarizer/', linkLabel: 'Lire l\u2019\u00e9tude de cas' },
       iot: { title: 'Syst\u00e8me de comptage de cannes', year: '2024 \u00b7 PFE DUT', kind: 'Embarqu\u00e9, projet de fin d\u2019\u00e9tudes', heading: 'IoT', lead: 'T',
         cardRole: 'Capteur laser, firmware, dashboard',
         description: 'Syst\u00e8me de comptage bas\u00e9 sur ESP8266 utilisant un capteur laser pour compter les cannes sur une ligne de production, avec affichage OLED et tableau de bord Wi-Fi.',
+        problem: 'Le comptage manuel sur une ligne de production est répétitif et facile à perdre. Le brief demandait un petit appareil local capable de compter les cannes au passage, d’afficher le total là où se tient l’opérateur et de le publier sur un tableau de bord en Wi-Fi tout en gardant le compteur local comme source de vérité.',
         highlight: 'D\u00e9tection laser embarqu\u00e9e avec comptage local et tableau de bord Wi-Fi.',
         result: 'Prototype de ligne de production avec affichage OLED et tableau de bord PHP/MySQL.',
+        stack: [
+          { area: 'Détection et firmware', tools: 'ESP8266, capteur laser VL53L0X, comptage embarqué' },
+          { area: 'Affichage sur ligne', tools: 'Affichage OLED au niveau de la ligne' },
+          { area: 'Tableau de bord', tools: 'Liaison Wi-Fi, PHP, MySQL ; le tableau de bord sert d’affichage' },
+        ],
         linkHref: '/fr/work/cane-counting/', linkLabel: 'Lire l\u2019\u00e9tude de cas' },
     },
   },
@@ -480,8 +573,8 @@ const fr: Dict = {
     projectIntro: 'Je souhaite discuter de {project}.', projectSubject: 'Contact portfolio : {project}',
     respondTime: 'Je r\u00e9ponds g\u00e9n\u00e9ralement sous 24 heures',
     retry: 'R\u00e9essayer',
-    direct: 'E-mail direct', loc: 'Maroc', linkedin: 'LinkedIn', github: 'GitHub',
-    briefStatus: 'OUVERT PFE \u00b7 2027', briefRolesLabel: 'R\u00f4les', briefRoles: 'Backend \u00b7 Full-stack', briefLocationLabel: 'Localisation', briefLocation: 'Maroc \u00b7 ouvert \u00e0 l\u2019Europe \u00b7 sur site ou \u00e0 distance', briefReplyLabel: 'R\u00e9ponse',
+    direct: 'E-mail direct', emailSubject: 'Demande de stage PFE 2027', loc: 'Maroc', linkedin: 'LinkedIn', github: 'GitHub',
+    briefStatus: 'OUVERT PFE \u00b7 2027', briefPeriodLabel: 'P\u00e9riode', briefPeriod: 'F\u00e9v.-juin 2027', briefRolesLabel: 'R\u00f4les', briefRoles: 'Backend \u00b7 Full-stack', briefLocationLabel: 'Localisation', briefLocation: 'Maroc \u00b7 ouvert \u00e0 l\u2019Europe \u00b7 sur site ou \u00e0 distance', briefReplyLabel: 'R\u00e9ponse',
     copy: 'Copier', copied: 'Copi\u00e9', copyEmail: 'Copier l\u2019adresse e-mail',
     privacy: 'Formulaire via Web3Forms, pages vues et \u00e9v\u00e9nements de performance/erreur GoatCounter, pas de cookies ni de traceurs publicitaires.',
   },

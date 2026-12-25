@@ -55,6 +55,11 @@
 
     <main>
       <section>
+        <h2>Problème</h2>
+        <p>J’ai rassemblé dans une seule note les gaps d’ingénierie laissés dans le backend OdemLab après la livraison : un contrat que la CI ne pouvait pas faire respecter au niveau des types, des règles de couches ArchUnit qui ne couvraient pas les frontières verticales des modules, et Redis portant de l’état partagé avec un fallback par instance. L’écart de contrat est fermé ; les deux autres restent ouverts.</p>
+      </section>
+
+      <section>
         <h2>1. L’écart de contrat est fermé.</h2>
         <p>Le backend exposait <code>/v3/api-docs</code> et le frontend générait des types avec <code>openapi-typescript</code>, mais l’application importait des types écrits à la main. La CI ne pouvait attraper que la dérive de l’artefact généré. La PR #43 (<code>3d4939f8</code>) a changé cela : les types d’API TypeScript dérivent maintenant des schémas générés, 52 DTO au total, et le job CI <code>api-contract</code> échoue à la moindre dérive. Le job est vert sur l’exécution 49671482093.</p>
         <p>Un artefact généré qui n’est pas importé ne prouve rien sur le contrat contre lequel l’application compile. Le contrôle couvre maintenant les types réellement utilisés par l’application.</p>
@@ -74,6 +79,20 @@
         <p><strong>Ce que je ferais autrement :</strong> décider le mode de dégradation par usage avant de livrer le chemin Redis, pas après. La matrice existe maintenant dans l’ADR-17 ; faire tourner le chemin Redis-down contre un vrai Redis en intégration reste à faire, et cela doit précéder tout déploiement multi-réplica. Appeler ça un cache cache la vraie dépendance.</p>
       </section>
 
+      <section>
+        <h2>Stack technologique</h2>
+        <table class="stack-table">
+          <thead>
+            <tr><th scope="col">Domaine</th><th scope="col">Outils et méthodes</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Contrat</th><td>Document OpenAPI sur /v3/api-docs, openapi-typescript, 52 DTO, job CI api-contract</td></tr>
+            <tr><th scope="row">Frontières de modules</th><td>Règles de couches ArchUnit, huit contrôleurs historiques exemptés</td></tr>
+            <tr><th scope="row">État partagé</th><td>Redis, fallback Caffeine/mémoire, modes de dégradation par usage, disjoncteur avec métriques, chemins fail-open et fail-closed, ADR-17</td></tr>
+          </tbody>
+        </table>
+      </section>
+
       <div class="callout">
         <h2>Ce que cette note n’est pas</h2>
         <p>Ce n’est pas un postmortem, et elle ne revendique pas de métriques de production. C’est une liste de gaps issue de l’implémentation, mise à jour après le correctif de contrat et la branche de dégradation Redis.</p>
@@ -86,7 +105,7 @@
           <a href="/fr/">Portfolio</a>
           <a href="https://github.com/AhmedOL0/ProcureFlow">ProcureFlow</a>
           <a href="/assets/CV_Ahmed_Ouarrali_FR.pdf">CV · FR</a>
-          <a href="mailto:ahmedouarrali12@gmail.com">Email</a>
+          <a href="mailto:ahmedouarrali12@gmail.com?subject=Demande%20de%20stage%20PFE%202027">Email</a>
         </div>
       </section>
     </main>

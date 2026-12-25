@@ -193,7 +193,6 @@ export default function Work() {
         <ProjectDialog
           project={copyFor(openProject)}
           gallery={PROJECT_GALLERIES[openProject]}
-          tags={PROJECT_TAGS[openProject]}
           position={openPosition}
           total={galleryOrder.length}
           onPrev={() => moveProject(-1)}

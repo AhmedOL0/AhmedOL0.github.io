@@ -44,7 +44,6 @@
       <p class="lede">I built ProcureFlow solo in 52 days as a multi-tenant B2B procurement platform. v0.1.0 is the tagged, unsigned release candidate (29 November 2026); the checklist is still unsigned and no newer candidate or tag exists. Main at 368add3 runs on Java 25 LTS and Spring Boot 4.1.3 and carries the post-tag hardening through 19 December 2026, which is maintenance, not release signing; the last full CI verify remains the 17 December run at 70d5e50. The QA pass rates automated quality CLEAN and recommends NO-GO for production, because rollback, staging smoke, live provider proof and fresh performance evidence are still unverified. It stays a portfolio/demo build, not a production SaaS launch.</p>
       <dl class="meta">
         <div><dt>Role</dt><dd>Solo full-stack, personal project</dd></div>
-        <div><dt>Stack</dt><dd>Java 25 LTS, Spring Boot 4.1.3, Angular 21, PostgreSQL/MongoDB</dd></div>
         <div><dt>When</dt><dd>Oct-Nov 2026, 52 days</dd></div>
         <div><dt>Repository</dt><dd>Public, GitHub</dd></div>
       </dl>
@@ -52,6 +51,11 @@
     </header>
 
     <main>
+      <section>
+        <h2>Problem</h2>
+        <p>A multi-tenant B2B procurement platform had to move requests through stepped approvals with bounded delegation and reserve budget at the moment of approval, without exposing another tenant's data. Amounts, budget holds and mixed-currency totals had to stay correct under concurrent requests. The build also needed release gates that could report a NO-GO for production.</p>
+      </section>
+
       <section>
         <h2>Scope</h2>
         <p>I built the full-stack platform: tenant isolation, stepped approvals with bounded delegation, budgets, orders, invoices, audit trail and the AI copilot. It has 12 backend modules, 19 controllers, 118 HTTP mappings, 35 JPA entities and 23 Flyway migrations, with an Angular SPA. I started it on 8 October 2026; the repository now has 382 non-Dependabot commits (397 total).</p>
@@ -150,6 +154,21 @@
       </section>
 
       <section>
+        <h2>Technology stack</h2>
+        <table class="stack-table">
+          <thead>
+            <tr><th scope="col">Area</th><th scope="col">Tools and methods</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Backend</th><td>Java 25 LTS, Spring Boot 4.1.3, PostgreSQL/MongoDB, Flyway, OpenAPI</td></tr>
+            <tr><th scope="row">Frontend and contract</th><td>Angular 21, TypeScript types generated from OpenAPI and checked in CI</td></tr>
+            <tr><th scope="row">Quality and delivery</th><td>ArchUnit, PIT mutation testing, two-thread race tests, Vitest, Playwright, 604 automated test executions</td></tr>
+            <tr><th scope="row">AI copilot</th><td>Provider port behind a toggle, disabled by default; the local demo uses synthetic seed data</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
         <h2>What I'd do differently</h2>
         <p>I built the functional surface before closing the abuse cases and the operational proof. The audit found no login throttling, an open workspace join by slug, unpaginated lists, no backup/restore and no account suspension. I fixed them, but the order was wrong: the invariants should have come before the feature surface.</p>
         <p>I tagged v0.1.0 as a release candidate on 29 November 2026, but the checklist is still unsigned and the QA-craft pass recommends NO-GO for production: it rates the automated quality CLEAN, while rollback, staging smoke, live provider proof and fresh performance evidence remain unverified. I agree with that verdict. Main at 368add3 runs on Java 25 LTS and Spring Boot 4.1.3 and carries the post-tag hardening through 19 December 2026, including the test-count sweep in PR #127; that is maintenance, not release signing, and there is no newer candidate or tag. The last full CI verify remains 17 December at 70d5e50.</p>
@@ -178,7 +197,7 @@
           <a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/architecture/overview.md">Architecture</a>
           <a href="/">Portfolio</a>
           <a href="/assets/CV_Ahmed_Ouarrali_EN.pdf">CV · EN</a>
-          <a href="mailto:ahmedouarrali12@gmail.com">Email</a>
+          <a href="mailto:ahmedouarrali12@gmail.com?subject=PFE%202027%20internship%20enquiry">Email</a>
         </div>
       </section>
     </main>

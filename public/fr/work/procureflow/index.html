@@ -46,7 +46,6 @@
       <p class="lede">J’ai construit ProcureFlow seul en 52 jours comme plateforme d’achats B2B multi-tenant. v0.1.0 est la release candidate taguée et non signée (29 novembre 2026) ; la checklist reste non signée et il n’existe pas de candidat ni de tag plus récent. Main à 368add3 tourne sur Java 25 LTS et Spring Boot 4.1.3 et porte le durcissement post-tag jusqu’au 19 décembre 2026, ce qui relève de la maintenance et non de la signature de la release ; la dernière vérification CI complète reste celle du 17 décembre à 70d5e50. La passe QA juge la qualité automatisée CLEAN et recommande NO-GO pour la production : le rollback, le smoke de staging, la preuve avec un fournisseur réel et une mesure de performance à jour restent non vérifiés. Cela reste une version portfolio/démo, pas un lancement SaaS en production.</p>
       <dl class="meta">
         <div><dt>Rôle</dt><dd>Solo full-stack, projet personnel</dd></div>
-        <div><dt>Stack</dt><dd>Java 25 LTS, Spring Boot 4.1.3, Angular 21, PostgreSQL/MongoDB</dd></div>
         <div><dt>Période</dt><dd>Oct.-nov. 2026, 52 jours</dd></div>
         <div><dt>Dépôt</dt><dd>Public, GitHub</dd></div>
       </dl>
@@ -54,6 +53,11 @@
     </header>
 
     <main>
+      <section>
+        <h2>Problème</h2>
+        <p>Une plateforme d’achats B2B multi-tenant devait faire suivre les demandes dans un circuit d’approbation à paliers avec délégation bornée et réserver le budget au moment de l’approbation, sans exposer les données d’un autre tenant. Les montants, les réservations budgétaires et les totaux multi-devises devaient rester justes sous des requêtes concurrentes. La construction demandait aussi des gates de release capables de dire NO-GO pour la production.</p>
+      </section>
+
       <section>
         <h2>Périmètre</h2>
         <p>J’ai construit la plateforme full-stack : isolation des tenants, approbations à paliers avec délégation bornée, budgets, commandes, factures, piste d’audit et copilote IA. Elle compte 12 modules backend, 19 contrôleurs, 118 mappings HTTP, 35 entités JPA et 23 migrations Flyway, avec une SPA Angular. J’ai commencé le 8 octobre 2026 ; le dépôt compte aujourd’hui 382 commits hors Dependabot (397 au total).</p>
@@ -152,6 +156,21 @@
       </section>
 
       <section>
+        <h2>Stack technologique</h2>
+        <table class="stack-table">
+          <thead>
+            <tr><th scope="col">Domaine</th><th scope="col">Outils et méthodes</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Backend</th><td>Java 25 LTS, Spring Boot 4.1.3, PostgreSQL/MongoDB, Flyway, OpenAPI</td></tr>
+            <tr><th scope="row">Frontend et contrat</th><td>Angular 21, types TypeScript générés depuis OpenAPI et vérifiés en CI</td></tr>
+            <tr><th scope="row">Qualité et livraison</th><td>ArchUnit, tests de mutation PIT, tests de concurrence à deux threads, Vitest, Playwright, 604 exécutions de tests automatisés</td></tr>
+            <tr><th scope="row">Copilote IA</th><td>Interface de fournisseur derrière un interrupteur, désactivé par défaut ; la démo locale utilise des données synthétiques seedées</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
         <h2>Ce que je ferais autrement</h2>
         <p>J’ai construit la surface fonctionnelle avant de fermer les cas d’abus et les preuves d’exploitation. L’audit a trouvé : pas de limitation des tentatives de connexion, la possibilité de rejoindre un workspace avec un slug connu, des listes non paginées, pas de sauvegarde/restauration et pas de suspension de compte. Je les ai corrigés, mais l’ordre était faux : les invariants auraient dû venir avant la surface fonctionnelle.</p>
         <p>J’ai tagué v0.1.0 comme release candidate le 29 novembre 2026, mais la checklist reste non signée et la passe QA recommande NO-GO pour la production : elle juge la qualité automatisée CLEAN, tandis que le rollback, le smoke de staging, la preuve avec un fournisseur réel et une mesure de performance à jour restent non vérifiés. Je partage ce verdict. Main à 368add3 tourne sur Java 25 LTS et Spring Boot 4.1.3 et porte le durcissement post-tag jusqu’au 19 décembre 2026, dont le balayage des compteurs de tests en PR #127 ; c’est de la maintenance, pas la signature de la release, et il n’existe pas de candidat ni de tag plus récent. La dernière vérification CI complète reste celle du 17 décembre à 70d5e50.</p>
@@ -180,7 +199,7 @@
           <a href="https://github.com/AhmedOL0/ProcureFlow/blob/main/docs/architecture/overview.md">Architecture</a>
           <a href="/fr/">Portfolio</a>
           <a href="/assets/CV_Ahmed_Ouarrali_FR.pdf">CV · FR</a>
-          <a href="mailto:ahmedouarrali12@gmail.com">Email</a>
+          <a href="mailto:ahmedouarrali12@gmail.com?subject=Demande%20de%20stage%20PFE%202027">Email</a>
         </div>
       </section>
     </main>

@@ -59,6 +59,11 @@
       </section>
 
       <section>
+        <h2>Problem</h2>
+        <p>A skincare storefront needed an order flow that priced every order on the server, blocked duplicate submissions and let long operations (checkout, import and the mobile scan) be cancelled. Admin notifications also had to deliver email immediately and stay in sync across browser tabs, while Flyway migrations had to replay from an empty database.</p>
+      </section>
+
+      <section>
         <h2>Selected screens</h2>
         <div class="screens">
           <figure>
@@ -127,11 +132,20 @@
       <section>
         <h2>Architecture</h2>
         <p>A modular Spring Boot monolith with a Next.js/React web client, PostgreSQL and Redis. The order flow stays in one deployable, with explicit business modules rather than a set of services and distributed transactions.</p>
-        <ul class="stack">
-          <li>Java 21</li><li>Spring Boot</li><li>Next.js</li><li>React</li><li>TypeScript</li>
-          <li>PostgreSQL</li><li>Redis</li><li>OpenAPI</li><li>Flyway</li><li>Docker</li>
-          <li>Google Cloud Run</li><li>GitHub Actions</li>
-        </ul>
+      </section>
+
+      <section>
+        <h2>Technology stack</h2>
+        <table class="stack-table">
+          <thead>
+            <tr><th scope="col">Area</th><th scope="col">Tools and methods</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Backend</th><td>Java 21, Spring Boot, PostgreSQL, PostgreSQL NOTIFY/LISTEN, Redis, Flyway, OpenAPI</td></tr>
+            <tr><th scope="row">Web</th><td>Next.js, React, TypeScript, shared design system</td></tr>
+            <tr><th scope="row">Delivery and tests</th><td>Docker, Google Cloud Run, GitHub Actions, Testcontainers, Playwright, nightly seeded back-office audits</td></tr>
+          </tbody>
+        </table>
       </section>
 
       <section>
@@ -164,7 +178,7 @@
           <a class="primary" href="/">Portfolio</a>
           <a href="https://github.com/AhmedOL0/ProcureFlow">ProcureFlow</a>
           <a href="/assets/CV_Ahmed_Ouarrali_EN.pdf">CV · EN</a>
-          <a href="mailto:ahmedouarrali12@gmail.com">Email</a>
+          <a href="mailto:ahmedouarrali12@gmail.com?subject=PFE%202027%20internship%20enquiry">Email</a>
         </div>
       </section>
     </main>
