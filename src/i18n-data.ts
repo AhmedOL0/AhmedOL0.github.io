@@ -256,16 +256,16 @@ const en: Dict = {
   exp: {
     title: 'Experience', sub: 'The roles I\'ve held, from QA automation to full-stack development.', latest: 'Latest role',
     jobs: [
-      { when: 'JUN 2026 – SEP 2026 · AGADIR, ON-SITE', title: 'End-of-year internship (PFA): Full-Stack Developer', org: 'Zorium, Technoparc Agadir', where: 'OdemLab platform, team of four',
+      { when: 'JUN-SEP 2026 · AGADIR, ON-SITE', title: 'End-of-year internship (PFA): Full-Stack Developer', org: 'Zorium, Technoparc Agadir', where: 'OdemLab platform, team of four',
         tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Redis', 'Next.js', 'React', 'TypeScript', 'Docker', 'Google Cloud Run', 'GitHub Actions'],
         points: ['Backend business modules, especially orders: server-side pricing, state machine and idempotency.', 'Storefront and back-office: catalogue, product page and admin screens; TypeScript API types generated from OpenAPI schemas (52 DTOs) with a CI drift check; shared design system and purchase funnel.', 'Admin notifications with batched delivery, per-recipient read state and immediate email delivery triggered by PostgreSQL NOTIFY/LISTEN; Flyway migrations replayable from an empty database.', 'Long operations (payment, import, scan) cancellable with a clear slow status.'] },
-      { when: 'JUL 2025 – SEP 2025 · REMOTE', title: 'Full-Stack Developer Intern', org: 'MOUSSA SOFT, Agadir',
+      { when: 'JUL-SEP 2025 · REMOTE', title: 'Full-Stack Developer Intern', org: 'MOUSSA SOFT, Agadir',
         tags: ['PHP', 'Laravel', 'MySQL', 'JavaScript', 'Bootstrap'],
         points: ['Built MediCare: specialty search, online booking, schedules and patient records; three roles with slot checks that prevent double bookings.'] },
-      { when: 'MAR 2024 – JUN 2024 · AGADIR, ON-SITE', title: 'End-of-study internship (DUT): Embedded Developer', org: 'MOUSSA SOFT, Agadir',
+      { when: 'MAR-JUN 2024 · AGADIR, ON-SITE', title: 'End-of-study internship (DUT): Embedded Developer', org: 'MOUSSA SOFT, Agadir',
         tags: ['ESP8266', 'VL53L0X', 'PHP', 'MySQL'],
         points: ['Built a cane counting system with ESP8266 + laser sensor, OLED display and a PHP/MySQL Wi-Fi dashboard.'] },
-      { when: 'JUN 2023 – AUG 2023', title: 'QA Automation Intern', org: 'Univers Architecture Maroc',
+      { when: 'JUN-AUG 2023', title: 'QA Automation Intern', org: 'Univers Architecture Maroc',
         tags: ['Python', 'Selenium', 'ChromeDriver', 'Page Objects'],
         points: ['Replaced manual tests with Selenium suites replayed on every release, one change point per UI change.'] },
     ],
@@ -273,8 +273,8 @@ const en: Dict = {
   edu: {
     title: 'Education', sub: 'The two programs behind the work. What I studied, and what it changed.',
     entries: [
-      { years: '2024 – Present', title: 'Engineering Cycle, Software Engineering', school: 'ENSIASD, Ibn Zohr University, Taroudant', desc: 'Artificial intelligence, data science, software architecture.', level: 'BAC+5' },
-      { years: '2022 – 2024 · With honors', title: 'DUT, Embedded Computer Engineering', school: 'EST Oujda, École Supérieure de Technologie', desc: 'Embedded systems, IoT, firmware: ESP32/ESP8266, Arduino, Raspberry Pi. Thesis: laser-based cane counting system.', level: 'BAC+2' },
+      { years: '2024-Present', title: 'Engineering Cycle, Software Engineering', school: 'ENSIASD, Ibn Zohr University, Taroudant', desc: 'Artificial intelligence, data science, software architecture.', level: 'BAC+5' },
+      { years: '2022-2024 · With honors', title: 'DUT, Embedded Computer Engineering', school: 'EST Oujda, École Supérieure de Technologie', desc: 'Embedded systems, IoT, firmware: ESP32/ESP8266, Arduino, Raspberry Pi. Thesis: laser-based cane counting system.', level: 'BAC+2' },
     ],
   },
   behind: {
@@ -512,16 +512,16 @@ const fr: Dict = {
   exp: {
     title: 'Exp\u00e9rience', sub: 'Les postes que j\u2019ai occup\u00e9s, de l\u2019automatisation QA au d\u00e9veloppement full-stack.', latest: 'Poste le plus r\u00e9cent',
     jobs: [
-      { when: 'JUIN 2026 \u2013 SEPT. 2026 \u00b7 AGADIR, SUR SITE', title: 'Stage de fin d\u2019ann\u00e9e (PFA) : D\u00e9veloppeur Full-Stack', org: 'Zorium, Technoparc Agadir', where: 'Plateforme OdemLab, \u00e9quipe de quatre',
+      { when: 'JUIN-SEPT. 2026 \u00b7 AGADIR, SUR SITE', title: 'Stage de fin d\u2019ann\u00e9e (PFA) : D\u00e9veloppeur Full-Stack', org: 'Zorium, Technoparc Agadir', where: 'Plateforme OdemLab, \u00e9quipe de quatre',
         tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Redis', 'Next.js', 'React', 'TypeScript', 'Docker', 'Google Cloud Run', 'GitHub Actions'],
         points: ['Modules m\u00e9tier backend, en particulier les commandes : tarification serveur, machine \u00e0 \u00e9tats et idempotence.', 'Vitrine et back-office : catalogue, fiche produit et \u00e9crans admin ; types d\u2019API TypeScript g\u00e9n\u00e9r\u00e9s depuis les sch\u00e9mas OpenAPI (52 DTO) avec contr\u00f4le CI anti-d\u00e9rive ; syst\u00e8me de design partag\u00e9 et tunnel d\u2019achat.', 'Notifications admin group\u00e9es avec \u00e9tat de lecture par destinataire et livraison d\u2019e-mails imm\u00e9diate d\u00e9clench\u00e9e par PostgreSQL NOTIFY/LISTEN ; migrations Flyway rejouables depuis une base vide.', 'Op\u00e9rations longues (paiement, import, scan) annulables avec un statut lent explicite.'] },
-      { when: 'JUIL. 2025 \u2013 SEPT. 2025 \u00b7 DISTANCIEL', title: 'Stagiaire D\u00e9veloppeur Full-Stack', org: 'MOUSSA SOFT, Agadir',
+      { when: 'JUIL.-SEPT. 2025 \u00b7 DISTANCIEL', title: 'Stagiaire D\u00e9veloppeur Full-Stack', org: 'MOUSSA SOFT, Agadir',
         tags: ['PHP', 'Laravel', 'MySQL', 'JavaScript', 'Bootstrap'],
         points: ['MediCare : recherche par sp\u00e9cialit\u00e9, r\u00e9servation en ligne, plannings et dossiers patients ; trois r\u00f4les avec contr\u00f4le des cr\u00e9neaux.'] },
-      { when: 'MARS 2024 \u2013 JUIN 2024 \u00b7 AGADIR, SUR SITE', title: 'Stage de fin d\u2019\u00e9tudes (DUT) : D\u00e9veloppeur Embarqu\u00e9', org: 'MOUSSA SOFT, Agadir',
+      { when: 'MARS-JUIN 2024 \u00b7 AGADIR, SUR SITE', title: 'Stage de fin d\u2019\u00e9tudes (DUT) : D\u00e9veloppeur Embarqu\u00e9', org: 'MOUSSA SOFT, Agadir',
         tags: ['ESP8266', 'VL53L0X', 'PHP', 'MySQL'],
         points: ['Syst\u00e8me de comptage de cannes avec ESP8266 + capteur laser, \u00e9cran OLED et tableau de bord PHP/MySQL en Wi-Fi.'] },
-      { when: 'JUIN 2023 \u2013 AO\u00fbT 2023', title: 'Stagiaire QA Automatisation', org: 'Univers Architecture Maroc',
+      { when: 'JUIN-AO\u00fbT 2023', title: 'Stagiaire QA Automatisation', org: 'Univers Architecture Maroc',
         tags: ['Python', 'Selenium', 'ChromeDriver', 'Page Objects'],
         points: ['Tests manuels remplac\u00e9s par des suites Selenium rejou\u00e9es \u00e0 chaque livraison, un point de changement par \u00e9cran.'] },
     ],
@@ -529,8 +529,8 @@ const fr: Dict = {
   edu: {
     title: 'Formation', sub: 'Les deux programmes derri\u00e8re ce travail. Ce que j\u2019ai \u00e9tudi\u00e9, et ce que \u00e7a a chang\u00e9.',
     entries: [
-      { years: '2024 \u2013 Pr\u00e9sent', title: 'Cycle ing\u00e9nieur, G\u00e9nie logiciel', school: 'ENSIASD, Universit\u00e9 Ibn Zohr, Taroudant', desc: 'Intelligence artificielle, science des donn\u00e9es, architecture logicielle.', level: 'BAC+5' },
-      { years: '2022 \u2013 2024 \u00b7 Mention bien', title: 'DUT, G\u00e9nie informatique embarqu\u00e9', school: 'EST Oujda, \u00c9cole Sup\u00e9rieure de Technologie', desc: 'Syst\u00e8mes embarqu\u00e9s, IoT, firmware : ESP32/ESP8266, Arduino, Raspberry Pi. Projet de fin d\u2019\u00e9tudes : syst\u00e8me de comptage de cannes par laser.', level: 'BAC+2' },
+      { years: '2024-Pr\u00e9sent', title: 'Cycle ing\u00e9nieur, G\u00e9nie logiciel', school: 'ENSIASD, Universit\u00e9 Ibn Zohr, Taroudant', desc: 'Intelligence artificielle, science des donn\u00e9es, architecture logicielle.', level: 'BAC+5' },
+      { years: '2022-2024 \u00b7 Mention bien', title: 'DUT, G\u00e9nie informatique embarqu\u00e9', school: 'EST Oujda, \u00c9cole Sup\u00e9rieure de Technologie', desc: 'Syst\u00e8mes embarqu\u00e9s, IoT, firmware : ESP32/ESP8266, Arduino, Raspberry Pi. Projet de fin d\u2019\u00e9tudes : syst\u00e8me de comptage de cannes par laser.', level: 'BAC+2' },
     ],
   },
   behind: {

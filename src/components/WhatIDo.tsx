@@ -72,7 +72,12 @@ function CapabilityCard({ cap, card }: { cap: { id: CapabilityId; title: string;
       <div className="cap-card-head">
         <div className="cap-icon" aria-hidden="true">
           <span className="cap-spec">
-            {card.spec.map((line) => <span key={line}>{line}</span>)}
+            {card.spec.map((line) => (
+              <span key={line} className="cap-spec-item">
+                <span className="cap-spec-mark" />
+                <span className="cap-spec-label">{line}</span>
+              </span>
+            ))}
           </span>
         </div>
       </div>
