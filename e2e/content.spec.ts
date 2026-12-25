@@ -271,8 +271,10 @@ test.describe('Case-study content', () => {
 
     const enRaw = await (await page.request.get('/')).text();
     expect(enRaw, 'noscript fallback carries the EN subject').toContain(enSubject);
+    expect(enRaw, 'noscript fallback uses no dash glyphs').not.toMatch(/[—–]/);
     const frRaw = await (await page.request.get('/fr/')).text();
     expect(frRaw, 'noscript fallback carries the FR subject').toContain(frSubject);
+    expect(frRaw, 'noscript fallback uses no dash glyphs').not.toMatch(/[—–]/);
     const enNote = await (await page.request.get('/work/medicare/index.html')).text();
     expect(enNote, 'static note carries the EN subject').toContain(enSubject);
     const frNote = await (await page.request.get('/fr/work/medicare/index.html')).text();
@@ -304,6 +306,8 @@ test.describe('Case-study content', () => {
       'mailto:ahmedouarrali12@gmail.com?subject=Demande%20de%20stage%20PFE%202027',
     );
 
+    const noteCss = await (await page.request.get('/work/note.css')).text();
+    expect(noteCss, 'static note styles use shapes, not dash bullets').not.toMatch(/[—–]/);
     const gaps = await (await page.request.get('/work/odemlab/engineering-gaps/index.html')).text();
     expect(gaps).toContain('<h2>Problem</h2>');
     expect(gaps).toContain('class="stack-table"');
@@ -415,7 +419,7 @@ test.describe('Case-study content', () => {
     expect(about, 'stack modernization is named').toContain('Java 25');
   });
 
-  test('no em dashes or hype words in rendered copy', async ({ page }) => {
+  test('no em or en dashes or hype words in rendered copy', async ({ page }) => {
     // Render everything first: content-visibility skips off-screen subtrees.
     const height = await page.evaluate(() => document.documentElement.scrollHeight);
     for (let y = 0; y < height; y += 600) {
@@ -424,6 +428,7 @@ test.describe('Case-study content', () => {
     }
     const text = await page.evaluate(() => document.body.innerText);
     expect(text, 'no em dashes in UI copy').not.toContain('—');
+    expect(text, 'no en dashes in UI copy').not.toContain('–');
     for (const word of ['delve', 'tapestry', 'seamless', 'cutting-edge', 'cutting edge', 'game-changer', 'nestled', 'vibrant', 'elevate', 'supercharge']) {
       expect(text.toLowerCase(), `no hype word "${word}"`).not.toContain(word);
     }
@@ -438,6 +443,7 @@ test.describe('Case-study content', () => {
       await page.waitForTimeout(80);
     }
     const text = await page.evaluate(() => document.body.innerText);
+    expect(text, 'no dash separators in FR UI copy').not.toMatch(/[—–]/);
     for (const phrase of ['shipped', 'Morocco', 'Send message', 'Your name', 'case studies']) {
       expect(text, `FR page must not contain EN copy "${phrase}"`).not.toContain(phrase);
     }

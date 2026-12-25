@@ -924,7 +924,7 @@ main{overflow-x:clip}
   .dock{transform:translateX(-50%)}
   .send-spinner{animation:none!important}
   .form-success-box svg *,.form-error-box svg *,.form-success-box svg,.copy-btn.is-confirmed::after{animation:none!important}
-  .btn,.card,.tags span,.direct-item,.footer-link,.footer-social-icon,.copy-btn,.cap-card,.cap-toggle,.cap-icon,.thumb-img,.pd-shot-open img,.theme-icon>span{transition:none}
+  .btn,.card,.tags span,.direct-item,.footer-link,.footer-social-icon,.copy-btn,.cap-card,.cap-toggle,.cap-icon,.cap-spec-label,.thumb-img,.pd-shot-open img,.theme-icon>span{transition:none}
   .tag-more,.pd-links a,.stack-used a,.cap-aside-link span,.job-marker-dot,.case-notes summary::after,.cv-menu-secondary summary::after{transition:none}
   #toTop,.dock-indicator,.cap-chevron,.cap-details-wrap,.cap-details,.hero-actions .btn,.btn .arr,.timeline-fill{transition:none}
   .thumb-img{animation:none}
@@ -1126,15 +1126,20 @@ main{overflow-x:clip}
 .cap-card--rust{--cap-accent:var(--rust)}
 .cap-card:hover{border-color:var(--gold-deep)}
 .cap-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-/* Spec blocks are stamped mono type, not boxed icon tiles. */
+/* Spec blocks are ruled ledger entries, not boxed icon tiles: each term sits
+   in a hairline-ruled cell with a small accent diamond in the left gutter. */
 .cap-icon{width:auto;height:auto;border-radius:0;display:flex;align-items:flex-start;justify-content:flex-start;border:0;background:transparent;color:var(--cap-accent);flex-shrink:0}
-.cap-spec{display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--mono);font-size:.52rem;font-weight:500;line-height:1.1;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.cap-spec span{display:block}
-.cap-card--wide .cap-spec{color:var(--gold);font-size:.62rem;font-weight:600;letter-spacing:.1em;line-height:1.35}
-/* Rows: the spec sits right-aligned against a full-height hairline rail */
+.cap-spec{display:flex;flex-direction:column;align-items:stretch;font-family:var(--mono);font-size:.7rem;font-weight:600;line-height:1.25;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.cap-spec-item{display:grid;grid-template-columns:5px minmax(0,1fr);align-items:center;column-gap:8px;padding:5px 0;border-bottom:1px solid var(--line-soft)}
+.cap-spec-item:first-child{padding-top:0}
+.cap-spec-item:last-child{padding-bottom:0}
+.cap-spec-mark{display:block;width:5px;height:5px;background:var(--cap-accent);transform:rotate(45deg)}
+.cap-spec-label{display:block;text-align:right;transition:color .2s}
+.cap-card:hover .cap-spec-label,.cap-card:focus-within .cap-spec-label{color:var(--ink)}
+/* Rows: the spec ledger sits right-aligned against a full-height hairline rail */
 .cap-card:not(.cap-card--wide) .cap-card-head{margin-bottom:0;align-self:stretch;padding-top:4px;padding-right:20px;border-right:1px solid var(--line-soft);align-items:flex-start;justify-content:flex-end}
-.cap-card:not(.cap-card--wide) .cap-icon{width:auto;height:auto;border:0;align-items:flex-start;justify-content:flex-end}
-.cap-card:not(.cap-card--wide) .cap-spec{align-items:flex-end;text-align:right;gap:4px;font-size:.62rem;font-weight:600;letter-spacing:.1em;color:var(--muted)}
+.cap-card:not(.cap-card--wide) .cap-icon{width:100%;height:auto;border:0;align-items:flex-start;justify-content:flex-end}
+.cap-card:not(.cap-card--wide) .cap-spec{width:100%}
 .cap-title{margin:0 0 6px;font-size:1.36rem;line-height:1.25;color:var(--ink);font-weight:500;letter-spacing:-.01em}
 .cap-desc{margin:0;max-width:64ch;color:var(--muted);font-size:.9rem;line-height:1.65}
 .cap-toggle{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0;border:0;background:transparent;color:var(--faint);font-family:var(--mono);font-size:.62rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:color .2s}
@@ -1154,7 +1159,9 @@ main{overflow-x:clip}
    above, followed by the copy and note, with the OdemLab panel on the right. */
 @media(min-width:900px){
   .cap-card--wide{display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:28px;align-items:start;padding:32px 32px 32px 0}
-  .cap-card--wide .cap-card-head{margin:0;align-self:stretch;padding:2px 20px 0 0;border-right:1px solid var(--line-soft);justify-content:flex-end;align-items:flex-start}
+  .cap-card--wide .cap-card-head{margin:0;align-self:stretch;padding:4px 20px 0 0;border-right:1px solid var(--line-soft);justify-content:flex-end;align-items:flex-start}
+  .cap-card--wide .cap-icon{width:100%;align-items:flex-start;justify-content:flex-end}
+  .cap-card--wide .cap-spec{width:100%}
   .cap-card--wide .cap-card-body{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(228px,.78fr);gap:clamp(26px,3.6vw,40px);align-items:stretch}
   .cap-card--wide .cap-aside{display:flex;flex-direction:column;border-left:1px solid var(--line-soft);padding-left:clamp(20px,2.5vw,32px)}
   .cap-card--wide .cap-aside-link{margin-top:auto;padding-top:20px}
@@ -1163,15 +1170,18 @@ main{overflow-x:clip}
 }
 @media(max-width:899px){
   .cap-card--wide .cap-aside{margin-top:24px;padding-top:24px;border-top:1px solid var(--line-soft)}
+  .cap-card--wide .cap-card-head{justify-content:flex-start}
 }
 @media(max-width:640px){
   .cap-card:not(.cap-card--wide){grid-template-columns:1fr;gap:10px;padding:22px 0}
   .cap-card--wide{padding:24px 18px}
   .cap-card:not(.cap-card--wide) .cap-card-head{align-self:auto;justify-content:flex-start;border-right:0;padding:0}
   .cap-card--wide .cap-card-head{margin-bottom:14px}
-  .cap-card:not(.cap-card--wide) .cap-icon,.cap-card:not(.cap-card--wide) .cap-spec{align-items:flex-start}
-  .cap-card:not(.cap-card--wide) .cap-spec{flex-direction:row;flex-wrap:wrap;gap:0 .5em;text-align:left;font-size:.58rem;letter-spacing:.12em}
-  .cap-card:not(.cap-card--wide) .cap-spec span+span::before{content:"/";margin-right:.5em;opacity:.5}
+  .cap-card .cap-spec{flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:0 .5em;text-align:left;font-size:.58rem;line-height:1.2;letter-spacing:.12em}
+  .cap-card .cap-spec-item{display:inline-flex;align-items:center;column-gap:0;padding:0;border:0}
+  .cap-card .cap-spec-mark{display:none}
+  .cap-card .cap-spec-label{text-align:left}
+  .cap-card .cap-spec-item + .cap-spec-item::before{content:"/";margin-right:.5em;opacity:.5}
   .cap-actions{gap:0 16px;margin-top:8px}
 }
 
@@ -1369,7 +1379,10 @@ main{overflow-x:clip}
   .cap-grid{margin-top:8pt!important}
   .cap-card{grid-template-columns:88px minmax(0,1fr)!important;gap:7pt 14pt!important;padding:8pt 0!important;break-inside:avoid}
   .cap-card:not(.cap-card--wide) .cap-card-head{padding-right:10pt!important}
-  .cap-card:not(.cap-card--wide) .cap-spec{font-size:6.4pt;gap:1.5pt}
+  .cap-card:not(.cap-card--wide) .cap-icon{width:100%!important}
+  .cap-spec{font-size:6.4pt!important;line-height:1.25!important;letter-spacing:.08em!important}
+  .cap-spec-item{grid-template-columns:3.5pt minmax(0,1fr);column-gap:4pt;padding:2pt 0}
+  .cap-spec-mark{width:3.5pt;height:3.5pt}
   .cap-card--wide{display:block!important;padding:11pt 12pt!important;margin-top:9pt;background:var(--bg2);border:1px solid var(--line-soft);break-inside:avoid}
   .cap-title{font-size:11.5pt;margin:0 0 2pt}
   .cap-desc{font-size:8.8pt;line-height:1.5;max-width:none!important}

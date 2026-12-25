@@ -143,7 +143,7 @@ footer p{margin:0;color:var(--faint)}
 .demo-foot a:hover{color:var(--gold-hi);text-decoration:underline}
 .demo-chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 18px;margin:14px 0 0;padding:0;list-style:none;font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.04em;line-height:1.5;color:var(--muted)}
 .demo-chapters li{position:relative;padding-left:14px}
-.demo-chapters li::before{content:"–";position:absolute;left:0;color:var(--gold)}
+.demo-chapters li::before{content:"";position:absolute;left:1px;top:.54em;width:4px;height:4px;background:var(--gold);transform:rotate(45deg)}
 .demo-shell:fullscreen{display:flex;flex-direction:column;justify-content:center;border:0;border-radius:0;background:#000;box-shadow:none}
 .demo-shell:fullscreen .demo-chrome,.demo-shell:fullscreen .demo-foot{display:none}
 .demo-shell:fullscreen .demo-screen{flex:1;min-height:0}
