@@ -49,7 +49,6 @@
         <div><dt>Role</dt><dd>Embedded developer</dd></div>
         <div><dt>Context</dt><dd>DUT final-year project, MOUSSA SOFT</dd></div>
         <div><dt>When</dt><dd>Mar-Jun 2024</dd></div>
-        <div><dt>Stack</dt><dd>ESP8266, VL53L0X, OLED, PHP, MySQL</dd></div>
         <div><dt>Repository</dt><dd>Not public, walkthrough on request</dd></div>
       </dl>
       <p class="lang-switch"><a href="https://ahmedol0.github.io/fr/work/cane-counting/" hreflang="fr" lang="fr">Lire en français</a></p>
@@ -59,6 +58,11 @@
       <section>
         <h2>Context</h2>
         <p>Manual counting on a production line is repetitive and easy to lose. The brief was a small, local device that could count canes as they pass and make the count visible at the line.</p>
+      </section>
+
+      <section>
+        <h2>Problem</h2>
+        <p>The count had to stay right on the line even when nobody was looking at a browser: the ESP8266 had to count locally, show the total on an OLED display and publish it to a PHP/MySQL dashboard over Wi-Fi without depending on it.</p>
       </section>
 
       <section>
@@ -82,6 +86,20 @@
 
 
       <section>
+        <h2>Technology stack</h2>
+        <table class="stack-table">
+          <thead>
+            <tr><th scope="col">Area</th><th scope="col">Tools and methods</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Sensing and firmware</th><td>ESP8266, VL53L0X laser sensor, on-device counting</td></tr>
+            <tr><th scope="row">Line display</th><td>OLED display at the line</td></tr>
+            <tr><th scope="row">Dashboard</th><td>Wi-Fi, PHP, MySQL; the dashboard as a readout</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
         <h2>Limits</h2>
         <ul>
           <li>DUT final-year prototype; hardware-specific and not a deployed industrial system.</li>
@@ -100,7 +118,7 @@
         <div class="links">
           <a class="primary" href="/">Portfolio</a>
           <a href="/assets/CV_Ahmed_Ouarrali_EN.pdf">CV · EN</a>
-          <a href="mailto:ahmedouarrali12@gmail.com">Email</a>
+          <a href="mailto:ahmedouarrali12@gmail.com?subject=PFE%202027%20internship%20enquiry">Email</a>
         </div>
       </section>
     </main>

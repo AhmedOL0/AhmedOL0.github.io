@@ -5,6 +5,7 @@ import PrintMasthead from './components/PrintMasthead';
 import MagneticCursor from './components/MagneticCursor';
 import { LangProvider } from './i18n';
 import { useLang } from './i18n-data';
+import { mailtoHref } from './lib/site';
 import { useActiveSection, useBackToTop, useHashScroll, useProgress, useTheme } from './hooks';
 
 // Below-the-fold sections are code-split: Hero + nav stay in the initial
@@ -49,7 +50,7 @@ function ErrorFallback() {
             </a>
           </div>
           <p className="error-contact">
-            {t.error.still} <a href="mailto:ahmedouarrali12@gmail.com">ahmedouarrali12@gmail.com</a>
+            {t.error.still} <a href={mailtoHref(t.contact.emailSubject)}>ahmedouarrali12@gmail.com</a>
           </p>
         </div>
       </main>
@@ -59,10 +60,11 @@ function ErrorFallback() {
 
 function Footer() {
   const { t, lang } = useLang();
+  const emailHref = mailtoHref(t.contact.emailSubject);
   const cols: { head: string; links: { label: string; href: string }[] }[] = [
     { head: t.nav.work, links: [{ label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' }, { label: 'Smart Campus', href: '#work-campus' }] },
     { head: t.footer.explore, links: [{ label: t.nav.experience, href: '#experience' }, { label: t.nav.behind, href: '#behind' }, { label: t.nav.contact, href: '#contact' }] },
-    { head: t.footer.elsewhere, links: [{ label: 'GitHub', href: 'https://github.com/AhmedOL0' }, { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ahmed-ouarrali' }, { label: 'Email', href: 'mailto:ahmedouarrali12@gmail.com' }] },
+    { head: t.footer.elsewhere, links: [{ label: 'GitHub', href: 'https://github.com/AhmedOL0' }, { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ahmed-ouarrali' }, { label: 'Email', href: emailHref }] },
   ];
   return (
     <footer className="relative z-[1] footer-block border-t text-[.85rem] footer-container" style={{ overflow: 'hidden' }}>
@@ -79,7 +81,7 @@ function Footer() {
             <a href="https://www.linkedin.com/in/ahmed-ouarrali" target="_blank" rel="noopener noreferrer" aria-label={t.dock.linkedin} className="footer-social-icon">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
             </a>
-            <a href="mailto:ahmedouarrali12@gmail.com" aria-label={t.dock.email} className="footer-social-icon">
+            <a href={emailHref} aria-label={t.dock.email} className="footer-social-icon">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
             </a>
           </div>

@@ -1,9 +1,31 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { test, expect } from '@playwright/test';
 
 // Print dossier contract: light-paper tokens in both themes, a cover masthead
 // replacing screen chrome, every disclosure expanded for paper, canonical
 // case-study URLs, and a bounded A4 pagination.
 test.describe('Print dossier', () => {
+  test('both stylesheets keep their print block last', () => {
+    for (const file of ['src/index.css', 'public/work/note.css']) {
+      const css = readFileSync(resolve(process.cwd(), file), 'utf8');
+      const printAt = css.lastIndexOf('@media print');
+      expect(printAt, `${file} declares @media print`).toBeGreaterThan(0);
+      const tail = css.slice(printAt);
+      let depth = 0;
+      let end = -1;
+      for (let i = 0; i < tail.length; i += 1) {
+        if (tail[i] === '{') depth += 1;
+        else if (tail[i] === '}') {
+          depth -= 1;
+          if (depth === 0) { end = i; break; }
+        }
+      }
+      expect(end, `${file} closes its print block`).toBeGreaterThan(0);
+      expect(tail.slice(end + 1).trim(), `${file} has no rules after @media print`).toBe('');
+    }
+  });
+
   test('print-only elements stay hidden on screen', async ({ page }) => {
     await page.goto('/');
     await page.waitForSelector('#contact');
@@ -38,6 +60,12 @@ test.describe('Print dossier', () => {
     await expect(page.locator('.hero-visual')).toBeVisible();
     await expect(page.locator('.cap-details').first()).toBeVisible();
     await expect(page.locator('.cap-toggle').first()).toBeHidden();
+
+    const brief = page.locator('.contact-brief-rows');
+    await expect(brief.locator(':scope > div')).toHaveCount(4);
+    await expect(brief.locator('dt')).toHaveText(['Period', 'Roles', 'Location', 'Reply']);
+    const briefColumns = await brief.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean).length);
+    expect(briefColumns, 'print contact brief keeps four columns').toBe(4);
 
     for (const selector of [
       '.dock', '.top-right', 'footer.footer-block', '.contact-box form',
@@ -81,6 +109,7 @@ test.describe('Print dossier', () => {
 
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
     await expect(page.locator('.print-masthead')).toContainText('Dossier de portfolio');
+    await expect(page.locator('.contact-brief-rows > div dt')).toHaveText(['Période', 'Rôles', 'Localisation', 'Réponse']);
     await expect(page.locator('.card-print-url').first())
       .toHaveText('https://ahmedol0.github.io/fr/work/odemlab/');
     await expect(page.locator('.work-other-path').first())

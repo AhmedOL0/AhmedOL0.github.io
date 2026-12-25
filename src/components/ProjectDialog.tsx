@@ -9,7 +9,6 @@ import { useLang, type ProjectGalleryImageT, type ProjectT } from '../i18n-data'
 type ProjectDialogProps = {
   project: ProjectT;
   gallery: ProjectGalleryImageT[];
-  tags: string[];
   position: number;
   total: number;
   onPrev: () => void;
@@ -65,7 +64,7 @@ function GalleryShot({ shot, onOpen }: { shot: ProjectGalleryImageT; onOpen: () 
   );
 }
 
-export default function ProjectDialog({ project, gallery, tags, position, total, onPrev, onNext, onClose, onDiscuss }: ProjectDialogProps) {
+export default function ProjectDialog({ project, gallery, position, total, onPrev, onNext, onClose, onDiscuss }: ProjectDialogProps) {
   const { t } = useLang();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -174,6 +173,11 @@ export default function ProjectDialog({ project, gallery, tags, position, total,
         <div ref={scrollRef} className="pd-scroll">
           <p className="pd-desc">{project.description}</p>
 
+          <div className="pd-problem">
+            <p className="pd-label">{t.work.problemLabel}</p>
+            <p>{project.problem}</p>
+          </div>
+
           {(project.role || project.architecture || project.quality) && (
             <div className="pd-case">
               {project.role && (
@@ -237,8 +241,24 @@ export default function ProjectDialog({ project, gallery, tags, position, total,
             </div>
           )}
 
-          <div className="pd-tags">
-            {tags.map((tag) => <span key={tag}>{tag}</span>)}
+          <div className="pd-stack">
+            <p className="pd-label" id="project-dialog-stack-label">{t.work.stackLabel}</p>
+            <table aria-labelledby="project-dialog-stack-label">
+              <thead>
+                <tr>
+                  <th scope="col">{t.work.stackAreaLabel}</th>
+                  <th scope="col">{t.work.stackToolsLabel}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {project.stack.map((row) => (
+                  <tr key={row.area}>
+                    <th scope="row">{row.area}</th>
+                    <td>{row.tools}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
 
           {project.links && project.links.length > 0 && (

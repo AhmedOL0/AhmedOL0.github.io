@@ -61,6 +61,11 @@
       </section>
 
       <section>
+        <h2>Problème</h2>
+        <p>Une vitrine de soins de la peau avait besoin d’un flux de commande qui tarifie chaque commande côté serveur, bloque les soumissions en double et permet d’annuler les opérations longues (paiement, import, scan mobile). Les notifications admin devaient aussi livrer les e-mails immédiatement et rester synchronisées entre les onglets, tandis que les migrations Flyway devaient se rejouer depuis une base vide.</p>
+      </section>
+
+      <section>
         <h2>Écrans sélectionnés</h2>
         <div class="screens">
           <figure>
@@ -129,11 +134,20 @@
       <section>
         <h2>Architecture</h2>
         <p>Un monolithe modulaire Spring Boot avec un client web Next.js/React, PostgreSQL et Redis. Le flux de commande reste dans un seul déployable, avec des modules métier explicites plutôt qu’un ensemble de services et de transactions distribuées.</p>
-        <ul class="stack">
-          <li>Java 21</li><li>Spring Boot</li><li>Next.js</li><li>React</li><li>TypeScript</li>
-          <li>PostgreSQL</li><li>Redis</li><li>OpenAPI</li><li>Flyway</li><li>Docker</li>
-          <li>Google Cloud Run</li><li>GitHub Actions</li>
-        </ul>
+      </section>
+
+      <section>
+        <h2>Stack technologique</h2>
+        <table class="stack-table">
+          <thead>
+            <tr><th scope="col">Domaine</th><th scope="col">Outils et méthodes</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Backend</th><td>Java 21, Spring Boot, PostgreSQL, PostgreSQL NOTIFY/LISTEN, Redis, Flyway, OpenAPI</td></tr>
+            <tr><th scope="row">Web</th><td>Next.js, React, TypeScript, système de design partagé</td></tr>
+            <tr><th scope="row">Livraison et tests</th><td>Docker, Google Cloud Run, GitHub Actions, Testcontainers, Playwright, audits back-office seedés nocturnes</td></tr>
+          </tbody>
+        </table>
       </section>
 
       <section>
@@ -166,7 +180,7 @@
           <a class="primary" href="/fr/">Portfolio</a>
           <a href="https://github.com/AhmedOL0/ProcureFlow">ProcureFlow</a>
           <a href="/assets/CV_Ahmed_Ouarrali_FR.pdf">CV · FR</a>
-          <a href="mailto:ahmedouarrali12@gmail.com">Email</a>
+          <a href="mailto:ahmedouarrali12@gmail.com?subject=Demande%20de%20stage%20PFE%202027">Email</a>
         </div>
       </section>
     </main>

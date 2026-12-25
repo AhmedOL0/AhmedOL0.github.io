@@ -49,7 +49,6 @@
         <div><dt>Role</dt><dd>NLP team member</dd></div>
         <div><dt>Context</dt><dd>Study tool, team of four</dd></div>
         <div><dt>When</dt><dd>2025</dd></div>
-        <div><dt>Stack</dt><dd>Python, Flask, PyTorch, CamemBERT, spaCy, Groq</dd></div>
         <div><dt>Repository</dt><dd>Not public, walkthrough on request</dd></div>
       </dl>
       <p class="lang-switch"><a href="https://ahmedol0.github.io/fr/work/smart-summarizer/" hreflang="fr" lang="fr">Lire en français</a></p>
@@ -59,6 +58,11 @@
       <section>
         <h2>Context</h2>
         <p>A PDF is a poor study surface: it is long, hard to scan and does not turn itself into practice. The project asked whether the same source could produce several study formats without the student rebuilding the material by hand.</p>
+      </section>
+
+      <section>
+        <h2>Problem</h2>
+        <p>The pipeline had to turn one course PDF into summaries, audio, quizzes and mind maps, keeping CamemBERT extraction separate from Groq generation and exposing the result through a Flask/Python surface.</p>
       </section>
 
       <section>
@@ -82,6 +86,20 @@
 
 
       <section>
+        <h2>Technology stack</h2>
+        <table class="stack-table">
+          <thead>
+            <tr><th scope="col">Area</th><th scope="col">Tools and methods</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Pipeline</th><td>Python, Flask, PDF ingestion into summaries, audio, quizzes and mind maps</td></tr>
+            <tr><th scope="row">Extraction</th><td>PyTorch, CamemBERT, spaCy</td></tr>
+            <tr><th scope="row">Generation</th><td>Groq, kept separate from extraction</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
         <h2>Limits</h2>
         <ul>
           <li>Team of four. The page describes the project, not individual ownership.</li>
@@ -100,7 +118,7 @@
         <div class="links">
           <a class="primary" href="/">Portfolio</a>
           <a href="/assets/CV_Ahmed_Ouarrali_EN.pdf">CV · EN</a>
-          <a href="mailto:ahmedouarrali12@gmail.com">Email</a>
+          <a href="mailto:ahmedouarrali12@gmail.com?subject=PFE%202027%20internship%20enquiry">Email</a>
         </div>
       </section>
     </main>

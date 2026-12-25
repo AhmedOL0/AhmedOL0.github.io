@@ -112,6 +112,13 @@ test.describe('Case-study content', () => {
     await expect(dialog.locator('.pd-shot img')).toHaveCount(6);
     await expect(dialog.locator('.pd-shot img').first()).toHaveAttribute('loading', 'lazy');
     await expect(dialog.locator('.pd-case .pd-label')).toHaveCount(3);
+    await expect(dialog.locator('.pd-problem .pd-label')).toHaveText('Problem');
+    await expect(dialog.locator('.pd-problem p:not(.pd-label)')).toContainText('priced every order on the server');
+    await expect(dialog.locator('.pd-stack .pd-label')).toHaveText('Technology stack');
+    await expect(dialog.locator('.pd-stack thead th')).toHaveText(['Area', 'Tools and methods']);
+    await expect(dialog.locator('.pd-stack tbody tr')).toHaveCount(3);
+    await expect(dialog.locator('.pd-stack tbody')).toContainText('Java 21');
+    await expect(dialog.locator('.pd-tags')).toHaveCount(0);
     await expect(dialog.locator('.pd-gallery-note')).toContainText('December 2026');
     await expect(dialog.locator('a[href="/work/odemlab/"]')).toHaveCount(1);
     await expect(dialog.locator('.pd-close')).toBeFocused();
@@ -154,6 +161,10 @@ test.describe('Case-study content', () => {
     await page.keyboard.press('ArrowRight');
     await expect(dialog.locator('.pd-count')).toHaveText('02 / 04');
     await expect(dialog.locator('.pd-title')).toContainText('ProcureFlow');
+    await expect(dialog.locator('.pd-problem p:not(.pd-label)')).toContainText('budget holds');
+    await expect(dialog.locator('.pd-stack thead th')).toHaveText(['Area', 'Tools and methods']);
+    await expect(dialog.locator('.pd-stack tbody tr')).toHaveCount(4);
+    await expect(dialog.locator('.pd-stack tbody')).toContainText('Angular 21');
     await expect(dialog.locator('.pd-differently li')).toHaveCount(2);
     await expect(dialog.locator('.pd-differently-link')).toHaveAttribute('href', /case-study-facts\.md/);
     await expect(dialog.locator('.pd-links a')).toHaveCount(4);
@@ -187,6 +198,119 @@ test.describe('Case-study content', () => {
 
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
+  });
+
+  test('every project dialog pairs Problem framing with a grouped stack table', async ({ page }) => {
+    const cases = [
+      { slug: 'odemlab', rows: 3 },
+      { slug: 'procureflow', rows: 4 },
+      { slug: 'medical', rows: 3 },
+      { slug: 'fittrack', rows: 4 },
+      { slug: 'smart-campus', rows: 4 },
+      { slug: 'smart-summarizer', rows: 3 },
+      { slug: 'iot', rows: 3 },
+    ] as const;
+    await page.goto('/');
+    for (const item of cases) {
+      await page.goto(`/#case-${item.slug}`);
+      const dialog = page.getByRole('dialog');
+      await expect(dialog).toBeVisible();
+      const problem = dialog.locator('.pd-problem');
+      await expect(problem.locator('.pd-label')).toHaveText('Problem');
+      const problemText = (await problem.locator('p:not(.pd-label)').innerText()).trim();
+      expect(problemText.length, `${item.slug} has a real Problem paragraph`).toBeGreaterThan(80);
+      const stack = dialog.locator('.pd-stack');
+      await expect(stack.locator('thead th')).toHaveText(['Area', 'Tools and methods']);
+      await expect(stack.locator('tbody tr')).toHaveCount(item.rows);
+      await expect(stack.locator('tbody th').first()).not.toBeEmpty();
+      await page.keyboard.press('Escape');
+      await expect(dialog).toBeHidden();
+    }
+  });
+
+  test('contact brief starts with Period and reflows from four columns to one', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    const rows = page.locator('.contact-brief-rows > div');
+    const grid = page.locator('.contact-brief-rows');
+    await grid.scrollIntoViewIfNeeded();
+    await expect(rows).toHaveCount(4);
+    await expect(rows.locator('dt')).toHaveText(['Period', 'Roles', 'Location', 'Reply']);
+    await expect(rows.first().locator('dd')).toHaveText('Feb-Jun 2027');
+    const trackCount = () => grid.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean).length);
+    expect(await trackCount(), 'desktop brief has four columns').toBe(4);
+    await page.setViewportSize({ width: 800, height: 900 });
+    expect(await trackCount(), 'tablet brief has two columns').toBe(2);
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(await trackCount(), 'mobile brief collapses to one column').toBe(1);
+
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto('/fr/');
+    await page.locator('.contact-brief-rows').scrollIntoViewIfNeeded();
+    await expect(page.locator('.contact-brief-rows > div dt')).toHaveText(['Période', 'Rôles', 'Localisation', 'Réponse']);
+    await expect(page.locator('.contact-brief-rows > div').first().locator('dd')).toHaveText('Fév.-juin 2027');
+  });
+
+  test('direct email links prefill a locale-appropriate PFE subject', async ({ page }) => {
+    const enSubject = 'mailto:ahmedouarrali12@gmail.com?subject=PFE%202027%20internship%20enquiry';
+    const frSubject = 'mailto:ahmedouarrali12@gmail.com?subject=Demande%20de%20stage%20PFE%202027';
+    await page.locator('#contact .direct').scrollIntoViewIfNeeded();
+    const enMailtos = await page.locator('a[href^="mailto:"]').evaluateAll((els) => els.map((el) => el.getAttribute('href') ?? ''));
+    expect(enMailtos.length, 'English page exposes direct email links').toBeGreaterThanOrEqual(3);
+    for (const href of enMailtos) expect(href, 'EN mailto prefills the subject').toBe(enSubject);
+    await expect(page.locator('.hero-contact a[href^="mailto:"]')).toHaveAttribute('href', enSubject);
+    await expect(page.locator('.direct-link[href^="mailto:"]')).toHaveAttribute('href', enSubject);
+    await expect(page.locator('a.footer-social-icon[href^="mailto:"]')).toHaveAttribute('href', enSubject);
+
+    await page.goto('/fr/');
+    await page.locator('#contact .direct').scrollIntoViewIfNeeded();
+    const frMailtos = await page.locator('a[href^="mailto:"]').evaluateAll((els) => els.map((el) => el.getAttribute('href') ?? ''));
+    expect(frMailtos.length, 'French page exposes direct email links').toBeGreaterThanOrEqual(3);
+    for (const href of frMailtos) expect(href, 'FR mailto prefills the subject').toBe(frSubject);
+    await expect(page.locator('.hero-contact a[href^="mailto:"]')).toHaveAttribute('href', frSubject);
+    await expect(page.locator('.direct-link[href^="mailto:"]')).toHaveAttribute('href', frSubject);
+
+    const enRaw = await (await page.request.get('/')).text();
+    expect(enRaw, 'noscript fallback carries the EN subject').toContain(enSubject);
+    const frRaw = await (await page.request.get('/fr/')).text();
+    expect(frRaw, 'noscript fallback carries the FR subject').toContain(frSubject);
+    const enNote = await (await page.request.get('/work/medicare/index.html')).text();
+    expect(enNote, 'static note carries the EN subject').toContain(enSubject);
+    const frNote = await (await page.request.get('/fr/work/medicare/index.html')).text();
+    expect(frNote, 'static note carries the FR subject').toContain(frSubject);
+  });
+
+  test('static case studies show Problem framing, a grouped stack table and prefilled subjects', async ({ page }) => {
+    await page.goto('/work/medicare/');
+    await expect(page.getByRole('heading', { level: 2, name: 'Problem', exact: true })).toHaveCount(1);
+    const enTable = page.locator('.stack-table');
+    await expect(enTable.locator('thead th')).toHaveText(['Area', 'Tools and methods']);
+    await expect(enTable.locator('tbody tr')).toHaveCount(3);
+    await expect(enTable).toContainText('PHP, Laravel, MySQL');
+    expect(await page.locator('dt').allTextContents()).not.toContain('Stack');
+    await expect(page.locator('.links a[href^="mailto:"]')).toHaveAttribute(
+      'href',
+      'mailto:ahmedouarrali12@gmail.com?subject=PFE%202027%20internship%20enquiry',
+    );
+
+    await page.goto('/fr/work/procureflow/');
+    await expect(page.getByRole('heading', { level: 2, name: 'Problème', exact: true })).toHaveCount(1);
+    await expect(page.getByRole('heading', { level: 2, name: 'Stack technologique', exact: true })).toHaveCount(1);
+    const frTable = page.locator('.stack-table');
+    await expect(frTable.locator('thead th')).toHaveText(['Domaine', 'Outils et méthodes']);
+    await expect(frTable.locator('tbody tr')).toHaveCount(4);
+    await expect(frTable).toContainText('Angular 21');
+    await expect(page.locator('.links a[href^="mailto:"]')).toHaveAttribute(
+      'href',
+      'mailto:ahmedouarrali12@gmail.com?subject=Demande%20de%20stage%20PFE%202027',
+    );
+
+    const gaps = await (await page.request.get('/work/odemlab/engineering-gaps/index.html')).text();
+    expect(gaps).toContain('<h2>Problem</h2>');
+    expect(gaps).toContain('class="stack-table"');
+    expect(gaps).not.toContain('<dt>Stack</dt>');
+    const odem = await (await page.request.get('/work/odemlab/index.html')).text();
+    expect(odem).not.toContain('class="stack"');
+    expect(odem).toContain('checkout, import and the mobile scan');
   });
 
   test('case study deep links open directly and clear on close', async ({ page }) => {

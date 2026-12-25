@@ -49,7 +49,6 @@
         <div><dt>Rôle</dt><dd>Développeur embarqué</dd></div>
         <div><dt>Contexte</dt><dd>Projet de fin d’études DUT, MOUSSA SOFT</dd></div>
         <div><dt>Période</dt><dd>mars-juin 2024</dd></div>
-        <div><dt>Stack</dt><dd>ESP8266, VL53L0X, OLED, PHP, MySQL</dd></div>
         <div><dt>Dépôt</dt><dd>Non public, démonstration sur demande</dd></div>
       </dl>
       <p class="lang-switch"><a href="https://ahmedol0.github.io/work/cane-counting/" hreflang="en" lang="en">Read in English</a></p>
@@ -59,6 +58,11 @@
       <section>
         <h2>Contexte</h2>
         <p>Le comptage manuel sur une ligne de production est répétitif et facile à perdre. Le brief demandait un petit appareil local capable de compter les cannes au passage et de rendre le comptage visible sur la ligne.</p>
+      </section>
+
+      <section>
+        <h2>Problème</h2>
+        <p>Le comptage devait rester juste sur la ligne même quand personne ne regardait un navigateur : l’ESP8266 devait compter localement, afficher le total sur un écran OLED et le publier vers un tableau de bord PHP/MySQL en Wi-Fi sans en dépendre.</p>
       </section>
 
       <section>
@@ -82,6 +86,20 @@
 
 
       <section>
+        <h2>Stack technologique</h2>
+        <table class="stack-table">
+          <thead>
+            <tr><th scope="col">Domaine</th><th scope="col">Outils et méthodes</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Détection et firmware</th><td>ESP8266, capteur laser VL53L0X, comptage embarqué</td></tr>
+            <tr><th scope="row">Affichage sur ligne</th><td>Affichage OLED au niveau de la ligne</td></tr>
+            <tr><th scope="row">Tableau de bord</th><td>Liaison Wi-Fi, PHP, MySQL ; le tableau de bord sert d’affichage</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
         <h2>Limites</h2>
         <ul>
           <li>Prototype de fin d’études DUT ; matériel spécifique et pas un système industriel déployé.</li>
@@ -100,7 +118,7 @@
         <div class="links">
           <a class="primary" href="/fr/">Portfolio</a>
           <a href="/assets/CV_Ahmed_Ouarrali_FR.pdf">CV · FR</a>
-          <a href="mailto:ahmedouarrali12@gmail.com">E-mail</a>
+          <a href="mailto:ahmedouarrali12@gmail.com?subject=Demande%20de%20stage%20PFE%202027">E-mail</a>
         </div>
       </section>
     </main>
