@@ -141,14 +141,25 @@ for (const vp of VIEWPORTS) {
       }
     });
 
-    test('footer columns stack on mobile', async ({ page }) => {
+    test('footer columns stack on mobile with the brand spanning both tracks', async ({ page }) => {
       if (vp.width >= 768) return;
       const footer = page.locator('footer');
-      const gridCols = await footer.locator('.mx-auto.grid').evaluate(el => {
-        return window.getComputedStyle(el).gridTemplateColumns;
+      const info = await footer.locator('.mx-auto.grid').evaluate((el) => {
+        const tracks = window.getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean);
+        const nav = el.getBoundingClientRect();
+        const brand = el.firstElementChild!.getBoundingClientRect();
+        const columns = Array.from(el.children).slice(1).map((child) => child.getBoundingClientRect());
+        return {
+          tracks: tracks.length,
+          navWidth: nav.width,
+          brandWidth: brand.width,
+          brandBottom: brand.bottom,
+          columnTop: Math.min(...columns.map((r) => r.top)),
+        };
       });
-      const cols = gridCols.split(' ').filter(c => c !== '');
-      expect(cols.length).toBeLessThanOrEqual(2);
+      expect(info.tracks, 'footer keeps two tracks on mobile').toBe(2);
+      expect(Math.abs(info.brandWidth - info.navWidth), 'brand spans both footer tracks').toBeLessThanOrEqual(1);
+      expect(info.columnTop, 'link columns sit below the spanning brand').toBeGreaterThanOrEqual(info.brandBottom - 1);
     });
   });
 }
@@ -489,6 +500,7 @@ test.describe('Section headers', () => {
     expect(desktop.work.gap, 'work grid clears the header').toBeGreaterThanOrEqual(30);
 
     for (const head of Object.values(desktop)) {
+      expect(Math.abs(head.gap - 32), `${head.id} content starts 32px below its header (${head.gap})`).toBeLessThanOrEqual(1);
       expect(head.textAlign, `${head.id} deck is left-aligned`).toBe('left');
       expect(head.subRight, `${head.id} deck stays inside the header`).toBeLessThanOrEqual(head.headRight + 1);
       if (['split', 'lead', 'aside'].some((v) => head.variant.includes(v))) {
@@ -504,6 +516,7 @@ test.describe('Section headers', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     const mobile = await measure();
     for (const head of Object.values(mobile)) {
+      expect(Math.abs(head.gap - 24), `${head.id} content starts 24px below its header on mobile (${head.gap})`).toBeLessThanOrEqual(1);
       expect(head.textAlign, `${head.id} mobile deck is left-aligned`).toBe('left');
       expect(head.subTop, `${head.id} mobile deck stacks under the title`).toBeGreaterThanOrEqual(head.h2Bottom + 6);
       expect(head.subLeft, `${head.id} mobile deck aligns with the title`).toBeCloseTo(head.h2Left, 0);
@@ -569,6 +582,158 @@ test.describe('Ledger rows and stack columns', () => {
       for (const childLeft of m.layerKids) {
         expect(Math.abs(childLeft! - m.behindHeadLeft!), `stack layer content aligns with its heading at ${label}`).toBeLessThanOrEqual(1);
       }
+    }
+  });
+});
+
+test.describe('Editorial rhythm', () => {
+  test('buttons keep a 44px target from desktop to phone', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('#work .card').first(), 'work cards mounted').toBeAttached();
+    await expect(page.locator('#experience .job').first(), 'timeline mounted').toBeAttached();
+
+    for (const vp of [{ width: 1265, height: 900 }, { width: 768, height: 1024 }, { width: 390, height: 844 }]) {
+      await page.setViewportSize(vp);
+      await page.waitForTimeout(80);
+      const buttons = await page.evaluate(() => {
+        document.querySelectorAll<HTMLElement>('.section-block').forEach((section) => {
+          section.style.contentVisibility = 'visible';
+        });
+        const rows: { cls: string; h: number; display: string }[] = [];
+        for (const el of Array.from(document.querySelectorAll<HTMLElement>('a.btn, button.btn'))) {
+          const cs = getComputedStyle(el);
+          if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+          const r = el.getBoundingClientRect();
+          if (!r.width || !r.height) continue;
+          rows.push({ cls: el.className, h: r.height, display: cs.display });
+        }
+        return rows;
+      });
+      expect(buttons.length, `buttons rendered at ${vp.width}px`).toBeGreaterThan(0);
+      for (const b of buttons) {
+        expect(Math.round(b.h), `button height at ${vp.width}px (${b.cls})`).toBeGreaterThanOrEqual(44);
+      }
+      const small = await page.locator('.btn-sm').first().evaluate((el) => {
+        const cs = getComputedStyle(el);
+        return { display: cs.display, alignItems: cs.alignItems };
+      });
+      // Inside a flex row a flex item's computed display is blockified to `flex`.
+      expect(['inline-flex', 'flex'], 'small button uses flex layout to centre its label').toContain(small.display);
+      expect(small.alignItems, 'small button vertically centres its label').toBe('center');
+    }
+  });
+
+  test('job and education rows share a serif heading scale and a 68ch prose measure', async ({ page }) => {
+    await page.setViewportSize({ width: 1265, height: 900 });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('.job h3').first(), 'timeline mounted').toBeAttached();
+    await expect(page.locator('.edu-row-title h3').first(), 'education ledger mounted').toBeAttached();
+
+    const measure = () =>
+      page.evaluate(() => {
+        document.querySelectorAll<HTMLElement>('.section-block').forEach((section) => {
+          section.style.contentVisibility = 'visible';
+        });
+        const chWidth = (el: Element, chars: number) => {
+          const cs = getComputedStyle(el);
+          const probe = document.createElement('span');
+          probe.style.cssText = `position:absolute;visibility:hidden;white-space:pre;font-family:${cs.fontFamily};font-size:${cs.fontSize};font-weight:${cs.fontWeight};letter-spacing:${cs.letterSpacing};`;
+          probe.textContent = '0'.repeat(chars);
+          document.body.appendChild(probe);
+          const width = probe.getBoundingClientRect().width;
+          probe.remove();
+          return width;
+        };
+        const bullets = Array.from(document.querySelectorAll<HTMLElement>('.job li'));
+        const descriptions = Array.from(document.querySelectorAll<HTMLElement>('.edu-desc'));
+        const jobHead = document.querySelector<HTMLElement>('.job h3')!;
+        const eduHead = document.querySelector<HTMLElement>('.edu-row-title h3')!;
+        const jobStyle = getComputedStyle(jobHead);
+        const eduStyle = getComputedStyle(eduHead);
+        return {
+          jobCount: bullets.length,
+          eduCount: descriptions.length,
+          jobMax: Math.max(...bullets.map((li) => li.clientWidth - parseFloat(getComputedStyle(li).paddingLeft))),
+          jobCap: chWidth(bullets[0], 68),
+          eduMax: Math.max(...descriptions.map((d) => d.clientWidth)),
+          eduCap: chWidth(descriptions[0], 68),
+          jobAlign: getComputedStyle(bullets[0]).textAlign,
+          eduAlign: getComputedStyle(descriptions[0]).textAlign,
+          jobFamily: jobStyle.fontFamily,
+          eduFamily: eduStyle.fontFamily,
+          jobSize: parseFloat(jobStyle.fontSize),
+          eduSize: parseFloat(eduStyle.fontSize),
+          jobWeight: jobStyle.fontWeight,
+          eduWeight: eduStyle.fontWeight,
+        };
+      });
+
+    const desktop = await measure();
+    expect(desktop.jobCount, 'experience bullets rendered').toBeGreaterThan(0);
+    expect(desktop.eduCount, 'education rows rendered').toBeGreaterThan(0);
+    expect(desktop.jobMax, 'experience bullets stay inside the 68ch measure').toBeLessThanOrEqual(desktop.jobCap + 1);
+    expect(desktop.jobMax, 'the 68ch cap is active on wide screens').toBeGreaterThan(desktop.jobCap - 2);
+    expect(desktop.eduMax, 'education copy stays inside the 68ch measure').toBeLessThanOrEqual(desktop.eduCap + 1);
+    expect(desktop.jobAlign, 'experience bullets are justified on desktop').toBe('justify');
+    expect(desktop.eduAlign, 'education copy is justified on desktop').toBe('justify');
+    expect(desktop.jobFamily, 'job titles use Newsreader').toContain('Newsreader');
+    expect(desktop.eduFamily, 'education titles use Newsreader').toContain('Newsreader');
+    expect(desktop.jobSize, 'job and education titles share the desktop scale').toBe(desktop.eduSize);
+    expect(desktop.jobWeight, 'job and education titles share the heading weight').toBe(desktop.eduWeight);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(80);
+    const mobile = await measure();
+    expect(mobile.jobMax, 'mobile bullets stay inside the measure').toBeLessThanOrEqual(mobile.jobCap + 1);
+    expect(mobile.eduMax, 'mobile education copy stays inside the measure').toBeLessThanOrEqual(mobile.eduCap + 1);
+    expect(mobile.jobSize, 'job and education titles share the small-screen scale').toBe(mobile.eduSize);
+    expect(mobile.jobSize, 'row headings step down below 1024px').toBeLessThan(desktop.jobSize);
+    expect(mobile.jobAlign, 'mobile prose is left-aligned, not justified').toBe('left');
+    expect(mobile.eduAlign, 'mobile education prose is left-aligned').toBe('left');
+  });
+
+  test('about language rail holds a stable column across EN and FR', async ({ page }) => {
+    await page.setViewportSize({ width: 1265, height: 900 });
+    const widths: Record<string, Record<string, number>> = {};
+    for (const [lang, path] of [['en', '/'], ['fr', '/fr/']] as const) {
+      await page.goto(path);
+      await page.waitForLoadState('networkidle');
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page.locator('.about-langs'), `${lang} languages panel mounted`).toBeAttached();
+      await expect(page.locator('.about-main'), `${lang} about main column mounted`).toBeAttached();
+      widths[lang] = {};
+      for (const width of [1265, 768]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.waitForTimeout(80);
+        const m = await page.evaluate(() => {
+          document.querySelectorAll<HTMLElement>('.section-block').forEach((section) => {
+            section.style.contentVisibility = 'visible';
+          });
+          const rail = document.querySelector('.about-langs')!.getBoundingClientRect();
+          const main = document.querySelector('.about-main')!.getBoundingClientRect();
+          return {
+            rail: rail.width,
+            main: main.width,
+            railLeft: rail.left,
+            mainRight: main.right,
+            overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          };
+        });
+        expect(m.overflow, `${lang} ${width}px: no horizontal overflow`).toBeLessThanOrEqual(0);
+        expect(Math.abs(m.rail - 288), `${lang} ${width}px: language rail is 18rem (${m.rail})`).toBeLessThanOrEqual(1);
+        expect(m.railLeft, `${lang} ${width}px: language rail sits beside the main column`).toBeGreaterThan(m.mainRight - 1);
+        widths[lang]![String(width)] = m.rail;
+        widths[`${lang}Main`] ??= {};
+        widths[`${lang}Main`]![String(width)] = m.main;
+      }
+    }
+    for (const width of ['1265', '768']) {
+      expect(Math.abs(widths.en![width]! - widths.fr![width]!), `rail width matches in EN and FR at ${width}px`).toBeLessThanOrEqual(1);
+      expect(Math.abs(widths.enMain![width]! - widths.frMain![width]!), `main column width matches in EN and FR at ${width}px`).toBeLessThanOrEqual(1);
     }
   });
 });
