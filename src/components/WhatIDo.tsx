@@ -47,7 +47,7 @@ export default function WhatIDo() {
   const { t } = useLang();
   return (
     <Section id="what-i-do" title={t.whatIDo.title} sub={t.whatIDo.sub} variant="lead">
-      <div className="cap-grid mt-6 sm:mt-8">
+      <div className="cap-grid">
         {t.whatIDo.capabilities.map((cap) => (
           <CapabilityCard key={cap.id} cap={cap} card={CARDS[cap.id]} />
         ))}

@@ -141,7 +141,7 @@ export default function Work() {
 
   return (
     <Section id="work" title={t.work.title} sub={t.work.sub} variant="split">
-      <div id="work-grid" className="work-grid work-grid--editorial grid grid-cols-1 gap-4 sm:gap-[22px] mt-6 sm:mt-8">
+      <div id="work-grid" className="work-grid work-grid--editorial grid grid-cols-1 gap-4 sm:gap-[22px]">
         {featuredIds.map((id) => {
           const p = copyFor(id);
           const th = thumbTitle(p);

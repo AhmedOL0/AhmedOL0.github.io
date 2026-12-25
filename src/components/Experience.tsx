@@ -35,7 +35,7 @@ function Timeline({ items }: { items: JobT[] }) {
     };
   }, []);
   return (
-    <div className="timeline-wrap mt-9">
+    <div className="timeline-wrap">
       <ol className="timeline" ref={wrapRef}>
         {items.map((j, i) => (
           <li className="job" key={`${j.org}-${j.when}`}>
@@ -83,7 +83,7 @@ export function Education() {
   const { t } = useLang();
   return (
     <Section id="education" title={t.edu.title} sub={t.edu.sub} variant="stack">
-      <div className="edu-ledger mt-8">
+      <div className="edu-ledger">
         {t.edu.entries.map((e) => (
           <article className="edu-row" key={e.title}>
             <div className="edu-row-year">
