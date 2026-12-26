@@ -696,6 +696,68 @@ test.describe('Editorial rhythm', () => {
     expect(mobile.eduAlign, 'mobile education prose is left-aligned').toBe('left');
   });
 
+  test('hero lede is a roman Newsreader standfirst, left-aligned at every width', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await page.evaluate(() => document.fonts.ready);
+
+    const read = () =>
+      page.evaluate(() => {
+        const full = document.querySelector<HTMLElement>('.lede-full')!;
+        const short = document.querySelector<HTMLElement>('.lede-short')!;
+        const el = getComputedStyle(full).display === 'none' ? short : full;
+        const cs = getComputedStyle(el);
+        const rect = el.getBoundingClientRect();
+        const h1 = document.querySelector<HTMLElement>('.hero-title')!.getBoundingClientRect();
+        const probe = document.createElement('span');
+        probe.style.cssText = `position:absolute;visibility:hidden;white-space:pre;font-family:${cs.fontFamily};font-size:${cs.fontSize};font-weight:${cs.fontWeight};letter-spacing:${cs.letterSpacing};`;
+        probe.textContent = '0'.repeat(46);
+        document.body.appendChild(probe);
+        const measure46 = probe.getBoundingClientRect().width;
+        probe.remove();
+        return {
+          family: cs.fontFamily,
+          style: cs.fontStyle,
+          weight: cs.fontWeight,
+          size: parseFloat(cs.fontSize),
+          lineHeight: parseFloat(cs.lineHeight),
+          align: cs.textAlign,
+          width: rect.width,
+          left: rect.left,
+          h1Left: h1.left,
+          measure46,
+          text: el.textContent ?? '',
+        };
+      });
+
+    const desktop = await read();
+    expect(desktop.family, 'hero lede uses Newsreader, not Inter').toContain('Newsreader');
+    expect(desktop.style, 'hero lede stays roman, not italic').toBe('normal');
+    expect(desktop.weight, 'hero lede sits at text weight below the H1').toBe('400');
+    expect(desktop.size, 'hero lede keeps an editorial standfirst scale').toBeGreaterThanOrEqual(20);
+    expect(desktop.lineHeight / desktop.size, 'standfirst leading stays generous').toBeGreaterThanOrEqual(1.35);
+    expect(desktop.align, 'hero lede is left-aligned, never justified').toBe('left');
+    expect(Math.abs(desktop.left - desktop.h1Left), 'standfirst shares the H1 left edge').toBeLessThanOrEqual(1);
+    expect(desktop.width, 'standfirst stays within its 46ch measure').toBeLessThanOrEqual(desktop.measure46 + 1);
+
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await page.waitForTimeout(100);
+    const laptop = await read();
+    expect(laptop.family).toContain('Newsreader');
+    expect(laptop.style).toBe('normal');
+    expect(laptop.align).toBe('left');
+    expect(laptop.size, 'short-laptop standfirst steps down').toBeLessThan(desktop.size);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(100);
+    const mobile = await read();
+    expect(mobile.text, 'phones use the short lede').toContain('Ahmed Ouarrali');
+    expect(mobile.family).toContain('Newsreader');
+    expect(mobile.style).toBe('normal');
+    expect(mobile.align).toBe('left');
+  });
+
   test('about language rail holds a stable column across EN and FR', async ({ page }) => {
     await page.setViewportSize({ width: 1265, height: 900 });
     const widths: Record<string, Record<string, number>> = {};
