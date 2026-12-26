@@ -271,7 +271,6 @@ function Card({ p, th, projectId, thumb, tags, gallery, onExplore, featured = fa
       <div className={`thumb ${thumb}${gallery.length > 0 ? ' thumb--image thumb--carousel' : ''}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         {gallery.length > 0 ? (
           <>
-            <img className="thumb-bg" src={gallery[shotIndex].src} alt="" aria-hidden="true" loading="lazy" decoding="async" />
             <div className={`thumb-stage is-${image.status}`} aria-busy={image.status === 'loading'}>
               {image.status === 'loading' && <span className="media-skeleton" aria-hidden="true" />}
               {image.status === 'error' ? (

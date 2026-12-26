@@ -758,6 +758,53 @@ test.describe('Editorial rhythm', () => {
     expect(mobile.align).toBe('left');
   });
 
+  test('dock and preview folios stay flat with no frosted blur', async ({ page }) => {
+    await page.setViewportSize({ width: 1265, height: 900 });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator('.thumb--image').first(), 'preview folios mounted').toBeAttached();
+
+    const read = () =>
+      page.evaluate(() => {
+        const cardProbe = document.createElement('div');
+        cardProbe.style.background = 'var(--card)';
+        document.body.appendChild(cardProbe);
+        const cardBg = getComputedStyle(cardProbe).backgroundColor;
+        cardProbe.remove();
+        const dock = document.querySelector<HTMLElement>('.dock')!;
+        const dockStyle = getComputedStyle(dock);
+        const label = document.querySelector<HTMLElement>('.dock-label')!;
+        const labelStyle = getComputedStyle(label);
+        const thumbImages = Array.from(document.querySelectorAll<HTMLElement>('.thumb img'));
+        return {
+          cardBg,
+          dockBg: dockStyle.backgroundColor,
+          dockShadow: dockStyle.boxShadow,
+          dockBackdrop: `${dockStyle.backdropFilter} ${dockStyle.getPropertyValue('-webkit-backdrop-filter')}`,
+          labelBg: labelStyle.backgroundColor,
+          labelBackdrop: `${labelStyle.backdropFilter} ${labelStyle.getPropertyValue('-webkit-backdrop-filter')}`,
+          bleedCount: document.querySelectorAll('.thumb-bg').length,
+          imageThumbCount: document.querySelectorAll('.thumb--image').length,
+          blurredThumbImages: thumbImages.filter((img) => getComputedStyle(img).filter.includes('blur')).length,
+        };
+      });
+
+    const desktop = await read();
+    expect(desktop.imageThumbCount, 'project previews use image folios').toBeGreaterThan(0);
+    expect(desktop.dockBg, 'dock is an opaque card surface').toBe(desktop.cardBg);
+    expect(desktop.dockShadow, 'dock is flat, not lifted').toBe('none');
+    expect(desktop.dockBackdrop, 'dock has no backdrop blur').not.toContain('blur');
+    expect(desktop.bleedCount, 'no blurred screenshot bleed behind thumbnails').toBe(0);
+    expect(desktop.blurredThumbImages, 'preview images are sharp, with no blur filter').toBe(0);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.locator('.dock-label')).toBeVisible();
+    const mobile = await read();
+    expect(mobile.dockBackdrop, 'mobile dock has no backdrop blur').not.toContain('blur');
+    expect(mobile.labelBg, 'mobile dock label is opaque card stock').toBe(mobile.cardBg);
+    expect(mobile.labelBackdrop, 'mobile dock label has no backdrop blur').not.toContain('blur');
+  });
+
   test('about language rail holds a stable column across EN and FR', async ({ page }) => {
     await page.setViewportSize({ width: 1265, height: 900 });
     const widths: Record<string, Record<string, number>> = {};
