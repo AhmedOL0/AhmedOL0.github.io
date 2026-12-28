@@ -191,6 +191,7 @@ export default function Work() {
       <p className="note work-footnote">{t.work.walkthroughNote}</p>
       {openProject !== null && (
         <ProjectDialog
+          key={openProject}
           project={copyFor(openProject)}
           gallery={PROJECT_GALLERIES[openProject]}
           position={openPosition}

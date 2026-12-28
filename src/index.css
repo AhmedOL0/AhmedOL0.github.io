@@ -1299,16 +1299,18 @@ main{overflow-x:clip}
 @media(max-width:640px), (max-height:500px) and (orientation:landscape){
   .hero-block--top{padding-top:calc(80px + env(safe-area-inset-top,0px))}
 }
-/* Tablet single-column heroes: let the availability pill hug its text so it
-   ends before the header cluster instead of running underneath it. */
+/* Tablet single-column heroes: the availability line shares its top band with
+   the fixed language/palette/theme/CV cluster (up to ~342px wide plus its
+   20px inset). Cap it against the hero content width, reserving that cluster
+   plus a clear gap, so wider fallback fonts or longer locales wrap the eyebrow
+   instead of letting it slide underneath the controls. */
 @media(min-width:641px) and (max-width:959px){
   .hero-eyebrow{align-self:flex-start;width:fit-content}
 }
-/* Narrow tablet windows: cap the eyebrow before the right-hand header cluster
-   instead of pushing the whole hero down under it. Between 753 and 959px the
-   label fits on one line once its tracking is tightened. */
-@media(min-width:641px) and (max-width:752px) and (min-height:501px){
-  .hero-eyebrow{max-width:calc(100% - 230px)}
+/* Short landscape windows already push the hero below the header band
+   (padding-top:80px), so only cap the eyebrow at regular tablet heights. */
+@media(min-width:641px) and (max-width:959px) and (min-height:501px){
+  .hero-eyebrow{max-width:calc(100% - 360px)}
 }
 @media(min-width:753px) and (max-width:959px){
   .hero-eyebrow{letter-spacing:.07em}
