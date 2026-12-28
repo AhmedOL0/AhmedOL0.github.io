@@ -493,7 +493,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 @media(max-width:420px){
   section{padding-top:36px;padding-bottom:36px}
   .langsw button{padding:8px 10px;font-size:.68rem;min-height:44px;display:inline-flex;align-items:center}
-  .top-right{right:calc(12px + env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px))}
+  .top-right{right:calc(12px + env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));max-width:calc(100vw - 24px)}
   [dir="rtl"] .top-right{left:calc(12px + env(safe-area-inset-left,0px))}
   .btn{padding:12px 20px;font-size:.82rem;min-height:44px;display:inline-flex;align-items:center}
   #toTop{width:44px;height:44px;bottom:calc(88px + env(safe-area-inset-bottom,0px));right:calc(12px + env(safe-area-inset-right,0px))}
@@ -562,7 +562,8 @@ html.has-magnetic-cursor,html.has-magnetic-cursor a,html.has-magnetic-cursor but
 html.has-magnetic-cursor.has-project-dialog,
 html.has-magnetic-cursor.has-project-dialog *{cursor:none!important}
 html.has-magnetic-cursor.has-project-dialog .project-dialog::backdrop,
-html.has-magnetic-cursor.has-project-dialog .project-lightbox::backdrop{cursor:none}
+html.has-magnetic-cursor.has-project-dialog .project-lightbox::backdrop,
+html.has-magnetic-cursor.has-project-dialog .command-palette::backdrop{cursor:none}
 html.has-project-dialog .magnetic-ring,
 html.has-project-dialog .magnetic-dot{opacity:0!important}
 .dialog-cursor-ring{position:fixed;top:0;left:0;width:36px;height:36px;border:1.5px solid #fff;border-radius:50%;mix-blend-mode:exclusion;pointer-events:none;z-index:9999;opacity:0;transition:opacity .3s,width .25s ease,height .25s ease}
@@ -867,6 +868,50 @@ div.top-right{animation:drop-in .5s ease .2s both;transition:opacity .3s,transfo
 .iconbtn-glass{background:transparent;border:1px solid var(--line)}
 .top-pills-hidden{opacity:0;pointer-events:none;transform:translateY(-12px);transition:opacity .3s,transform .3s;animation:none!important}
 
+/* Command palette: dossier quick index */
+.palette-trigger{border:1px solid var(--line);color:var(--muted);gap:8px;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em}
+.palette-hint{display:none;white-space:nowrap;line-height:1}
+@media(pointer:fine) and (min-width:641px){
+  .palette-trigger{width:auto;padding:0 12px}
+  .palette-hint{display:inline}
+}
+.command-palette{position:fixed;inset:0;margin:auto;width:min(640px,calc(100vw - 32px));max-height:min(72dvh,620px);padding:0;border:0;background:transparent;color:var(--ink);overflow:visible}
+.command-palette::backdrop{background:rgba(8,7,6,.74);backdrop-filter:blur(6px)}
+.command-palette[open]::backdrop{animation:backdrop-in .2s ease both}
+.cp-panel{display:flex;flex-direction:column;max-height:min(72dvh,620px);background:var(--bg);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 32px 100px rgba(0,0,0,.42);overflow:hidden;animation:dialog-in .24s var(--ease-snap) both}
+.cp-search{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line-soft);background:var(--bg);position:relative;z-index:1;transition:border-color .2s}
+.cp-search:focus-within{border-bottom-color:var(--gold)}
+.cp-search-icon{width:18px;height:18px;flex:none;color:var(--gold)}
+.cp-input{flex:1;min-width:0;padding:6px 0;border:0;outline:none;background:transparent;color:var(--ink);font-family:var(--serif);font-size:1.15rem;line-height:1.4}
+.cp-input::placeholder{color:var(--faint);font-style:italic}
+.cp-input:focus-visible{outline:none}
+.cp-close{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;flex:none;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--muted);line-height:1;cursor:pointer;transition:color .2s,border-color .2s}
+.cp-close:hover{color:var(--gold);border-color:var(--gold-deep)}
+.cp-results{overflow-y:auto;overscroll-behavior:contain;padding:4px 0 8px}
+.cp-group{padding:4px 0 2px}
+.cp-group+.cp-group{margin-top:4px;padding-top:7px;border-top:1px solid var(--line-soft)}
+.cp-group-label{margin:6px 18px 4px;font-family:var(--mono);font-size:.58rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.cp-item{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:44px;padding:10px 18px;border:0;border-radius:0;background:transparent;color:var(--muted);font-family:var(--sans);font-size:.9rem;line-height:1.4;text-align:left;text-decoration:none;cursor:pointer}
+.cp-item[aria-selected="true"]{background:var(--bg2)}
+.cp-item[aria-selected="true"] .cp-item-label{color:var(--gold)}
+.cp-item-label{min-width:0;overflow-wrap:anywhere}
+.cp-meta{flex:0 1 auto;max-width:55%;font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;color:var(--faint);text-align:right;overflow-wrap:anywhere}
+.cp-empty{margin:0;padding:28px 18px;font-family:var(--serif);font-style:italic;color:var(--muted)}
+.cp-foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;padding:10px 18px;border-top:1px solid var(--line-soft);background:var(--bg);font-family:var(--mono);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.cp-foot span{display:inline-flex;align-items:center;gap:5px}
+.cp-foot kbd{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;border:1px solid var(--line);border-radius:2px;background:var(--card);font-family:var(--mono);font-size:.58rem;line-height:1;color:var(--muted)}
+.command-palette.is-closing .cp-panel{animation:dialog-out .16s ease both;pointer-events:none}
+.command-palette.is-closing::backdrop{animation:backdrop-out .16s ease both}
+@media(pointer:coarse){.cp-foot{display:none}}
+@media(max-width:640px){
+  .command-palette{width:calc(100vw - 24px);max-height:min(78dvh,560px)}
+  .cp-panel{max-height:min(78dvh,560px)}
+  .cp-search{padding:10px 12px;gap:8px}
+  .cp-group-label{margin-left:14px;margin-right:14px}
+  .cp-item{padding:10px 14px;gap:12px}
+  .cp-foot{padding:9px 14px;gap:8px 12px}
+}
+
 /* Reveal */
 
 section{scroll-margin-top:84px;padding-top:104px;padding-bottom:104px}
@@ -923,12 +968,12 @@ main{overflow-x:clip}
   .dock{transform:translateX(-50%)}
   .send-spinner{animation:none!important}
   .form-success-box svg *,.form-error-box svg *,.form-success-box svg,.copy-btn.is-confirmed::after{animation:none!important}
-  .btn,.card,.tags span,.direct-item,.footer-link,.footer-social-icon,.copy-btn,.cap-card,.cap-toggle,.cap-icon,.cap-spec-label,.thumb-img,.pd-shot-open img,.theme-icon>span{transition:none}
+  .btn,.card,.tags span,.direct-item,.footer-link,.footer-social-icon,.copy-btn,.cap-card,.cap-toggle,.cap-icon,.cap-spec-label,.thumb-img,.pd-shot-open img,.theme-icon>span,.palette-trigger,.cp-close,.cp-search{transition:none}
   .tag-more,.pd-links a,.stack-used a,.cap-aside-link span,.job-marker-dot,.case-notes summary::after,.cv-menu-secondary summary::after{transition:none}
   #toTop,.dock-indicator,.cap-chevron,.cap-details-wrap,.cap-details,.hero-actions .btn,.btn .arr,.timeline-fill{transition:none}
   .thumb-img{animation:none}
   .thumb-nav,.thumb-dot>span{transition:none}
-  .pd-panel,.pl-panel,.project-dialog::backdrop,.project-lightbox::backdrop{animation:none!important}
+  .pd-panel,.pl-panel,.project-dialog::backdrop,.project-lightbox::backdrop,.cp-panel,.command-palette::backdrop{animation:none!important}
   ::view-transition-old(*),::view-transition-new(*){animation:none!important}
   .pd-shot-open:hover img{transform:none}
   .hero-photo-lg img{transition:none}
@@ -1323,7 +1368,7 @@ main{overflow-x:clip}
   *,*::before,*::after{animation:none!important;transition:none!important;text-shadow:none!important}
   .folio-grid,.folio-frame,.grain,#progress,#toTop,.dock,.top-right,.skip-link,
   .magnetic-ring,.magnetic-dot,.dialog-cursor-ring,.dialog-cursor-dot,
-  .below-fold-fallback,.send-spinner,[role="tooltip"],dialog,
+  .below-fold-fallback,.send-spinner,[role="tooltip"],dialog,.command-palette,
   .project-dialog,.project-lightbox,.thumb-nav,.thumb-dots,.thumb-count,
   .media-skeleton,.media-retry,.cap-toggle,.copy-btn,.contact-box form,
   .contact-privacy,.explore-project,.hero-actions,.hero-contact,
