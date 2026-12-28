@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { LANGS, useLang } from '../i18n-data';
+import { paletteShortcut } from '../lib/platform';
 
 function Icon({ d, filled }: { d: string; filled?: boolean }) {
   return (
@@ -19,13 +20,14 @@ const P = {
   briefcase: 'M4 7h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7zM9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2',
   code: 'M16 18l6-6-6-6M8 6l-6 6 6 6',
   mail: 'M4 6h16v12H4zM4 7l8 6 8-6',
+  search: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5l5 5',
   sun: 'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l1.8 1.8M17.3 17.3l1.8 1.8M19.8 4.9l-1.8 1.8M6.3 17.3l-1.8 1.8',
   moon: 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z',
   linkedin: 'M6.5 8.8v12M6.5 5.5v.1M11 20.8v-6.5c0-2 1.6-3.5 3.7-3.5s3.8 1.5 3.8 3.5v6.5M11 8.8v2.7',
   github: 'M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.2-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z',
 };
 
-export function TopPills({ theme, onToggle }: { theme: string; onToggle: () => void }) {
+export function TopPills({ theme, onToggle, onOpenPalette }: { theme: string; onToggle: () => void; onOpenPalette: () => void }) {
   const { lang, setLang, t } = useLang();
   const wrapRef = useRef<HTMLElement>(null);
   const cvRef = useRef<HTMLDetailsElement>(null);
@@ -34,6 +36,7 @@ export function TopPills({ theme, onToggle }: { theme: string; onToggle: () => v
   const [announce, setAnnounce] = useState(false);
   const langAnnounce = announce ? t.nav.langChanged : '';
   const toggleLabel = theme === 'dark' ? t.dock.toggleLight : t.dock.toggleDark;
+  const shortcut = paletteShortcut();
 
   useEffect(() => {
     let last = window.scrollY, raf = 0;
@@ -120,6 +123,11 @@ export function TopPills({ theme, onToggle }: { theme: string; onToggle: () => v
             </button>
           ))}
         </div>
+        <button type="button" onClick={onOpenPalette} aria-label={`${t.palette.open}, ${shortcut.label}`} aria-haspopup="dialog"
+          aria-keyshortcuts={shortcut.aria} data-tip={t.palette.open} className="iconbtn palette-trigger">
+          <Icon d={P.search} />
+          <kbd className="palette-hint" aria-hidden="true">{shortcut.label}</kbd>
+        </button>
         <button onClick={onToggle} aria-label={toggleLabel} data-tip={toggleLabel}
           className="iconbtn iconbtn-glass" style={{ border: '1px solid var(--line)', color: 'var(--muted)' }}>
           <span className="theme-icon" aria-hidden="true">

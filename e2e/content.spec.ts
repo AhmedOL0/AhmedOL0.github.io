@@ -225,6 +225,9 @@ test.describe('Case-study content', () => {
       await expect(stack.locator('tbody th').first()).not.toBeEmpty();
       await page.keyboard.press('Escape');
       await expect(dialog).toBeHidden();
+      // Let the native close event unmount the exited dialog before deep-linking
+      // to the next case study (the close event dispatches asynchronously).
+      await expect(dialog).toHaveCount(0);
     }
   });
 

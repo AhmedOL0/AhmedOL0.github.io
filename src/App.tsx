@@ -1,4 +1,5 @@
-import { Component, lazy, Suspense, useEffect, useRef, type ReactNode } from 'react';
+import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
+import CommandPalette from './components/CommandPalette';
 import Dock, { TopPills } from './components/Dock';
 import Hero from './components/Hero';
 import PrintMasthead from './components/PrintMasthead';
@@ -147,6 +148,47 @@ function Site() {
   const showTop = useBackToTop();
   const active = useActiveSection(STICKY_SECTIONS);
   useHashScroll();
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const pendingPaletteNavRef = useRef<string | null>(null);
+
+  const closePalette = (pendingHash?: string) => {
+    if (pendingHash) pendingPaletteNavRef.current = pendingHash;
+    setPaletteOpen(false);
+  };
+
+  // The palette unmounts when its close animation ends; navigate afterwards so
+  // the scroll lock and focus return have already been cleared.
+  useEffect(() => {
+    if (paletteOpen) return;
+    const target = pendingPaletteNavRef.current;
+    if (!target) return;
+    pendingPaletteNavRef.current = null;
+    if (window.location.hash === target) {
+      if (target.startsWith('#case-')) {
+        window.dispatchEvent(new Event('hashchange'));
+      } else {
+        document.getElementById(target.slice(1))?.scrollIntoView();
+      }
+      return;
+    }
+    window.location.hash = target;
+  }, [paletteOpen]);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.repeat) return;
+      if (!(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey) return;
+      if (event.key.toLowerCase() !== 'k') return;
+      if (paletteOpen) return;
+      if (document.querySelector('dialog[open]')) return;
+      const target = event.target as HTMLElement | null;
+      if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+      event.preventDefault();
+      setPaletteOpen(true);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [paletteOpen]);
 
   return (
     <>
@@ -155,7 +197,7 @@ function Site() {
       <div className="folio-frame" aria-hidden="true" />
       <ProgressBar />
       <div className="grain" aria-hidden="true" />
-      <TopPills theme={theme} onToggle={toggle} />
+      <TopPills theme={theme} onToggle={toggle} onOpenPalette={() => setPaletteOpen(true)} />
       <Dock active={active} />
       <main id="main" tabIndex={-1} className="relative z-[1]">
         <PrintMasthead />
@@ -185,6 +227,9 @@ function Site() {
         ↑
       </button>
       <Footer />
+      {paletteOpen && (
+        <CommandPalette theme={theme} onToggleTheme={toggle} onClose={closePalette} />
+      )}
     </>
   );
 }

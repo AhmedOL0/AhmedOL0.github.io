@@ -64,6 +64,7 @@ type Dict = {
   footer: { top: string; elsewhere: string; explore: string; built: string };
   print: { label: string; name: string; siteLabel: string };
   dock: { home: string; whatIDo: string; work: string; contact: string; lang: string; nav: string; footerNav: string; toggleLight: string; toggleDark: string; resume: string; cvFullStack: string; cvQA: string; linkedin: string; github: string; email: string; backToTop: string };
+  palette: { label: string; open: string; placeholder: string; empty: string; sections: string; projects: string; actions: string; documents: string; copyEmail: string; emailCopied: string; openGithub: string; openLinkedin: string; switchToFr: string; switchToEn: string; results: string; hintMove: string; hintSelect: string; hintClose: string };
   error: { label: string; title: string; sub: string; refresh: string; home: string; still: string };
 };
 
@@ -325,6 +326,13 @@ const en: Dict = {
   footer: { top: 'Top', elsewhere: 'Elsewhere', explore: 'Explore', built: 'Built in Morocco, last updated December 2026, GoatCounter page views + performance/error events, no cookies or ad trackers' },
   print: { label: 'Portfolio dossier', name: 'Ahmed Ouarrali', siteLabel: 'Site' },
   dock: { home: 'Home', whatIDo: 'What I Do', work: 'Work', contact: 'Contact', lang: 'Language', nav: 'Quick navigation', footerNav: 'Footer navigation', toggleLight: 'Switch to light mode', toggleDark: 'Switch to dark mode', resume: 'Résumé', cvFullStack: 'Full-Stack CV', cvQA: 'QA Automation CV', linkedin: 'LinkedIn', github: 'GitHub', email: 'Email', backToTop: 'Back to top' },
+  palette: {
+    label: 'Command palette', open: 'Open command palette', placeholder: 'Search sections, projects and actions',
+    empty: 'No matching results.', sections: 'Sections', projects: 'Projects', actions: 'Actions', documents: 'CV files',
+    copyEmail: 'Copy email address', emailCopied: 'Email copied', openGithub: 'Open GitHub profile', openLinkedin: 'Open LinkedIn profile',
+    switchToFr: 'Switch to French', switchToEn: 'Switch to English', results: 'Results: {count}',
+    hintMove: 'Navigate', hintSelect: 'Select', hintClose: 'Close',
+  },
   error: {
     label: 'Error', title: 'This page hit a problem.',
     sub: 'Reloading usually fixes it. If not, email me and I\'ll take a look.',
@@ -581,6 +589,13 @@ const fr: Dict = {
   footer: { top: 'Haut', elsewhere: 'Ailleurs', explore: 'Explorer', built: 'Construit au Maroc, mis \u00e0 jour en d\u00e9cembre 2026, pages vues + \u00e9v\u00e9nements performance/erreur GoatCounter, pas de cookies ni de traceurs publicitaires' },
   print: { label: 'Dossier de portfolio', name: 'Ahmed Ouarrali', siteLabel: 'Site' },
   dock: { home: 'Accueil', whatIDo: 'Ce que je fais', work: 'Projets', contact: 'Contact', lang: 'Langue', nav: 'Navigation rapide', footerNav: 'Navigation du pied de page', toggleLight: 'Passer en mode clair', toggleDark: 'Passer en mode sombre', resume: 'CV', cvFullStack: 'CV Full-Stack', cvQA: 'CV QA Automatisation', linkedin: 'LinkedIn', github: 'GitHub', email: 'E-mail', backToTop: 'Retour en haut' },
+  palette: {
+    label: 'Palette de commandes', open: 'Ouvrir la palette de commandes', placeholder: 'Rechercher sections, projets et actions',
+    empty: 'Aucun r\u00e9sultat.', sections: 'Sections', projects: 'Projets', actions: 'Actions', documents: 'Fichiers CV',
+    copyEmail: 'Copier l\u2019adresse e-mail', emailCopied: 'E-mail copi\u00e9', openGithub: 'Ouvrir le profil GitHub', openLinkedin: 'Ouvrir le profil LinkedIn',
+    switchToFr: 'Passer en fran\u00e7ais', switchToEn: 'Passer en anglais', results: 'R\u00e9sultats : {count}',
+    hintMove: 'Naviguer', hintSelect: 'S\u00e9lectionner', hintClose: 'Fermer',
+  },
   error: {
     label: 'Erreur', title: 'Cette page a rencontr\u00e9 un probl\u00e8me.',
     sub: 'Rechargez-la, cela r\u00e8gle souvent le cas. Sinon, \u00e9crivez-moi et je regarde.',
