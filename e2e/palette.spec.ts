@@ -70,6 +70,56 @@ test.describe('Command palette', () => {
     await expect(dialog).toBeHidden();
   });
 
+  test('dialog cursor starts at the pointer instead of gliding in from the corner', async ({ page }) => {
+    await gotoHome(page);
+    const finePointer = await page.evaluate(() =>
+      window.matchMedia('(pointer:fine)').matches
+      && !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    );
+    const dialog = await openWithKeyboard(page);
+
+    if (!finePointer) {
+      await expect(dialog.locator('.dialog-cursor-ring')).toHaveCSS('opacity', '0');
+      await expect(dialog.locator('.dialog-cursor-dot')).toHaveCSS('opacity', '0');
+      return;
+    }
+
+    const center = async (selector: string) => page.locator(selector).evaluate((el) => {
+      const rect = el.getBoundingClientRect();
+      return {
+        x: rect.x + rect.width / 2,
+        y: rect.y + rect.height / 2,
+        opacity: getComputedStyle(el).opacity,
+      };
+    });
+
+    // With no remembered pointer, the first movement snaps to it.
+    await page.mouse.move(480, 260);
+    const firstRing = await center('.dialog-cursor-ring');
+    const firstDot = await center('.dialog-cursor-dot');
+    expect(Math.abs(firstRing.x - 480)).toBeLessThan(2);
+    expect(Math.abs(firstRing.y - 260)).toBeLessThan(2);
+    expect(Math.abs(firstDot.x - 480)).toBeLessThan(2);
+    expect(Math.abs(firstDot.y - 260)).toBeLessThan(2);
+    expect(firstRing.opacity).toBe('1');
+    expect(firstDot.opacity).toBe('1');
+
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+
+    // Reopening with a known pointer seeds the cursor at that point.
+    await page.mouse.move(840, 520);
+    await openWithKeyboard(page);
+    const seededRing = await center('.dialog-cursor-ring');
+    const seededDot = await center('.dialog-cursor-dot');
+    expect(Math.abs(seededRing.x - 840)).toBeLessThan(2);
+    expect(Math.abs(seededRing.y - 520)).toBeLessThan(2);
+    expect(Math.abs(seededDot.x - 840)).toBeLessThan(2);
+    expect(Math.abs(seededDot.y - 520)).toBeLessThan(2);
+    expect(seededRing.opacity).toBe('1');
+    expect(seededDot.opacity).toBe('1');
+  });
+
   test('Escape, close button, and backdrop dismiss; focus returns to the trigger', async ({ page }) => {
     await gotoHome(page);
     const trigger = page.locator(TRIGGER);

@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import { forgetPointer, rememberPointer } from '../lib/pointer';
 
 const RING = 36;
 const FOLLOW = 0.32;
@@ -25,6 +26,7 @@ export default function MagneticCursor({ children }: { children: ReactNode }) {
     let lastCache = 0;
     let size = RING;
     let grown = false;
+    let hasPointer = false;
     let targets: HTMLElement[] = [];
     // Cached geometry: avoids getBoundingClientRect() on every rAF (forced reflow).
     // Refreshed on scroll/resize + every 1200ms, which is plenty for a cursor effect.
@@ -60,12 +62,20 @@ export default function MagneticCursor({ children }: { children: ReactNode }) {
     cache();
 
     const onMove = (e: MouseEvent) => {
+      rememberPointer(e.clientX, e.clientY);
+      if (!hasPointer) {
+        hasPointer = true;
+        rx = dx = e.clientX;
+        ry = dy = e.clientY;
+      }
       wake();
       mx = e.clientX;
       my = e.clientY;
       if (performance.now() - lastCache > 1200) cache();
     };
     const onLeave = () => {
+      forgetPointer();
+      hasPointer = false;
       mx = -100; my = -100;
       cancelAnimationFrame(raf);
       raf = 0;
