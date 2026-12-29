@@ -305,9 +305,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   .work-grid{grid-template-columns:repeat(12,minmax(0,1fr))}
   .work-grid > .card{grid-column:span 6}
   .work-grid > .card--featured{grid-column:1/-1;display:grid;grid-template-columns:1.12fr .88fr}
-  .work-grid--editorial > .card--wide{grid-column:1/8}
-  .work-grid--editorial > .card--narrow{grid-column:8/-1}
-  .work-grid--editorial > .work-group-label--side{grid-column:8/-1;align-self:end}
+  /* The wide card spans the side label row and the narrow card row so both
+     cards stay side by side without leaving an empty column under either. */
+  .work-grid--editorial > .card--wide{grid-column:1/8;grid-row:3 / span 2}
+  .work-grid--editorial > .card--narrow{grid-column:8/-1;grid-row:4}
+  .work-grid--editorial > .work-group-label--side{grid-column:8/-1;grid-row:3;align-self:end}
   .card--featured .thumb{aspect-ratio:auto;min-height:420px;border-bottom:0;border-right:1px solid var(--line)}
   .card--featured .thumb-stage{inset:24px 58px 50px}
   .card--featured .body{padding:28px 30px 26px;justify-content:center}

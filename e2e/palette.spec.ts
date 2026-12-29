@@ -118,6 +118,15 @@ test.describe('Command palette', () => {
     expect(Math.abs(seededDot.y - 520)).toBeLessThan(2);
     expect(seededRing.opacity).toBe('1');
     expect(seededDot.opacity).toBe('1');
+
+    // Subsequent movement tracks the pointer without trailing behind it.
+    await page.mouse.move(600, 320);
+    const movedRing = await center('.dialog-cursor-ring');
+    const movedDot = await center('.dialog-cursor-dot');
+    expect(Math.abs(movedRing.x - 600)).toBeLessThan(2);
+    expect(Math.abs(movedRing.y - 320)).toBeLessThan(2);
+    expect(Math.abs(movedDot.x - 600)).toBeLessThan(2);
+    expect(Math.abs(movedDot.y - 320)).toBeLessThan(2);
   });
 
   test('Escape, close button, and backdrop dismiss; focus returns to the trigger', async ({ page }) => {

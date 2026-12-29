@@ -93,13 +93,17 @@ test.describe('Selected work grouping', () => {
     expect(layout.procure.left).toBeGreaterThanOrEqual(layout.grid.left - 1);
     expect(layout.campus.left, 'narrow card sits in the right columns').toBeGreaterThan(layout.procure.right);
     expect(layout.campus.width).toBeLessThan(layout.procure.width);
-    expect(layout.campus.top, 'narrow card drops below the wide card and its label').toBeGreaterThan(layout.procure.bottom);
+    expect(layout.campus.top, 'narrow card stays beside the wide card').toBeLessThan(layout.procure.bottom);
+    expect(Math.abs(layout.campus.bottom - layout.procure.bottom), 'both cards share the bottom edge').toBeLessThanOrEqual(2);
+    expect(Math.abs(layout.grid.bottom - Math.max(layout.procure.bottom, layout.campus.bottom)), 'no empty row below the cards').toBeLessThanOrEqual(1);
     expect(layout.labels[0]!.width, 'first label spans the grid row').toBeGreaterThan(layout.grid.width * 0.95);
     expect(layout.labels[0]!.bottom).toBeLessThanOrEqual(layout.odem.top + 1);
     expect(layout.labels[1]!.cls).toContain('work-group-label--side');
     expect(layout.labels[1]!.left, 'side label shares the narrow card column').toBeGreaterThan(layout.procure.right);
     expect(layout.labels[1]!.right).toBeLessThanOrEqual(layout.campus.right + 1);
     expect(layout.labels[1]!.bottom).toBeLessThanOrEqual(layout.campus.top);
+    expect(layout.labels[1]!.top, 'side label sits above the narrow card beside the wide card').toBeGreaterThanOrEqual(layout.procure.top - 1);
+    expect(layout.labels[1]!.top, 'side label stays near the top of the card row').toBeLessThan(layout.campus.top - 20);
   });
 
   test('By stack regroups the other projects while cards keep their expanded state', async ({ page }) => {
