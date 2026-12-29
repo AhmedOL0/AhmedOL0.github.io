@@ -402,6 +402,8 @@ test.describe('Case-study content', () => {
     await expect(btn).toHaveClass(/is-confirmed/);
     const pulse = await btn.evaluate((el) => getComputedStyle(el, '::after').animationName);
     expect(pulse).toBe('confirm-pulse');
+    const mailBox = await page.locator('#contact a.direct-link[href^="mailto:"]').boundingBox();
+    expect(Math.round(mailBox!.height), 'email link keeps a 44px tap target').toBeGreaterThanOrEqual(44);
     const privacy = (await page.locator('.contact-privacy').textContent()) ?? '';
     expect(privacy).toContain('GoatCounter');
     expect(privacy).toContain('performance/error');
@@ -435,6 +437,31 @@ test.describe('Case-study content', () => {
     for (const word of ['delve', 'tapestry', 'seamless', 'cutting-edge', 'cutting edge', 'game-changer', 'nestled', 'vibrant', 'elevate', 'supercharge']) {
       expect(text.toLowerCase(), `no hype word "${word}"`).not.toContain(word);
     }
+
+    // Visible copy is already dash-free; the decorative marks that sit before
+    // or between words must not imitate a dash either.
+    const glyphs = await page.evaluate(() => {
+      const pseudo = (selector: string, which: '::before' | '::after') => {
+        const el = document.querySelector(selector);
+        if (!el) return null;
+        const cs = getComputedStyle(el, which);
+        return { content: cs.content, width: cs.width, height: cs.height };
+      };
+      const tags = document.querySelector('.tags');
+      return {
+        tagRule: pseudo('.tags span', '::after'),
+        tagGap: tags ? getComputedStyle(tags).columnGap : null,
+        highlightLead: pseudo('.eh-label', '::before'),
+        whenLead: pseudo('.job .when', '::before'),
+        bullet: pseudo('.job li', '::before'),
+      };
+    });
+    expect(glyphs.tagRule?.content, 'card tags use space, not a dash tick').toBe('none');
+    expect(parseFloat(glyphs.tagGap ?? '0'), 'card tags keep clear column spacing').toBeGreaterThanOrEqual(12);
+    expect(glyphs.highlightLead?.content, 'engineering label has no leading dash').toBe('none');
+    expect(glyphs.whenLead?.content, 'dateline has no leading dash').toBe('none');
+    expect(glyphs.bullet?.content, 'job bullets draw a shape').toBe('""');
+    expect(glyphs.bullet?.width, 'job bullet is a diamond, not a 1px dash').toBe(glyphs.bullet?.height);
   });
 
   test('French mode leaks no untranslated copy', async ({ page }) => {

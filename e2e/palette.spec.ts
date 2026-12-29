@@ -165,6 +165,15 @@ test.describe('Command palette', () => {
     const frDialog = await openWithKeyboard(page);
     await frDialog.locator('.cp-input').fill('selectionnes');
     await expect(frDialog.locator('.cp-item-label .cp-mark')).toHaveText(['s\u00e9lectionn\u00e9s']);
+
+    // On phone widths the panel fills the 12px gutter instead of being
+    // clamped inward by the dialog UA max-width.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(80);
+    const phoneBox = await frDialog.boundingBox();
+    expect(phoneBox!.width, 'phone panel fills the 12px gutter').toBeGreaterThanOrEqual(360);
+    expect(phoneBox!.x).toBeGreaterThanOrEqual(8);
+    expect(phoneBox!.x + phoneBox!.width).toBeLessThanOrEqual(382);
   });
 
   test('Escape, close button, and backdrop dismiss; focus returns to the trigger', async ({ page }) => {

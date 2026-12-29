@@ -212,6 +212,39 @@ test.describe('Selected work grouping', () => {
       const overflow = await page.evaluate(() =>
         document.documentElement.scrollWidth > document.documentElement.clientWidth);
       expect(overflow, `no horizontal overflow at ${width}px`).toBe(false);
+
+      const control = await page.evaluate(() => {
+        const group = document.querySelector<HTMLElement>('#work .work-grouping')!;
+        const label = group.querySelector<HTMLElement>('.work-grouping-label')!;
+        const tabs = Array.from(group.querySelectorAll<HTMLElement>('.work-group-tab'));
+        const rect = (el: HTMLElement) => el.getBoundingClientRect();
+        const labelRule = getComputedStyle(label, '::after');
+        return {
+          groupWidth: rect(group).width,
+          labelRect: { left: rect(label).left, right: rect(label).right, bottom: rect(label).bottom },
+          labelRuleContent: labelRule.content,
+          labelRuleHeight: labelRule.height,
+          tabs: tabs.map((tab) => {
+            const box = rect(tab);
+            return { left: box.left, right: box.right, top: box.top, width: box.width, justify: getComputedStyle(tab).justifyContent };
+          }),
+        };
+      });
+      if (width <= 640) {
+        expect(control.labelRect.left, `mobile label left-aligned at ${width}px`).toBeCloseTo(8, 0);
+        expect(control.labelRect.right - control.labelRect.left, `mobile label spans the row at ${width}px`).toBeCloseTo(control.groupWidth, 0);
+        expect(control.labelRuleContent, `mobile label trails a hairline at ${width}px`).not.toBe('none');
+        expect(control.labelRuleHeight).toBe('1px');
+        const [stack, problem] = control.tabs;
+        expect(stack.top, `tabs share one row on mobile at ${width}px`).toBeCloseTo(problem.top, 0);
+        expect(stack.top, `label sits above the tabs at ${width}px`).toBeGreaterThanOrEqual(control.labelRect.bottom - 1);
+        expect(Math.abs(stack.width - problem.width), `tabs split the row evenly at ${width}px`).toBeLessThanOrEqual(1);
+        expect(stack.width, `tabs share the full row at ${width}px`).toBeGreaterThan(control.groupWidth * 0.48);
+        for (const tab of control.tabs) expect(tab.justify, `tab label centered at ${width}px`).toBe('center');
+      } else {
+        expect(control.tabs[0].left, `desktop tabs stay inline beside the label at ${width}px`).toBeLessThan(control.labelRect.right + 30);
+        expect(control.tabs[0].top, `desktop tabs stay on the label row at ${width}px`).toBeLessThan(control.labelRect.bottom);
+      }
     }
   });
 
