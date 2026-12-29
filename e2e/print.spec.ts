@@ -70,9 +70,49 @@ test.describe('Print dossier', () => {
     for (const selector of [
       '.dock', '.top-right', 'footer.footer-block', '.contact-box form',
       '.grain', '.hero-actions', '.folio-frame', '.explore-project',
+      '.work-controls',
     ]) {
       await expect(page.locator(selector).first()).toBeHidden();
     }
+  });
+
+  test('print forces default problem grouping and restores the screen choice', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForSelector('#contact');
+    const gridLabels = page.locator('.work-grid > .work-group-label');
+    const otherLabels = page.locator('.work-other-list > .work-group-label');
+    const stack = page.locator('.work-grouping').getByRole('button', { name: 'By stack' });
+
+    await expect(page.locator('.work-group-tab')).toHaveCount(2);
+    await stack.click();
+    await expect(stack).toHaveAttribute('aria-pressed', 'true');
+    await expect(gridLabels).toHaveText(['Java / Spring Boot', 'Flutter / Firebase']);
+
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.locator('.work-controls')).toBeHidden();
+    await expect(gridLabels).toHaveText([
+      'Correctness under concurrency',
+      'Fragmented information and workflows',
+    ]);
+    await expect(otherLabels).toHaveText([
+      'Correctness under concurrency',
+      'Fragmented information and workflows',
+      'Dense course PDFs',
+      'Manual production-line counting',
+    ]);
+    await expect(page.locator('.work-other-row').first()).toHaveAttribute('id', 'work-medical');
+    await expect(page.locator('.work-grid > .card')).toHaveCount(3);
+    await expect(page.locator('.card-print-url')).toHaveText([
+      'https://ahmedol0.github.io/work/odemlab/',
+      'https://ahmedol0.github.io/work/procureflow/',
+      'https://ahmedol0.github.io/work/smart-campus/',
+    ]);
+
+    await page.emulateMedia({ media: 'screen' });
+    await expect(page.locator('.work-controls')).toBeVisible();
+    await expect(stack).toHaveAttribute('aria-pressed', 'true');
+    await expect(gridLabels).toHaveText(['Java / Spring Boot', 'Flutter / Firebase']);
+    await expect(page.locator('.work-other-row').first()).toHaveAttribute('id', 'work-fittrack');
   });
 
   test('print expands case notes and other projects with canonical URLs', async ({ page }) => {
@@ -114,6 +154,17 @@ test.describe('Print dossier', () => {
       .toHaveText('https://ahmedol0.github.io/fr/work/odemlab/');
     await expect(page.locator('.work-other-path').first())
       .toHaveText('https://ahmedol0.github.io/fr/work/medicare/');
+    await expect(page.locator('.work-controls')).toBeHidden();
+    await expect(page.locator('.work-grid > .work-group-label')).toHaveText([
+      'Justesse sous concurrence',
+      'Informations et parcours dispersés',
+    ]);
+    await expect(page.locator('.work-other-list > .work-group-label')).toHaveText([
+      'Justesse sous concurrence',
+      'Informations et parcours dispersés',
+      'PDF de cours denses',
+      'Comptage manuel sur ligne de production',
+    ]);
   });
 
   test('print exports a bounded A4 PDF without horizontal overflow', async ({ page, browserName }) => {

@@ -31,6 +31,8 @@ export type JobT = { when: string; title: string; org: string; where?: string; p
 type EduT = { years: string; title: string; school: string; desc: string; level: string };
 
 export type CapabilityId = 'backend-ui' | 'workflows' | 'testing' | 'localization' | 'odemlab';
+export type WorkGroupMode = 'stack' | 'problem';
+export type WorkGroupKey = 'java-spring' | 'php-mysql' | 'flutter-firebase' | 'python-nlp' | 'esp8266-php' | 'concurrency' | 'fragmented' | 'course-pdfs' | 'line-counting';
 type Capability = { id: CapabilityId; title: string; desc: string; details: string };
 type TechCategory = { name: string; items: string[]; usedIn: { label: string; href: string }[] };
 
@@ -44,7 +46,7 @@ type Dict = {
     title: string; sub: string; showDetails: string; showLess: string; proofStack: string; capabilities: Capability[];
     odemlabAside: { ariaLabel: string; kicker: string; title: string; atLabel: string; atValue: string; teamLabel: string; teamValue: string; stackLabel: string; stackValue: string; linkLabel: string; noteLabel: string };
   };
-  work: { title: string; sub: string; featured: string; otherTitle: string; showLess: string; showFewer: string; showMoreTags: string; walkthroughNote: string; notesSummary: string; problemLabel: string; approachLabel: string; outcomeLabel: string; decisionsLabel: string; differentlyLabel: string; stackLabel: string; stackAreaLabel: string; stackToolsLabel: string; caseStudyFacts: string; roleLabel: string; architectureLabel: string; qualityLabel: string; explore: string; close: string; discuss: string; screensLabel: string; galleryNote: string; previousProject: string; nextProject: string; previousScreen: string; nextScreen: string; enlarge: string; imageUnavailable: string; retryImage: string; projects: Record<ProjectId, ProjectT> };
+  work: { title: string; sub: string; featured: string; otherTitle: string; groupByLabel: string; groupStack: string; groupProblem: string; groups: Record<WorkGroupKey, string>; showLess: string; showFewer: string; showMoreTags: string; walkthroughNote: string; notesSummary: string; problemLabel: string; approachLabel: string; outcomeLabel: string; decisionsLabel: string; differentlyLabel: string; stackLabel: string; stackAreaLabel: string; stackToolsLabel: string; caseStudyFacts: string; roleLabel: string; architectureLabel: string; qualityLabel: string; explore: string; close: string; discuss: string; screensLabel: string; galleryNote: string; previousProject: string; nextProject: string; previousScreen: string; nextScreen: string; enlarge: string; imageUnavailable: string; retryImage: string; projects: Record<ProjectId, ProjectT> };
   exp: { title: string; sub: string; latest: string; jobs: JobT[] };
   edu: { title: string; sub: string; entries: EduT[] };
   behind: { title: string; sub: string; layerLabel: string; stackLabel: string; usedInLabel: string; categories: TechCategory[] };
@@ -129,6 +131,12 @@ const en: Dict = {
     title: 'Selected work',
     sub: 'Projects I can walk you through. Three detailed case studies, plus four shorter project pages.',
     featured: 'Featured case study', otherTitle: 'More projects',
+    groupByLabel: 'Group selected work by', groupStack: 'By stack', groupProblem: 'By problem',
+    groups: {
+      'java-spring': 'Java / Spring Boot', 'php-mysql': 'PHP / MySQL', 'flutter-firebase': 'Flutter / Firebase', 'python-nlp': 'Python / NLP',
+      'esp8266-php': 'ESP8266 / PHP dashboard',
+      concurrency: 'Correctness under concurrency', fragmented: 'Fragmented information and workflows', 'course-pdfs': 'Dense course PDFs', 'line-counting': 'Manual production-line counting',
+    },
     showLess: 'show less', showFewer: 'Show fewer tags', showMoreTags: 'Show {count} more tags',
     walkthroughNote: 'Some of this work is private. I\'m happy to walk through the code, the screens or the trade-offs on a call.',
     notesSummary: 'Technical notes', problemLabel: 'Problem', approachLabel: 'Approach', outcomeLabel: 'What shipped', decisionsLabel: 'Choices', differentlyLabel: 'What I\'d do differently',
@@ -392,6 +400,12 @@ const fr: Dict = {
     title: 'Projets s\u00e9lectionn\u00e9s',
     sub: 'Des projets que je peux vous expliquer. Trois \u00e9tudes de cas d\u00e9taill\u00e9es, et quatre projets pr\u00e9sent\u00e9s plus bri\u00e8vement.',
     featured: '\u00c9tude de cas \u00e0 la une', otherTitle: 'Autres projets',
+    groupByLabel: 'Grouper les projets par', groupStack: 'Par stack', groupProblem: 'Par probl\u00e8me',
+    groups: {
+      'java-spring': 'Java / Spring Boot', 'php-mysql': 'PHP / MySQL', 'flutter-firebase': 'Flutter / Firebase', 'python-nlp': 'Python / NLP',
+      'esp8266-php': 'ESP8266 / tableau de bord PHP',
+      concurrency: 'Justesse sous concurrence', fragmented: 'Informations et parcours dispers\u00e9s', 'course-pdfs': 'PDF de cours denses', 'line-counting': 'Comptage manuel sur ligne de production',
+    },
     showLess: 'voir moins', showFewer: 'Afficher moins', showMoreTags: 'Afficher {count} autres tags',
     walkthroughNote: 'Une partie de ce travail est priv\u00e9e. Je peux vous montrer le code, les \u00e9crans ou les choix techniques lors d\u2019un appel.',
     notesSummary: 'Notes techniques', problemLabel: 'Probl\u00e8me', approachLabel: 'Approche', outcomeLabel: 'Ce qui a \u00e9t\u00e9 livr\u00e9', decisionsLabel: 'Mes choix', differentlyLabel: 'Ce que je ferais autrement',
@@ -626,6 +640,19 @@ export const PROJECT_CONFIG: Record<ProjectId, ProjectConfig> = {
   campus: { id: 'campus', anchor: 'campus', caseSlug: 'smart-campus', featured: true },
   sum: { id: 'sum', anchor: 'summarizer', caseSlug: 'smart-summarizer', featured: false },
   iot: { id: 'iot', anchor: 'iot', caseSlug: 'iot', featured: false },
+};
+
+// Two factual grouping lenses for Selected work: the stack each project is
+// built on, and the problem its case study opens with. Group order follows
+// first appearance in PROJECT_IDS; labels live in t.work.groups.
+export const PROJECT_GROUPS: Record<ProjectId, Record<WorkGroupMode, WorkGroupKey>> = {
+  odemlab: { stack: 'java-spring', problem: 'concurrency' },
+  procure: { stack: 'java-spring', problem: 'concurrency' },
+  med: { stack: 'php-mysql', problem: 'concurrency' },
+  fit: { stack: 'java-spring', problem: 'fragmented' },
+  campus: { stack: 'flutter-firebase', problem: 'fragmented' },
+  sum: { stack: 'python-nlp', problem: 'course-pdfs' },
+  iot: { stack: 'esp8266-php', problem: 'line-counting' },
 };
 
 export const PROJECT_TAGS: Record<ProjectId, string[]> = {
