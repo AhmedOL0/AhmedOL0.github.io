@@ -16,7 +16,7 @@
   <a href="https://github.com/AhmedOL0/AhmedOL0.github.io/actions/workflows/deploy.yml"><img src="https://github.com/AhmedOL0/AhmedOL0.github.io/actions/workflows/deploy.yml/badge.svg" alt="Deploy status"></a>
   <img src="https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white" alt="React 19">
   <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript strict">
-  <img src="https://img.shields.io/badge/Playwright-800_checks-2EAD33?style=flat-square&logo=playwright&logoColor=white" alt="800 Playwright checks">
+  <img src="https://img.shields.io/badge/Playwright-832_checks-2EAD33?style=flat-square&logo=playwright&logoColor=white" alt="832 Playwright checks">
 </p>
 
 <p align="center">
@@ -32,7 +32,7 @@ I'm Ahmed, a full-stack engineer focused on Java and Spring Boot. I build and te
 
 This repository is the source of my portfolio. It is not just a landing page: it is a set of engineering case studies, with role, architecture, testing evidence and trade-offs where the project supports them.
 
-> `EN / FR` · `dark / light` · `3 detailed case studies` · `4 other projects` · `800 Playwright checks` · `4 browser profiles` · `cookie-less analytics`
+> `EN / FR` · `dark / light` · `3 detailed case studies` · `4 other projects` · `832 Playwright checks` · `4 browser profiles` · `cookie-less analytics`
 
 ## What makes it different
 
@@ -41,7 +41,8 @@ This repository is the source of my portfolio. It is not just a landing page: it
 - **Crawlable without JavaScript**: a semantic static summary lives in `#root` with the name, projects, contact and CV links. A raw-HTML test protects it; React then replaces it with the interactive app.
 - **Bilingual and accessible by construction**: one typed EN/FR copy source, synchronized `lang` and title, a French copy-leak test, skip link, focus states, reduced motion, 44 px primary controls (compact dock icons at 320 px) and layouts from 320px to desktop.
 - **Keyboard command palette**: the header search trigger or `Ctrl K` / `⌘K` opens a native dialog that searches all 8 sections, 7 projects, copy-email / profile / language / theme actions and the 4 CV files with accent-insensitive filtering, arrow/Home/End/Enter navigation, a polite result announcement and localized EN/FR labels. It is keyboard-trapped, returns focus on close, prints hidden and adds no runtime dependency.
-- **The test suite is part of the product**: 800 checks across Chromium, Firefox, WebKit and mobile Chrome cover content, accessibility (including axe-core serious/critical scans in light and dark), keyboard navigation, responsive layout, SEO, security headers, print dossier, case-study screenshot viewer and mobile journeys. CI runs the Chromium suite; the four-profile suite runs locally before shipping (2 Chromium-only PDF checks skip on Firefox and WebKit).
+- **Two-lens selected work**: a hairline underline toggle switches the same projects between By problem (default) and By stack, using EN/FR `aria-pressed` buttons with 44px targets and keyboard support. Ruled group labels sit inside the grid and the other-projects list; the full-width lead and 7/5 editorial spans stay intact, cards keep their expanded/selected state when regrouped, and print always uses the default problem grouping with the toggle hidden before restoring the screen choice.
+- **The test suite is part of the product**: 832 checks across Chromium, Firefox, WebKit and mobile Chrome cover content, accessibility (including axe-core serious/critical scans in light and dark), keyboard navigation, responsive layout, SEO, security headers, print dossier, case-study screenshot viewer and mobile journeys. CI runs the Chromium suite; the four-profile suite runs locally before shipping (2 Chromium-only PDF checks skip on Firefox and WebKit).
 - **No UI component library**: only React, React DOM and web-vitals at runtime. Tailwind CSS v4 compiles the utilities; the editorial layer is hand-written in `src/index.css`.
 
 ## Case studies
@@ -62,7 +63,7 @@ ProcureFlow's v0.1.0 is the tagged, unsigned release candidate (29 November 2026
 | --- | --- | --- |
 | Build | `tsc -b` and Vite production build | Pass |
 | Lint | oxlint | Clean |
-| E2E | Playwright across 4 profiles locally; Chromium in CI | 800 checks local (798 passed, 2 Chromium-only PDF checks skipped on Firefox/WebKit) |
+| E2E | Playwright across 4 profiles locally; Chromium in CI | 832 checks local (830 passed, 2 Chromium-only PDF checks skipped on Firefox/WebKit) |
 | Axe | Serious/critical WCAG violations, light + dark + CV menu + open command palette | 0 |
 | Lighthouse | Local run, desktop preset (2026-12-06) | 100/100/100/100 |
 | Lighthouse | Local run, mobile simulated, EN (2026-12-06) | 94/100/100/100 |
@@ -110,7 +111,7 @@ npx playwright test --workers=4
 - **Quality is a layer, not a footnote**: the stack has a dedicated Quality row (Playwright, JUnit 5, Testcontainers, ArchUnit, axe-core), and the OdemLab note names what the tests did not cover.
 - **The architecture note has a companion gaps note**: `/work/odemlab/engineering-gaps/` records the closed contract gap (TypeScript API types generated from OpenAPI schemas, 52 DTOs, CI drift check), the ArchUnit layer/module blind spot, and Redis as shared state.
 - **ProcureFlow names its release gates**: the case study says what I would close earlier (login throttling, invite-gated joins, backup/restore) and links the release readiness checklist.
-- **Asymmetric Work grid, curated hierarchy**: the lead project spans the full grid, the next two alternate 7/5 spans, and the other four projects sit in a compact disclosure. No filters, no equal-weight grid.
+- **Asymmetric Work grid, curated hierarchy**: the lead project spans the full grid, the next two alternate 7/5 spans, and the other four projects sit in a compact disclosure. No multi-select filters, no equal-weight grid: a two-state By problem / By stack lens regroups the same cards and rows under ruled labels while keeping the editorial spans.
 - **Static French route and dedicated notes, no client router**: `/fr/` is a build-time French entry with French meta and a French no-JS fallback; the language toggle updates the URL. All seven projects have standalone case-study pages with hreflang. The SPA keeps one entry and code-splits below-fold sections.
 - **One typed copy source**: `src/i18n-data.ts` drives the entire page. The language switch updates copy, `lang` and the document title; a test catches untranslated French.
 - **Custom editorial layer instead of a component library**: fewer runtime dependencies and full control over responsive layout, focus states and the editorial visual language. The token and component contract is documented in [`DESIGN.md`](DESIGN.md).
@@ -131,7 +132,7 @@ src/
   hooks.ts        theme View Transition, dialog exit, progress, active section, hash scroll, image state
   analytics.ts    GoatCounter events and web-vitals (idle-loaded)
   index.css       tokens, layout and the editorial styling layer
-e2e/              Playwright specs (accessibility, content, mobile, navigation, notes, palette, performance, print, responsive, security, SEO)
+e2e/              Playwright specs (accessibility, content, mobile, navigation, notes, palette, performance, print, responsive, security, SEO, work-grouping)
 public/           fonts, portraits, four CVs, static case-study pages and viewer script, portfolio.json, llms.txt, manifest
 DESIGN.md         token, typography, motion and component contract
 scripts/          OG image and README banner generators

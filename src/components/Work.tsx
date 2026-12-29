@@ -1,13 +1,28 @@
-import { useEffect, useRef, useState, type ReactNode, type TouchEvent } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode, type TouchEvent } from 'react';
 import Section from './Section';
 import ProjectDialog from './ProjectDialog';
 import UiIcon from './UiIcon';
 import { useImageStatus } from '../hooks';
 import { useLang } from '../i18n-data';
-import { PROJECT_CONFIG, PROJECT_GALLERIES, PROJECT_IDS, PROJECT_TAGS, PROJECT_THUMBS, thumbTitle, type ProjectGalleryImageT, type ProjectId } from '../i18n-data';
+import { PROJECT_CONFIG, PROJECT_GALLERIES, PROJECT_GROUPS, PROJECT_IDS, PROJECT_TAGS, PROJECT_THUMBS, thumbTitle, type ProjectGalleryImageT, type ProjectId, type WorkGroupKey, type WorkGroupMode } from '../i18n-data';
 import { SITE_ORIGIN } from '../lib/site';
 
 const isExternal = (href: string) => /^https?:\/\//.test(href);
+const DEFAULT_GROUP_MODE: WorkGroupMode = 'problem';
+const GROUP_MODES: WorkGroupMode[] = ['stack', 'problem'];
+
+// Keep group order anchored to PROJECT_IDS (not to the surface being rendered),
+// then keep each project's existing relative order inside its group.
+function groupedProjects(ids: ProjectId[], mode: WorkGroupMode): { key: WorkGroupKey; ids: ProjectId[] }[] {
+  const order: WorkGroupKey[] = [];
+  for (const id of PROJECT_IDS) {
+    const key = PROJECT_GROUPS[id][mode];
+    if (!order.includes(key)) order.push(key);
+  }
+  return order
+    .map((key) => ({ key, ids: ids.filter((id) => PROJECT_GROUPS[id][mode] === key) }))
+    .filter((group) => group.ids.length > 0);
+}
 
 // Readable line icons: one per project, drawn in the thumb's dossier language.
 // Decorative only (aria-hidden at render site).
@@ -32,9 +47,14 @@ function ThumbMotif({ id }: { id: ProjectId }) {
 export default function Work() {
   const { t } = useLang();
   const [openProject, setOpenProject] = useState<ProjectId | null>(null);
+  const [groupMode, setGroupMode] = useState<WorkGroupMode>(DEFAULT_GROUP_MODE);
+  const groupLabelId = useId();
+  const savedGroupModeRef = useRef<WorkGroupMode | null>(null);
   const fromPageRef = useRef(false);
   const featuredIds = PROJECT_IDS.filter((id) => PROJECT_CONFIG[id].featured);
   const otherIds = PROJECT_IDS.filter((id) => !PROJECT_CONFIG[id].featured);
+  const featuredGroups = groupedProjects(featuredIds, groupMode);
+  const otherGroups = groupedProjects(otherIds, groupMode);
   const galleryOrder = PROJECT_IDS.filter((id) => PROJECT_GALLERIES[id].length > 0);
   const openPosition = openProject === null ? -1 : galleryOrder.indexOf(openProject);
   const copyFor = (id: ProjectId) => t.work.projects[id];
@@ -117,12 +137,23 @@ export default function Work() {
         img.loading = 'eager';
         eager.add(img);
       });
+      // Paper always uses the default problem grouping, then restores the
+      // screen choice after printing.
+      setGroupMode((current) => {
+        if (current !== DEFAULT_GROUP_MODE) savedGroupModeRef.current = current;
+        return DEFAULT_GROUP_MODE;
+      });
     };
     const restoreAfterPrint = () => {
       opened.forEach((el) => { el.open = false; });
       opened.clear();
       eager.forEach((img) => { img.loading = 'lazy'; });
       eager.clear();
+      const savedMode = savedGroupModeRef.current;
+      if (savedMode !== null) {
+        savedGroupModeRef.current = null;
+        setGroupMode(savedMode);
+      }
     };
     const printMedia = window.matchMedia('print');
     const onPrintChange = () => {
@@ -139,26 +170,76 @@ export default function Work() {
     };
   }, []);
 
+  // Flatten groups into keyed siblings so cards keep their local state when
+  // the grouping lens changes; group labels are the only nodes swapped.
+  const gridItems: ReactNode[] = featuredGroups.flatMap((group, groupIndex) => [
+    <p key={`label-${group.key}`} className={`work-group-label${groupIndex > 0 ? ' work-group-label--side' : ''}`}>
+      {t.work.groups[group.key]}
+    </p>,
+    ...group.ids.map((id) => {
+      const p = copyFor(id);
+      const th = thumbTitle(p);
+      const rank = featuredIds.indexOf(id);
+      return (
+        <Card
+          key={id}
+          p={p}
+          th={th}
+          projectId={id}
+          thumb={PROJECT_THUMBS[id]}
+          tags={PROJECT_TAGS[id]}
+          gallery={PROJECT_GALLERIES[id]}
+          onExplore={() => openCaseStudy(id)}
+          featured={rank === 0}
+          layout={rank === 1 ? 'wide' : rank === 2 ? 'narrow' : undefined}
+        />
+      );
+    }),
+  ]);
+  const otherItems: ReactNode[] = otherGroups.flatMap((group) => [
+    <p key={`label-${group.key}`} className="work-group-label work-group-label--row">{t.work.groups[group.key]}</p>,
+    ...group.ids.map((id) => {
+      const p = copyFor(id);
+      return (
+        <button
+          key={id}
+          id={`work-${PROJECT_CONFIG[id].anchor}`}
+          type="button"
+          className="work-other-row"
+          onClick={() => openCaseStudy(id)}
+          aria-haspopup="dialog"
+        >
+          <span className="work-other-year">{p.year}</span>
+          <span className="work-other-main">
+            <span className="work-other-title">{p.title}</span>
+            <span className="work-other-kind">{p.kind}</span>
+            {p.linkHref && <span className="work-other-path">{SITE_ORIGIN}{p.linkHref}</span>}
+          </span>
+        </button>
+      );
+    }),
+  ]);
+
   return (
     <Section id="work" title={t.work.title} sub={t.work.sub} variant="split">
+      <div className="work-controls">
+        <div className="work-grouping" role="group" aria-labelledby={groupLabelId}>
+          <span id={groupLabelId} className="work-grouping-label">{t.work.groupByLabel}</span>
+          {GROUP_MODES.map((mode) => (
+            <button
+              key={mode}
+              type="button"
+              className="work-group-tab"
+              aria-pressed={groupMode === mode}
+              onClick={() => setGroupMode(mode)}
+            >
+              {mode === 'problem' ? t.work.groupProblem : t.work.groupStack}
+            </button>
+          ))}
+        </div>
+      </div>
       <div id="work-grid" className="work-grid work-grid--editorial grid grid-cols-1 gap-4 sm:gap-[22px]">
-        {featuredIds.map((id) => {
-          const p = copyFor(id);
-          const th = thumbTitle(p);
-          return (
-            <Card
-              key={id}
-              p={p}
-              th={th}
-              projectId={id}
-              thumb={PROJECT_THUMBS[id]}
-              tags={PROJECT_TAGS[id]}
-              gallery={PROJECT_GALLERIES[id]}
-              onExplore={() => openCaseStudy(id)}
-              featured={id === featuredIds[0]}
-            />
-          );
-        })}
+        {gridItems}
       </div>
       <details className="work-other">
         <summary>
@@ -166,26 +247,7 @@ export default function Work() {
           <span className="work-other-count">{String(otherIds.length).padStart(2, '0')}</span>
         </summary>
         <div className="work-other-list">
-          {otherIds.map((id) => {
-            const p = copyFor(id);
-            return (
-              <button
-                key={id}
-                id={`work-${PROJECT_CONFIG[id].anchor}`}
-                type="button"
-                className="work-other-row"
-                onClick={() => openCaseStudy(id)}
-                aria-haspopup="dialog"
-              >
-                <span className="work-other-year">{p.year}</span>
-                <span className="work-other-main">
-                  <span className="work-other-title">{p.title}</span>
-                  <span className="work-other-kind">{p.kind}</span>
-                  {p.linkHref && <span className="work-other-path">{SITE_ORIGIN}{p.linkHref}</span>}
-                </span>
-              </button>
-            );
-          })}
+          {otherItems}
         </div>
       </details>
       <p className="note work-footnote">{t.work.walkthroughNote}</p>
@@ -206,7 +268,7 @@ export default function Work() {
   );
 }
 
-function Card({ p, th, projectId, thumb, tags, gallery, onExplore, featured = false }: { p: { year: string; kind: string; title: string; description: string; highlight: string; result?: string; linkHref?: string; linkLabel?: string; cardRole?: string }; th: { pre: string; em: string; post: string }; projectId: ProjectId; thumb: string; tags: string[]; gallery: ProjectGalleryImageT[]; onExplore: () => void; featured?: boolean }) {
+function Card({ p, th, projectId, thumb, tags, gallery, onExplore, featured = false, layout }: { p: { year: string; kind: string; title: string; description: string; highlight: string; result?: string; linkHref?: string; linkLabel?: string; cardRole?: string }; th: { pre: string; em: string; post: string }; projectId: ProjectId; thumb: string; tags: string[]; gallery: ProjectGalleryImageT[]; onExplore: () => void; featured?: boolean; layout?: 'wide' | 'narrow' }) {
   const { t, lang } = useLang();
   const [tagsExpanded, setTagsExpanded] = useState(false);
   const tagsExpandedRef = useRef(tagsExpanded);
@@ -267,7 +329,7 @@ function Card({ p, th, projectId, thumb, tags, gallery, onExplore, featured = fa
   return (
     <article
       id={`work-${PROJECT_CONFIG[projectId].anchor}`}
-      className={`card${featured ? ' card--featured' : ''}`}
+      className={`card${featured ? ' card--featured' : ''}${layout ? ` card--${layout}` : ''}`}
     >
       <div className={`thumb ${thumb}${gallery.length > 0 ? ' thumb--image thumb--carousel' : ''}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         {gallery.length > 0 ? (
