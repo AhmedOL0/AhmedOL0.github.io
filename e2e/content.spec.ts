@@ -109,6 +109,11 @@ test.describe('Case-study content', () => {
     await explore.evaluate((el) => (el as HTMLElement).click());
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
+    const backdropFilter = await dialog.evaluate((el) => {
+      const style = getComputedStyle(el, '::backdrop');
+      return `${style.backdropFilter} ${style.getPropertyValue('-webkit-backdrop-filter')}`;
+    });
+    expect(backdropFilter, 'project dialog backdrop uses a flat dim, not blur under the cursor').not.toContain('blur');
     await expect(dialog.locator('.pd-shot img')).toHaveCount(6);
     await expect(dialog.locator('.pd-shot img').first()).toHaveAttribute('loading', 'lazy');
     await expect(dialog.locator('.pd-case .pd-label')).toHaveCount(3);
@@ -189,6 +194,11 @@ test.describe('Case-study content', () => {
     await dialog.locator('.pd-shot-open').first().click();
     const lightbox = page.locator('dialog.project-lightbox');
     await expect(lightbox).toBeVisible();
+    const lightboxBackdrop = await lightbox.evaluate((el) => {
+      const style = getComputedStyle(el, '::backdrop');
+      return `${style.backdropFilter} ${style.getPropertyValue('-webkit-backdrop-filter')}`;
+    });
+    expect(lightboxBackdrop, 'lightbox backdrop uses a flat dim, not blur under the cursor').not.toContain('blur');
     await expect(lightbox.locator('.pl-count')).toHaveText('01 / 06');
     await page.keyboard.press('ArrowRight');
     await expect(lightbox.locator('.pl-count')).toHaveText('02 / 06');

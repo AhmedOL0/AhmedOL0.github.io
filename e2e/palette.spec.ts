@@ -77,6 +77,11 @@ test.describe('Command palette', () => {
       && !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     );
     const dialog = await openWithKeyboard(page);
+    const backdropFilter = await dialog.evaluate((el) => {
+      const style = getComputedStyle(el, '::backdrop');
+      return `${style.backdropFilter} ${style.getPropertyValue('-webkit-backdrop-filter')}`;
+    });
+    expect(backdropFilter, 'palette backdrop uses a flat dim, not blur under the cursor').not.toContain('blur');
 
     if (!finePointer) {
       await expect(dialog.locator('.dialog-cursor-ring')).toHaveCSS('opacity', '0');
