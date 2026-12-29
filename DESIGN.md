@@ -137,7 +137,7 @@ The main page and the static case studies share one paper language: white stock,
 - Dialog, command palette and lightbox: initial focus, Tab wrap, Escape, focus return, body scroll lock. The palette uses `role="combobox"` on the input with `aria-expanded`, `aria-controls`, `aria-activedescendant`, a labelled `role="listbox"` with `role="group"`/`role="option"` rows, `aria-keyshortcuts` on the trigger and a polite live region for result counts and copy confirmation.
 - Work grouping: a labelled `role="group"` of two native buttons with `aria-pressed` (not tabs/tablist, because no tabpanel owns the cards), operable with Enter and Space, with 44px minimum targets and the shared gold focus-visible outline. Group labels are plain `<p>` heads, so heading order stays H2 → H3.
 - Reduced motion: no entrance transforms left behind, no shimmer or spinner animation.
-- Custom cursors only on fine pointers and only when reduced motion is not requested.
+- Custom cursors only on fine pointers and only when reduced motion is not requested. The shared pointer store (`src/lib/pointer.ts`) seeds a newly mounted top-layer dialog cursor at the last known pointer position, and first movement snaps when there is none, so the palette, case studies and lightbox never replay the ring glide from the top-left corner; ring growth swaps size in place so the circle does not drift while resizing.
 
 ## Hosting constraints
 
