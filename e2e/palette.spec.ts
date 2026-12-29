@@ -129,6 +129,44 @@ test.describe('Command palette', () => {
     expect(Math.abs(movedDot.y - 320)).toBeLessThan(2);
   });
 
+  test('search highlights visible matches and the ledger marks the active row', async ({ page }) => {
+    await gotoHome(page);
+    const dialog = await openWithKeyboard(page);
+    const input = dialog.locator('.cp-input');
+
+    const selected = dialog.locator('.cp-item[aria-selected="true"]');
+    await expect(selected).toHaveCount(1);
+    const selectedStyle = await selected.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return { shadow: style.boxShadow, bg: style.backgroundColor };
+    });
+    expect(selectedStyle.shadow).toContain('inset');
+    expect(selectedStyle.shadow).not.toBe('none');
+    expect(selectedStyle.bg).not.toBe('rgba(0, 0, 0, 0)');
+
+    // Hairline dividers between rows, none after the last row of a group.
+    await expect(dialog.locator('#palette-opt-0')).toHaveCSS('border-bottom-width', '1px');
+    await expect(dialog.locator('#palette-opt-7')).toHaveCSS('border-bottom-width', '0px');
+
+    const labelRule = await dialog.locator('.cp-group-label').first().evaluate((el) => {
+      const style = getComputedStyle(el, '::after');
+      return { content: style.content, height: style.height };
+    });
+    expect(labelRule.content).not.toBe('none');
+    expect(labelRule.height).toBe('1px');
+
+    await input.fill('odemlab');
+    await expect(dialog.locator('.cp-item-label .cp-mark')).toHaveText(['OdemLab']);
+    const markBg = await dialog.locator('.cp-mark').first().evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(markBg).not.toBe('rgba(0, 0, 0, 0)');
+
+    // Accent-insensitive queries still slice the accented original label.
+    await gotoHome(page, '/fr/');
+    const frDialog = await openWithKeyboard(page);
+    await frDialog.locator('.cp-input').fill('selectionnes');
+    await expect(frDialog.locator('.cp-item-label .cp-mark')).toHaveText(['s\u00e9lectionn\u00e9s']);
+  });
+
   test('Escape, close button, and backdrop dismiss; focus returns to the trigger', async ({ page }) => {
     await gotoHome(page);
     const trigger = page.locator(TRIGGER);

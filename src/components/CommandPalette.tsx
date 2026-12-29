@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import TopLayerCursor from './TopLayerCursor';
 import UiIcon from './UiIcon';
@@ -49,6 +49,72 @@ const filterGroups = (groups: PaletteGroupEntry[], query: string): PaletteGroupE
   return groups
     .map((group) => ({ ...group, items: group.items.filter((item) => matchesTokens(item, tokens)) }))
     .filter((group) => group.items.length > 0);
+};
+
+type HighlightRange = { start: number; end: number };
+
+// Fold each code point and keep its source index so a match on the
+// accent-stripped query can be sliced back out of the visible label.
+const foldWithMap = (value: string) => {
+  let folded = '';
+  const map: number[] = [];
+  for (let index = 0; index < value.length; index += 1) {
+    const char = normalize(value[index]);
+    for (let offset = 0; offset < char.length; offset += 1) {
+      folded += char[offset];
+      map.push(index);
+    }
+  }
+  return { folded, map };
+};
+
+const findHighlightRanges = (text: string, tokens: string[]): HighlightRange[] => {
+  if (tokens.length === 0 || !text) return [];
+  const { folded, map } = foldWithMap(text);
+  const ranges: HighlightRange[] = [];
+  tokens.forEach((token) => {
+    if (!token) return;
+    let from = 0;
+    while (from <= folded.length - token.length) {
+      const hit = folded.indexOf(token, from);
+      if (hit < 0) break;
+      ranges.push({
+        start: map[hit],
+        end: map[hit + token.length - 1] + 1,
+      });
+      from = hit + token.length;
+    }
+  });
+  if (ranges.length === 0) return [];
+  ranges.sort((a, b) => a.start - b.start || a.end - b.end);
+  const merged: HighlightRange[] = [];
+  ranges.forEach((range) => {
+    const last = merged[merged.length - 1];
+    if (last && range.start <= last.end) {
+      last.end = Math.max(last.end, range.end);
+    } else {
+      merged.push({ ...range });
+    }
+  });
+  return merged;
+};
+
+const highlightText = (text: string, tokens: string[]): ReactNode => {
+  const ranges = findHighlightRanges(text, tokens);
+  if (ranges.length === 0) return text;
+  const parts: ReactNode[] = [];
+  let cursor = 0;
+  ranges.forEach((range, index) => {
+    if (range.start > cursor) parts.push(text.slice(cursor, range.start));
+    parts.push(
+      <mark key={`${range.start}-${index}`} className="cp-mark">
+        {text.slice(range.start, range.end)}
+      </mark>,
+    );
+    cursor = range.end;
+  });
+  if (cursor < text.length) parts.push(text.slice(cursor));
+  return parts;
 };
 
 const DOCUMENTS: { labelKey: 'cvFullStack' | 'cvQA'; code: 'EN' | 'FR'; langName: string; file: string }[] = [
@@ -226,6 +292,7 @@ export default function CommandPalette({ theme, onToggleTheme, onClose }: Comman
   ];
 
   const filteredGroups = filterGroups(groups, query);
+  const queryTokens = tokenize(query);
   let cursor = 0;
   const indexedGroups = filteredGroups.map((group) => ({
     ...group,
@@ -242,8 +309,9 @@ export default function CommandPalette({ theme, onToggleTheme, onClose }: Comman
     if (!el) return;
     const item = el.getBoundingClientRect();
     const box = container.getBoundingClientRect();
-    if (item.top < box.top) container.scrollTop -= box.top - item.top;
-    else if (item.bottom > box.bottom) container.scrollTop += item.bottom - box.bottom;
+    const margin = 6;
+    if (item.top < box.top + margin) container.scrollTop -= box.top + margin - item.top;
+    else if (item.bottom > box.bottom - margin) container.scrollTop += item.bottom - (box.bottom - margin);
   }, [safeIndex, query]);
 
   const moveActive = (delta: number) => {
@@ -400,8 +468,8 @@ export default function CommandPalette({ theme, onToggleTheme, onClose }: Comman
                     }}
                     onClick={requestClose}
                   >
-                    <span className="cp-item-label">{item.label}</span>
-                    {item.meta && <span className="cp-meta">{item.meta}</span>}
+                    <span className="cp-item-label">{highlightText(item.label, queryTokens)}</span>
+                    {item.meta && <span className="cp-meta">{highlightText(item.meta, queryTokens)}</span>}
                   </a>
                 ) : (
                   <button
@@ -419,8 +487,8 @@ export default function CommandPalette({ theme, onToggleTheme, onClose }: Comman
                     }}
                     onClick={() => activate(item, index)}
                   >
-                    <span className="cp-item-label">{item.label}</span>
-                    {item.meta && <span className="cp-meta">{item.meta}</span>}
+                    <span className="cp-item-label">{highlightText(item.label, queryTokens)}</span>
+                    {item.meta && <span className="cp-meta">{highlightText(item.meta, queryTokens)}</span>}
                   </button>
                 ))}
               </div>
