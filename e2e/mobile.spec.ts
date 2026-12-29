@@ -147,6 +147,8 @@ test.describe('Mobile hero cover', () => {
     await expect(portrait).toBeVisible();
     await expect(page.locator('.dock-label')).toBeVisible();
     await expect(page.locator('.dock-label')).toHaveText(/home/i);
+    const labelPrefix = await page.locator('.dock-label').evaluate((el) => getComputedStyle(el, '::before').content);
+    expect(labelPrefix, 'dock label keeps no leading dash').toBe('none');
     await expect(page.locator('.lede-short')).toContainText('Ahmed Ouarrali');
     await expect(page.locator('.lede-short')).toContainText(/PFE/i);
     await expect(page.locator('.lede-short')).toContainText('Feb-Jun 2027');
