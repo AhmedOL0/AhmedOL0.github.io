@@ -213,6 +213,11 @@ test.describe('What I do card layout', () => {
         const headStyle = getComputedStyle(head);
         const headRect = head.getBoundingClientRect();
         const specRect = spec.getBoundingClientRect();
+        const specItem = row.querySelector<HTMLElement>('.cap-spec-item')!;
+        const mark = row.querySelector<HTMLElement>('.cap-spec-mark')!;
+        const label = row.querySelector<HTMLElement>('.cap-spec-label')!;
+        const markRect = mark.getBoundingClientRect();
+        const labelStyle = getComputedStyle(label);
         return {
           railGap: (headRect.right - specRect.right) - (parseFloat(headStyle.paddingRight) + parseFloat(headStyle.borderRightWidth)),
           railCoverage: headRect.height / row.getBoundingClientRect().height,
@@ -224,11 +229,21 @@ test.describe('What I do card layout', () => {
           toggleHeight: toggle.height,
           actionRowDelta: Math.abs((proof.top + proof.height / 2) - (toggle.top + toggle.height / 2)),
           actionGap: toggle.left - proof.right,
+          leaderContent: getComputedStyle(specItem, '::after').content,
+          leaderHeight: getComputedStyle(specItem, '::after').height,
+          markWidth: markRect.width,
+          markClip: getComputedStyle(mark).clipPath,
+          markLeft: markRect.left,
+          itemLeft: specItem.getBoundingClientRect().left,
+          labelLeft: label.getBoundingClientRect().left,
+          labelAlign: labelStyle.textAlign,
         };
       });
       const wide = scope.querySelector<HTMLElement>('.cap-card--wide')!;
       const wideTitle = wide.querySelector<HTMLElement>('.cap-title')!;
       const asideTitle = wide.querySelector<HTMLElement>('.cap-aside-title')!;
+      const wideHead = wide.querySelector<HTMLElement>('.cap-card-head')!;
+      const wideMark = wide.querySelector<HTMLElement>('.cap-spec-mark')!;
       return {
         specDirection: getComputedStyle(scope.querySelector<HTMLElement>('.cap-card:not(.cap-card--wide) .cap-spec')!).flexDirection,
         rows,
@@ -237,6 +252,8 @@ test.describe('What I do card layout', () => {
           titleLeft: wideTitle.getBoundingClientRect().left,
           titleSize: parseFloat(getComputedStyle(wideTitle).fontSize),
           asideTitleSize: parseFloat(getComputedStyle(asideTitle).fontSize),
+          headPaddingLeft: parseFloat(getComputedStyle(wideHead).paddingLeft),
+          markInset: wideMark.getBoundingClientRect().left - wideHead.getBoundingClientRect().left,
         },
       };
     });
@@ -252,10 +269,18 @@ test.describe('What I do card layout', () => {
       expect(Math.round(row.toggleHeight)).toBeGreaterThanOrEqual(44);
       expect(row.actionRowDelta, 'proof link and details toggle share one line').toBeLessThan(2.5);
       expect(row.actionGap).toBeGreaterThan(8);
+      expect(row.leaderContent, 'spec term carries a trailing index rule').not.toBe('none');
+      expect(row.leaderHeight).toBe('1px');
+      expect(row.markWidth, 'crisp diamond marker').toBeCloseTo(6, 0);
+      expect(row.markClip).not.toBe('none');
+      expect(row.labelLeft - row.markLeft, 'marker leads its term').toBeGreaterThan(6);
+      expect(row.labelAlign, 'terms read left to right beside their marker').not.toBe('right');
     }
     expect(Math.abs(desktop.wide.tileRight - desktop.rows[0].specRight), 'wide card tile aligns with row specs').toBeLessThanOrEqual(2.5);
     expect(Math.abs(desktop.wide.titleLeft - desktop.rows[0].titleLeft), 'wide card title aligns with row titles').toBeLessThanOrEqual(2.5);
     expect(desktop.wide.titleSize, 'wide card title leads the panel title').toBeGreaterThan(desktop.wide.asideTitleSize);
+    expect(desktop.wide.headPaddingLeft, 'wide ledger is inset from the card border').toBeGreaterThanOrEqual(12);
+    expect(desktop.wide.markInset, 'wide markers clear the card border').toBeGreaterThanOrEqual(desktop.wide.headPaddingLeft);
 
     // Opening details expands below the action line without moving the toggle.
     const firstRow = page.locator('#what-i-do .cap-card:not(.cap-card--wide)').first();
@@ -295,6 +320,7 @@ test.describe('What I do card layout', () => {
             specLeft: spec.getBoundingClientRect().left,
             titleLeft: title.getBoundingClientRect().left,
             borderRight: getComputedStyle(head).borderRightStyle,
+            leaderDisplay: getComputedStyle(row.querySelector<HTMLElement>('.cap-spec-item')!, '::after').display,
             proofHeight: proof.height,
             toggleHeight: toggle.height,
             actionRowDelta: Math.abs((proof.top + proof.height / 2) - (toggle.top + toggle.height / 2)),
@@ -311,6 +337,7 @@ test.describe('What I do card layout', () => {
         expect(row.specHeight, `single-line spec at ${width}px`).toBeLessThanOrEqual(16);
         expect(Math.abs(row.specLeft - row.titleLeft), `left edge shared at ${width}px`).toBeLessThanOrEqual(1.5);
         expect(row.borderRight, `rail hairline collapses at ${width}px`).toBe('none');
+        expect(row.leaderDisplay, `leader rules drop out at ${width}px`).toBe('none');
         expect(Math.round(row.proofHeight)).toBeGreaterThanOrEqual(44);
         expect(Math.round(row.toggleHeight)).toBeGreaterThanOrEqual(44);
         expect(row.actionRowDelta, `controls share a line at ${width}px`).toBeLessThan(2.5);
