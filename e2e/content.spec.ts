@@ -414,6 +414,9 @@ test.describe('Case-study content', () => {
     expect(pulse).toBe('confirm-pulse');
     const mailBox = await page.locator('#contact a.direct-link[href^="mailto:"]').boundingBox();
     expect(Math.round(mailBox!.height), 'email link keeps a 44px tap target').toBeGreaterThanOrEqual(44);
+    const copyBox = await btn.boundingBox();
+    expect(Math.round(copyBox!.width), 'copy action keeps a 44px tap target').toBeGreaterThanOrEqual(44);
+    expect(Math.round(copyBox!.height), 'copy action keeps a 44px tap target').toBeGreaterThanOrEqual(44);
     const privacy = (await page.locator('.contact-privacy').textContent()) ?? '';
     expect(privacy).toContain('GoatCounter');
     expect(privacy).toContain('performance/error');
