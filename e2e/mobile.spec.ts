@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { test, expect } from '@playwright/test';
 
 // Mobile journey probes: overflow sweep, scroll fluidity, tap obstruction.
@@ -66,6 +68,42 @@ test.describe('Mobile scroll fluidity', () => {
       await expect.poll(async () => (await button.boundingBox())?.height ?? 0, { message: `${name} height` }).toBeGreaterThanOrEqual(44);
       await expect(button.locator('svg')).toHaveCount(1);
     }
+
+    // Full-screen dialog and lightbox reserve notch/home-indicator insets
+    // (env resolves to 0 in desktop Chromium, so check the resting padding
+    // here and the safe-area rule in the mobile block of the stylesheet).
+    const padding = (target: import('@playwright/test').Locator) => target.evaluate((el) => {
+      const s = getComputedStyle(el);
+      return [s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft];
+    });
+    expect(await padding(dialog.locator('.pd-head')), 'dialog header padding').toEqual(['16px', '16px', '14px', '16px']);
+    expect(await padding(dialog.locator('.pd-scroll')), 'dialog body padding').toEqual(['16px', '16px', '24px', '16px']);
+
+    const css = readFileSync(resolve(process.cwd(), 'src/index.css'), 'utf8');
+    const mobileRules = (selector: string) => {
+      const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const matches = [...css.matchAll(new RegExp(`${escaped}\\{[^}]*\\}`, 'g'))].map((m) => m[0]);
+      return matches.filter((rule) => rule.includes('env(safe-area-inset')).join('\n');
+    };
+    for (const [selector, insets] of [
+      ['.pd-head', ['top', 'right', 'left']],
+      ['.pd-scroll', ['right', 'bottom', 'left']],
+      ['.pl-bar', ['top', 'right', 'left']],
+      ['.pl-frame', ['right', 'bottom', 'left']],
+    ] as const) {
+      const rules = mobileRules(selector);
+      for (const inset of insets) {
+        expect(rules, `${selector} reserves safe-area-inset-${inset}`).toContain(`env(safe-area-inset-${inset},0px)`);
+      }
+    }
+
+    await dialog.locator('.pd-shot-open').first().click();
+    const lightbox = page.locator('dialog.project-lightbox');
+    await expect(lightbox).toBeVisible();
+    expect(await padding(lightbox.locator('.pl-bar')), 'lightbox bar padding').toEqual(['10px', '14px', '10px', '14px']);
+    expect(await padding(lightbox.locator('.pl-frame')), 'lightbox frame padding').toEqual(['10px', '10px', '10px', '10px']);
+    await page.keyboard.press('Escape');
+    await expect(lightbox).toBeHidden();
   });
 
   test('full scroll journey stays under jank budget', async ({ page }) => {
