@@ -197,7 +197,7 @@ Measured research treats these as a set, not isolated tastes. Lookjar counted 65
 
 Verdicts: **Change** means worth changing, with the replacement named. **Keep** means not worth changing; the reason is the point.
 
-| Pattern | Found | Where on `main` today | Verdict | Human replacement |
+| Pattern | Found | Where at baseline `5fabccf` | Verdict | Human replacement |
 |---|---|---|---|---|
 | Arrows on every button | Yes, 13 | Hero CTA 1; Work explore/other 3; WhatIDo proof + aside 2; Contact submit 1; ProjectDialog 5; Lightbox next 1. None in static pages | Change, partly | Keep the arrow on the hero primary CTA, on dialog next/previous, and on links that leave the site (GitHub). Remove the rest; buttons keep their fill/border and links keep gold plus hover, which carry clickability (NN/g: arrows are the weakest cue, use sparingly) |
 | Little dots between words | Yes, 46 in `i18n-data.ts` (EN/FR paired strings), 38 in the ProcureFlow and OdemLab notes | `cardRole`, `kind`, `when` fields, hero avail line, brief line, static meta lines | Change, partly | Commas or a new meta line in prose and card roles. Keep `·` only for parallel one-line facts (a date plus a place, the avail window). Mark decorative separators `aria-hidden`: a screen reader should hear a comma or a pause, not "dot" |
