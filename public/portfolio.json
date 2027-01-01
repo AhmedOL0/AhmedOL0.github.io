@@ -1,6 +1,6 @@
 {
   "name": "Ahmed Ouarrali",
-  "updated": "2026-12-17",
+  "updated": "2026-12-30",
   "role": "Java / Spring Boot full-stack engineer",
   "seeking": "Final-year engineering internship (PFE), February-June 2027, backend or full-stack (Java / Spring Boot)",
   "location": "Morocco, open to Morocco and Europe, on-site or remote",
@@ -74,7 +74,7 @@
       "title": "ProcureFlow",
       "year": "2026",
       "summary": "Multi-tenant B2B procurement platform (requests, approvals, suppliers, orders, invoices, budgets)",
-      "stack": ["Java 25 LTS", "Spring Boot 4.1.3", "Angular 21", "TypeScript", "PostgreSQL", "MongoDB", "Flyway", "Playwright", "Docker"],
+      "stack": ["Java 25 LTS", "Spring Boot 4.2.1", "Angular 21", "TypeScript", "PostgreSQL", "MongoDB", "Flyway", "Playwright", "Docker"],
       "anchor": "#work-procure",
       "caseStudy": "https://ahmedol0.github.io/#case-procureflow",
       "caseStudyPage": "https://ahmedol0.github.io/work/procureflow/",
@@ -89,24 +89,29 @@
       "newerCandidate": false,
       "qaRecommendation": "NO-GO for production: automated quality CLEAN; rollback, staging smoke, live provider proof and fresh performance evidence remain UNVERIFIED.",
       "qualityEvidence": {
-        "integrationTests": 248,
-        "unitAndArchUnitTests": 150,
-        "countsNote": "Counts were re-run locally on 2026-12-19 after the local-residual pass; the 2026-12-17 full verify at 70d5e50 reported 247 integration and 123 unit tests.",
+        "integrationTests": 250,
+        "unitAndArchUnitTests": 187,
+        "automatedTests": 643,
+        "countsNote": "From the 2026-12-27 full CI verify at e19cfc2: backend run passed 187 unit/ArchUnit and 250 integration tests; frontend run passed 85 Vitest and 121 Playwright tests.",
         "raceTests": "18 two-thread race tests across 12 IT classes",
-        "lineCoverage": "91.8% (CI JaCoCo artifact 91.77%)",
-        "branchCoverage": "73.3% (CI JaCoCo artifact 73.30%)",
-        "pitMutation": "99% (100 of 101 mutants killed)",
+        "lineCoverage": "92.3% (CI JaCoCo artifact 92.29%, 5689/6164 lines)",
+        "branchCoverage": "75.1% (CI JaCoCo artifact 75.10%, 1339/1783 branches)",
+        "pitMutation": "99% (100 of 101 mutants killed; not re-run in the 2026-12-27 pass)",
         "vitestTests": 85,
         "playwrightRuns": 121
       },
-      "currentWork": "Main at 368add3 runs on Java 25 LTS and Spring Boot 4.1.3 with the post-tag hardening through 2026-12-19; maintenance, not release signing. The last full CI verify remains 2026-12-17 at 70d5e50.",
+      "currentWork": "Main at e19cfc2 runs on Java 25 LTS and Spring Boot 4.2.1 with the post-tag hardening through 2026-12-27, including the jjwt/CVE-2026-142242 mitigation (PR #142) and the tenant gate, test and dashboard polish (PR #143); maintenance, not release signing. The last full CI verify is 2026-12-27 at e19cfc2.",
       "statusSource": {
-        "main": "https://github.com/AhmedOL0/ProcureFlow/commit/368add3",
-        "countSweepPr": "https://github.com/AhmedOL0/ProcureFlow/pull/127",
+        "main": "https://github.com/AhmedOL0/ProcureFlow/commit/e19cfc2",
+        "localPolishPr": "https://github.com/AhmedOL0/ProcureFlow/pull/143",
+        "securityFixPr": "https://github.com/AhmedOL0/ProcureFlow/pull/142",
         "qaPassPr": "https://github.com/AhmedOL0/ProcureFlow/pull/125",
         "errorContractPr": "https://github.com/AhmedOL0/ProcureFlow/pull/126",
-        "backendCi": "https://github.com/AhmedOL0/ProcureFlow/actions/runs/50063625940",
-        "frontendCi": "https://github.com/AhmedOL0/ProcureFlow/actions/runs/50063622544"
+        "backendCi": "https://github.com/AhmedOL0/ProcureFlow/actions/runs/52139948742",
+        "frontendCi": "https://github.com/AhmedOL0/ProcureFlow/actions/runs/52139948703",
+        "contractCi": "https://github.com/AhmedOL0/ProcureFlow/actions/runs/52139948743",
+        "infrastructureCi": "https://github.com/AhmedOL0/ProcureFlow/actions/runs/52139948829",
+        "securityCi": "https://github.com/AhmedOL0/ProcureFlow/actions/runs/52139948805"
       }
     },
     {
