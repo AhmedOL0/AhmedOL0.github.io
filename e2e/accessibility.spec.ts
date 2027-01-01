@@ -112,6 +112,32 @@ test.describe('Accessibility (WCAG 2.2)', () => {
     expect(count).toBeGreaterThan(0);
   });
 
+  test('mobile contents sheet is labelled, returns focus, and passes axe while open', async ({ page }) => {
+    test.slow();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    const chip = page.locator('.dock-contents');
+    await expect(chip).toBeVisible();
+    await expect(chip).toHaveAttribute('aria-haspopup', 'dialog');
+    await expect(chip).toHaveAttribute('aria-expanded', 'false');
+    await expect(chip).toHaveAccessibleName(/Table of contents, Home/i);
+    await chip.click();
+    await expect(chip).toHaveAttribute('aria-expanded', 'true');
+    const dialog = page.locator('dialog.contents-sheet');
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveAccessibleName('Contents');
+    await expect(dialog.locator('a.cs-item[aria-current="location"]')).toHaveCount(1);
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+    const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+    expect(serious, JSON.stringify(serious, null, 2)).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await expect(chip).toHaveAttribute('aria-expanded', 'false');
+    await expect(chip).toBeFocused();
+  });
+
   test('focus indicators are visible on interactive elements', async ({ page }) => {
     const link = page.locator('a.btn').first();
     await link.focus();

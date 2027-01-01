@@ -330,5 +330,349 @@ test.describe('Mobile landscape 844×390', () => {
       });
       expect(hit === 'hit' || hit === 'offscreen', `landscape CTA ${i}: ${hit}`).toBeTruthy();
     }
+    // Short landscape docks stay icon-only: the contents chip is hidden.
+    await expect(page.locator('.dock-contents')).toBeHidden();
+  });
+});
+
+test.describe('Mobile contents sheet', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test('dock chip is a 44px tappable contents button above the dock', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    const chip = page.locator('.dock-contents');
+    await expect(chip).toBeVisible();
+    const box = await chip.boundingBox();
+    expect(box!.height, 'chip hit box height').toBeGreaterThanOrEqual(44);
+    expect(box!.width, 'chip hit box width').toBeGreaterThanOrEqual(44);
+    await expect(chip).toHaveAttribute('aria-haspopup', 'dialog');
+    await expect(chip).toHaveAttribute('aria-expanded', 'false');
+    await expect(chip).toHaveAccessibleName(/table of contents/i);
+    await expect(chip).toHaveAccessibleName(/home/i);
+    await expect(page.locator('.dock-label')).toHaveText(/home/i);
+    expect(await chip.evaluate((el) => getComputedStyle(el, '::before').display), 'chip hit-slop pseudo stays off').toBe('none');
+    expect(await page.locator('.dock-label').evaluate((el) => getComputedStyle(el, '::before').content), 'dock label keeps no dash').toBe('none');
+    const label = await page.locator('.dock-label').boundingBox();
+    const dock = await page.locator('.dock').boundingBox();
+    expect(label!.y + label!.height, 'visible label sits above the dock').toBeLessThanOrEqual(dock!.y);
+  });
+
+  test('contents sheet lists all eight sections with the active marker and default focus', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await page.locator('.dock-contents').click();
+    const dialog = page.locator('dialog.contents-sheet');
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveAttribute('aria-labelledby', 'dock-contents-title');
+    await expect(page.locator('#dock-contents-title')).toHaveText('Contents');
+    await expect(page.locator('.dock-contents')).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('.dock-contents')).toHaveAttribute('aria-controls', 'dock-contents-sheet');
+
+    const rows = dialog.locator('.cs-item');
+    await expect(rows).toHaveCount(8);
+    await expect(rows.locator('.cs-item-label')).toHaveText([
+      'Home', 'What I Do', 'Work', 'Experience', 'Education', 'Tech Stack', 'About me', 'Contact',
+    ]);
+    expect(await rows.evaluateAll((els) => els.map((el) => el.getAttribute('href')))).toEqual([
+      '#top', '#what-i-do', '#work', '#experience', '#education', '#behind', '#about', '#contact',
+    ]);
+    await expect(dialog.locator('.cs-item[aria-current="location"]')).toHaveCount(1);
+    await expect(dialog.locator('.cs-item[aria-current="location"] .cs-item-label')).toHaveText('Home');
+    for (let i = 0; i < 8; i++) {
+      const row = await rows.nth(i).boundingBox();
+      expect(row!.height, `row ${i} height`).toBeGreaterThanOrEqual(44);
+      expect(row!.x, `row ${i} left`).toBeGreaterThanOrEqual(0);
+      expect(row!.x + row!.width, `row ${i} right`).toBeLessThanOrEqual(390);
+    }
+    const close = dialog.locator('.cs-close');
+    const closeBox = await close.boundingBox();
+    expect(closeBox!.width, 'close width').toBeGreaterThanOrEqual(44);
+    expect(closeBox!.height, 'close height').toBeGreaterThanOrEqual(44);
+    await expect(close).toHaveAccessibleName('Close contents');
+
+    const panel = await dialog.locator('.cs-panel').evaluate((el) => {
+      const probe = document.createElement('div');
+      probe.style.background = 'var(--bg)';
+      document.body.appendChild(probe);
+      const bg = getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      const cs = getComputedStyle(el);
+      return { bg: cs.backgroundColor, expected: bg, shadow: cs.boxShadow, backdrop: cs.backdropFilter };
+    });
+    expect(panel.bg, 'sheet panel is opaque page stock').toBe(panel.expected);
+    expect(panel.shadow, 'overlay keeps the shared depth shadow').not.toBe('none');
+    expect(panel.backdrop, 'sheet panel has no blur').not.toContain('blur');
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector('dialog.contents-sheet')!, '::backdrop').backgroundColor), 'flat dim backdrop').toBe('rgba(8, 7, 6, 0.82)');
+    expect(await page.evaluate(() => document.body.style.overflow), 'body scroll locked').toBe('hidden');
+    expect(await page.evaluate(() => document.documentElement.classList.contains('has-project-dialog'))).toBe(true);
+    await expect.poll(() => page.evaluate(() => document.activeElement?.className ?? '')).toContain('cs-close');
+
+    await close.click();
+    await expect(dialog).toHaveCount(0);
+    await expect(page.locator('.dock-contents')).toHaveAttribute('aria-expanded', 'false');
+    expect(await page.evaluate(() => document.body.style.overflow), 'scroll lock released').toBe('');
+    expect(await page.evaluate(() => document.documentElement.classList.contains('has-project-dialog')), 'dialog cursor class released').toBe(false);
+    await expect.poll(() => page.evaluate(() => document.activeElement?.className ?? '')).toContain('dock-contents');
+  });
+
+  test('contents sheet traps focus, closes on Escape and backdrop, and returns focus', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await page.locator('.dock-contents').focus();
+    await page.keyboard.press('Enter');
+    const dialog = page.locator('dialog.contents-sheet');
+    await expect(dialog).toBeVisible();
+    await expect.poll(() => page.evaluate(() => document.activeElement?.className ?? '')).toContain('cs-close');
+    await page.keyboard.press('Shift+Tab');
+    await expect.poll(() => page.evaluate(() => (document.activeElement as HTMLElement | null)?.getAttribute('href') ?? '')).toBe('#contact');
+    await page.keyboard.press('Tab');
+    await expect.poll(() => page.evaluate(() => document.activeElement?.className ?? '')).toContain('cs-close');
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await expect(page.locator('.dock-contents')).toHaveAttribute('aria-expanded', 'false');
+    await expect.poll(() => page.evaluate(() => document.activeElement?.className ?? '')).toContain('dock-contents');
+
+    await page.locator('.dock-contents').click();
+    await expect(dialog).toBeVisible();
+    await page.mouse.click(6, 6);
+    await expect(dialog).toHaveCount(0);
+    await expect.poll(() => page.evaluate(() => document.activeElement?.className ?? '')).toContain('dock-contents');
+  });
+
+  test('choosing a section closes the sheet, navigates, and updates the chip label', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await page.locator('.dock-contents').click();
+    await page.locator('.cs-item', { hasText: 'Education' }).click();
+    await expect(page.locator('dialog.contents-sheet')).toHaveCount(0);
+    await expect.poll(() => page.evaluate(() => location.hash)).toBe('#education');
+    await expect.poll(() => page.locator('.dock-label').innerText()).toMatch(/education/i);
+    await expect.poll(async () => page.locator('.dock-contents').getAttribute('aria-expanded')).toBe('false');
+    // Education has no dock anchor: the pack stays unlit and the indicator hides.
+    await expect(page.locator('.dock-item.active')).toHaveCount(0);
+    await expect(page.locator('.dock-item[aria-current="location"]')).toHaveCount(0);
+    await expect.poll(async () => page.locator('.dock-indicator').evaluate((el) => getComputedStyle(el).opacity)).toBe('0');
+    await expect
+      .poll(() => page.evaluate(() => Math.abs(document.getElementById('education')!.getBoundingClientRect().top - 84)))
+      .toBeLessThanOrEqual(8);
+    // Let the hash-scroll landing correction settle before scrolling away.
+    await page.waitForTimeout(300);
+
+    // Back at the top, choosing an anchored section lights its dock item.
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(0);
+    await expect(page.locator('.dock')).not.toHaveClass(/dock-hidden/);
+    await page.locator('.dock-contents').click();
+    await page.locator('.cs-item', { hasText: 'Work' }).click();
+    await expect(page.locator('dialog.contents-sheet')).toHaveCount(0);
+    await expect.poll(() => page.evaluate(() => location.hash)).toBe('#work');
+    await expect.poll(() => page.locator('.dock-label').innerText()).toMatch(/work/i);
+    await expect.poll(async () => page.locator('.dock-item.active').getAttribute('href')).toBe('#work');
+  });
+
+  test('French contents sheet fits at 320px', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/fr/');
+    await page.waitForLoadState('networkidle');
+    await page.locator('.dock-contents').click();
+    const dialog = page.locator('dialog.contents-sheet');
+    await expect(dialog).toBeVisible();
+    await expect(page.locator('#dock-contents-title')).toHaveText('Sommaire');
+    await expect(dialog.locator('.cs-item-label')).toHaveText([
+      'Accueil', 'Ce que je fais', 'Projets', 'Parcours', 'Formation', 'Technologies', 'Profil', 'Contact',
+    ]);
+    await expect(dialog.locator('.cs-close')).toHaveAccessibleName('Fermer le sommaire');
+    const fit = await dialog.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const rows = Array.from(el.querySelectorAll('.cs-item')).map((row) => row.getBoundingClientRect());
+      const close = el.querySelector('.cs-close')!.getBoundingClientRect();
+      return {
+        top: r.top,
+        bottom: r.bottom,
+        vh: innerHeight,
+        vw: innerWidth,
+        rowHeights: rows.map((x) => Math.round(x.height)),
+        rowRight: Math.max(...rows.map((x) => x.right)),
+        close: [Math.round(close.width), Math.round(close.height)],
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      };
+    });
+    expect(fit.overflow, '320px overflow with sheet open').toBeLessThanOrEqual(0);
+    expect(fit.top).toBeGreaterThanOrEqual(0);
+    expect(fit.bottom).toBeLessThanOrEqual(fit.vh);
+    expect(fit.rowRight).toBeLessThanOrEqual(fit.vw);
+    expect(Math.min(...fit.rowHeights), 'FR rows stay 44px').toBeGreaterThanOrEqual(44);
+    expect(fit.close[0], 'FR close width').toBeGreaterThanOrEqual(44);
+    expect(fit.close[1], 'FR close height').toBeGreaterThanOrEqual(44);
+  });
+});
+
+test.describe('Mobile rhythm and clearance', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test('hero, sections and footer share a 16px column with compact section rhythm', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await page.evaluate(() => document.fonts.ready);
+    const read = () => page.evaluate(() => {
+      document.querySelectorAll<HTMLElement>('.section-block').forEach((s) => { s.style.contentVisibility = 'visible'; });
+      const sides = (sel: string) => {
+        const el = document.querySelector(sel);
+        if (!el) return null;
+        const cs = getComputedStyle(el);
+        return [cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft];
+      };
+      return {
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        heroPad: sides('.hero-block'),
+        sectionPad: sides('#work'),
+        footerPad: sides('.footer-block'),
+        h1Left: Math.round(document.querySelector('.hero-title')!.getBoundingClientRect().left),
+        h2Left: Math.round(document.querySelector('#work h2')!.getBoundingClientRect().left),
+        footerLeft: Math.round(document.querySelector('footer nav')!.getBoundingClientRect().left),
+      };
+    });
+
+    const at = async (width: number, height: number) => {
+      await page.setViewportSize({ width, height });
+      await page.waitForTimeout(80);
+      return read();
+    };
+
+    let r = await at(390, 844);
+    expect(r.overflow, '390px overflow').toBeLessThanOrEqual(0);
+    expect(r.heroPad, 'hero sides at 390px').toEqual([r.heroPad![0], '16px', r.heroPad![2], '16px']);
+    expect(r.sectionPad, 'section rhythm at 390px').toEqual(['36px', '16px', '36px', '16px']);
+    expect(r.footerPad, 'footer sides at 390px').toEqual([r.footerPad![0], '16px', r.footerPad![2], '16px']);
+    expect(r.h1Left, 'H1 column at 390px').toBe(16);
+    expect(r.h2Left, 'H2 column at 390px').toBe(16);
+    expect(r.footerLeft, 'footer column at 390px').toBe(16);
+
+    r = await at(430, 844);
+    expect(r.sectionPad, 'section rhythm at 430px').toEqual(['64px', '16px', '64px', '16px']);
+    expect(r.h1Left).toBe(16);
+    expect(r.h2Left).toBe(16);
+
+    r = await at(640, 800);
+    expect(r.sectionPad, 'section rhythm at 640px').toEqual(['64px', '16px', '64px', '16px']);
+    expect(r.h1Left).toBe(16);
+    expect(r.h2Left).toBe(16);
+    expect(r.overflow, '640px overflow').toBeLessThanOrEqual(0);
+
+    r = await at(844, 390);
+    expect(r.overflow, 'landscape overflow').toBeLessThanOrEqual(0);
+    expect(r.sectionPad, 'landscape section rhythm').toEqual(['32px', '24px', '32px', '24px']);
+    expect(r.heroPad![1], 'landscape hero side').toBe('24px');
+    expect(r.footerPad![1], 'landscape footer side').toBe('24px');
+  });
+
+  test('hero CTAs and contact clear the tappable contents chip across phone sizes', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const cases: { width: number; height: number; contact: boolean }[] = [
+      { width: 320, height: 568, contact: false },
+      { width: 320, height: 701, contact: false },
+      { width: 375, height: 667, contact: false },
+      { width: 390, height: 701, contact: false },
+      { width: 412, height: 740, contact: false },
+      { width: 430, height: 701, contact: false },
+      { width: 430, height: 740, contact: false },
+      { width: 390, height: 844, contact: true },
+      { width: 430, height: 844, contact: true },
+    ];
+    for (const c of cases) {
+      await page.setViewportSize({ width: c.width, height: c.height });
+      await page.goto('/');
+      await page.waitForLoadState('domcontentloaded');
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(120);
+      const r = await page.evaluate(() => {
+        const vis = (el: Element | null) => {
+          if (!el) return false;
+          const h = el as HTMLElement;
+          return getComputedStyle(h).display !== 'none' && h.getBoundingClientRect().height > 0;
+        };
+        const chip = document.querySelector('.dock-contents')!.getBoundingClientRect();
+        const items = Array.from(document.querySelectorAll('.hero-actions .btn, .hero-actions .hero-text-link, .hero-contact')).filter(vis);
+        let minGap = 999;
+        for (const el of items) {
+          const b = el.getBoundingClientRect();
+          const ox = Math.min(b.right, chip.right) - Math.max(b.left, chip.left);
+          if (ox > 0) minGap = Math.min(minGap, chip.top - b.bottom);
+        }
+        return {
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          contactVisible: vis(document.querySelector('.hero-contact')),
+          minGap,
+        };
+      });
+      expect(r.overflow, `${c.width}×${c.height}: overflow`).toBeLessThanOrEqual(0);
+      expect(r.contactVisible, `${c.width}×${c.height}: contact visibility`).toBe(c.contact);
+      expect(r.minGap, `${c.width}×${c.height}: clearance above contents chip`).toBeGreaterThanOrEqual(8);
+    }
+
+    // French at 375×812 keeps its longer contact line above the chip.
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/fr/');
+    await page.waitForLoadState('domcontentloaded');
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(120);
+    const fr = await page.evaluate(() => {
+      const contact = document.querySelector('.hero-contact')!;
+      const chip = document.querySelector('.dock-contents')!.getBoundingClientRect();
+      const b = contact.getBoundingClientRect();
+      return {
+        visible: getComputedStyle(contact).display !== 'none',
+        gap: chip.top - b.bottom,
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      };
+    });
+    expect(fr.overflow, 'FR 375×812 overflow').toBeLessThanOrEqual(0);
+    expect(fr.visible, 'FR contact visible at 375×812').toBe(true);
+    expect(fr.gap, 'FR contact clears contents chip at 375×812').toBeGreaterThanOrEqual(8);
+  });
+
+  test('back-to-top clears the chip and returns focus to the hero heading', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const vp of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 430, height: 740 }]) {
+      await page.setViewportSize(vp);
+      await page.goto('/');
+      await page.waitForLoadState('networkidle');
+      await page.evaluate(() => window.scrollTo(0, 2000));
+      await page.waitForTimeout(120);
+      await page.evaluate(() => window.scrollTo(0, 1500));
+      const btn = page.locator('#toTop');
+      await expect(btn).toHaveClass(/show/);
+      const geometry = await page.evaluate(() => {
+        const rect = (sel: string) => document.querySelector(sel)!.getBoundingClientRect();
+        const a = rect('#toTop');
+        const chip = rect('.dock-contents');
+        const dock = rect('.dock');
+        const overlaps = (x: DOMRect, y: DOMRect) =>
+          Math.min(x.right, y.right) - Math.max(x.left, y.left) > 0 && Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 0;
+        return {
+          size: [Math.round(a.width), Math.round(a.height)],
+          chipOverlap: overlaps(a, chip),
+          dockOverlap: overlaps(a, dock),
+          onScreen: a.top >= 0 && a.bottom <= innerHeight && a.left >= 0 && a.right <= innerWidth,
+          chipVisible: getComputedStyle(document.querySelector('.dock-contents')!).display !== 'none',
+        };
+      });
+      expect(geometry.size, `${vp.width}×${vp.height}: back-to-top size`).toEqual([44, 44]);
+      expect(geometry.onScreen, `${vp.width}×${vp.height}: back-to-top on screen`).toBe(true);
+      expect(geometry.dockOverlap, `${vp.width}×${vp.height}: back-to-top clears dock`).toBe(false);
+      if (geometry.chipVisible) {
+        expect(geometry.chipOverlap, `${vp.width}×${vp.height}: back-to-top clears contents chip`).toBe(false);
+      }
+    }
+    await page.locator('#toTop').click();
+    await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBe(0);
+    await expect.poll(() => page.evaluate(() => document.activeElement?.id ?? '')).toBe('hero-title');
   });
 });

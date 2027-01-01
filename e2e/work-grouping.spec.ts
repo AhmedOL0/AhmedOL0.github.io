@@ -231,7 +231,7 @@ test.describe('Selected work grouping', () => {
         };
       });
       if (width <= 640) {
-        expect(control.labelRect.left, `mobile label left-aligned at ${width}px`).toBeCloseTo(8, 0);
+        expect(control.labelRect.left, `mobile label left-aligned with the 16px section column at ${width}px`).toBeCloseTo(16, 0);
         expect(control.labelRect.right - control.labelRect.left, `mobile label spans the row at ${width}px`).toBeCloseTo(control.groupWidth, 0);
         expect(control.labelRuleContent, `mobile label trails a hairline at ${width}px`).not.toBe('none');
         expect(control.labelRuleHeight).toBe('1px');

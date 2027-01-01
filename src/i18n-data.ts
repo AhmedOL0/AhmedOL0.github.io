@@ -39,7 +39,7 @@ type TechCategory = { name: string; items: string[]; usedIn: { label: string; hr
 type Dict = {
   dir: 'ltr' | 'rtl';
   meta: { title: string; description: string; ogTitle: string; ogDescription: string; imageAlt: string };
-  nav: { home: string; whatIDo: string; work: string; experience: string; behind: string; contact: string; skipToContent: string; langChanged: string };
+  nav: { home: string; whatIDo: string; work: string; experience: string; education: string; behind: string; aboutMe: string; contact: string; skipToContent: string; langChanged: string };
   hero: { badge: string; title: string; lede: string; ledeShort: string; ctaWork: string; ctaContact: string; avail: string; alt: string };
   plate: { roleLabel: string; role: string; focusLabel: string; focus: string };
   whatIDo: {
@@ -65,7 +65,7 @@ type Dict = {
   };
   footer: { top: string; elsewhere: string; explore: string; built: string };
   print: { label: string; name: string; siteLabel: string };
-  dock: { home: string; whatIDo: string; work: string; contact: string; lang: string; nav: string; footerNav: string; toggleLight: string; toggleDark: string; resume: string; cvFullStack: string; cvQA: string; linkedin: string; github: string; email: string; backToTop: string };
+  dock: { home: string; whatIDo: string; work: string; contact: string; contents: string; contentsTitle: string; contentsClose: string; lang: string; nav: string; footerNav: string; toggleLight: string; toggleDark: string; resume: string; cvFullStack: string; cvQA: string; linkedin: string; github: string; email: string; backToTop: string };
   palette: { label: string; open: string; placeholder: string; empty: string; sections: string; projects: string; actions: string; documents: string; copyEmail: string; emailCopied: string; openGithub: string; openLinkedin: string; switchToFr: string; switchToEn: string; results: string; hintMove: string; hintSelect: string; hintClose: string };
   error: { label: string; title: string; sub: string; refresh: string; home: string; still: string };
 };
@@ -89,7 +89,7 @@ const en: Dict = {
     ogDescription: 'Java / Spring Boot full-stack engineer. Case studies: OdemLab, ProcureFlow, Smart Campus. Open to a final-year engineering internship (PFE), Feb-Jun 2027.',
     imageAlt: 'Ahmed Ouarrali, Full-Stack Software Engineer portfolio preview',
   },
-  nav: { home: 'Home', whatIDo: 'What I Do', work: 'Work', experience: 'Experience', behind: 'Tech Stack', contact: 'Contact', skipToContent: 'Skip to content', langChanged: 'Language changed to English' },
+  nav: { home: 'Home', whatIDo: 'What I Do', work: 'Work', experience: 'Experience', education: 'Education', behind: 'Tech Stack', aboutMe: 'About me', contact: 'Contact', skipToContent: 'Skip to content', langChanged: 'Language changed to English' },
   hero: {
     badge: 'Open to a final-year engineering internship (PFE)', title: 'I build Java backends and the screens that use them.',
     lede: 'I\'m Ahmed Ouarrali. I work mainly with Java and Spring Boot, building APIs, permissions and transactional workflows, and I develop the Angular, React or Next.js screens that use them, with attention to tenant isolation and failure-path tests. I\'m looking for a final-year internship (PFE), Feb-Jun 2027.',
@@ -333,7 +333,7 @@ const en: Dict = {
   },
   footer: { top: 'Top', elsewhere: 'Elsewhere', explore: 'Explore', built: 'Built in Morocco, last updated December 2026, GoatCounter page views + performance/error events, no cookies or ad trackers' },
   print: { label: 'Portfolio dossier', name: 'Ahmed Ouarrali', siteLabel: 'Site' },
-  dock: { home: 'Home', whatIDo: 'What I Do', work: 'Work', contact: 'Contact', lang: 'Language', nav: 'Quick navigation', footerNav: 'Footer navigation', toggleLight: 'Switch to light mode', toggleDark: 'Switch to dark mode', resume: 'Résumé', cvFullStack: 'Full-Stack CV', cvQA: 'QA Automation CV', linkedin: 'LinkedIn', github: 'GitHub', email: 'Email', backToTop: 'Back to top' },
+  dock: { home: 'Home', whatIDo: 'What I Do', work: 'Work', contact: 'Contact', contents: 'Table of contents', contentsTitle: 'Contents', contentsClose: 'Close contents', lang: 'Language', nav: 'Quick navigation', footerNav: 'Footer navigation', toggleLight: 'Switch to light mode', toggleDark: 'Switch to dark mode', resume: 'Résumé', cvFullStack: 'Full-Stack CV', cvQA: 'QA Automation CV', linkedin: 'LinkedIn', github: 'GitHub', email: 'Email', backToTop: 'Back to top' },
   palette: {
     label: 'Command palette', open: 'Open command palette', placeholder: 'Search sections, projects and actions',
     empty: 'No matching results.', sections: 'Sections', projects: 'Projects', actions: 'Actions', documents: 'CV files',
@@ -358,7 +358,7 @@ const fr: Dict = {
     ogDescription: 'Ing\u00e9nieur full-stack Java / Spring Boot. \u00c9tudes de cas : OdemLab, ProcureFlow, Smart Campus. Stage PFE, f\u00e9vrier-juin 2027.',
     imageAlt: 'Ahmed Ouarrali, ing\u00e9nieur full-stack Java / Spring Boot, aper\u00e7u du portfolio',
   },
-  nav: { home: 'Accueil', whatIDo: 'Ce que je fais', work: 'Projets', experience: 'Parcours', behind: 'Technologies', contact: 'Contact', skipToContent: 'Aller au contenu', langChanged: 'Langue changée en français' },
+  nav: { home: 'Accueil', whatIDo: 'Ce que je fais', work: 'Projets', experience: 'Parcours', education: 'Formation', behind: 'Technologies', aboutMe: 'Profil', contact: 'Contact', skipToContent: 'Aller au contenu', langChanged: 'Langue changée en français' },
   hero: {
     badge: 'Recherche stage de fin d\u2019\u00e9tudes (PFE)', title: 'Je construis des backends Java et les \u00e9crans qui les utilisent.',
     lede: 'Je suis Ahmed Ouarrali. Je travaille surtout avec Java et Spring Boot, sur les API, les permissions et les workflows transactionnels, et je d\u00e9veloppe les \u00e9crans Angular, React ou Next.js qui les utilisent, avec une attention particuli\u00e8re \u00e0 l\u2019isolation des tenants et aux tests des cas d\u2019\u00e9chec. Je cherche un stage de fin d\u2019\u00e9tudes (PFE), f\u00e9vrier-juin 2027.',
@@ -602,7 +602,7 @@ const fr: Dict = {
   },
   footer: { top: 'Haut', elsewhere: 'Ailleurs', explore: 'Explorer', built: 'Construit au Maroc, mis \u00e0 jour en d\u00e9cembre 2026, pages vues + \u00e9v\u00e9nements performance/erreur GoatCounter, pas de cookies ni de traceurs publicitaires' },
   print: { label: 'Dossier de portfolio', name: 'Ahmed Ouarrali', siteLabel: 'Site' },
-  dock: { home: 'Accueil', whatIDo: 'Ce que je fais', work: 'Projets', contact: 'Contact', lang: 'Langue', nav: 'Navigation rapide', footerNav: 'Navigation du pied de page', toggleLight: 'Passer en mode clair', toggleDark: 'Passer en mode sombre', resume: 'CV', cvFullStack: 'CV Full-Stack', cvQA: 'CV QA Automatisation', linkedin: 'LinkedIn', github: 'GitHub', email: 'E-mail', backToTop: 'Retour en haut' },
+  dock: { home: 'Accueil', whatIDo: 'Ce que je fais', work: 'Projets', contact: 'Contact', contents: 'Sommaire', contentsTitle: 'Sommaire', contentsClose: 'Fermer le sommaire', lang: 'Langue', nav: 'Navigation rapide', footerNav: 'Navigation du pied de page', toggleLight: 'Passer en mode clair', toggleDark: 'Passer en mode sombre', resume: 'CV', cvFullStack: 'CV Full-Stack', cvQA: 'CV QA Automatisation', linkedin: 'LinkedIn', github: 'GitHub', email: 'E-mail', backToTop: 'Retour en haut' },
   palette: {
     label: 'Palette de commandes', open: 'Ouvrir la palette de commandes', placeholder: 'Rechercher sections, projets et actions',
     empty: 'Aucun r\u00e9sultat.', sections: 'Sections', projects: 'Projets', actions: 'Actions', documents: 'Fichiers CV',

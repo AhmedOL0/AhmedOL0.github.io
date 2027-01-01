@@ -17,7 +17,7 @@ export default function Hero() {
             <span className="hero-eyebrow-dot" aria-hidden="true" />
             {t.hero.avail}
           </p>
-          <h1 id="hero-title" className="hero-title font-serif-d">{t.hero.title}</h1>
+          <h1 id="hero-title" tabIndex={-1} className="hero-title font-serif-d">{t.hero.title}</h1>
           <p className="hero-lede lede-full">{t.hero.lede}</p>
           <p className="hero-lede lede-short">{t.hero.ledeShort}</p>
           <div className="plate">

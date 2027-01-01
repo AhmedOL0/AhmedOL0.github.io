@@ -168,6 +168,20 @@ test.describe('Navigation & Interaction', () => {
     expect(await toTopBtn.getAttribute('class'), 'show class after scrolling up').toContain('show');
   });
 
+  test('back-to-top returns scroll and focus to the hero heading', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await page.evaluate(() => window.scrollTo(0, 1800));
+    await page.waitForTimeout(120);
+    await page.evaluate(() => window.scrollTo(0, 1400));
+    const toTopBtn = page.locator('#toTop');
+    await expect(toTopBtn).toHaveClass(/show/);
+    await toTopBtn.click();
+    await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(0);
+    await expect.poll(() => page.evaluate(() => document.activeElement?.id ?? '')).toBe('hero-title');
+  });
+
   test('full-stack and QA CV downloads resolve on both language routes', async ({ page }) => {
     for (const path of ['/', '/fr/']) {
       await page.goto(path);
