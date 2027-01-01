@@ -54,7 +54,7 @@ Rules:
 - Tailwind utilities and the component layer share a 4px rhythm. Prefer `4, 8, 12, 16, 20, 24, 32, 40, 48, 64` steps.
 - The page max width is 1120px for content; the hero can expand to 1360px on wide screens.
 - Phones share one 16px text column: at 767px and below, hero, `.section-block` and `.footer-block` all inset 16px so the H1, H2s, decks and footer links align on one left edge. Section vertical rhythm tightens from 104px on desktop to 64px at 820px and below, 36px at 420px and below, and 32px in short landscape, with base values declared before the responsive blocks so the overrides win the cascade.
-- Mobile hero uses a named portrait scale below 480px (`38vw`, clipped to 100–190px). The contact strip must clear the fixed dock and the tappable contents chip above it; on short portrait phones the portrait tightens and the secondary contact strip stands down (`≤700px` tall below 640px wide, and `≤810px` tall below 480px wide) so the primary CTAs keep a clear tap lane. The mobile suite checks 320, 375, 390 and 430px.
+- Mobile hero uses a named portrait scale below 480px (`38vw`, clipped to 100–190px). The contact strip must clear the fixed dock and the tappable contents chip above it; on short portrait phones the portrait tightens against the remaining height (`clamp(84px, min(42vw, calc(100svh - 620px)), 160px)`) and the secondary contact strip stands down (`≤700px` tall below 640px wide, and `≤810px` tall below 480px wide) so the primary CTAs keep a clear tap lane. The mobile suite checks 320, 375, 390 and 430px.
 - `content-visibility: auto` is used for below-fold sections. Any screenshot or text assertion must render the section first.
 
 ## Radius, elevation and borders

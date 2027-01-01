@@ -1236,7 +1236,9 @@ main{overflow-x:clip}
    clear the tappable contents chip (44px hit box) above the fixed dock. */
 @media(max-width:640px) and (max-height:700px) and (orientation:portrait){
   .hero-contact{display:none}
-  .hero-visual{--portrait:clamp(96px, 34vw, 160px);height:calc(var(--portrait) + 48px)}
+  /* Scale the portrait against the short viewport, not just its width, so
+     the CTAs keep clear of the contents chip even at 320x701. */
+  .hero-visual{--portrait:clamp(84px, min(42vw, calc(100svh - 620px)), 160px);height:calc(var(--portrait) + 48px)}
   .hero-eyebrow{margin-bottom:4px}
   .hero-lede{margin-top:8px}
   .hero-actions{margin-top:2px}
@@ -1245,7 +1247,7 @@ main{overflow-x:clip}
    email row (the chip hit box rises with the shorter dock). */
 @media(max-width:480px) and (max-height:810px) and (orientation:portrait){
   .hero-contact{display:none}
-  .hero-visual{--portrait:clamp(96px, 34vw, 160px);height:calc(var(--portrait) + 48px)}
+  .hero-visual{--portrait:clamp(84px, min(42vw, calc(100svh - 620px)), 160px);height:calc(var(--portrait) + 48px)}
   .hero-eyebrow{margin-bottom:4px}
   .hero-lede{margin-top:8px}
   .hero-actions{margin-top:2px}
