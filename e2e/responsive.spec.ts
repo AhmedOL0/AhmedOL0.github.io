@@ -802,12 +802,14 @@ test.describe('Editorial rhythm', () => {
         const dockStyle = getComputedStyle(dock);
         const label = document.querySelector<HTMLElement>('.dock-label')!;
         const labelStyle = getComputedStyle(label);
+        const contents = document.querySelector<HTMLElement>('.dock-contents')!;
         const thumbImages = Array.from(document.querySelectorAll<HTMLElement>('.thumb img'));
         return {
           cardBg,
           dockBg: dockStyle.backgroundColor,
           dockShadow: dockStyle.boxShadow,
           dockBackdrop: `${dockStyle.backdropFilter} ${dockStyle.getPropertyValue('-webkit-backdrop-filter')}`,
+          contentsDisplay: getComputedStyle(contents).display,
           labelBg: labelStyle.backgroundColor,
           labelBackdrop: `${labelStyle.backdropFilter} ${labelStyle.getPropertyValue('-webkit-backdrop-filter')}`,
           bleedCount: document.querySelectorAll('.thumb-bg').length,
@@ -821,6 +823,7 @@ test.describe('Editorial rhythm', () => {
     expect(desktop.dockBg, 'dock is an opaque card surface').toBe(desktop.cardBg);
     expect(desktop.dockShadow, 'dock is flat, not lifted').toBe('none');
     expect(desktop.dockBackdrop, 'dock has no backdrop blur').not.toContain('blur');
+    expect(desktop.contentsDisplay, 'contents chip stays off desktop icon docks').toBe('none');
     expect(desktop.bleedCount, 'no blurred screenshot bleed behind thumbnails').toBe(0);
     expect(desktop.blurredThumbImages, 'preview images are sharp, with no blur filter').toBe(0);
 
@@ -828,8 +831,14 @@ test.describe('Editorial rhythm', () => {
     await expect(page.locator('.dock-label')).toBeVisible();
     const mobile = await read();
     expect(mobile.dockBackdrop, 'mobile dock has no backdrop blur').not.toContain('blur');
+    expect(mobile.contentsDisplay, 'contents chip shows on phone docks').not.toBe('none');
     expect(mobile.labelBg, 'mobile dock label is opaque card stock').toBe(mobile.cardBg);
     expect(mobile.labelBackdrop, 'mobile dock label has no backdrop blur').not.toContain('blur');
+
+    await page.setViewportSize({ width: 844, height: 390 });
+    await page.waitForTimeout(80);
+    const landscape = await read();
+    expect(landscape.contentsDisplay, 'short landscape docks stay icon-only').toBe('none');
   });
 
   test('about language rail holds a stable column across EN and FR', async ({ page }) => {
@@ -899,6 +908,49 @@ test.describe('Dock indicator', () => {
         .poll(async () => (await drift()) ?? Infinity, { message: `indicator drift at ${w}px`, timeout: 5000 })
         .toBeLessThanOrEqual(1);
     }
+  });
+
+  test('education and about keep the chip label current while hiding the dock indicator', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const [hash, label] of [['#education', 'Education'], ['#about', 'About me']] as const) {
+      await page.goto(`/${hash}`);
+      await page.waitForLoadState('networkidle');
+      await expect.poll(() => page.locator('.dock-label').innerText(), { message: `${hash} chip label`, timeout: 5000 }).toMatch(new RegExp(label, 'i'));
+      await expect(page.locator('.dock-item.active'), `${hash} lights no dock item`).toHaveCount(0);
+      await expect(page.locator('.dock-item[aria-current="location"]'), `${hash} aria-current`).toHaveCount(0);
+      await expect
+        .poll(async () => page.locator('.dock-indicator').evaluate((el) => getComputedStyle(el).opacity), { message: `${hash} indicator hides` })
+        .toBe('0');
+      await expect(page.locator('.dock-contents'), `${hash} chip accessible name`).toHaveAccessibleName(new RegExp(label, 'i'));
+    }
+
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await page.locator('.dock-contents').click();
+    await page.locator('.cs-item', { hasText: 'About me' }).click();
+    await expect.poll(() => page.evaluate(() => location.hash)).toBe('#about');
+    await expect.poll(() => page.locator('.dock-label').innerText()).toMatch(/about me/i);
+    await expect(page.locator('.dock-item.active')).toHaveCount(0);
+  });
+});
+
+test.describe('Footer explore index', () => {
+  test('lists Experience, Education, Tech Stack, About me and Contact with 44px links', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    const explore = page.locator('footer nav > div').filter({
+      has: page.locator('.footer-col-head', { hasText: /^Explore$/ }),
+    });
+    const links = explore.locator('a.footer-link');
+    await expect(links).toHaveCount(5);
+    await expect(links).toHaveText(['Experience', 'Education', 'Tech Stack', 'About me', 'Contact']);
+    expect(await links.evaluateAll((els) => els.map((el) => el.getAttribute('href')))).toEqual([
+      '#experience', '#education', '#behind', '#about', '#contact',
+    ]);
+    const heights = await links.evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().height)));
+    expect(Math.min(...heights), 'footer explore links meet 44px touch height').toBeGreaterThanOrEqual(44);
   });
 });
 

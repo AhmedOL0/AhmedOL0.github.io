@@ -1,5 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
+import UiIcon from './UiIcon';
+import TopLayerCursor from './TopLayerCursor';
+import { useAnimatedDialogClose } from '../hooks';
 import { LANGS, useLang } from '../i18n-data';
 import { paletteShortcut } from '../lib/platform';
 
@@ -45,13 +48,13 @@ export function TopPills({ theme, onToggle, onOpenPalette }: { theme: string; on
       raf = requestAnimationFrame(() => {
         raf = 0;
         const y = window.scrollY;
-        // Never hide controls that currently own keyboard focus.
+        // Never hide controls that currently own keyboard focus. Compute the
+        // direction before scheduling the update: React may run the updater
+        // after `last` has already advanced.
         const focusInside = wrapRef.current?.contains(document.activeElement) ?? false;
-        setHidden((prev) => {
-          if (!focusInside && y > 100 && y > last + 4) return true;
-          if (y < last - 4) return false;
-          return prev;
-        });
+        const shouldHide = !focusInside && y > 100 && y > last + 4;
+        const shouldShow = y < last - 4;
+        setHidden((prev) => (shouldHide ? true : shouldShow ? false : prev));
         last = y;
       });
     };
@@ -164,9 +167,131 @@ export function TopPills({ theme, onToggle, onOpenPalette }: { theme: string; on
   );
 }
 
+type DockSection = { id: string; href: string; label: string };
+
+function DockContents({
+  sections, currentId, onClose, returnFocusRef,
+}: {
+  sections: DockSection[];
+  currentId: string;
+  onClose: (pendingHash?: string) => void;
+  returnFocusRef: RefObject<HTMLButtonElement | null>;
+}) {
+  const { t } = useLang();
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const pendingHashRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    const root = document.documentElement;
+    const previousOverflow = document.body.style.overflow;
+    const trigger = returnFocusRef.current;
+
+    document.body.style.overflow = 'hidden';
+    root.classList.add('has-project-dialog');
+    if (dialog && !dialog.open) dialog.showModal();
+    closeRef.current?.focus();
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      root.classList.remove('has-project-dialog');
+      // WebKit does not focus buttons on mouse click, so return focus to the
+      // known trigger instead of relying on the element focused at mount.
+      trigger?.focus({ preventScroll: true });
+    };
+  }, [returnFocusRef]);
+
+  const requestClose = useAnimatedDialogClose(dialogRef);
+
+  const handleDialogClose = () => {
+    const pending = pendingHashRef.current;
+    pendingHashRef.current = null;
+    onClose(pending ?? undefined);
+  };
+
+  const onKeyDown = (event: ReactKeyboardEvent<HTMLDialogElement>) => {
+    if (event.currentTarget.classList.contains('is-closing')) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      requestClose();
+      return;
+    }
+    if (event.key === 'Tab') {
+      const dialog = dialogRef.current;
+      if (!dialog) return;
+      const focusables = Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'a[href]:not([tabindex="-1"]), button:not([disabled]):not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((el) => el.offsetParent !== null);
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  };
+
+  return createPortal(
+    <dialog
+      ref={dialogRef}
+      id="dock-contents-sheet"
+      className="contents-sheet"
+      aria-labelledby="dock-contents-title"
+      onClose={handleDialogClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) requestClose();
+      }}
+      onCancel={(event) => {
+        event.preventDefault();
+        requestClose();
+      }}
+      onKeyDown={onKeyDown}
+    >
+      <div className="cs-panel">
+        <div className="cs-head">
+          <h2 id="dock-contents-title" className="cs-title">{t.dock.contentsTitle}</h2>
+          <button ref={closeRef} type="button" className="cs-close" aria-label={t.dock.contentsClose} onClick={requestClose}>
+            <UiIcon name="close" />
+          </button>
+        </div>
+        <nav className="cs-list" aria-label={t.dock.contents}>
+          {sections.map((section) => (
+            <a
+              key={section.id}
+              href={section.href}
+              className="cs-item"
+              aria-current={section.id === currentId ? 'location' : undefined}
+              onClick={(event) => {
+                event.preventDefault();
+                pendingHashRef.current = section.href;
+                requestClose();
+              }}
+            >
+              <span className="cs-item-label">{section.label}</span>
+              <span className="cs-item-meta" aria-hidden="true">{section.href}</span>
+            </a>
+          ))}
+        </nav>
+      </div>
+      <TopLayerCursor />
+    </dialog>,
+    document.body,
+  );
+}
+
 export default function Dock({ active }: { active: string }) {
   const { t } = useLang();
   const [hidden, setHidden] = useState(false);
+  const [contentsOpen, setContentsOpen] = useState(false);
+  const pendingContentsNavRef = useRef<string | null>(null);
+  const contentsTriggerRef = useRef<HTMLButtonElement>(null);
   const dockRef = useRef<HTMLDivElement>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -176,13 +301,13 @@ export default function Dock({ active }: { active: string }) {
       raf = requestAnimationFrame(() => {
         raf = 0;
         const y = window.scrollY;
-        // Never hide controls that currently own keyboard focus.
+        // Never hide controls that currently own keyboard focus. Compute the
+        // direction before scheduling the update: React may run the updater
+        // after `last` has already advanced.
         const focusInside = dockRef.current?.contains(document.activeElement) ?? false;
-        setHidden((prev) => {
-          if (!focusInside && y > 500 && y > last + 4) return true;
-          if (y < last - 4) return false;
-          return prev;
-        });
+        const shouldHide = !focusInside && y > 500 && y > last + 4;
+        const shouldShow = y < last - 4;
+        setHidden((prev) => (shouldHide ? true : shouldShow ? false : prev));
         last = y;
       });
     };
@@ -222,6 +347,23 @@ export default function Dock({ active }: { active: string }) {
       window.removeEventListener('resize', schedule);
     };
   }, [active]);
+  const closeContents = (pendingHash?: string) => {
+    if (pendingHash) pendingContentsNavRef.current = pendingHash;
+    setContentsOpen(false);
+  };
+  // The contents sheet unmounts when its close animation ends; apply the
+  // selected hash afterwards so scroll lock and focus return are already clear.
+  useEffect(() => {
+    if (contentsOpen) return;
+    const target = pendingContentsNavRef.current;
+    if (!target) return;
+    pendingContentsNavRef.current = null;
+    if (window.location.hash === target) {
+      document.getElementById(target.slice(1))?.scrollIntoView();
+      return;
+    }
+    window.location.hash = target;
+  }, [contentsOpen]);
   const items = [
     { id: 'top', href: '#top', label: t.dock.home, icon: <Icon d={P.home} /> },
     { id: 'what-i-do', href: '#what-i-do', label: t.nav.whatIDo, icon: <Icon d={P.user} /> },
@@ -230,28 +372,59 @@ export default function Dock({ active }: { active: string }) {
     { id: 'behind', href: '#behind', label: t.nav.behind, icon: <Icon d={P.code} /> },
     { id: 'contact', href: '#contact', label: t.dock.contact, icon: <Icon d={P.mail} /> },
   ];
-  const isActive = (id: string) =>
-    id === 'top' ? active === '' : active === id;
-  const activeLabel = items.find((it) => isActive(it.id))?.label ?? t.dock.home;
+  const sections: DockSection[] = [
+    { id: 'top', href: '#top', label: t.dock.home },
+    { id: 'what-i-do', href: '#what-i-do', label: t.nav.whatIDo },
+    { id: 'work', href: '#work', label: t.dock.work },
+    { id: 'experience', href: '#experience', label: t.nav.experience },
+    { id: 'education', href: '#education', label: t.nav.education },
+    { id: 'behind', href: '#behind', label: t.nav.behind },
+    { id: 'about', href: '#about', label: t.nav.aboutMe },
+    { id: 'contact', href: '#contact', label: t.dock.contact },
+  ];
+  const currentId = active === '' ? 'top' : active;
+  const isActive = (id: string) => id === currentId;
+  const activeLabel = sections.find((section) => section.id === currentId)?.label ?? t.dock.home;
   return (
-    <div ref={dockRef} inert={hidden || undefined} className={`dock${hidden ? ' dock-hidden' : ''}`} role="navigation" aria-label={t.dock.nav}>
-      <span ref={indicatorRef} className="dock-indicator" />
-      <span className="dock-label" aria-hidden="true">{activeLabel}</span>
-      {items.map((it) => (
-        <a key={it.id} href={it.href} aria-label={it.label}
-          data-tip={it.label} data-magnetic
-          aria-current={isActive(it.id) ? 'location' : undefined}
-          className={`dock-item tip${isActive(it.id) ? ' active' : ''}`}>
-          {it.icon}
+    <>
+      <div ref={dockRef} inert={hidden || undefined} className={`dock${hidden ? ' dock-hidden' : ''}`} role="navigation" aria-label={t.dock.nav}>
+        <span ref={indicatorRef} className="dock-indicator" />
+        <button
+          ref={contentsTriggerRef}
+          type="button"
+          className="dock-contents"
+          aria-label={`${t.dock.contents}, ${activeLabel}`}
+          aria-haspopup="dialog"
+          aria-expanded={contentsOpen}
+          aria-controls={contentsOpen ? 'dock-contents-sheet' : undefined}
+          onClick={() => setContentsOpen(true)}
+        >
+          <span className="dock-label">
+            {activeLabel}
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="square" strokeLinejoin="miter">
+              <path d="M5 15l7-7 7 7" />
+            </svg>
+          </span>
+        </button>
+        {items.map((it) => (
+          <a key={it.id} href={it.href} aria-label={it.label}
+            data-tip={it.label} data-magnetic
+            aria-current={isActive(it.id) ? 'location' : undefined}
+            className={`dock-item tip${isActive(it.id) ? ' active' : ''}`}>
+            {it.icon}
+          </a>
+        ))}
+        <span className="dock-sep" />
+        <a className="dock-social tip" href="https://www.linkedin.com/in/ahmed-ouarrali" target="_blank" rel="noopener noreferrer" aria-label={t.dock.linkedin} data-tip={t.dock.linkedin}>
+          <Icon d={P.linkedin} />
         </a>
-      ))}
-      <span className="dock-sep" />
-      <a className="dock-social tip" href="https://www.linkedin.com/in/ahmed-ouarrali" target="_blank" rel="noopener noreferrer" aria-label={t.dock.linkedin} data-tip={t.dock.linkedin}>
-        <Icon d={P.linkedin} />
-      </a>
-      <a className="dock-social tip" href="https://github.com/AhmedOL0" target="_blank" rel="noopener noreferrer" aria-label={t.dock.github} data-tip={t.dock.github}>
-        <Icon d={P.github} filled />
-      </a>
-    </div>
+        <a className="dock-social tip" href="https://github.com/AhmedOL0" target="_blank" rel="noopener noreferrer" aria-label={t.dock.github} data-tip={t.dock.github}>
+          <Icon d={P.github} filled />
+        </a>
+      </div>
+      {contentsOpen && (
+        <DockContents sections={sections} currentId={currentId} onClose={closeContents} returnFocusRef={contentsTriggerRef} />
+      )}
+    </>
   );
 }

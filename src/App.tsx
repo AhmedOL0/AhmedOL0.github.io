@@ -64,7 +64,7 @@ function Footer() {
   const emailHref = mailtoHref(t.contact.emailSubject);
   const cols: { head: string; links: { label: string; href: string }[] }[] = [
     { head: t.nav.work, links: [{ label: 'OdemLab', href: '#work-odemlab' }, { label: 'ProcureFlow', href: '#work-procure' }, { label: 'Smart Campus', href: '#work-campus' }] },
-    { head: t.footer.explore, links: [{ label: t.nav.experience, href: '#experience' }, { label: t.nav.behind, href: '#behind' }, { label: t.nav.contact, href: '#contact' }] },
+    { head: t.footer.explore, links: [{ label: t.nav.experience, href: '#experience' }, { label: t.nav.education, href: '#education' }, { label: t.nav.behind, href: '#behind' }, { label: t.nav.aboutMe, href: '#about' }, { label: t.nav.contact, href: '#contact' }] },
     { head: t.footer.elsewhere, links: [{ label: 'GitHub', href: 'https://github.com/AhmedOL0' }, { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ahmed-ouarrali' }, { label: 'Email', href: emailHref }] },
   ];
   return (
@@ -117,7 +117,7 @@ function Footer() {
   );
 }
 
-const STICKY_SECTIONS = ['what-i-do', 'work', 'experience', 'behind', 'contact'];
+const STICKY_SECTIONS = ['what-i-do', 'work', 'experience', 'education', 'behind', 'about', 'contact'];
 
 // Reserve space for below-fold chunks on slow networks: avoids a flash of
 // empty page + layout shift when lazy sections stream in. Pure decoration.
@@ -221,6 +221,9 @@ function Site() {
           // does not, so choose explicitly here.
           const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+          // Move focus to the hero heading so keyboard and screen-reader users
+          // land at the top instead of on a now off-screen floating button.
+          document.getElementById('hero-title')?.focus({ preventScroll: true });
         }}
         className={showTop ? 'show' : ''}
       >
