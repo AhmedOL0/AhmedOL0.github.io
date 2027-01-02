@@ -175,7 +175,10 @@ test.describe('Navigation & Interaction', () => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
     await page.evaluate(() => window.scrollTo(0, 1800));
-    await page.waitForTimeout(120);
+    await page.waitForFunction(() => Math.round(window.scrollY) === 1800);
+    await page.evaluate(() => new Promise<void>((resolve) => {
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+    }));
     await page.evaluate(() => window.scrollTo(0, 1400));
     const toTopBtn = page.locator('#toTop');
     await expect(toTopBtn).toHaveClass(/show/);

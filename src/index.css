@@ -522,8 +522,11 @@ section{scroll-margin-top:84px;padding-top:104px;padding-bottom:104px}
   .hero-block{padding-top:56px;padding-bottom:100px;padding-left:16px;padding-right:16px}
   .footer-block{padding-bottom:100px;padding-top:40px}
 }
+@media(max-width:640px){
+  section{padding-top:56px;padding-bottom:56px}
+}
 @media(max-width:420px){
-  section{padding-top:36px;padding-bottom:36px}
+  section{padding-top:48px;padding-bottom:48px}
   .langsw button{padding:8px 10px;font-size:.68rem;min-height:44px;display:inline-flex;align-items:center}
   .top-right{right:calc(12px + env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));max-width:calc(100vw - 24px)}
   [dir="rtl"] .top-right{left:calc(12px + env(safe-area-inset-left,0px))}
@@ -1316,7 +1319,7 @@ main{overflow-x:clip}
   .cap-card--wide{padding:24px 18px}
   .cap-card:not(.cap-card--wide) .cap-card-head{align-self:auto;justify-content:flex-start;border-right:0;padding:0}
   .cap-card--wide .cap-card-head{margin-bottom:14px}
-  .cap-card .cap-spec{flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:0 .5em;text-align:left;font-size:.58rem;line-height:1.2;letter-spacing:.12em}
+  .cap-card .cap-spec{flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:0 .5em;text-align:left;font-size:.62rem;line-height:1.2;letter-spacing:.12em}
   .cap-card .cap-spec-item{display:inline-flex;align-items:center;column-gap:0;padding:0;border:0}
   .cap-card .cap-spec-mark,.cap-card .cap-spec-item::after{display:none}
   .cap-card .cap-spec-label{text-align:left}
@@ -1338,7 +1341,7 @@ main{overflow-x:clip}
 .stack-count{margin-left:auto;font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;color:var(--faint);border:0;border-radius:0;padding:0;background:transparent;flex:none}
 .stack-items{gap:8px 16px;align-content:flex-start}
 .stack-used{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px 14px;padding-top:1px}
-.stack-used-label{flex-basis:100%;font-family:var(--mono);font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.stack-used-label{flex-basis:100%;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
 /* Used-in links read as italic serif cross-references to a project. */
 .stack-used a{font-family:var(--serif);font-style:italic;font-size:.86rem;line-height:1.35;letter-spacing:0;color:var(--gold);text-decoration:none;border:0;border-radius:0;padding:0;transition:color .2s}
 .stack-used a:hover{color:var(--gold-hi);text-decoration:underline;text-underline-offset:3px}

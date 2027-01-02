@@ -43,7 +43,7 @@ Rules:
 - **Body and UI:** Inter, 400/500/600, body `1.65`, small metadata `1.6`.
 - **Hero standfirst:** roman Newsreader 400, `clamp(1.04rem, 1.5vw, 1.28rem)` at `1.44` (stepping down on short viewports), muted ink, capped at `46ch`, left-aligned at every width. It bridges the Newsreader H1 and the Inter body/UI as the one long serif passage; never italic, never justified.
 - **Metadata:** JetBrains Mono, uppercase, `0.56`-`0.72rem`, letter-spacing `0.04`-`0.14em`.
-- Reading prose in cards, dialogs and notes is **0.9rem / 14.4px** at `1.65`; captions and secondary metadata are `0.62`-`0.68rem`. Purely structural mono labels may be smaller.
+- Reading prose in cards, dialogs and notes is **0.9rem / 14.4px** at `1.65`; captions and secondary metadata are `0.62`-`0.68rem`. Purely structural mono labels may be smaller, but phone capability specs and the "Used in" stack cross-reference label stay at `0.62rem` so they remain legible.
 - Headings use `text-wrap: balance`; paragraphs and list items use `text-wrap: pretty`.
 - Long prose is justified from **720px** up with `hyphens: auto`, `text-align-last: left` and `text-justify: inter-word`. Below 720px it stays left-aligned: narrow justified columns create rivers and stretched gaps. Section decks are short standfirsts, not long prose, so they stay left-aligned at every width.
 - Long prose is capped at **68ch**. Experience bullets include their 20px marker gutter inside that cap (`calc(68ch + 20px)`), and education descriptions are capped at 68ch directly. Static pages use a **760px** wrap so the text keeps a readable measure while meta blocks and screenshots can run wider.
@@ -53,7 +53,7 @@ Rules:
 
 - Tailwind utilities and the component layer share a 4px rhythm. Prefer `4, 8, 12, 16, 20, 24, 32, 40, 48, 64` steps.
 - The page max width is 1120px for content; the hero can expand to 1360px on wide screens.
-- Phones share one 16px text column: at 767px and below, hero, `.section-block` and `.footer-block` all inset 16px so the H1, H2s, decks and footer links align on one left edge. Section vertical rhythm tightens from 104px on desktop to 64px at 820px and below, 36px at 420px and below, and 32px in short landscape, with base values declared before the responsive blocks so the overrides win the cascade.
+- Phones share one 16px text column: at 767px and below, hero, `.section-block` and `.footer-block` all inset 16px so the H1, H2s, decks and footer links align on one left edge. Section vertical rhythm tightens from 104px on desktop to 64px at 820px and below, 56px at 640px and below, 48px at 420px and below, and 32px in short landscape, with base values declared before the responsive blocks so the overrides win the cascade.
 - Mobile hero uses a named portrait scale below 480px (`38vw`, clipped to 100 to 190px). The contact strip must clear the fixed dock and the tappable contents chip above it; on short portrait phones the portrait tightens against the remaining height (`clamp(84px, min(42vw, calc(100svh - 620px)), 160px)`) and the secondary contact strip stands down (`≤700px` tall below 640px wide, and `≤810px` tall below 480px wide) so the primary CTAs keep a clear tap lane. The mobile suite checks 320, 375, 390 and 430px.
 - `content-visibility: auto` is used for below-fold sections. Any screenshot or text assertion must render the section first.
 

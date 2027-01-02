@@ -244,7 +244,12 @@ test.describe('Mobile scroll fluidity', () => {
       await page.goto('/');
       await page.waitForLoadState('domcontentloaded');
       const card = page.locator('#work .card').filter({ has: page.locator('.thumb--image') }).first();
-      await card.scrollIntoViewIfNeeded();
+      const img = card.locator('.thumb-img');
+      await expect(img, `preview image mounted at ${width}px`).toBeAttached();
+      await img.evaluate((el) => (el as HTMLElement).scrollIntoView({ block: 'center' }));
+      await expect
+        .poll(() => img.evaluate((el) => (el as HTMLImageElement).naturalWidth), { message: `preview image decoded at ${width}px` })
+        .toBeGreaterThan(0);
       const stage = card.locator('.thumb-stage');
       await expect(stage, `preview stage mounted at ${width}px`).toHaveClass(/is-ready/);
       const m = await card.evaluate((el) => {
@@ -710,19 +715,19 @@ test.describe('Mobile rhythm and clearance', () => {
     let r = await at(390, 844);
     expect(r.overflow, '390px overflow').toBeLessThanOrEqual(0);
     expect(r.heroPad, 'hero sides at 390px').toEqual([r.heroPad![0], '16px', r.heroPad![2], '16px']);
-    expect(r.sectionPad, 'section rhythm at 390px').toEqual(['36px', '16px', '36px', '16px']);
+    expect(r.sectionPad, 'section rhythm at 390px').toEqual(['48px', '16px', '48px', '16px']);
     expect(r.footerPad, 'footer sides at 390px').toEqual([r.footerPad![0], '16px', r.footerPad![2], '16px']);
     expect(r.h1Left, 'H1 column at 390px').toBe(16);
     expect(r.h2Left, 'H2 column at 390px').toBe(16);
     expect(r.footerLeft, 'footer column at 390px').toBe(16);
 
     r = await at(430, 844);
-    expect(r.sectionPad, 'section rhythm at 430px').toEqual(['64px', '16px', '64px', '16px']);
+    expect(r.sectionPad, 'section rhythm at 430px').toEqual(['56px', '16px', '56px', '16px']);
     expect(r.h1Left).toBe(16);
     expect(r.h2Left).toBe(16);
 
     r = await at(640, 800);
-    expect(r.sectionPad, 'section rhythm at 640px').toEqual(['64px', '16px', '64px', '16px']);
+    expect(r.sectionPad, 'section rhythm at 640px').toEqual(['56px', '16px', '56px', '16px']);
     expect(r.h1Left).toBe(16);
     expect(r.h2Left).toBe(16);
     expect(r.overflow, '640px overflow').toBeLessThanOrEqual(0);
@@ -732,6 +737,40 @@ test.describe('Mobile rhythm and clearance', () => {
     expect(r.sectionPad, 'landscape section rhythm').toEqual(['32px', '24px', '32px', '24px']);
     expect(r.heroPad![1], 'landscape hero side').toBe('24px');
     expect(r.footerPad![1], 'landscape footer side').toBe('24px');
+  });
+
+  test('smallest mobile metadata labels stay at 0.62rem or above', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto('/');
+      await page.waitForLoadState('domcontentloaded');
+      await page.evaluate(() => document.fonts.ready);
+      await page.locator('#what-i-do .cap-card .cap-spec').first().waitFor({ state: 'attached' });
+      await page.locator('.stack-used-label').first().waitFor({ state: 'attached' });
+      const meta = await page.evaluate(() => {
+        document.querySelectorAll<HTMLElement>('.section-block').forEach((s) => { s.style.contentVisibility = 'visible'; });
+        const spec = document.querySelector<HTMLElement>('#what-i-do .cap-card .cap-spec')!;
+        const label = document.querySelector<HTMLElement>('.stack-used-label')!;
+        const used = document.querySelector<HTMLElement>('.stack-used')!;
+        return {
+          specFont: parseFloat(getComputedStyle(spec).fontSize),
+          labelFont: parseFloat(getComputedStyle(label).fontSize),
+          labelDisplay: getComputedStyle(label).display,
+          labelHeight: label.getBoundingClientRect().height,
+          labelText: label.textContent?.trim() ?? '',
+          usedLinks: used.querySelectorAll('a').length,
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+      expect(meta.overflow, `no horizontal overflow at ${width}px`).toBeLessThanOrEqual(0);
+      expect(meta.specFont, `capability spec size at ${width}px`).toBeGreaterThanOrEqual(9.9);
+      expect(meta.labelFont, `stack label size at ${width}px`).toBeGreaterThanOrEqual(9.9);
+      expect(meta.labelDisplay, `stack label visible at ${width}px`).toBe('block');
+      expect(meta.labelHeight, `stack label rendered at ${width}px`).toBeGreaterThan(0);
+      expect(meta.labelText.length, `stack label has text at ${width}px`).toBeGreaterThan(0);
+      expect(meta.usedLinks, `stack cross-references remain linked at ${width}px`).toBeGreaterThan(0);
+    }
   });
 
   test('hero CTAs and contact clear the tappable contents chip across phone sizes', async ({ page }) => {
