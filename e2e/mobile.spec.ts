@@ -170,6 +170,73 @@ test.describe('Mobile scroll fluidity', () => {
     }
   });
 
+  test('scroll progress bar scales with transform instead of resizing', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    const progress = page.locator('#progress');
+    const read = () => progress.evaluate((el) => {
+      const cs = getComputedStyle(el);
+      return {
+        transform: cs.transform,
+        width: cs.width,
+        inlineWidth: (el as HTMLElement).style.width,
+        inlineTransform: (el as HTMLElement).style.transform,
+      };
+    });
+    const top = await read();
+    expect(top.inlineWidth, 'no width writes per frame').toBe('');
+    expect(top.inlineTransform, 'progress is a transform').toMatch(/^scaleX\(/);
+    expect(top.width, 'bar spans the viewport').toBe('390px');
+    expect(top.transform, 'bar starts retracted at the top').toBe('matrix(0, 0, 0, 1, 0, 0)');
+
+    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight / 2, behavior: 'instant' as ScrollBehavior }));
+    await expect.poll(async () => Number(
+      /scaleX\(([^)]+)\)/.exec((await read()).inlineTransform)?.[1] ?? 0,
+    ), { timeout: 5000 }).toBeGreaterThan(0);
+    const mid = Number(/scaleX\(([^)]+)\)/.exec((await read()).inlineTransform)?.[1] ?? 1);
+    expect(mid, 'bar scales partially through the page').toBeLessThan(1);
+  });
+
+  test('timeline markers fill as the scroll line reaches each row', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    const jobs = page.locator('#experience .job');
+    await expect(jobs.first(), 'timeline mounted').toBeAttached();
+    const total = await jobs.count();
+    expect(total).toBeGreaterThan(1);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }));
+    await expect.poll(() => page.locator('#experience .job.is-reached').count(), { timeout: 5000 }).toBe(0);
+
+    await page.evaluate(() => document.querySelector('#experience')!.scrollIntoView({ block: 'start', behavior: 'instant' as ScrollBehavior }));
+    await expect.poll(() => page.locator('#experience .job-marker-dot').last().evaluate((el) => el.getBoundingClientRect().height)).toBeGreaterThan(0);
+    await page.evaluate(() => {
+      const dots = document.querySelectorAll('#experience .job-marker-dot');
+      const last = dots[dots.length - 1]!;
+      const target = last.getBoundingClientRect().top - window.innerHeight * 0.2;
+      window.scrollBy({ top: target, behavior: 'instant' as ScrollBehavior });
+    });
+    await expect.poll(() => page.locator('#experience .job.is-reached').count(), { timeout: 5000 }).toBe(total);
+    await expect.poll(async () => page.evaluate(() => {
+      const probe = document.createElement('span');
+      probe.style.cssText = 'position:absolute;visibility:hidden;background-color:var(--gold)';
+      document.body.appendChild(probe);
+      const gold = getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      const dot = document.querySelector('#experience .job.is-reached .job-marker-dot')!;
+      return getComputedStyle(dot).backgroundColor === gold;
+    }), { message: 'reached marker takes the gold fill', timeout: 5000 }).toBe(true);
+
+    await page.evaluate(() => {
+      const first = document.querySelector('#experience .job-marker-dot')!;
+      const target = first.getBoundingClientRect().top - window.innerHeight * 0.5;
+      window.scrollBy({ top: target, behavior: 'instant' as ScrollBehavior });
+    });
+    await expect.poll(async () => {
+      const states = await jobs.evaluateAll((els) => els.map((el) => el.classList.contains('is-reached')));
+      return states[0] === true && states[states.length - 1] === false;
+    }, { timeout: 5000 }).toBe(true);
+  });
+
   test('all visible tap targets meet 24px WCAG minimum', async ({ page }) => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
@@ -380,6 +447,30 @@ test.describe('Mobile contents sheet', () => {
     const label = await page.locator('.dock-label').boundingBox();
     const dock = await page.locator('.dock').boundingBox();
     expect(label!.y + label!.height, 'visible label sits above the dock').toBeLessThanOrEqual(dock!.y);
+  });
+
+  test('chip and sheet rows give tactile press feedback', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    const chip = page.locator('.dock-contents');
+    const chipBox = await chip.boundingBox();
+    await page.mouse.move(chipBox!.x + chipBox!.width / 2, chipBox!.y + chipBox!.height / 2);
+    await page.mouse.down();
+    await expect.poll(() => page.locator('.dock-label').evaluate((el) => getComputedStyle(el).opacity), { message: 'chip label press feedback' }).toBe('0.78');
+    await page.mouse.up();
+    const dialog = page.locator('dialog.contents-sheet');
+    await expect(dialog).toBeVisible();
+
+    const row = dialog.locator('.cs-item:not([aria-current])').first();
+    expect(await row.evaluate((el) => getComputedStyle(el).backgroundColor), 'resting sheet row is transparent').toBe('rgba(0, 0, 0, 0)');
+    const rowBox = await row.boundingBox();
+    await page.mouse.move(rowBox!.x + rowBox!.width / 2, rowBox!.y + rowBox!.height / 2);
+    await page.mouse.down();
+    await expect.poll(() => row.evaluate((el) => getComputedStyle(el).backgroundColor), { message: 'sheet row press feedback' }).not.toBe('rgba(0, 0, 0, 0)');
+    await page.mouse.up();
+    await expect(dialog).toBeHidden();
+    await expect.poll(() => page.evaluate(() => location.hash)).toBe('#what-i-do');
   });
 
   test('contents sheet lists all eight sections with the active marker and default focus', async ({ page }) => {

@@ -396,3 +396,13 @@
 - Removed residual generated-site motion and surface tells: instant theme toggle (no View Transition, blur or body transition), opacity-only dialog fades with the existing `.is-closing` exit, flat panels and sheets with no shadows, static skeletons, no load-time dock or pill entrances, and no hover zoom on gallery shots.
 - Mobile polish: single-column case-study dialog gallery at 640px and below, tighter dialog header and title scale, safe-area-aware width and padding for the command palette, contents sheet, note viewer bar, note frame and static note body, 44px screenshot viewer controls, and body safe-area padding on static notes.
 - Extended Playwright coverage for glyph-free static routes, CSS back-link and play shapes, mobile viewer safe area and 44px controls, and single-column dialog galleries. Build, lint and the full local four-engine suite pass (902 passed, 2 skipped).
+
+## Lot 32: mobile interaction life
+
+- Scroll progress now spans the viewport and scales with `transform: scaleX()` instead of writing width every scroll frame, keeping mobile scrolling on the compositor.
+- Timeline markers fill as the scroll line reaches each row through `.job.is-reached`, replacing hover as the only way to fill a node, and retract when scrolling back up.
+- Card previews fade in when their image load settles (`.thumb-stage.is-ready`), while print keeps them visible; already-ready carousels switch shots without replaying the fade.
+- Static note viewer mirrors the React lightbox swipe behavior (40px threshold, horizontal dominance, ignored short or vertical gestures) with `touch-action: pan-y`, and fades shots in on load through `aria-busy` and `.shot-frame.is-ready`.
+- Added tactile active feedback to hero links, contact links, tag toggles, case-note summaries, back-to-top, command palette rows, contents sheet rows and the dock chip label.
+- Extended reduced-motion rules in both stylesheets to drop the new image fades and active-state transitions.
+- Extended Playwright coverage for progress transforms, timeline marker reach and retraction, swipe navigation, viewer fade and busy state, preview fade and print visibility, press feedback, and reduced-motion behavior. Build, lint and the full local four-engine suite pass.

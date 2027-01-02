@@ -60,6 +60,7 @@
 
   var caption = dialog.querySelector('.shot-caption');
   var count = dialog.querySelector('.shot-count');
+  var frame = dialog.querySelector('.shot-frame');
   var image = dialog.querySelector('.shot-frame img');
   var prev = dialog.querySelector('[data-shot-prev]');
   var next = dialog.querySelector('[data-shot-next]');
@@ -70,6 +71,8 @@
   var previousOverflow = '';
   var closing = false;
   var closeTimer = 0;
+  var touchStart = null;
+  var readySrcs = {};
 
   prev.setAttribute('aria-label', copy.prev);
   next.setAttribute('aria-label', copy.next);
@@ -82,10 +85,36 @@
     return value < 10 ? '0' + value : String(value);
   }
 
+  function markImageReady() {
+    frame.setAttribute('aria-busy', 'false');
+    frame.classList.add('is-ready');
+  }
+
+  function showImage(shot) {
+    if (readySrcs[shot.src]) {
+      markImageReady();
+      if (image.getAttribute('src') !== shot.src) image.src = shot.src;
+      return;
+    }
+    frame.setAttribute('aria-busy', 'true');
+    frame.classList.remove('is-ready');
+    var settle = function () {
+      if (image.getAttribute('src') !== shot.src) return;
+      readySrcs[shot.src] = true;
+      markImageReady();
+    };
+    image.onload = settle;
+    image.onerror = settle;
+    image.src = shot.src;
+    if (image.complete) {
+      if (image.naturalWidth > 0) readySrcs[shot.src] = true;
+      markImageReady();
+    }
+  }
+
   function render() {
     var shot = shots[current];
     caption.textContent = shot.label;
-    image.src = shot.src;
     image.alt = shot.alt;
     if (shot.width && shot.height) {
       image.setAttribute('width', shot.width);
@@ -94,6 +123,7 @@
       image.removeAttribute('width');
       image.removeAttribute('height');
     }
+    showImage(shot);
     count.textContent = pad(current + 1) + ' / ' + pad(shots.length);
     var single = shots.length < 2;
     prev.hidden = single;
@@ -175,6 +205,30 @@
       move(1);
     }
   });
+
+  frame.addEventListener('touchstart', function (event) {
+    if (closing || shots.length < 2) return;
+    var touch = event.touches[0];
+    if (!touch) return;
+    touchStart = { x: touch.clientX, y: touch.clientY };
+  }, { passive: true });
+
+  frame.addEventListener('touchend', function (event) {
+    var start = touchStart;
+    touchStart = null;
+    if (!start || closing || shots.length < 2) return;
+    var touch = event.changedTouches[0];
+    if (!touch) return;
+    var dx = touch.clientX - start.x;
+    var dy = touch.clientY - start.y;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      move(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+
+  frame.addEventListener('touchcancel', function () {
+    touchStart = null;
+  }, { passive: true });
 
   prev.addEventListener('click', function () { move(-1); });
   next.addEventListener('click', function () { move(1); });
