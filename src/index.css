@@ -154,7 +154,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .thumb-dot:hover>span,.thumb-dot:focus-visible>span{background:#f0c778}
 .thumb-dot:focus-visible{outline:1px solid #f0c778;outline-offset:-3px;border-radius:var(--r)}
 @media(max-width:640px){
-  .thumb-stage{inset:12px 46px 38px}
+  .thumb-stage{inset:8px 10px 40px}
   .thumb-count{left:0;bottom:0;max-width:calc(100% - 270px);padding:5px 7px}
   .thumb-dots{right:4px;bottom:6px}
   .thumb-dot{width:44px;height:44px}

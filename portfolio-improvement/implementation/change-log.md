@@ -406,3 +406,9 @@
 - Added tactile active feedback to hero links, contact links, tag toggles, case-note summaries, back-to-top, command palette rows, contents sheet rows and the dock chip label.
 - Extended reduced-motion rules in both stylesheets to drop the new image fades and active-state transitions.
 - Extended Playwright coverage for progress transforms, timeline marker reach and retraction, swipe navigation, viewer fade and busy state, preview fade and print visibility, press feedback, and reduced-motion behavior. Build, lint and the full local four-engine suite pass.
+
+## Lot 33: larger mobile project previews
+
+- Phones now inset the thumbnail stage `8px 10px 40px` instead of `12px 46px 38px`, so screenshots use nearly the full card width (about 338px at a 390px viewport instead of 266px).
+- The existing 44px dark carousel platters overlay the plate edges at left and right, keeping 44px touch targets and `object-fit: contain` without dedicating gutters to them.
+- Added a mobile check at 390px and 320px for screenshot width, containment, centering, overlay controls and 44px targets; updated `DESIGN.md`.

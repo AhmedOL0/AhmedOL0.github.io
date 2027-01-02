@@ -237,6 +237,53 @@ test.describe('Mobile scroll fluidity', () => {
     }, { timeout: 5000 }).toBe(true);
   });
 
+  test('project screenshots span nearly the full card width on phones', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto('/');
+      await page.waitForLoadState('domcontentloaded');
+      const card = page.locator('#work .card').filter({ has: page.locator('.thumb--image') }).first();
+      await card.scrollIntoViewIfNeeded();
+      const stage = card.locator('.thumb-stage');
+      await expect(stage, `preview stage mounted at ${width}px`).toHaveClass(/is-ready/);
+      const m = await card.evaluate((el) => {
+        const thumb = el.querySelector<HTMLElement>('.thumb')!.getBoundingClientRect();
+        const img = el.querySelector<HTMLElement>('.thumb-img')!.getBoundingClientRect();
+        const prev = el.querySelector<HTMLElement>('.thumb-nav--prev')!.getBoundingClientRect();
+        const next = el.querySelector<HTMLElement>('.thumb-nav--next')!.getBoundingClientRect();
+        const rel = (r: DOMRect) => ({
+          left: r.left - thumb.left,
+          right: r.right - thumb.left,
+          width: r.width,
+          height: r.height,
+        });
+        return {
+          thumbWidth: thumb.width,
+          thumbHeight: thumb.height,
+          img: rel(img),
+          prev: rel(prev),
+          next: rel(next),
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+      expect(m.overflow, `no horizontal overflow at ${width}px`).toBeLessThanOrEqual(0);
+      expect(m.img.width, `screenshot fills the card width at ${width}px`).toBeGreaterThanOrEqual(m.thumbWidth * 0.87);
+      expect(m.img.height, `screenshot keeps its aspect at ${width}px`).toBeGreaterThan(0);
+      expect(m.img.left, `screenshot clears the card edge at ${width}px`).toBeGreaterThanOrEqual(8);
+      expect(m.img.right, `screenshot stays inside the card at ${width}px`).toBeLessThanOrEqual(m.thumbWidth - 8);
+      expect(Math.abs((m.img.left + m.img.right) / 2 - m.thumbWidth / 2), `screenshot centered at ${width}px`).toBeLessThanOrEqual(1);
+      for (const [name, btn] of [['previous', m.prev], ['next', m.next]] as const) {
+        expect(Math.round(btn.width), `${name} control width at ${width}px`).toBeGreaterThanOrEqual(44);
+        expect(Math.round(btn.height), `${name} control height at ${width}px`).toBeGreaterThanOrEqual(44);
+      }
+      expect(m.prev.right - m.img.left, `previous control overlays the screenshot at ${width}px`).toBeGreaterThan(20);
+      expect(m.img.right - m.next.left, `next control overlays the screenshot at ${width}px`).toBeGreaterThan(20);
+      expect(m.prev.left, `previous control stays inside the card at ${width}px`).toBeGreaterThanOrEqual(0);
+      expect(m.next.right, `next control stays inside the card at ${width}px`).toBeLessThanOrEqual(m.thumbWidth);
+    }
+  });
+
   test('all visible tap targets meet 24px WCAG minimum', async ({ page }) => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
