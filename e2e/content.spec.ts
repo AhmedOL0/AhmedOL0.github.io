@@ -100,6 +100,14 @@ test.describe('Case-study content', () => {
     await expect
       .poll(() => previews.first().evaluate((el) => (el as HTMLImageElement).naturalWidth))
       .toBeGreaterThan(0);
+    const stage = firstCard.locator('.thumb-stage');
+    await expect(stage, 'preview stage marks the loaded image ready').toHaveClass(/is-ready/);
+    await expect.poll(() => previews.first().evaluate((el) => getComputedStyle(el).opacity), { message: 'preview fades in' }).toBe('1');
+    expect(await previews.first().evaluate((el) => getComputedStyle(el).transitionProperty)).toContain('opacity');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(previews.first()).toHaveCSS('transition-property', 'none');
+    await page.emulateMedia({ media: 'print' });
+    await expect(previews.first(), 'print keeps previews visible').toHaveCSS('opacity', '1');
   });
 
   test('project dialog opens the full screen gallery and closes on Escape', async ({ page }) => {

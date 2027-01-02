@@ -170,6 +170,125 @@ test.describe('Mobile scroll fluidity', () => {
     }
   });
 
+  test('scroll progress bar scales with transform instead of resizing', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    const progress = page.locator('#progress');
+    const read = () => progress.evaluate((el) => {
+      const cs = getComputedStyle(el);
+      return {
+        transform: cs.transform,
+        width: cs.width,
+        inlineWidth: (el as HTMLElement).style.width,
+        inlineTransform: (el as HTMLElement).style.transform,
+      };
+    });
+    const top = await read();
+    expect(top.inlineWidth, 'no width writes per frame').toBe('');
+    expect(top.inlineTransform, 'progress is a transform').toMatch(/^scaleX\(/);
+    expect(top.width, 'bar spans the viewport').toBe('390px');
+    expect(top.transform, 'bar starts retracted at the top').toBe('matrix(0, 0, 0, 1, 0, 0)');
+
+    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight / 2, behavior: 'instant' as ScrollBehavior }));
+    await expect.poll(async () => Number(
+      /scaleX\(([^)]+)\)/.exec((await read()).inlineTransform)?.[1] ?? 0,
+    ), { timeout: 5000 }).toBeGreaterThan(0);
+    const mid = Number(/scaleX\(([^)]+)\)/.exec((await read()).inlineTransform)?.[1] ?? 1);
+    expect(mid, 'bar scales partially through the page').toBeLessThan(1);
+  });
+
+  test('timeline markers fill as the scroll line reaches each row', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    const jobs = page.locator('#experience .job');
+    await expect(jobs.first(), 'timeline mounted').toBeAttached();
+    const total = await jobs.count();
+    expect(total).toBeGreaterThan(1);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }));
+    await expect.poll(() => page.locator('#experience .job.is-reached').count(), { timeout: 5000 }).toBe(0);
+
+    await page.evaluate(() => document.querySelector('#experience')!.scrollIntoView({ block: 'start', behavior: 'instant' as ScrollBehavior }));
+    await expect.poll(() => page.locator('#experience .job-marker-dot').last().evaluate((el) => el.getBoundingClientRect().height)).toBeGreaterThan(0);
+    await page.evaluate(() => {
+      const dots = document.querySelectorAll('#experience .job-marker-dot');
+      const last = dots[dots.length - 1]!;
+      const target = last.getBoundingClientRect().top - window.innerHeight * 0.2;
+      window.scrollBy({ top: target, behavior: 'instant' as ScrollBehavior });
+    });
+    await expect.poll(() => page.locator('#experience .job.is-reached').count(), { timeout: 5000 }).toBe(total);
+    await expect.poll(async () => page.evaluate(() => {
+      const probe = document.createElement('span');
+      probe.style.cssText = 'position:absolute;visibility:hidden;background-color:var(--gold)';
+      document.body.appendChild(probe);
+      const gold = getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      const dot = document.querySelector('#experience .job.is-reached .job-marker-dot')!;
+      return getComputedStyle(dot).backgroundColor === gold;
+    }), { message: 'reached marker takes the gold fill', timeout: 5000 }).toBe(true);
+
+    await page.evaluate(() => {
+      const first = document.querySelector('#experience .job-marker-dot')!;
+      const target = first.getBoundingClientRect().top - window.innerHeight * 0.5;
+      window.scrollBy({ top: target, behavior: 'instant' as ScrollBehavior });
+    });
+    await expect.poll(async () => {
+      const states = await jobs.evaluateAll((els) => els.map((el) => el.classList.contains('is-reached')));
+      return states[0] === true && states[states.length - 1] === false;
+    }, { timeout: 5000 }).toBe(true);
+  });
+
+  test('project screenshots span nearly the full card width on phones', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto('/');
+      await page.waitForLoadState('domcontentloaded');
+      const card = page.locator('#work .card').filter({ has: page.locator('.thumb--image') }).first();
+      const img = card.locator('.thumb-img');
+      await expect(img, `preview image mounted at ${width}px`).toBeAttached();
+      await img.evaluate((el) => (el as HTMLElement).scrollIntoView({ block: 'center' }));
+      await expect
+        .poll(() => img.evaluate((el) => (el as HTMLImageElement).naturalWidth), { message: `preview image decoded at ${width}px` })
+        .toBeGreaterThan(0);
+      const stage = card.locator('.thumb-stage');
+      await expect(stage, `preview stage mounted at ${width}px`).toHaveClass(/is-ready/);
+      const m = await card.evaluate((el) => {
+        const thumb = el.querySelector<HTMLElement>('.thumb')!.getBoundingClientRect();
+        const img = el.querySelector<HTMLElement>('.thumb-img')!.getBoundingClientRect();
+        const prev = el.querySelector<HTMLElement>('.thumb-nav--prev')!.getBoundingClientRect();
+        const next = el.querySelector<HTMLElement>('.thumb-nav--next')!.getBoundingClientRect();
+        const rel = (r: DOMRect) => ({
+          left: r.left - thumb.left,
+          right: r.right - thumb.left,
+          width: r.width,
+          height: r.height,
+        });
+        return {
+          thumbWidth: thumb.width,
+          thumbHeight: thumb.height,
+          img: rel(img),
+          prev: rel(prev),
+          next: rel(next),
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+      expect(m.overflow, `no horizontal overflow at ${width}px`).toBeLessThanOrEqual(0);
+      expect(m.img.width, `screenshot fills the card width at ${width}px`).toBeGreaterThanOrEqual(m.thumbWidth * 0.87);
+      expect(m.img.height, `screenshot keeps its aspect at ${width}px`).toBeGreaterThan(0);
+      expect(m.img.left, `screenshot clears the card edge at ${width}px`).toBeGreaterThanOrEqual(8);
+      expect(m.img.right, `screenshot stays inside the card at ${width}px`).toBeLessThanOrEqual(m.thumbWidth - 8);
+      expect(Math.abs((m.img.left + m.img.right) / 2 - m.thumbWidth / 2), `screenshot centered at ${width}px`).toBeLessThanOrEqual(1);
+      for (const [name, btn] of [['previous', m.prev], ['next', m.next]] as const) {
+        expect(Math.round(btn.width), `${name} control width at ${width}px`).toBeGreaterThanOrEqual(44);
+        expect(Math.round(btn.height), `${name} control height at ${width}px`).toBeGreaterThanOrEqual(44);
+      }
+      expect(m.prev.right - m.img.left, `previous control overlays the screenshot at ${width}px`).toBeGreaterThan(20);
+      expect(m.img.right - m.next.left, `next control overlays the screenshot at ${width}px`).toBeGreaterThan(20);
+      expect(m.prev.left, `previous control stays inside the card at ${width}px`).toBeGreaterThanOrEqual(0);
+      expect(m.next.right, `next control stays inside the card at ${width}px`).toBeLessThanOrEqual(m.thumbWidth);
+    }
+  });
+
   test('all visible tap targets meet 24px WCAG minimum', async ({ page }) => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
@@ -382,6 +501,30 @@ test.describe('Mobile contents sheet', () => {
     expect(label!.y + label!.height, 'visible label sits above the dock').toBeLessThanOrEqual(dock!.y);
   });
 
+  test('chip and sheet rows give tactile press feedback', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    const chip = page.locator('.dock-contents');
+    const chipBox = await chip.boundingBox();
+    await page.mouse.move(chipBox!.x + chipBox!.width / 2, chipBox!.y + chipBox!.height / 2);
+    await page.mouse.down();
+    await expect.poll(() => page.locator('.dock-label').evaluate((el) => getComputedStyle(el).opacity), { message: 'chip label press feedback' }).toBe('0.78');
+    await page.mouse.up();
+    const dialog = page.locator('dialog.contents-sheet');
+    await expect(dialog).toBeVisible();
+
+    const row = dialog.locator('.cs-item:not([aria-current])').first();
+    expect(await row.evaluate((el) => getComputedStyle(el).backgroundColor), 'resting sheet row is transparent').toBe('rgba(0, 0, 0, 0)');
+    const rowBox = await row.boundingBox();
+    await page.mouse.move(rowBox!.x + rowBox!.width / 2, rowBox!.y + rowBox!.height / 2);
+    await page.mouse.down();
+    await expect.poll(() => row.evaluate((el) => getComputedStyle(el).backgroundColor), { message: 'sheet row press feedback' }).not.toBe('rgba(0, 0, 0, 0)');
+    await page.mouse.up();
+    await expect(dialog).toBeHidden();
+    await expect.poll(() => page.evaluate(() => location.hash)).toBe('#what-i-do');
+  });
+
   test('contents sheet lists all eight sections with the active marker and default focus', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
@@ -572,19 +715,19 @@ test.describe('Mobile rhythm and clearance', () => {
     let r = await at(390, 844);
     expect(r.overflow, '390px overflow').toBeLessThanOrEqual(0);
     expect(r.heroPad, 'hero sides at 390px').toEqual([r.heroPad![0], '16px', r.heroPad![2], '16px']);
-    expect(r.sectionPad, 'section rhythm at 390px').toEqual(['36px', '16px', '36px', '16px']);
+    expect(r.sectionPad, 'section rhythm at 390px').toEqual(['48px', '16px', '48px', '16px']);
     expect(r.footerPad, 'footer sides at 390px').toEqual([r.footerPad![0], '16px', r.footerPad![2], '16px']);
     expect(r.h1Left, 'H1 column at 390px').toBe(16);
     expect(r.h2Left, 'H2 column at 390px').toBe(16);
     expect(r.footerLeft, 'footer column at 390px').toBe(16);
 
     r = await at(430, 844);
-    expect(r.sectionPad, 'section rhythm at 430px').toEqual(['64px', '16px', '64px', '16px']);
+    expect(r.sectionPad, 'section rhythm at 430px').toEqual(['56px', '16px', '56px', '16px']);
     expect(r.h1Left).toBe(16);
     expect(r.h2Left).toBe(16);
 
     r = await at(640, 800);
-    expect(r.sectionPad, 'section rhythm at 640px').toEqual(['64px', '16px', '64px', '16px']);
+    expect(r.sectionPad, 'section rhythm at 640px').toEqual(['56px', '16px', '56px', '16px']);
     expect(r.h1Left).toBe(16);
     expect(r.h2Left).toBe(16);
     expect(r.overflow, '640px overflow').toBeLessThanOrEqual(0);
@@ -594,6 +737,40 @@ test.describe('Mobile rhythm and clearance', () => {
     expect(r.sectionPad, 'landscape section rhythm').toEqual(['32px', '24px', '32px', '24px']);
     expect(r.heroPad![1], 'landscape hero side').toBe('24px');
     expect(r.footerPad![1], 'landscape footer side').toBe('24px');
+  });
+
+  test('smallest mobile metadata labels stay at 0.62rem or above', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto('/');
+      await page.waitForLoadState('domcontentloaded');
+      await page.evaluate(() => document.fonts.ready);
+      await page.locator('#what-i-do .cap-card .cap-spec').first().waitFor({ state: 'attached' });
+      await page.locator('.stack-used-label').first().waitFor({ state: 'attached' });
+      const meta = await page.evaluate(() => {
+        document.querySelectorAll<HTMLElement>('.section-block').forEach((s) => { s.style.contentVisibility = 'visible'; });
+        const spec = document.querySelector<HTMLElement>('#what-i-do .cap-card .cap-spec')!;
+        const label = document.querySelector<HTMLElement>('.stack-used-label')!;
+        const used = document.querySelector<HTMLElement>('.stack-used')!;
+        return {
+          specFont: parseFloat(getComputedStyle(spec).fontSize),
+          labelFont: parseFloat(getComputedStyle(label).fontSize),
+          labelDisplay: getComputedStyle(label).display,
+          labelHeight: label.getBoundingClientRect().height,
+          labelText: label.textContent?.trim() ?? '',
+          usedLinks: used.querySelectorAll('a').length,
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+      expect(meta.overflow, `no horizontal overflow at ${width}px`).toBeLessThanOrEqual(0);
+      expect(meta.specFont, `capability spec size at ${width}px`).toBeGreaterThanOrEqual(9.9);
+      expect(meta.labelFont, `stack label size at ${width}px`).toBeGreaterThanOrEqual(9.9);
+      expect(meta.labelDisplay, `stack label visible at ${width}px`).toBe('block');
+      expect(meta.labelHeight, `stack label rendered at ${width}px`).toBeGreaterThan(0);
+      expect(meta.labelText.length, `stack label has text at ${width}px`).toBeGreaterThan(0);
+      expect(meta.usedLinks, `stack cross-references remain linked at ${width}px`).toBeGreaterThan(0);
+    }
   });
 
   test('hero CTAs and contact clear the tappable contents chip across phone sizes', async ({ page }) => {

@@ -24,7 +24,8 @@ test.describe('SEO & Meta', () => {
     expect(html).toContain('/work/cane-counting/');
     expect(html).toContain('250 integration tests');
     expect(html).toContain('92.3% line and 75.1% branch coverage');
-    expect(html).toContain('121 Playwright runs');
+    expect(html).toContain('85 Vitest tests and 121 Playwright runs');
+    expect(html).not.toContain('643 automated tests');
     expect(html).toContain('e19cfc2');
     expect(html, 'phone stays off the public page').not.toContain('645372099');
 
@@ -46,6 +47,8 @@ test.describe('SEO & Meta', () => {
     expect(llmsText).toContain('Interactive case-study dialogs');
     expect(llmsText).toContain('ProcureFlow release status');
     expect(llmsText).toContain('e19cfc2');
+    expect(llmsText).toContain('85 Vitest tests and 121 Playwright runs');
+    expect(llmsText).not.toContain('643 automated tests');
     expect(llmsText).toContain('pull/125');
     expect(llmsText).toContain('pull/126');
 
@@ -61,6 +64,9 @@ test.describe('SEO & Meta', () => {
     expect(data.projects[1].statusSource.main).toContain('e19cfc2');
     expect(data.projects[1].statusSource.qaPassPr).toContain('pull/125');
     expect(data.projects[1].statusSource.errorContractPr).toContain('pull/126');
+    expect(data.projects[1].qualityEvidence.automatedTestExecutions).toBe(643);
+    expect(data.projects[1].qualityEvidence.automatedTests).toBeUndefined();
+    expect(data.projects[1].qualityEvidence.countsNote).toContain('85 Vitest tests and 121 Playwright runs');
 
     const metaDesc = (html: string) => html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
     const expectStaticMeta = (html: string, label: string) => {
@@ -110,6 +116,8 @@ test.describe('SEO & Meta', () => {
     expect(frHtml).toContain('/fr/work/smart-campus/');
     expect(frHtml).toContain('/fr/work/smart-summarizer/');
     expect(frHtml).toContain('/fr/work/cane-counting/');
+    expect(frHtml).toContain('85 tests Vitest et 121 exécutions Playwright');
+    expect(frHtml).not.toContain('643 tests automatisés');
 
     const noteFr = await request.get('/fr/work/odemlab/index.html');
     expect(noteFr.ok()).toBeTruthy();
@@ -137,7 +145,9 @@ test.describe('SEO & Meta', () => {
     expect(pfHtml).toContain('250 integration tests');
     expect(pfHtml).toContain('187 unit and ArchUnit tests');
     expect(pfHtml).toContain('92.29% line and 75.10% branch');
-    expect(pfHtml).toContain('121 Playwright runs');
+    expect(pfHtml).toContain('85 Vitest tests and 121 Playwright runs');
+    expect(pfHtml).not.toContain('643 automated tests');
+    expect(pfHtml).not.toContain('643 automated test executions');
     expect(pfHtml).toContain('NO-GO');
     expect(pfHtml).toContain('Facts and sources');
     expect(pfHtml).toContain('release candidate');
@@ -170,7 +180,9 @@ test.describe('SEO & Meta', () => {
     expect(pfFrHtml).toContain('gates de release');
     expect(pfFrHtml).toContain('250 tests');
     expect(pfFrHtml).toContain('92,29 % de lignes et 75,10 % de branches');
-    expect(pfFrHtml).toContain('121 exécutions Playwright');
+    expect(pfFrHtml).toContain('85 tests Vitest et 121 exécutions Playwright');
+    expect(pfFrHtml).not.toContain('643 tests automatisés');
+    expect(pfFrHtml).not.toContain('643 exécutions de tests automatisés');
     expect(pfFrHtml).toContain('NO-GO');
     expect(pfFrHtml).toContain('Faits et sources');
     expect(pfFrHtml).toContain('release candidate');

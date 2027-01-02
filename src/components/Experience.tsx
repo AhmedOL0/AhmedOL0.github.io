@@ -16,6 +16,22 @@ function Timeline({ items }: { items: JobT[] }) {
       const r = wrap.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, (window.innerHeight * 0.62 - r.top) / Math.max(r.height, 1)));
       fill.style.transform = `scaleY(${p.toFixed(3)})`;
+      // Fill each node as the scroll line crosses it, so the rail reads the
+      // same way without a pointer (hover stays as a desktop affordance).
+      const jobs = Array.from(wrap.querySelectorAll<HTMLElement>('.job'));
+      if (p <= 0 || p >= 1) {
+        // The rail is fully above/below the scroll line. Skip descendant
+        // geometry here: offscreen sections have skipped layout.
+        jobs.forEach((job) => job.classList.toggle('is-reached', p >= 1));
+        return;
+      }
+      const lineY = r.top + p * r.height;
+      for (const job of jobs) {
+        const dot = job.querySelector<HTMLElement>('.job-marker-dot');
+        if (!dot) continue;
+        const dotRect = dot.getBoundingClientRect();
+        job.classList.toggle('is-reached', dotRect.top + dotRect.height / 2 <= lineY + 0.5);
+      }
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);

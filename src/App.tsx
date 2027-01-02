@@ -139,7 +139,8 @@ function BelowFoldFallback() {
 // on every scroll frame, the main mobile jank source).
 function ProgressBar() {
   const progress = useProgress();
-  return <div id="progress" style={{ width: `${progress}%` }} aria-hidden="true" />;
+  const scale = Math.min(1, Math.max(0, progress / 100));
+  return <div id="progress" style={{ transform: `scaleX(${scale})` }} aria-hidden="true" />;
 }
 
 function Site() {

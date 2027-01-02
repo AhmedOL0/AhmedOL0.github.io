@@ -105,7 +105,7 @@
 
       <section>
         <h2>Quality</h2>
-        <p>The 27 December 2026 full CI verify at e19cfc2 passed 250 integration tests plus 187 unit and ArchUnit tests, 85 Vitest tests and 121 Playwright runs across chromium, firefox and mobile-chromium: 643 automated tests in total. Its JaCoCo CI artifact reports 92.29% line and 75.10% branch coverage, rounded here to 92.3% line and 75.1% branch; the floors are 0.70 line and 0.40 branch. The frontend run had zero retries and included the reflow and text-spacing checks. Eighteen two-thread race tests across 12 IT classes pin one-winner approval verdicts, a single budget hold and refresh-token reuse, among other money invariants. A targeted PIT mutation run killed 100 of 101 mutants (99%); the survivor is an equivalent <code>MoneyParse</code> mutant, and PIT was not re-run in the December pass. Over the 30 days to 16 December 2026, 613 CI runs across 546 workflow and commit groups showed no flake: 0 of 546 groups failed then passed on the same commit (0.0%).</p>
+        <p>The 27 December 2026 full CI verify at e19cfc2 passed 250 integration tests plus 187 unit and ArchUnit tests, 85 Vitest tests and 121 Playwright runs across chromium, firefox and mobile-chromium. Its JaCoCo CI artifact reports 92.29% line and 75.10% branch coverage, rounded here to 92.3% line and 75.1% branch; the floors are 0.70 line and 0.40 branch. The frontend run had zero retries and included the reflow and text-spacing checks. Eighteen two-thread race tests across 12 IT classes pin one-winner approval verdicts, a single budget hold and refresh-token reuse, among other money invariants. A targeted PIT mutation run killed 100 of 101 mutants (99%); the survivor is an equivalent <code>MoneyParse</code> mutant, and PIT was not re-run in the December pass. Over the 30 days to 16 December 2026, 613 CI runs across 546 workflow and commit groups showed no flake: 0 of 546 groups failed then passed on the same commit (0.0%).</p>
         <p>Security: the security workflow passes with one pinned Trivy exception for CVE-2026-142242 (no patched jjwt release exists; the JWT parser rejects compressed tokens), and <code>npm audit --omit=dev</code> reports 0 production vulnerabilities. One local k6 run (5 VUs, 2 min) measured p95 20.5 ms with 0/2322 failures; it is a floor ruler, not a scale claim, and there is no fresh performance evidence on the candidate.</p>
       </section>
 
@@ -162,7 +162,7 @@
           <tbody>
             <tr><th scope="row">Backend</th><td>Java 25 LTS, Spring Boot 4.2.1, PostgreSQL/MongoDB, Flyway, OpenAPI (springdoc 3.3.1)</td></tr>
             <tr><th scope="row">Frontend and contract</th><td>Angular 21, TypeScript types generated from OpenAPI and checked in CI</td></tr>
-            <tr><th scope="row">Quality and delivery</th><td>ArchUnit, PIT mutation testing, two-thread race tests, Vitest, Playwright, 643 automated test executions</td></tr>
+            <tr><th scope="row">Quality and delivery</th><td>ArchUnit, PIT mutation testing, two-thread race tests, Vitest, Playwright</td></tr>
             <tr><th scope="row">AI copilot</th><td>Provider port behind a toggle, disabled by default; the local demo uses synthetic seed data</td></tr>
           </tbody>
         </table>

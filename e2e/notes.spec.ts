@@ -48,6 +48,64 @@ test.describe('Case-study screenshot zoom', () => {
     });
   }
 
+  test('swiping the screenshot navigates shots and ignores short or vertical gestures', async ({ page }) => {
+    await page.goto('/work/procureflow/');
+    await page.locator('.shot-open').first().click();
+    const dialog = page.locator('dialog.shot-dialog');
+    await expect(dialog).toBeVisible();
+    const frame = dialog.locator('.shot-frame');
+    const count = dialog.locator('.shot-count');
+    await expect(count).toHaveText('01 / 03');
+
+    const swipe = (x1: number, y1: number, x2: number, y2: number) =>
+      frame.evaluate((el, p) => {
+        const start = new Event('touchstart', { bubbles: true, cancelable: true });
+        Object.defineProperty(start, 'touches', { value: [{ clientX: p.x1, clientY: p.y1 }] });
+        el.dispatchEvent(start);
+        const end = new Event('touchend', { bubbles: true, cancelable: true });
+        Object.defineProperty(end, 'changedTouches', { value: [{ clientX: p.x2, clientY: p.y2 }] });
+        el.dispatchEvent(end);
+      }, { x1, y1, x2, y2 });
+
+    await swipe(300, 200, 265, 200);
+    await expect(count, 'short horizontal swipe ignored').toHaveText('01 / 03');
+    await swipe(300, 200, 180, 340);
+    await expect(count, 'vertical swipe ignored').toHaveText('01 / 03');
+    await swipe(300, 200, 160, 215);
+    await expect(count, 'swipe left advances').toHaveText('02 / 03');
+    await swipe(160, 200, 300, 215);
+    await expect(count, 'swipe right returns').toHaveText('01 / 03');
+    await swipe(160, 200, 300, 215);
+    await expect(count, 'swipe right wraps to the last shot').toHaveText('03 / 03');
+  });
+
+  test('viewer image fades in when ready and controls press with reduced motion respected', async ({ page }) => {
+    await page.goto('/work/procureflow/');
+    await page.locator('.shot-open').first().click();
+    const dialog = page.locator('dialog.shot-dialog');
+    const frame = dialog.locator('.shot-frame');
+    const image = frame.locator('img');
+    await expect(frame).toHaveClass(/is-ready/);
+    await expect(frame).toHaveAttribute('aria-busy', 'false');
+    await expect.poll(() => image.evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+    expect(await frame.evaluate((el) => getComputedStyle(el).touchAction), 'horizontal swipes stay in the viewer').toBe('pan-y');
+    expect(await image.evaluate((el) => getComputedStyle(el).transitionProperty), 'first load fades in').toContain('opacity');
+
+    const close = dialog.locator('.shot-close');
+    const box = await close.boundingBox();
+    await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
+    await page.mouse.down();
+    await expect.poll(() => close.evaluate((el) => getComputedStyle(el).opacity), { message: 'close press feedback' }).toBe('0.78');
+    await page.mouse.up();
+    await expect(dialog).toBeHidden();
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.locator('.shot-open').first().click();
+    await expect(dialog).toBeVisible();
+    await expect(frame.locator('img')).toHaveCSS('transition-property', 'none');
+    await expect(dialog.locator('.shot-nav').first()).toHaveCSS('transition-property', 'none');
+  });
+
   test('the notes keep their paper grain in both themes', async ({ page }) => {
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
