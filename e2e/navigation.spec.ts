@@ -46,10 +46,10 @@ test.describe('Navigation & Interaction', () => {
 
     const newTheme = await html.getAttribute('data-theme');
     expect(newTheme).not.toBe(initialTheme);
-    await expect(page.locator('.theme-icon-sun')).toHaveCSS('transition-property', 'none');
+    await expect(page.locator('.theme-icon-sun')).toHaveCSS('transition-duration', '0s');
   });
 
-  test('theme icon crossfades its sun and moon layers with blur', async ({ page }) => {
+  test('theme icon swaps its sun and moon layers instantly with no blur', async ({ page }) => {
     await page.addInitScript(() => { try { localStorage.setItem('ao-theme', 'dark'); } catch { /* ignore */ } });
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
@@ -58,11 +58,13 @@ test.describe('Navigation & Interaction', () => {
     const moon = page.locator('.theme-icon-moon');
     await expect(sun).toHaveCSS('opacity', '1');
     await expect(moon).toHaveCSS('opacity', '0');
-    await expect(moon).toHaveCSS('filter', 'blur(3px)');
-    expect(await sun.evaluate((el) => getComputedStyle(el).transitionProperty)).toContain('opacity');
+    await expect(sun).toHaveCSS('filter', 'none');
+    await expect(moon).toHaveCSS('filter', 'none');
+    await expect(sun).toHaveCSS('transition-duration', '0s');
+    const vtName = await page.locator('.theme-icon').evaluate((el) => getComputedStyle(el).getPropertyValue('view-transition-name'));
+    expect(vtName, 'theme icon opts out of View Transitions').toBe('none');
 
     await page.locator('.iconbtn-glass').click();
-    await page.waitForTimeout(400);
     await expect(sun).toHaveCSS('opacity', '0');
     await expect(moon).toHaveCSS('opacity', '1');
   });

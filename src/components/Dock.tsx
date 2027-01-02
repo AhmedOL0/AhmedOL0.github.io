@@ -68,6 +68,9 @@ export function TopPills({ theme, onToggle, onOpenPalette }: { theme: string; on
   useEffect(() => {
     const el = wrapRef.current;
     if (!el) return;
+    // Touch screens have no hover: skip the floating tooltip entirely so it
+    // cannot stick after a tap.
+    if (window.matchMedia('(pointer: coarse)').matches) return;
     // Clamp the tooltip inside the viewport so edge triggers do not overflow.
     const show = (t: HTMLElement) => {
       const r = t.getBoundingClientRect();
@@ -156,10 +159,9 @@ export function TopPills({ theme, onToggle, onOpenPalette }: { theme: string; on
         <span role="tooltip" style={{
           position: 'fixed', left: tp.x, top: tp.y, transform: 'translateX(-50%)',
           background: 'var(--ink)', color: 'var(--bg)', fontFamily: 'var(--sans)',
-          fontSize: '.72rem', padding: '6px 12px', borderRadius: 8,
+          fontSize: '.72rem', padding: '6px 12px', borderRadius: 'var(--r)',
           maxWidth: 220, textAlign: 'center',
           pointerEvents: 'none', zIndex: 9999, border: '1px solid var(--line)',
-          boxShadow: '0 4px 16px rgba(0,0,0,.2)',
         }}>{tp.text}</span>,
         document.body,
       )}

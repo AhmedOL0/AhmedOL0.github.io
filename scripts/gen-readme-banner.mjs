@@ -16,4 +16,4 @@ await page.evaluate(() => document.fonts.ready);
 await page.waitForTimeout(250);
 await page.screenshot({ path: outPath, type: 'png' });
 await browser.close();
-console.log(`✓ README banner saved to ${outPath}`);
+console.log(`README banner saved to ${outPath}`);

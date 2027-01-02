@@ -11,6 +11,20 @@ function Spinner() {
   );
 }
 
+function StatusIcon({ kind, size }: { kind: 'check' | 'error'; size: number }) {
+  const stroke = kind === 'error' ? 'var(--danger)' : 'var(--sage)';
+  return (
+    <svg viewBox="0 0 52 52" aria-hidden="true" focusable="false" style={{ width: size, height: size }}>
+      <circle cx="26" cy="26" r="24" fill="none" stroke={stroke} strokeWidth="2.5" />
+      {kind === 'error' ? (
+        <path d="M18 18l16 16M34 18l-16 16" fill="none" stroke={stroke} strokeWidth="2.5" strokeLinecap="round" />
+      ) : (
+        <path d="M15 27l7 7 15-15" fill="none" stroke={stroke} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      )}
+    </svg>
+  );
+}
+
 export default function Contact() {
   const { t } = useLang();
   const [status, setStatus] = useState<'idle' | 'sending' | 'ok' | 'error' | 'mailto'>('idle');
@@ -224,36 +238,21 @@ export default function Contact() {
           </div>
           {status === 'ok' && (
             <div className="form-success-box" role="status" aria-live="polite">
-              <svg viewBox="0 0 52 52" style={{ width: 48, height: 48 }}>
-                <circle cx="26" cy="26" r="24" fill="none" stroke="var(--sage)" strokeWidth="2.5"
-                  style={{ strokeDasharray: 151, strokeDashoffset: 151, animation: 'check-circle .5s ease .1s forwards' }} />
-                <path d="M15 27l7 7 15-15" fill="none" stroke="var(--sage)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
-                  style={{ strokeDasharray: 40, strokeDashoffset: 40, animation: 'check-mark .3s ease .45s forwards' }} />
-              </svg>
+              <StatusIcon kind="check" size={48} />
               <p className="form-success-text">{t.contact.success}</p>
               <p className="form-success-sub">{t.contact.respondTime}</p>
             </div>
           )}
           {status === 'mailto' && (
             <div className="form-success-box" role="status" aria-live="polite">
-              <svg viewBox="0 0 52 52" style={{ width: 44, height: 44 }}>
-                <circle cx="26" cy="26" r="24" fill="none" stroke="var(--sage)" strokeWidth="2.5"
-                  style={{ strokeDasharray: 151, strokeDashoffset: 151, animation: 'check-circle .5s ease .1s forwards' }} />
-                <path d="M15 27l7 7 15-15" fill="none" stroke="var(--sage)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
-                  style={{ strokeDasharray: 40, strokeDashoffset: 40, animation: 'check-mark .3s ease .45s forwards' }} />
-              </svg>
+              <StatusIcon kind="check" size={44} />
               <p className="form-success-text">{t.contact.mailto}</p>
               <p className="form-success-sub"><a href={directMailto}>ahmedouarrali12@gmail.com</a></p>
             </div>
           )}
           {status === 'error' && (
             <div className="form-error-box" role="alert" aria-live="assertive">
-              <svg viewBox="0 0 52 52" style={{ width: 44, height: 44 }}>
-                <circle cx="26" cy="26" r="24" fill="none" stroke="var(--danger)" strokeWidth="2.5"
-                  style={{ strokeDasharray: 151, strokeDashoffset: 151, animation: 'check-circle .5s ease .1s forwards' }} />
-                <path d="M18 18l16 16M34 18l-16 16" fill="none" stroke="var(--danger)" strokeWidth="2.5" strokeLinecap="round"
-                  style={{ strokeDasharray: 40, strokeDashoffset: 40, animation: 'check-mark .3s ease .45s forwards' }} />
-              </svg>
+              <StatusIcon kind="error" size={44} />
               <p className="form-error-text">{t.contact.error}</p>
               <p className="form-error-sub"><a href={directMailto}>ahmedouarrali12@gmail.com</a></p>
               <button type="button" onClick={retry}

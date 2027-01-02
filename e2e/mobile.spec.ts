@@ -76,7 +76,7 @@ test.describe('Mobile scroll fluidity', () => {
       const s = getComputedStyle(el);
       return [s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft];
     });
-    expect(await padding(dialog.locator('.pd-head')), 'dialog header padding').toEqual(['16px', '16px', '14px', '16px']);
+    expect(await padding(dialog.locator('.pd-head')), 'dialog header padding').toEqual(['14px', '16px', '12px', '16px']);
     expect(await padding(dialog.locator('.pd-scroll')), 'dialog body padding').toEqual(['16px', '16px', '24px', '16px']);
 
     const css = readFileSync(resolve(process.cwd(), 'src/index.css'), 'utf8');
@@ -106,6 +106,29 @@ test.describe('Mobile scroll fluidity', () => {
     await expect(lightbox).toBeHidden();
   });
 
+  test('case-study dialog stacks screenshots in one column on phones', async ({ page }) => {
+    await page.goto('/#case-procureflow');
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    const gallery = await dialog.locator('.pd-gallery').evaluate((el) => {
+      const cs = getComputedStyle(el);
+      const shots = Array.from(el.querySelectorAll<HTMLElement>('.pd-shot'));
+      return {
+        columns: cs.columnCount,
+        galleryWidth: Math.round(el.getBoundingClientRect().width),
+        shotWidths: shots.map((shot) => Math.round(shot.getBoundingClientRect().width)),
+        shotCount: shots.length,
+      };
+    });
+    expect(gallery.columns, 'phone gallery is single column').toBe('1');
+    expect(gallery.shotCount).toBeGreaterThan(1);
+    for (const width of gallery.shotWidths) {
+      expect(width, 'each screenshot spans the reading column').toBeGreaterThanOrEqual(gallery.galleryWidth - 1);
+    }
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, 'dialog gallery adds no horizontal overflow').toBeLessThanOrEqual(0);
+  });
+
   test('full scroll journey stays under jank budget', async ({ page }) => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
@@ -119,7 +142,7 @@ test.describe('Mobile scroll fluidity', () => {
       (window as any).__stopLT = () => io.disconnect();
     });
 
-    // Step-scroll top → bottom like a thumb flicking through the page
+    // Step-scroll from top to bottom like a thumb flicking through the page
     const height = await page.evaluate(() => document.documentElement.scrollHeight);
     for (let y = 0; y < height; y += 500) {
       await page.evaluate((pos) => window.scrollTo({ top: pos, behavior: 'instant' as ScrollBehavior }), y);
@@ -403,7 +426,7 @@ test.describe('Mobile contents sheet', () => {
       return { bg: cs.backgroundColor, expected: bg, shadow: cs.boxShadow, backdrop: cs.backdropFilter };
     });
     expect(panel.bg, 'sheet panel is opaque page stock').toBe(panel.expected);
-    expect(panel.shadow, 'overlay keeps the shared depth shadow').not.toBe('none');
+    expect(panel.shadow, 'overlay stays flat with no floating shadow').toBe('none');
     expect(panel.backdrop, 'sheet panel has no blur').not.toContain('blur');
     expect(await page.evaluate(() => getComputedStyle(document.querySelector('dialog.contents-sheet')!, '::backdrop').backgroundColor), 'flat dim backdrop').toBe('rgba(8, 7, 6, 0.82)');
     expect(await page.evaluate(() => document.body.style.overflow), 'body scroll locked').toBe('hidden');

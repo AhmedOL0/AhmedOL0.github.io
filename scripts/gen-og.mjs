@@ -11,4 +11,4 @@ const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 await page.goto(`file:///${htmlPath.replace(/\\/g, '/')}`);
 await page.screenshot({ path: outPath, type: 'png' });
 await browser.close();
-console.log(`✓ OG image saved to ${outPath}`);
+console.log(`OG image saved to ${outPath}`);

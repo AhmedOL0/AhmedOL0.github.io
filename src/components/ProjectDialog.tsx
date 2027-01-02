@@ -52,7 +52,7 @@ function GalleryShot({ shot, onOpen }: { shot: ProjectGalleryImageT; onOpen: () 
             onError={image.onError}
           />
         )}
-        <span className="pd-shot-zoom" aria-hidden="true">&#8599;</span>
+        <span className="pd-shot-zoom" aria-hidden="true"><UiIcon name="expand" size={14} /></span>
       </button>
       {image.status === 'error' && (
         <button type="button" className="media-retry media-retry--shot" onClick={image.retry}>
@@ -147,7 +147,7 @@ export default function ProjectDialog({ project, gallery, position, total, onPre
       <div className="pd-panel">
         <div className="pd-head">
           <div className="pd-head-main">
-            <p className="pd-kicker">{project.kind} &middot; {project.year}</p>
+            <p className="pd-kicker">{project.kind}, {project.year}</p>
             <h2 id="project-dialog-title" className="pd-title font-serif-d">{project.title}</h2>
           </div>
           <div className="pd-head-actions">
@@ -235,7 +235,7 @@ export default function ProjectDialog({ project, gallery, position, total, onPre
               </ul>
               {project.differentlyHref && (
                 <a className="pd-differently-link" href={project.differentlyHref} target="_blank" rel="noopener noreferrer">
-                  {t.work.caseStudyFacts}<span aria-hidden="true">&rarr;</span>
+                  {t.work.caseStudyFacts}
                 </a>
               )}
             </div>
@@ -265,7 +265,7 @@ export default function ProjectDialog({ project, gallery, position, total, onPre
             <div className="pd-links">
               {project.links.map((link) => (
                 <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
-                  {link.label}<span aria-hidden="true">&rarr;</span>
+                  {link.label}
                 </a>
               ))}
             </div>

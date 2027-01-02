@@ -108,9 +108,9 @@ function Footer() {
         </p>
         <div className="flex flex-wrap items-center gap-3 order-1 sm:order-2">
           <a href={`/assets/CV_Ahmed_Ouarrali_${lang === 'fr' ? 'FR' : 'EN'}.pdf`} download className="btn btn-sm btn-ghost">
-            {t.dock.cvFullStack} ↓
+            {t.dock.cvFullStack}
           </a>
-          <a href="#top" className="no-underline text-[.78rem] font-mono-d tracking-[.06em] back-to-top">{t.footer.top} ↑</a>
+          <a href="#top" className="no-underline text-[.78rem] font-mono-d tracking-[.06em] back-to-top">{t.footer.top}</a>
         </div>
       </div>
     </footer>
@@ -135,7 +135,7 @@ function BelowFoldFallback() {
 }
 
 // Own component so the per-frame progress value re-renders only this 2px bar,
-// not the entire page tree (was: useProgress() inside Site → full re-render
+// not the entire page tree (was: useProgress() inside Site, which re-rendered
 // on every scroll frame, the main mobile jank source).
 function ProgressBar() {
   const progress = useProgress();
@@ -226,9 +226,7 @@ function Site() {
           document.getElementById('hero-title')?.focus({ preventScroll: true });
         }}
         className={showTop ? 'show' : ''}
-      >
-        ↑
-      </button>
+      />
       <Footer />
       {paletteOpen && (
         <CommandPalette theme={theme} onToggleTheme={toggle} onClose={closePalette} />

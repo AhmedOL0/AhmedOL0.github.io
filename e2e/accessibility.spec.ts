@@ -86,7 +86,7 @@ test.describe('Accessibility (WCAG 2.2)', () => {
     }
   });
 
-  test('headings follow sequential order (h1 → h2 → h3)', async ({ page }) => {
+  test('headings follow sequential order (h1, h2, h3)', async ({ page }) => {
     const headings = await page.locator('h1, h2, h3, h4, h5, h6').allInnerTexts();
     const levels = await page.evaluate(() => {
       return Array.from(document.querySelectorAll('h1, h2, h3, h4, h5, h6'))
