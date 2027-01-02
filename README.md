@@ -4,11 +4,11 @@
   </a>
 </p>
 
-<h1 align="center">Ahmed Ouarrali · Portfolio</h1>
+<h1 align="center">Ahmed Ouarrali | Portfolio</h1>
 
 <p align="center">
   <strong>Java / Spring Boot full-stack engineer</strong><br>
-  Open to a final-year engineering internship (PFE) · February-June 2027 · Morocco / Europe / remote
+  Open to a final-year engineering internship (PFE), February-June 2027, Morocco / Europe / remote
 </p>
 
 <p align="center">
@@ -20,9 +20,9 @@
 </p>
 
 <p align="center">
-  <a href="#case-studies">Case studies</a> ·
-  <a href="#quality-gates">Quality gates</a> ·
-  <a href="#run-locally">Run locally</a> ·
+  <a href="#case-studies">Case studies</a> |
+  <a href="#quality-gates">Quality gates</a> |
+  <a href="#run-locally">Run locally</a> |
   <a href="#contact">CVs and contact</a>
 </p>
 
@@ -32,7 +32,7 @@ I'm Ahmed, a full-stack engineer focused on Java and Spring Boot. I build and te
 
 This repository is the source of my portfolio. It is not just a landing page: it is a set of engineering case studies, with role, architecture, testing evidence and trade-offs where the project supports them.
 
-> `EN / FR` · `dark / light` · `3 detailed case studies` · `4 other projects` · `840 Playwright checks` · `4 browser profiles` · `cookie-less analytics`
+> `EN / FR` | `dark / light` | `3 detailed case studies` | `4 other projects` | `840 Playwright checks` | `4 browser profiles` | `cookie-less analytics`
 
 ## What makes it different
 
@@ -49,8 +49,8 @@ This repository is the source of my portfolio. It is not just a landing page: it
 
 | Project | My contribution | Stack | Case study |
 | --- | --- | --- | --- |
-| **OdemLab** · Zorium | Backend business modules and order flow; web storefront and back-office, shared design system and purchase funnel. Mobile app and AI diagnosis were teammates' work. | Spring Boot, Next.js/React, PostgreSQL/Redis, GCP | [Case study](https://ahmedol0.github.io/#case-odemlab) |
-| **ProcureFlow** | Full-stack: multi-tenant requests, approvals, budgets, tenant isolation and the AI copilot. | Java 25 LTS, Spring Boot 4.2.1, Angular 21, PostgreSQL/MongoDB, JWT | [Case study](https://ahmedol0.github.io/#case-procureflow) · [Repository](https://github.com/AhmedOL0/ProcureFlow) |
+| **OdemLab** (Zorium) | Backend business modules and order flow; web storefront and back-office, shared design system and purchase funnel. Mobile app and AI diagnosis were teammates' work. | Spring Boot, Next.js/React, PostgreSQL/Redis, GCP | [Case study](https://ahmedol0.github.io/#case-odemlab) |
+| **ProcureFlow** | Full-stack: multi-tenant requests, approvals, budgets, tenant isolation and the AI copilot. | Java 25 LTS, Spring Boot 4.2.1, Angular 21, PostgreSQL/MongoDB, JWT | [Case study](https://ahmedol0.github.io/#case-procureflow), [Repository](https://github.com/AhmedOL0/ProcureFlow) |
 | **Smart Campus** | Mobile: QR room sheets, AR view, timetable, bookings, announcements and incidents across three roles. Team of four. | Flutter, Firebase/Firestore, ARCore/ARKit | [Case study](https://ahmedol0.github.io/#case-smart-campus) |
 
 Three detailed case studies and four other projects are on the [live site](https://ahmedol0.github.io/#work). All seven have standalone EN/FR pages: [OdemLab](https://ahmedol0.github.io/work/odemlab/), [ProcureFlow](https://ahmedol0.github.io/work/procureflow/), [MediCare](https://ahmedol0.github.io/work/medicare/), [FitTrack](https://ahmedol0.github.io/work/fittrack/), [Smart Campus](https://ahmedol0.github.io/work/smart-campus/), [SmartSummarizer](https://ahmedol0.github.io/work/smart-summarizer/) and [Cane counting](https://ahmedol0.github.io/work/cane-counting/).
@@ -106,7 +106,7 @@ npx playwright test --workers=4
 - **Failure states are designed, not default**: image-level skeletons and retry fallbacks, an AO portrait fallback, a four-card section skeleton on slow chunks, and an error boundary with reload and home actions.
 - **Human signals over demo effects**: a personal About written as a path, an editorial colophon, serif metadata and no on-site test-count chorus; the magnetic cursor stays as the desktop signature interaction, and the ProcureFlow demo uses a custom frame and controls with a native no-JS fallback.
 - **Print is a first-class surface**: the main page and static notes share one paper dossier layout: white stock, dark ink, A4 margins, a print-only masthead, expanded disclosures, localized canonical case-study URLs and hidden screen chrome. Print tests cover both themes and French URLs, and Chromium exports a bounded A4 PDF (6 pages).
-- **Motion answers actions, not arrival**: no scroll-reveal entrances. Dialogs and the screenshot lightbox animate out as well as in, the theme switch crossfades the palette through a same-document View Transition, confirmations pulse once and the theme icon blur-crossfades. Reduced motion resets transforms and skips animations, including the theme switch.
+- **Motion answers actions, not arrival**: no scroll-reveal entrances. Dialogs and the screenshot lightbox fade in and out, the theme switch applies instantly, copy confirmations show a static ring and icons switch without blur or scale. Reduced motion resets transforms and skips animations.
 - **Subtract before decorating**: no hero counters, no capability metric wall, one primary CV path, and a footer that states what analytics actually does.
 - **Quality is a layer, not a footnote**: the stack has a dedicated Quality row (Playwright, JUnit 5, Testcontainers, ArchUnit, axe-core), and the OdemLab note names what the tests did not cover.
 - **The architecture note has a companion gaps note**: `/work/odemlab/engineering-gaps/` records the closed contract gap (TypeScript API types generated from OpenAPI schemas, 52 DTOs, CI drift check), the ArchUnit layer/module blind spot, and Redis as shared state.
@@ -129,7 +129,7 @@ src/
   lib/            platform shortcut detection and dialog-safe clipboard helper
   i18n-data.ts    EN/FR copy for every section
   i18n.tsx        language provider and switcher
-  hooks.ts        theme View Transition, dialog exit, progress, active section, hash scroll, image state
+  hooks.ts        instant theme toggle, dialog exit, progress, active section, hash scroll, image state
   analytics.ts    GoatCounter events and web-vitals (idle-loaded)
   index.css       tokens, layout and the editorial styling layer
 e2e/              Playwright specs (accessibility, content, mobile, navigation, notes, palette, performance, print, responsive, security, SEO, work-grouping)

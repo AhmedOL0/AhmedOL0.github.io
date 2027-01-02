@@ -1,14 +1,4 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
-import { flushSync } from 'react-dom';
-
-type ViewTransitionHandle = {
-  ready: Promise<void>;
-  finished: Promise<void>;
-  skipTransition?: () => void;
-};
-type ViewTransitionDocument = Document & {
-  startViewTransition?: (update: () => void | Promise<void>) => ViewTransitionHandle;
-};
 
 export function useTheme() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -29,39 +19,11 @@ export function useTheme() {
   }, [theme]);
   const toggle = () => {
     // Read the DOM attribute rather than the captured state so rapid toggles
-    // still alternate after a synchronous View Transition update.
+    // alternate immediately.
     const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
     const next = current === 'light' ? 'dark' : 'light';
-    const apply = () => {
-      document.documentElement.setAttribute('data-theme', next);
-      setTheme(next);
-    };
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const doc = document as ViewTransitionDocument;
-    if (!reduce && typeof doc.startViewTransition === 'function') {
-      try {
-        let applied = false;
-        const applyOnce = () => {
-          if (applied) return;
-          applied = true;
-          flushSync(apply);
-        };
-        const transition = doc.startViewTransition(applyOnce);
-        // Some engines defer the update callback while capturing the old
-        // frame (observed in WebKit at 2x scale). Never let the theme lag:
-        // apply and skip the crossfade if the callback has not run promptly.
-        const fallback = window.setTimeout(() => {
-          if (applied) return;
-          applyOnce();
-          try { transition.skipTransition?.(); } catch { /* ignore */ }
-        }, 120);
-        const clear = () => window.clearTimeout(fallback);
-        transition.ready.catch(() => {});
-        transition.finished.then(clear, clear);
-        return;
-      } catch { /* fall through to an instant switch */ }
-    }
-    apply();
+    document.documentElement.setAttribute('data-theme', next);
+    setTheme(next);
   };
   return { theme, toggle };
 }

@@ -82,7 +82,7 @@
 
 ## Lot 1: trust and copy
 
-- Footer says `No cookies · privacy-friendly page analytics` instead of the "no tracking" overclaim.
+- Footer says `No cookies, privacy-friendly page analytics` instead of the "no tracking" overclaim.
 - Removed the hero counters and the capability metric wall.
 - Rewrote the hero and What I Do copy and CTAs; replaced the QA chip with `JAVA / SPRING BOOT`.
 - Demoted the QA CV behind a secondary disclosure; removed the footer QA button.
@@ -234,7 +234,7 @@
 
 ## Lot 15: final polish
 
-- Re-exported the six ProcureFlow gallery images at 1600×900 from the 1600 captures (45–70 KB each), so the 1180 px lightbox and the 2× dialog no longer upscale the old 800×450 files. Intrinsic dimensions in the dossier and both static pages now match.
+- Re-exported the six ProcureFlow gallery images at 1600×900 from the 1600 captures (45-70 KB each), so the 1180 px lightbox and the 2× dialog no longer upscale the old 800×450 files. Intrinsic dimensions in the dossier and both static pages now match.
 - The home dossier's backend CI link now points at run 47947775408 in both languages, matching the static pages. The link label is "Tag v0.1.0" so it no longer implies a signed release.
 - FR copy: "Faits du case study" became "Faits de l'étude de cas" in the dossier and static page. The contact promise is now "within a day" / "moins de 24 heures", consistent with the 24-hour reply badge.
 - No Lighthouse re-run: static media/copy only; the 2026-12-06 reports remain current. Full 608-test suite passes.
@@ -388,3 +388,11 @@
 - Audited all 37 external links: 35 return 200; `api.web3forms.com` returns 403 and LinkedIn returns 999 to automated clients, both expected anti-bot responses for the form endpoint and profile link.
 - Performance inputs stay sane: hero image preloaded with `fetchpriority="high"`, four font faces preloaded (211 KB total), gallery images lazy WebP with dimensions, static video `preload="metadata"` with a poster, main JS 92.7 KB gzip.
 - Full 616-test suite passes.
+
+## Lot 31: anti-slop cleanup and mobile polish
+
+- Removed all literal em and en dashes from source, copy, static pages, docs and fixtures, rewording prose with commas, colons, parentheses and hyphen ranges. Removed decorative middle dots and non-keeper arrow glyphs across the UI, metadata, fallbacks, `llms.txt`, static case-study pages and generated banner markup. Documented keepers remain: hero primary CTA, dialog prev/next, external GitHub links and palette keycaps.
+- Replaced glyph-driven decoration with CSS or shared icons: static lead rule on back links, border chevron on back-to-top, CSS triangle on the ProcureFlow play overlay, shared `UiIcon` controls in the dialog and lightbox, static sage ring on copy confirmation, and static SVG status icons on contact states.
+- Removed residual generated-site motion and surface tells: instant theme toggle (no View Transition, blur or body transition), opacity-only dialog fades with the existing `.is-closing` exit, flat panels and sheets with no shadows, static skeletons, no load-time dock or pill entrances, and no hover zoom on gallery shots.
+- Mobile polish: single-column case-study dialog gallery at 640px and below, tighter dialog header and title scale, safe-area-aware width and padding for the command palette, contents sheet, note viewer bar, note frame and static note body, 44px screenshot viewer controls, and body safe-area padding on static notes.
+- Extended Playwright coverage for glyph-free static routes, CSS back-link and play shapes, mobile viewer safe area and 44px controls, and single-column dialog galleries. Build, lint and the full local four-engine suite pass (902 passed, 2 skipped).

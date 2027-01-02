@@ -74,7 +74,7 @@ test.describe('Case-study content', () => {
     await summary.scrollIntoViewIfNeeded();
     await expect(summary).toBeInViewport();
     // Trigger the disclosure directly: the Firefox/WebKit click can miss while
-    // the card entrance animation is still settling.
+    // lazy layout is still settling.
     await summary.evaluate((el) => (el as HTMLElement).click());
     await expect(notes).toHaveAttribute('open', '');
     await expect(notes.locator('.eh-text')).toBeVisible();
@@ -284,10 +284,10 @@ test.describe('Case-study content', () => {
 
     const enRaw = await (await page.request.get('/')).text();
     expect(enRaw, 'noscript fallback carries the EN subject').toContain(enSubject);
-    expect(enRaw, 'noscript fallback uses no dash glyphs').not.toMatch(/[—–]/);
+    expect(enRaw, 'noscript fallback uses no dash glyphs').not.toMatch(/[\u2014\u2013]/);
     const frRaw = await (await page.request.get('/fr/')).text();
     expect(frRaw, 'noscript fallback carries the FR subject').toContain(frSubject);
-    expect(frRaw, 'noscript fallback uses no dash glyphs').not.toMatch(/[—–]/);
+    expect(frRaw, 'noscript fallback uses no dash glyphs').not.toMatch(/[\u2014\u2013]/);
     const enNote = await (await page.request.get('/work/medicare/index.html')).text();
     expect(enNote, 'static note carries the EN subject').toContain(enSubject);
     const frNote = await (await page.request.get('/fr/work/medicare/index.html')).text();
@@ -320,7 +320,7 @@ test.describe('Case-study content', () => {
     );
 
     const noteCss = await (await page.request.get('/work/note.css')).text();
-    expect(noteCss, 'static note styles use shapes, not dash bullets').not.toMatch(/[—–]/);
+    expect(noteCss, 'static note styles use shapes, not dash bullets').not.toMatch(/[\u2014\u2013]/);
     const gaps = await (await page.request.get('/work/odemlab/engineering-gaps/index.html')).text();
     expect(gaps).toContain('<h2>Problem</h2>');
     expect(gaps).toContain('class="stack-table"');
@@ -328,6 +328,33 @@ test.describe('Case-study content', () => {
     const odem = await (await page.request.get('/work/odemlab/index.html')).text();
     expect(odem).not.toContain('class="stack"');
     expect(odem).toContain('checkout, import and the mobile scan');
+  });
+
+  test('static notes, fallbacks, 404 and llms ship without dash, dot or arrow glyphs', async ({ request }) => {
+    const routes = [
+      '/',
+      '/fr/',
+      '/404.html',
+      '/llms.txt',
+      '/work/procureflow/index.html',
+      '/fr/work/procureflow/index.html',
+      '/work/odemlab/engineering-gaps/index.html',
+      '/fr/work/odemlab/engineering-gaps/index.html',
+      '/work/note.css',
+    ];
+    for (const route of routes) {
+      const response = await request.get(route);
+      expect(response.ok(), `${route} exists`).toBeTruthy();
+      const body = await response.text();
+      expect(body, `${route} em/en dashes`).not.toMatch(/[\u2014\u2013]/);
+      expect(body, `${route} middle dots`).not.toMatch(/\u00b7/);
+      expect(body, `${route} arrow glyphs`).not.toMatch(/[\u2190-\u21ff\u2713\u2717]/);
+      expect(body, `${route} glyph entities`).not.toMatch(/&(?:rarr|larr|uarr|darr|crarr|middot|nearr|check|times);/);
+    }
+
+    const procureflow = await (await request.get('/work/procureflow/index.html')).text();
+    expect(procureflow, 'play overlay icon span is empty').toMatch(/class="demo-play-icon"[^>]*><\/span>/);
+    expect(procureflow, 'download metadata uses parentheses, not a separator dot').toContain('MP4 (2.2 MB)');
   });
 
   test('case study deep links open directly and clear on close', async ({ page }) => {
@@ -410,8 +437,23 @@ test.describe('Case-study content', () => {
     await page.keyboard.press('Enter');
     await expect(btn).toContainText('Copied');
     await expect(btn).toHaveClass(/is-confirmed/);
-    const pulse = await btn.evaluate((el) => getComputedStyle(el, '::after').animationName);
-    expect(pulse).toBe('confirm-pulse');
+    const ring = await btn.evaluate((el) => {
+      const probe = document.createElement('div');
+      probe.style.color = 'var(--sage)';
+      document.body.appendChild(probe);
+      const sage = getComputedStyle(probe).color;
+      probe.remove();
+      const cs = getComputedStyle(el, '::after');
+      return {
+        content: cs.content,
+        animation: cs.animationName,
+        border: cs.borderTopColor,
+        sage,
+      };
+    });
+    expect(ring.content, 'confirmed copy renders a ring').toBe('""');
+    expect(ring.animation, 'confirmed ring is static, not a pulse').toBe('none');
+    expect(ring.border, 'confirmed ring uses the status sage').toBe(ring.sage);
     const mailBox = await page.locator('#contact a.direct-link[href^="mailto:"]').boundingBox();
     expect(Math.round(mailBox!.height), 'email link keeps a 44px tap target').toBeGreaterThanOrEqual(44);
     const copyBox = await btn.boundingBox();
@@ -445,8 +487,9 @@ test.describe('Case-study content', () => {
       await page.waitForTimeout(80);
     }
     const text = await page.evaluate(() => document.body.innerText);
-    expect(text, 'no em dashes in UI copy').not.toContain('—');
-    expect(text, 'no en dashes in UI copy').not.toContain('–');
+    expect(text, 'no em dashes in UI copy').not.toContain('\u2014');
+    expect(text, 'no en dashes in UI copy').not.toContain('\u2013');
+    expect(text, 'no middle-dot separators in UI copy').not.toContain('\u00b7');
     for (const word of ['delve', 'tapestry', 'seamless', 'cutting-edge', 'cutting edge', 'game-changer', 'nestled', 'vibrant', 'elevate', 'supercharge']) {
       expect(text.toLowerCase(), `no hype word "${word}"`).not.toContain(word);
     }
@@ -486,7 +529,8 @@ test.describe('Case-study content', () => {
       await page.waitForTimeout(80);
     }
     const text = await page.evaluate(() => document.body.innerText);
-    expect(text, 'no dash separators in FR UI copy').not.toMatch(/[—–]/);
+    expect(text, 'no dash separators in FR UI copy').not.toMatch(/[\u2014\u2013]/);
+    expect(text, 'no middle-dot separators in FR UI copy').not.toContain('\u00b7');
     for (const phrase of ['shipped', 'Morocco', 'Send message', 'Your name', 'case studies']) {
       expect(text, `FR page must not contain EN copy "${phrase}"`).not.toContain(phrase);
     }
